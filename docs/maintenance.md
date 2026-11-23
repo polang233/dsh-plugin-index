@@ -13,8 +13,9 @@ data/       sources.json listings and publishers.json identities
 scripts/    Index, metrics, recommendation, and website generators
 packages/   The dsh-open-market plugin
 site/       Website styles and branding
-public/     Build output for dshopen.org and GitHub Pages
-cloudflare/ The dshopen.org Worker for static files and usage stats
+public/     Build output for EdgeOne, Cloudflare, and GitHub Pages
+cloudflare/ Origin Worker and shared usage APIs
+edgeone/    Gateway for the public dshopen.org site
 docs/       Maintenance notes, metrics, and review records
 test/       Unit tests and browser tests
 ```
@@ -129,13 +130,6 @@ Scheduled runs are set to every six hours; GitHub may delay or suspend schedules
 
 Pushes and pull requests that change only `README*.md`, `docs/`, or top-level Markdown files in `.github/` skip the full build and deployment. Scheduled and manual runs still execute. A commit that also changes listings, scripts, website assets, or workflows runs the full pipeline.
 
-The public endpoint must return 200 JSON without redirects:
-
-```sh
-node scripts/validate.mjs https://polang233.github.io/dsh-plugin-index/index.json
-pnpm check:published
-```
-
 DSH caches a successful index for ten minutes. The public address is `https://dshopen.org/index.json`; if it ever moves, update the site URL, canonical metadata, sitemap, copy target and documentation together, then verify the final JSON URL.
 
 ## Package checks
@@ -144,9 +138,24 @@ Each listed release is checked for SHA-512 integrity, matching name and version,
 
 The validator is pinned to `@deepseek-ai/dsh-plugin-market-index@0.2.1-rc.2`. When updating it, rerun tests and verify the index in the target DSH release. The official [format guide](https://deepseek-harness.github.io/deepseek-harness/en/guide/plugin-market) and [reference generator](https://github.com/deepseek-ai/deepseek-harness/tree/master/apps/plugin-market-generator) describe the protocol.
 
-## dshopen.org (Cloudflare)
+## Deployment and verification
 
-The Worker in `cloudflare/` serves `public/` as static assets and counts reads of `index.json` in the `dshopen-stats` D1 database; see `https://dshopen.org/stats.json`. GitHub Pages stays up for the earlier address. CI uploads and promotes a new version after each build when the `CLOUDFLARE_API_TOKEN` secret is set, leaving the domain binding alone; otherwise run `pnpm build` and `npx wrangler deploy --config cloudflare/wrangler.jsonc`. Post-deploy checks send the `dshopen-check` user agent and are not counted.
+**Check and publish index** deploys in three stages.
+
+1. Deploy the read counter and scheduler, then deploy and verify the Cloudflare origin.
+2. With `PUBLISH_INDEX=true`, publish GitHub Pages and check that its index matches the Cloudflare origin.
+3. With `PUBLISH_EDGEONE=true`, publish to EdgeOne after the mirror check passes. Verify the release via `network-probe.dshopen.org`, then check `dshopen.org`.
+
+Verify both the origin and the public site. For changed entries, check versions and sources in `index.json` and the build timestamp and SHA-512 hashes in `status.json`.
+
+```sh
+pnpm check:published https://dshopen.polang.workers.dev/index.json
+pnpm check:published https://dshopen.org/index.json
+```
+
+## Read statistics
+
+EdgeOne uses Cloudflare's shared usage APIs. Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/stats.json`. Requests with the `dshopen-check` user agent are excluded from usage counts.
 
 `stats.json` also reports each day's reads and readers by Cloudflare's two-letter country or region code (`countries`), which the stats page groups into UN geographic regions and names in UN style (for example "Hong Kong SAR, China"). The `countries` table must exist before country data appears; the Worker keeps counting totals without it. Create it once, and again after any change to `cloudflare/schema.sql`:
 

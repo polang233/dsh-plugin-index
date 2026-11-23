@@ -13,8 +13,9 @@ data/       收录列表 sources.json 与发布者身份 publishers.json
 scripts/    索引、指标、推荐和网站的生成脚本
 packages/   dsh-open-market 插件
 site/       网站样式与品牌素材
-public/     构建产物，发布到 dshopen.org 和 GitHub Pages
-cloudflare/ dshopen.org 的 Worker：静态页与读取统计
+public/     发布到 EdgeOne、Cloudflare 和 GitHub Pages 的构建产物
+cloudflare/ 源站 Worker 和共享使用量接口
+edgeone/    dshopen.org 主站网关
 docs/       维护说明、指标说明、核查记录
 test/       单元测试与浏览器测试
 ```
@@ -145,13 +146,6 @@ GitHub Actions 使用只读 `GITHUB_TOKEN`。本地可设置 `GITHUB_TOKEN` 或 
 
 仅修改 `README*.md`、`docs/` 或 `.github/` 顶层 Markdown 文档时，推送和 PR 不触发完整构建与部署。定时任务和手动运行照常执行；同次提交包含收录、脚本、网站素材或工作流修改时，仍执行完整流程。
 
-公开索引必须直接返回 200 JSON，不能依赖重定向：
-
-```sh
-node scripts/validate.mjs https://polang233.github.io/dsh-plugin-index/index.json
-pnpm check:published
-```
-
 DSH 默认缓存十分钟。公开地址是 `https://dshopen.org/index.json`；以后如果要换地址，要同时更新网站地址、canonical 元数据、sitemap、复制按钮目标和文档，再校验最终 JSON 地址。
 
 ## 检查范围
@@ -160,16 +154,24 @@ DSH 默认缓存十分钟。公开地址是 `https://dshopen.org/index.json`；�
 
 官方校验器固定为 `@deepseek-ai/dsh-plugin-market-index@0.2.1-rc.2`。升级时应重新运行测试，并在目标 DSH 版本中验证接入。协议细节见[官方格式说明](https://deepseek-harness.github.io/deepseek-harness/en/guide/plugin-market)和[参考生成器](https://github.com/deepseek-ai/deepseek-harness/tree/master/apps/plugin-market-generator)。
 
-## dshopen.org（Cloudflare）
+## 部署与验收
 
-`cloudflare/` 下的 Worker 直接提供 `public/` 里的静态文件，并统计 `index.json` 的读取次数（D1 数据库 `dshopen-stats`），统计结果从 `https://dshopen.org/stats.json` 查看。GitHub Pages 继续保留，旧地址的用户不受影响。
+**Check and publish index** 工作流分三步部署。
 
-CI 在仓库设置了 `CLOUDFLARE_API_TOKEN` 时，会在每次构建后用 `wrangler versions upload` 和 `versions deploy` 自动发布新版本，不改动域名绑定，所以 Token 只需要 Workers 脚本和 D1 的权限。域名绑定只在手动 `wrangler deploy` 时更新。手动部署：
+1. 部署读取计数和调度 Worker，再部署并校验 Cloudflare 源站。
+2. 设置 `PUBLISH_INDEX=true` 后发布 GitHub Pages，核对镜像索引与 Cloudflare 源站是否一致。
+3. 设置 `PUBLISH_EDGEONE=true` 后，镜像检查通过才发布 EdgeOne。先通过 `network-probe.dshopen.org` 校验发布产物，再检查主站 `dshopen.org`。
+
+分别验收源站和主站。用 `index.json` 核对改动条目的版本和来源，再用 `status.json` 核对构建时间和 SHA-512。
 
 ```sh
-pnpm build
-npx wrangler deploy --config cloudflare/wrangler.jsonc
+pnpm check:published https://dshopen.polang.workers.dev/index.json
+pnpm check:published https://dshopen.org/index.json
 ```
+
+## 读取统计
+
+EdgeOne 使用 Cloudflare 的共享统计接口。读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入统计。
 
 `stats.json` 还按 Cloudflare 的两位国家或地区代号（`countries`）记录每天的加载次数和用户数，统计页按联合国地理分区汇总，并按联合国用法显示名称（如「中国香港」「中国台湾」）。需要先在 D1 里建好 `countries` 表才会有国家数据；没有这张表时 Worker 照常统计总数。首次部署、以及 `cloudflare/schema.sql` 变更后运行一次：
 
