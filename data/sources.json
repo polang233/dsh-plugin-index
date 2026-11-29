@@ -12501,13 +12501,13 @@
         "zh": "将归档会话与专属子代理移入回收站，按需恢复或永久清除所选日志，并查看存储占用。需 macOS 或 Windows、JSONL 存储和 Node 24 以上。支持的 DSH Desktop 版本见兼容范围。"
       },
       "category": "tools",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "source": {
         "type": "git",
         "url": "https://github.com/QwQBiG/dsh-archive-delete",
-        "commit": "4a6304921c61c0ab450a331061eab83836b0406c",
-        "integrity": "sha512-q5YrByTFgdJraFI8FnUtHDnAf9FM+5OrZZgl6ZjSMQrZLj0v6IO2Yf4Lb8UetsNFsLz0mDdtReDaXyd3VwYk9w==",
-        "publishedAt": "2026-11-25T08:50:24Z"
+        "commit": "4e482f964b1bc448bf7100cdbaf7951b5eb72dc6",
+        "integrity": "sha512-L9y2yUqnSrofo+B2pEq7lb0EPS/PP+qFpbVl/ecdiEaQiCqOg2BRjy3VPz093RdEvBgvUkSB8Vab0euJoGUarw==",
+        "publishedAt": "2026-11-27T12:48:47Z"
       }
     },
     {
@@ -14106,8 +14106,8 @@
         "zh": "Session Telecom（会话通话）"
       },
       "description": {
-        "en": "Read and message independent DSH conversations across workspaces on the same host, with optional tool-level wake-up. Requires host Connection authentication; messages can start a new turn in the destination session.",
-        "zh": "在同一宿主的不同项目、目录会话之间查看内容和收发消息，可选工具级唤醒。需宿主提供 Connection 认证；投递消息可能启动目标会话的新一轮执行。"
+        "en": "Send messages and hand off work between sessions on the same host. On Windows Desktop, a session can resume after a restart. Interrupting other active sessions requires confirmation.",
+        "zh": "同一宿主的会话之间可传消息、交接任务。Windows 桌面端支持重启后续接发起会话，打断其他活跃会话前会询问用户。"
       },
       "category": "workflow"
     },
@@ -17458,21 +17458,21 @@
       },
       "category": "interface",
       "description": {
-        "en": "A draggable workbench goldfish for DSH. Click for a firework quip, feed it, or play a 15-second bubble game. Optional pay estimates use your schedule and stay in the browser.",
-        "zh": "拖动工作台上的小金鱼，点它放烟花、喂鱼，或玩一局 15 秒的戳泡泡。可按班表估算当天工资，薪资设置保存在本机浏览器。"
+        "en": "A desktop fish companion with workday pay tracking, outfits, daily lines, and a fishing minigame. Pay settings stay on your device. Daily lines are an optional read from the author’s repository.",
+        "zh": "摸鱼挂件可计时算工资、给鱼换装、看台词和玩钓鱼小游戏。班表和工资参数保存在本机，每日台词需显式开启才读取作者仓库。"
       },
-      "version": "1.5.1",
+      "version": "1.7.0",
       "source": {
         "type": "git",
         "url": "https://github.com/egg2023001-cmd/dsh-fish-pay-counter",
-        "commit": "e2998aecaf94e81d98292d33fa01051c9c9e6252",
-        "integrity": "sha512-Y45I3db1OlNsI4E9RngO+Wi5e4bzplS2jtrxIRhwDESrSJAsXpDbyX4J3YLMlV3VXkplSoqZW6hBS3P80tzMqg==",
-        "publishedAt": "2026-11-22T12:17:38Z"
+        "commit": "70454e4016e2c265cb39f543eb329f5df47b734b",
+        "integrity": "sha512-+ygktJ2iZu6zxp8TpQ2SHfZ7mC+phEe/z71HVXacIWzoizlXk0U+UXJmlNAnsPxteoQMJ2UF3unPfLDBgArlmg==",
+        "publishedAt": "2026-11-28T11:44:34Z"
       },
       "iconReview": {
-        "version": "1.5.1",
-        "integrity": "sha512-Y45I3db1OlNsI4E9RngO+Wi5e4bzplS2jtrxIRhwDESrSJAsXpDbyX4J3YLMlV3VXkplSoqZW6hBS3P80tzMqg==",
-        "commit": "e2998aecaf94e81d98292d33fa01051c9c9e6252",
+        "version": "1.7.0",
+        "integrity": "sha512-+ygktJ2iZu6zxp8TpQ2SHfZ7mC+phEe/z71HVXacIWzoizlXk0U+UXJmlNAnsPxteoQMJ2UF3unPfLDBgArlmg==",
+        "commit": "70454e4016e2c265cb39f543eb329f5df47b734b",
         "path": "market-assets/fish-pay-icon.png",
         "sha256": "775af11b9f23af4c5b33b845b0dac3216fd01afd5dc84509b82d7bbb82cc5425"
       }
@@ -19503,8 +19503,8 @@
         "zh": "英语健身房"
       },
       "description": {
-        "en": "Practice Chinese-to-English translation and spelling below the DSH composer. Includes CET-4, CET-6, IELTS and TOEFL vocabulary, a progress dashboard, and sentence-by-sentence translation and grammar explanations for daily reading. Optional session-based exercises send a redacted excerpt to your configured model.",
-        "zh": "在 DSH 对话输入框下方常驻的英语练习挂件，支持中译英、单词拼写，内置 CET4/6、雅思、托福词库，看板记录学习进度。今日文章支持逐句翻译与语法讲解。开启会话关联后，会将脱敏后的近期对话片段交给配置的模型出题。"
+        "en": "Practice English under the DSH composer with translation, spelling, FSRS reviews and a progress dashboard. Daily reading includes sentence explanations. Optional session-based questions send a redacted excerpt to the configured model.",
+        "zh": "在 DSH 输入框下方练习中译英和拼写，用 FSRS 安排复习并查看进度。今日文章支持逐句翻译和语法讲解。开启会话关联时，脱敏后的近期片段会交给配置的模型出题。"
       },
       "category": "tools"
     },
@@ -19653,16 +19653,16 @@
       "version": "0.2.0-preview.17",
       "source": {
         "type": "git",
-        "url": "https://github.com/shinji00222/dsh-persona-continuity-bot",
+        "url": "https://github.com/shinji00222/dsh-persona-twin-bot",
         "commit": "03c0670b426d224f3b86392945dce73ca36057ec",
-        "integrity": "sha512-uqF/3tt0MhIhSlBpVyJPVOkLR8y3m8Jkeb0Yhd1t3/Rzk1owafaWJih1XQIwnUr8M0QBsmc5F9xaf0tZqe+VLg==",
+        "integrity": "sha512-wS8cOd/edYZnnVj5xdFPt1v+0YWESzl2Rnie3ivVj3G4flNHbe+YMio0CPFvEF7f37W4LxSzmqinNhbfm61OUw==",
         "publishedAt": "2026-11-24T12:35:13Z"
       },
       "repositoryReview": {
         "version": "0.2.0-preview.17",
-        "integrity": "sha512-uqF/3tt0MhIhSlBpVyJPVOkLR8y3m8Jkeb0Yhd1t3/Rzk1owafaWJih1XQIwnUr8M0QBsmc5F9xaf0tZqe+VLg==",
+        "integrity": "sha512-wS8cOd/edYZnnVj5xdFPt1v+0YWESzl2Rnie3ivVj3G4flNHbe+YMio0CPFvEF7f37W4LxSzmqinNhbfm61OUw==",
         "commit": "03c0670b426d224f3b86392945dce73ca36057ec",
-        "url": "https://github.com/shinji00222/dsh-persona-continuity-bot"
+        "url": "https://github.com/shinji00222/dsh-persona-twin-bot"
       },
       "category": "memory",
       "title": {
@@ -19733,16 +19733,16 @@
       },
       "category": "appearance",
       "description": {
-        "en": "Replace native DSH and DS Bot running captions with Gensokyo phrases. Choose a fixed caption or randomize it per turn.",
-        "zh": "把 DSH 和 DS Bot 的运行字幕换成幻想乡文案，支持固定字幕或每轮随机。"
+        "en": "Replace DSH and DS Bot running captions and icons with Gensokyo characters. Choose a fixed character or randomize it per turn. Artwork is bundled for offline use.",
+        "zh": "替换 DSH 和 DS Bot 的运行字幕与图标，可固定幻想乡角色或每轮随机，内置图标可离线使用。"
       },
-      "version": "0.1.3",
+      "version": "0.2.1",
       "source": {
         "type": "git",
         "url": "https://github.com/mirakyux/dsh-gensokyo-status",
-        "commit": "fdb21933ae98fa3c3e1d501556bc87fa558e839a",
-        "integrity": "sha512-leWpupEO6fpd6Eypb5x50ifPD1i+NnH4F+SgeU05Sdb3wQkUJ510H27cEW0VTBMvoR+QS1f9t9uYaiPV1aeljA==",
-        "publishedAt": "2026-11-25T08:34:49Z"
+        "commit": "101ca81f1574bc734012f40b7fc1588ad151ee72",
+        "integrity": "sha512-XdA9TAgC7E3L6Iu9nIW8FVHDbJORji7ek8WlTFDFBZV7E0KdBbHCp/Uw8bHANpOEKQLE1TYLVViR+1dOv2ef9Q==",
+        "publishedAt": "2026-11-27T10:20:44Z"
       }
     },
     {
@@ -20067,21 +20067,7 @@
         "en": "Give the model a tool catalog and load only the scoped tools it picks for the next step, reducing repeated tool descriptions. The author tested DSH 0.2.2-rc.5 on Windows.",
         "zh": "先给模型工具目录，再按需加载下一步要用的工具定义。作者在 Windows 上验证了 DSH 0.2.2-rc.5。"
       },
-      "category": "tools",
-      "version": "0.1.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/liujing9178/dsh-tool-picker",
-        "commit": "e6feab29a3dec8c615c793944ea7f54f62aebe98",
-        "integrity": "sha512-Uif+NMMSg+Yt/BjkYGUBsbzQHrGviNuYV1+JjMjbvcrqSZQ8WNsfed6wFQ0vp3rBKSbLteXkK+NpSKvGlMgBCA==",
-        "publishedAt": "2026-11-22T11:01:34Z"
-      },
-      "repositoryReview": {
-        "version": "0.1.0",
-        "integrity": "sha512-Uif+NMMSg+Yt/BjkYGUBsbzQHrGviNuYV1+JjMjbvcrqSZQ8WNsfed6wFQ0vp3rBKSbLteXkK+NpSKvGlMgBCA==",
-        "commit": "e6feab29a3dec8c615c793944ea7f54f62aebe98",
-        "url": "https://github.com/liujing9178/dsh-tool-picker"
-      }
+      "category": "tools"
     },
     {
       "name": "@skyrocks/dsh-session-handoff",
@@ -20122,6 +20108,247 @@
         "integrity": "sha512-c7izV4hv//V1JnwurdyoI0TrAIS/f6jpkymy/4r5KTRcd3UqZ2S60EcmcPTSonTiUlTeCcikgh39ws3oCDpLHA==",
         "publishedAt": "2026-11-26T08:01:17Z"
       }
+    },
+    {
+      "name": "dsh-plugin-imom-mes",
+      "title": {
+        "en": "iMOM-MES",
+        "zh": "iMOM-MES"
+      },
+      "description": {
+        "en": "Connect DSH to the COSMOPlat iMOM manufacturing execution service for production, equipment and quality inspection data. Requires a service API key.",
+        "zh": "卡奥斯 COSMOPlat 工业互联网平台旗下产品，深度对接卡奥斯 COSMO-iMOM 孪生制造一体化平台生产执行能力，打通车间生产、设备、质检全链路核心数据，构筑生产现场数字化可视底座，支撑制造业务精益管控与智能研判。需配置服务 API Key。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-plugin-imom-wms",
+      "title": {
+        "en": "iMOM-WMS",
+        "zh": "iMOM-WMS"
+      },
+      "description": {
+        "en": "Connect DSH to COSMOPlat iMOM warehouse management for materials, documents and incoming inspection. Requires a service API key.",
+        "zh": "卡奥斯 COSMOPlat 工业互联网平台旗下产品，深度对接卡奥斯 COSMO-iMOM 孪生制造一体化平台仓储管理能力，搭建物料仓储、单据流转、来料检验一体化数据通道，实现供应链仓储物流全链路透明可控，驱动采购、仓储、生产业务高效协同。需配置服务 API Key。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "puppy-workflow",
+      "title": {
+        "en": "Puppy Workbench",
+        "zh": "小狗工作台"
+      },
+      "description": {
+        "en": "Turn live DSH session activity into a pixel-art island where puppies act out tool calls, subagents and approvals. Reads local session activity through Host admission.",
+        "zh": "把运行中的 DSH 会话画成像素小岛，由小狗演出工具调用、子 Agent 和审批。经宿主准入读取本机会话活动。"
+      },
+      "category": "interface",
+      "version": "0.6.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/hgognav233-netizen/dsh-puppy-workflow",
+        "commit": "2f790359b4357de60c8942cf5b9e0785a36144cd",
+        "integrity": "sha512-coEJkNAdhOXzIt/03y9SUMKg6SttHyY0BGUBcrS+Tp0pQxfuVQ+SyD258Qb/adSRUhg18KcQkzkseOf3bbh3QQ==",
+        "publishedAt": "2026-11-27T14:15:20Z"
+      },
+      "repositoryReview": {
+        "version": "0.6.1",
+        "integrity": "sha512-coEJkNAdhOXzIt/03y9SUMKg6SttHyY0BGUBcrS+Tp0pQxfuVQ+SyD258Qb/adSRUhg18KcQkzkseOf3bbh3QQ==",
+        "commit": "2f790359b4357de60c8942cf5b9e0785a36144cd",
+        "url": "https://github.com/hgognav233-netizen/dsh-puppy-workflow"
+      }
+    },
+    {
+      "name": "dsh-pet-remielle-desktop",
+      "title": {
+        "en": "Remielle Desktop Pet",
+        "zh": "蕾米埃尔桌宠"
+      },
+      "description": {
+        "en": "A floating Windows desktop pet that chats with DSH, sends images, and displays streamed Markdown replies. Includes a native Neutralino runtime. Character artwork is for personal noncommercial fan use.",
+        "zh": "Windows 桌宠蕾米埃尔，可在置顶窗口和 DSH 对话、发图并查看流式 Markdown 回复。随包带 Neutralino 运行时，角色素材仅限个人非商业同人使用。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-model-router",
+      "title": {
+        "en": "Auto Model Router",
+        "zh": "自动模型路由"
+      },
+      "description": {
+        "en": "Route DSH requests from one Auto model to configured providers by task type. An optional classifier receives part of the request to choose a route.",
+        "zh": "在 DSH 选择 Auto 后，按任务类型转给已配置的模型。启用分类模型时会把部分请求发给它判断路由。"
+      },
+      "category": "providers",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/osiris-lambert/dsh-model-router",
+        "commit": "2240d891e3100fd7782ad413de8ce883da5d08f4",
+        "integrity": "sha512-XGjDNcpmG7ZtGVPgE4HKhStGw88n7S04vcG1r7miy7GVLHc1XD0RfQSl3SR/fbmf90vKJvivCOHy0Jy1sYUgBQ==",
+        "publishedAt": "2026-11-27T08:51:49Z"
+      }
+    },
+    {
+      "name": "dsh-capability-index",
+      "title": {
+        "en": "DSH Capability Index",
+        "zh": "DSH 能力索引"
+      },
+      "description": {
+        "en": "List installed DSH tools and skills by plugin suite so the agent can find the relevant capability for its current task.",
+        "zh": "按插件套件列出 DSH 已安装的工具和技能，帮助 Agent 找到当前任务所需的能力。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-simple-cursor",
+      "title": {
+        "en": "Simple Cursor",
+        "zh": "简单 Cursor"
+      },
+      "description": {
+        "en": "Use a Cursor subscription as a model provider in DSH and check usage. Requires Cursor credentials and sends requests to Cursor.",
+        "zh": "把 Cursor 订阅接入 DSH 作为模型提供方，并查看用量。需配置 Cursor 凭据，模型请求会发送给 Cursor。"
+      },
+      "category": "providers",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/LoseAustyn/dsh-simple-cursor",
+        "commit": "7bebfbde35d3082e61bb4bc0c33b02f12d8ac3a7",
+        "integrity": "sha512-bAnGI9WfbN/lz/pWPKfvtmjg10D9MU+JbA30cM59evSRs1qcFqiIX/d4eA3/TwjUNNQt12jJY5lmsiJUNoweIw==",
+        "publishedAt": "2026-11-27T10:33:00Z"
+      }
+    },
+    {
+      "name": "dsh-protein-workbench",
+      "title": {
+        "en": "Protein Workbench",
+        "zh": "蛋白质结构工作台"
+      },
+      "description": {
+        "en": "View bundled protein structures offline in DSH. Explore chains, look up residues, and measure distances in an interactive structural viewer.",
+        "zh": "在 DSH 离线查看内置蛋白质结构，支持按链浏览、查找残基和测量结构距离。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-chemical-structure-editor",
+      "title": {
+        "en": "Chemical Structure Editor",
+        "zh": "化学结构编辑器"
+      },
+      "description": {
+        "en": "Draw and inspect small molecules in DSH, with SMILES and molfile import and export and SVG export.",
+        "zh": "在 DSH 绘制和查看小分子结构，支持 SMILES、molfile 导入导出及 SVG 导出。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "@polunzh/dsh-pin",
+      "title": {
+        "en": "DSH Pin",
+        "zh": "侧栏整理"
+      },
+      "description": {
+        "en": "Reorder and pin DSH sidebar plugins and workspaces, and choose stacked or side-by-side layouts. Preferences stay in local browser storage.",
+        "zh": "在 DSH 侧栏拖拽排序或置顶插件与工作区，可切换上下堆叠或并排列。偏好保存在本地浏览器中。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-skin-gallery",
+      "title": {
+        "en": "Fish Maid Skin",
+        "zh": "鱼娘皮肤"
+      },
+      "description": {
+        "en": "Apply an animated deep-sea theme to DSH, with light, dark and system appearance choices.",
+        "zh": "为 DSH 加上带动画的鱼娘深海主题，可随系统或切换浅色、深色外观。"
+      },
+      "category": "appearance",
+      "version": "1.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/wjoey/literate-fortnight",
+        "commit": "3e24c2e8e99018be1eb3bf2df23a29eac3458754",
+        "integrity": "sha512-iYv6JYReKnQGWmSRaxK8o8T4Bp5HbaFJzHyDjjAOi3xxuHoNng9FMx0x2vEsrmCqfsGGjccTTkZCT17eH+af1A==",
+        "publishedAt": "2026-11-27T15:41:52Z"
+      }
+    },
+    {
+      "name": "dsh-deskpilot",
+      "title": {
+        "en": "DeskPilot",
+        "zh": "DeskPilot 桌面操控"
+      },
+      "description": {
+        "en": "Let a DSH agent read the Windows UI Automation tree, capture windows, and click controls or type Unicode. Requires Windows PowerShell 5.1. Screenshots are kept in a local temporary folder.",
+        "zh": "让 DSH Agent 读取 Windows 界面元素树、截图、点击控件或输入 Unicode。需系统 PowerShell 5.1，截图暂存在本机。"
+      },
+      "category": "tools",
+      "version": "1.0.2",
+      "repositoryReview": {
+        "version": "1.0.2",
+        "integrity": "sha512-nmrIX0XeFBRN4fuYpgF7q5cG0UZbqU1mVckB1P0IQcXM3o42fFy6wpt2jPv5Pzs2lbFllsRxnwd6BVFXJdkGzw==",
+        "commit": "f729fad16cc8d27c4340f0f260d618e785b0f3f6",
+        "url": "https://github.com/zh666524/dsh-deskpilot"
+      }
+    },
+    {
+      "name": "dsh-capybara-theme",
+      "title": {
+        "en": "Capybara Theme",
+        "zh": "圆角卡片配色皮肤"
+      },
+      "description": {
+        "en": "Give the DSH three-column workspace a rounded-card layout, with theme color and spacing controls.",
+        "zh": "把 DSH 的三栏改为圆角卡片布局，可调整主题配色和卡片间距。"
+      },
+      "category": "appearance",
+      "version": "0.1.9",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/kapibalawang-max/dsh-capybara-theme",
+        "commit": "e552d76130fa63e67dc93b7a4b962c7320528ede",
+        "integrity": "sha512-XYBf4ZQkYv1EPOmRFoGKTf/CjPRSx86pj85qQcKRAkfmik7UU+iHyjXUI/PTMkegzL7IEpaoZqRZng4Eg+lEnA==",
+        "publishedAt": "2026-11-28T06:52:09Z"
+      }
+    },
+    {
+      "name": "dsh-cherry-theme",
+      "title": {
+        "en": "Cherry Theme",
+        "zh": "樱桃主题"
+      },
+      "description": {
+        "en": "Restyle the DSH workspace with a compact icon rail, pinned sessions and rounded cards, for light or dark appearance.",
+        "zh": "给 DSH 加上樱桃风格的图标栏、会话置顶区和圆角卡片，适配浅色和深色外观。"
+      },
+      "category": "appearance",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/kapibalawang-max/dsh-cherry-theme",
+        "commit": "edfe7d7252d4f78e89e3a6facc3f17a0fb5bfb7b",
+        "integrity": "sha512-0T/uke2UgDy7UiyhkXr6lI/4zjyuPIy61TiTnS1AGhZBQxRwa/20gi7tbL/QVkKKsfvvib/zwPf9EhVEo07Bag==",
+        "publishedAt": "2026-11-28T06:46:56Z"
+      }
+    },
+    {
+      "name": "dsh-prompt-hub",
+      "title": {
+        "en": "Prompt Hub",
+        "zh": "模板库"
+      },
+      "description": {
+        "en": "Organize and favorite prompt templates, fill in variables, and insert the result into a DSH conversation draft.",
+        "zh": "在 DSH 侧栏分类、搜索和收藏提示词模板，填好变量后可把内容插入会话草稿。"
+      },
+      "category": "tools"
     }
   ]
 }

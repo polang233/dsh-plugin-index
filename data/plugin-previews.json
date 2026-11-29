@@ -96,12 +96,12 @@
     "dsh-fish-pay-counter": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/egg2023001-cmd/dsh-fish-pay-counter/e2998aecaf94e81d98292d33fa01051c9c9e6252/market-assets/fish-pay-fireworks-1.5.1.png",
-          "alt": "点鱼后的烟花和台词"
+          "url": "https://raw.githubusercontent.com/egg2023001-cmd/dsh-fish-pay-counter/70454e4016e2c265cb39f543eb329f5df47b734b/market-assets/petting.png",
+          "alt": "抚摸鱼背动作"
         },
         {
-          "url": "https://raw.githubusercontent.com/egg2023001-cmd/dsh-fish-pay-counter/e2998aecaf94e81d98292d33fa01051c9c9e6252/market-assets/fish-pay-bubbles-1.5.1.png",
-          "alt": "工作台上的戳泡泡游戏"
+          "url": "https://raw.githubusercontent.com/egg2023001-cmd/dsh-fish-pay-counter/70454e4016e2c265cb39f543eb329f5df47b734b/market-assets/gold-fishing.png",
+          "alt": "大肥鱼钓鱼小游戏"
         }
       ]
     },
@@ -124,20 +124,20 @@
     "dsh-english-gym": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/7babfe018f56554b2a3dc8a073b62f6105636cd4/docs/screenshots/phrase-training.webp",
-          "alt": "中译英短语练习"
+          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/5cba6fb0ae316378bcb656e3dd31e979470dd25e/docs/screenshots/phrase-training.webp",
+          "alt": "中译英练习"
         },
         {
-          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/7babfe018f56554b2a3dc8a073b62f6105636cd4/docs/screenshots/word-training.webp",
-          "alt": "词库单词拼写"
+          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/5cba6fb0ae316378bcb656e3dd31e979470dd25e/docs/screenshots/word-training.webp",
+          "alt": "词库和拼写训练"
         },
         {
-          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/7babfe018f56554b2a3dc8a073b62f6105636cd4/docs/screenshots/report.webp",
+          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/5cba6fb0ae316378bcb656e3dd31e979470dd25e/docs/screenshots/report.webp",
           "alt": "英语练习报告"
         },
         {
-          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/7babfe018f56554b2a3dc8a073b62f6105636cd4/docs/screenshots/settings.webp",
-          "alt": "练习内容设置"
+          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/5cba6fb0ae316378bcb656e3dd31e979470dd25e/docs/screenshots/settings.webp",
+          "alt": "英语练习设置"
         }
       ]
     },
@@ -212,11 +212,11 @@
     "dsh-persona-continuity": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/shinji00222/dsh-persona-continuity-bot/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/standard-persona-picker.png",
+          "url": "https://raw.githubusercontent.com/shinji00222/dsh-persona-twin-bot/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/standard-persona-picker.png",
           "alt": "会话输入区选择人格"
         },
         {
-          "url": "https://raw.githubusercontent.com/shinji00222/dsh-persona-continuity-bot/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/memory-workbench.png",
+          "url": "https://raw.githubusercontent.com/shinji00222/dsh-persona-twin-bot/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/memory-workbench.png",
           "alt": "人格工作台与 Markdown 记忆"
         }
       ]
@@ -382,6 +382,130 @@
         {
           "url": "https://raw.githubusercontent.com/coyomii/dsh-fish-reader/16c544a070f6f2a5cca4044f63c7714326ec61a0/docs/images/reader-example.png",
           "alt": "在 DSH 输入框占位区阅读"
+        }
+      ]
+    },
+    "dsh-gensokyo-status": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mirakyux/dsh-gensokyo-status/101ca81f1574bc734012f40b7fc1588ad151ee72/assets/preview.gif",
+          "alt": "幻想乡角色图标与运行状态"
+        }
+      ]
+    },
+    "puppy-workflow": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/hgognav233-netizen/dsh-puppy-workflow/2f790359b4357de60c8942cf5b9e0785a36144cd/media/island.png",
+          "alt": "像素岛上的小狗工作台"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hgognav233-netizen/dsh-puppy-workflow/2f790359b4357de60c8942cf5b9e0785a36144cd/media/rainbow.png",
+          "alt": "回答完成时的彩虹"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hgognav233-netizen/dsh-puppy-workflow/2f790359b4357de60c8942cf5b9e0785a36144cd/media/clip.gif",
+          "alt": "小狗演出会话活动"
+        }
+      ]
+    },
+    "dsh-pet-remielle-desktop": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Cyrus0719/dsh-pet-remielle/1bc90368eee875aa2263681848da84bc7dbe1cfb/docs/pet.png",
+          "alt": "Windows 桌面上的蕾米埃尔"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Cyrus0719/dsh-pet-remielle/1bc90368eee875aa2263681848da84bc7dbe1cfb/docs/chat.png",
+          "alt": "通过桌宠和 DSH 对话"
+        }
+      ]
+    },
+    "@polunzh/dsh-pin": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/polunzh/dsh-pin/a4f649f59277e9b84a7a0c29730904958a53aeb8/assets/05-top-plugins-zh.png",
+          "alt": "侧栏上方的插件区"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/polunzh/dsh-pin/a4f649f59277e9b84a7a0c29730904958a53aeb8/assets/09-order-motion-zh.png",
+          "alt": "侧栏项目拖拽排序"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/polunzh/dsh-pin/a4f649f59277e9b84a7a0c29730904958a53aeb8/assets/07-columns-zh.png",
+          "alt": "插件与工作区并排列"
+        }
+      ]
+    },
+    "dsh-skin-gallery": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/3b14d1f6-d8ca-4431-a87a-c360c9204656",
+          "alt": "鱼娘深海主题"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/726200da-a6e2-4a9e-92fa-2d84d9238035",
+          "alt": "鱼娘皮肤的界面细节"
+        }
+      ]
+    },
+    "dsh-deskpilot": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/151acc03-3cfb-43c2-9cf6-a2f3552a9b37",
+          "alt": "DeskPilot 在本地测试页识别并操作表单控件"
+        }
+      ]
+    },
+    "dsh-capybara-theme": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-capybara-theme/e552d76130fa63e67dc93b7a4b962c7320528ede/preview/live-mist.png",
+          "alt": "圆角卡片的三栏界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-capybara-theme/e552d76130fa63e67dc93b7a4b962c7320528ede/preview/after.png",
+          "alt": "圆角卡片与默认布局的比较"
+        }
+      ]
+    },
+    "dsh-cherry-theme": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-cherry-theme/edfe7d7252d4f78e89e3a6facc3f17a0fb5bfb7b/assets/hero-light.png",
+          "alt": "樱桃主题浅色界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-cherry-theme/edfe7d7252d4f78e89e3a6facc3f17a0fb5bfb7b/assets/hero-dark.png",
+          "alt": "樱桃主题深色界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-cherry-theme/edfe7d7252d4f78e89e3a6facc3f17a0fb5bfb7b/assets/narrow.png",
+          "alt": "樱桃主题窄窗布局"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-cherry-theme/edfe7d7252d4f78e89e3a6facc3f17a0fb5bfb7b/assets/rail-menu.png",
+          "alt": "左侧图标栏菜单"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kapibalawang-max/dsh-cherry-theme/edfe7d7252d4f78e89e3a6facc3f17a0fb5bfb7b/assets/top-tabs.png",
+          "alt": "顶部视图标签"
+        }
+      ]
+    },
+    "dsh-prompt-hub": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/encoyang/dsh-prompt-hub/383dfdbc1bce440ef7c6dd93de56e07befbf9705/%E6%95%88%E6%9E%9C%E5%9B%BE/01-template-library.png",
+          "alt": "提示词模板列表"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/encoyang/dsh-prompt-hub/383dfdbc1bce440ef7c6dd93de56e07befbf9705/%E6%95%88%E6%9E%9C%E5%9B%BE/02-use-template.png",
+          "alt": "使用模板与填写变量"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/encoyang/dsh-prompt-hub/383dfdbc1bce440ef7c6dd93de56e07befbf9705/%E6%95%88%E6%9E%9C%E5%9B%BE/03-edit-template.png",
+          "alt": "新建和编辑模板"
         }
       ]
     }
