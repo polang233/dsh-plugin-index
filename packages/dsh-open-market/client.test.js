@@ -1047,8 +1047,8 @@ test('load-order editing requires an explicit save and carries the profile revis
   assert.equal(nodes(tree).find(node => node.type === 'button' && nodeText(node) === internals.en.manageOrderSaved).props.disabled, true);
 });
 
-test('horizontal mouse dragging scrolls from a button without activating it and preserves clicks, typing and vertical gestures', async () => {
-  const {internals: {attachHorizontalDrag}} = await client();
+test('market dragging scrolls along the selected axis and does not activate a dragged row or card', async () => {
+  const {internals: {attachMarketDrag}} = await client();
   const handlers = new Map(), documentHandlers = new Map();
   const doc = {addEventListener: (name, fn) => documentHandlers.set(name, fn), removeEventListener: name => documentHandlers.delete(name)};
   const root = {ownerDocument: doc, contains: () => true, addEventListener: (name, fn) => handlers.set(name, fn), removeEventListener: name => handlers.delete(name)};
@@ -1056,7 +1056,7 @@ test('horizontal mouse dragging scrolls from a button without activating it and 
   const target = {closest: selector => selector.includes('.opm-rail') ? rail : null};
   const event = extra => ({target, pointerType: 'mouse', button: 0, pointerId: 1, clientX: 100, clientY: 100, timeStamp: 1000,
     preventDefault() {this.prevented = true;}, stopImmediatePropagation() {this.stopped = true;}, ...extra});
-  const cleanup = attachHorizontalDrag(root);
+  const cleanup = attachMarketDrag(root);
   handlers.get('pointerdown')(event());
   documentHandlers.get('pointermove')(event({clientX: 60}));
   assert.equal(rail.scrollLeft, 290); assert.equal(rail.dataset.dragging, 'true');
@@ -1073,6 +1073,17 @@ test('horizontal mouse dragging scrolls from a button without activating it and 
   const input = {closest: selector => selector.includes('input') ? {} : rail};
   handlers.get('pointerdown')(event({target: input})); documentHandlers.get('pointermove')(event({clientX: 40}));
   assert.equal(rail.scrollLeft, 290);
+  const viewport = {classList: {contains: name => name === 'opm-board-viewport'}, scrollHeight: 675, clientHeight: 225,
+    scrollTop: 0, dataset: {}, contains: () => true, scrollTo({top}) {this.scrollTop = top;}};
+  const row = {closest: selector => selector.includes('.opm-board-viewport') ? viewport : null};
+  handlers.get('pointerdown')(event({target: row, clientY: 200}));
+  documentHandlers.get('pointermove')(event({target: row, clientY: 125}));
+  assert.equal(viewport.scrollTop, 75);
+  documentHandlers.get('pointerup')(event({target: row, type: 'pointerup', timeStamp: 1050}));
+  assert.equal(viewport.scrollTop, 225, 'A deliberate vertical drag snaps to the next five ranks');
+  const rowClick = event({target: row, detail: 1, timeStamp: 1051});
+  handlers.get('click')(rowClick);
+  assert.equal(rowClick.stopped, true);
   cleanup(); assert.equal(handlers.size, 0); assert.equal(documentHandlers.size, 0);
 });
 
@@ -1135,20 +1146,26 @@ test('leaderboards rank each board top to bottom, show five rows until expanded 
       return [boardStates[id], value => {boardStates[id] = typeof value === 'function' ? value(boardStates[id]) : value;}];
     },
     useRef(initial) { return {current: initial}; },
+    useLayoutEffect() {},
     useEffect() {}
   };
   const {internals: {LeaderboardBoard, BOARD_ROTATE_MS}} = await client({react: boardReact});
   assert.equal(BOARD_ROTATE_MS, 10000);
-  assert.match(String(LeaderboardBoard), /expanded \|\| paused \|\| reduced \|\| focused/);
+  assert.match(String(LeaderboardBoard), /!paged \|\| paused \|\| reduced \|\| focused \|\| hovered/);
   const renderBoard = (id, entries, expanded = false) => {
     boardCursor = 0;
     return LeaderboardBoard({id, entries, expanded, ...props});
   };
   const rows = tree => nodes(tree).filter(node => node.props?.className === 'opm-board-row');
   const firstPage = renderBoard('popular', liked);
-  assert.deepEqual(rows(firstPage).map(row => row.props['data-plugin-name']), ['liked-0', 'liked-1', 'liked-2', 'liked-3', 'liked-4']);
-  assert.match(rows(firstPage)[0].props['aria-label'], /^1 · liked-0 · 80$/);
-  assert.equal(nodes(firstPage).find(node => node.type === 'ol').props['aria-label'], 'Ranks 1–5');
+  const lists = nodes(firstPage).filter(node => node.type === 'ol');
+  assert.deepEqual(rows(lists[0]).map(row => row.props['data-plugin-name']), ['liked-0', 'liked-1', 'liked-2', 'liked-3', 'liked-4']);
+  assert.match(rows(lists[0])[0].props['aria-label'], /^1 · liked-0 · 80$/);
+  assert.equal(lists[0].props['aria-label'], 'Ranks 1–5');
+  assert.equal(lists[1].props['aria-label'], 'Ranks 6–8');
+  const inactive = {};
+  lists[1].props.ref(inactive);
+  assert.equal(inactive.inert, true);
   const allLiked = renderBoard('popular', liked, true);
   assert.equal(rows(allLiked).length, 8);
   const target = {};
@@ -1199,7 +1216,7 @@ test('later rails move by pixels, bounce at both bounds, and stop on every inter
     'onKeyDownCapture: stopMotion', 'onClickCapture: stopMotion', 'window.requestAnimationFrame', 'IntersectionObserver',
     'document.visibilityState', 'position.current = result.scrollLeft']) assert.match(source, new RegExp(pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(styles, /\.opm-rail \{ scroll-snap-type: none; scroll-behavior: auto; \}/);
-  assert.match(styles, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*opm-board-page-in/);
+  assert.match(styles, /\.opm-board-viewport \{[^}]*scroll-snap-type: y mandatory/);
 });
 
 test('customizable category picker and market controls keep a native fallback with one chevron', async () => {

@@ -1,5 +1,20 @@
 # dsh-open-market 更新记录
 
+## 0.5.1
+
+### English
+
+- Align the category menu with its trigger and use a themed, slim scrollbar.
+- Drag leaderboard rows up or down to move between groups of five, with touch and keyboard paging.
+- Smooth out the slow glide of the recommendation rails while keeping each rail's stop-on-interaction behavior.
+
+### 中文
+
+- 分类菜单与按钮对齐，长列表使用随主题配色的细滚动条。
+- 排行榜支持上下拖动，每组五名，兼顾触屏滑动和键盘翻页。
+- 推荐横排的慢速滑动更平滑，与某一横排交互后只停止该横排。
+
+
 ## 0.5.0
 
 ### English

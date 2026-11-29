@@ -1344,6 +1344,7 @@ window.__ModuleLoader__.load({
         scrollbar-width: none; padding: 24px var(--opm-bleed); margin: -24px calc(-1 * var(--opm-bleed)); scroll-padding-inline: var(--opm-bleed); }
       /* Lower rails move by pixels, so they never enter a snap animation behind the pointer. */
       .opm-rail { scroll-snap-type: none; scroll-behavior: auto; }
+      .opm-rail-track { display: flex; flex: 0 0 auto; align-items: stretch; gap: inherit; }
       /* Today's picks snap card by card; each rests on the content edge, clear of the gutter fade. */
       .opm-carousel-viewport { scroll-snap-type: x proximity; }
       .opm-rail::-webkit-scrollbar, .opm-carousel-viewport::-webkit-scrollbar { display: none; }
@@ -1442,20 +1443,17 @@ window.__ModuleLoader__.load({
       .opm-board-title small { min-width: 0; margin-left: auto; color: var(--dsw-alias-label-tertiary); font-size: 11px; font-weight: 400;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .opm-board-list { list-style: none; margin: 0; padding: 0; }
+      .opm-board-viewport { --opm-board-row-size: 45px; --opm-board-page-size: calc(5 * var(--opm-board-row-size));
+        block-size: var(--opm-board-page-size); overflow-y: auto; scrollbar-width: none;
+        scroll-snap-type: y mandatory; user-select: none; cursor: grab; }
+      .opm-board-viewport > .opm-board-list { block-size: var(--opm-board-page-size); scroll-snap-align: start; scroll-snap-stop: always; }
+      .opm-board-viewport li, .opm-board-viewport .opm-board-row { block-size: var(--opm-board-row-size); }
+      .opm-board-viewport img { -webkit-user-drag: none; }
+      .opm-board-viewport[data-dragging="true"] { scroll-snap-type: none; }
+      .opm-board-viewport[data-dragging="true"], .opm-board-viewport[data-dragging="true"] .opm-board-row { cursor: grabbing; }
       .opm-board-row { font: inherit; display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 5px 6px; border: 0;
         border-radius: var(--dsw-radius-sm); background: transparent; color: inherit; text-align: left; cursor: pointer;
-        transition: background-color 150ms ease-out, opacity 180ms ease-out, transform 180ms ease-out; }
-      @keyframes opm-board-page-in {
-        from { opacity: 0; transform: translateY(5px); }
-        to { opacity: 1; transform: none; }
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        .opm-board-list[data-rotating="true"] > li:nth-child(1) { animation: opm-board-page-in 220ms ease-out both; }
-        .opm-board-list[data-rotating="true"] > li:nth-child(2) { animation: opm-board-page-in 220ms 20ms ease-out both; }
-        .opm-board-list[data-rotating="true"] > li:nth-child(3) { animation: opm-board-page-in 220ms 40ms ease-out both; }
-        .opm-board-list[data-rotating="true"] > li:nth-child(4) { animation: opm-board-page-in 220ms 60ms ease-out both; }
-        .opm-board-list[data-rotating="true"] > li:nth-child(5) { animation: opm-board-page-in 220ms 80ms ease-out both; }
-      }
+        transition: background-color 150ms ease-out; }
       .opm-board-row:hover { background: var(--dsw-alias-interactive-bg-hover); }
       .opm-board-row .opm-icon { width: 30px; height: 30px; font-size: 16px; border-radius: var(--dsw-radius-sm);
         background: color-mix(in srgb, hsl(var(--opm-hue, 220) 72% 58%) 14%, var(--dsw-alias-bg-layer-1)); }
@@ -1569,16 +1567,23 @@ window.__ModuleLoader__.load({
       @supports (appearance: base-select) {
         .opm-root select.opm-category,
         .opm-root select.opm-category::picker(select) { appearance: base-select; }
-        .opm-root select.opm-category { -webkit-appearance: base-select; padding-right: 34px; }
+        .opm-root select.opm-category { -webkit-appearance: base-select; display: inline-flex; align-items: center; gap: 8px; padding-inline-end: 10px; }
         .opm-category-wrap > svg { display: none; }
-        .opm-root select.opm-category::picker-icon { color: var(--dsw-alias-label-secondary, CanvasText);
+        .opm-root select.opm-category::picker-icon { flex: none; margin-inline-start: auto;
+          color: var(--dsw-alias-label-secondary, CanvasText);
           transition: transform 160ms ease-out; }
         .opm-root select.opm-category:open::picker-icon { transform: rotate(180deg); }
         .opm-root select.opm-category::picker(select) {
-          max-height: min(320px, 50vh);
+          box-sizing: border-box;
+          inline-size: anchor-size(width);
+          min-inline-size: 0;
+          max-inline-size: calc(100vw - 24px);
+          max-block-size: min(290px, 48dvh);
           margin-block: 6px;
-          padding: 6px;
+          padding: 4px;
           overflow: auto;
+          scrollbar-width: thin;
+          scrollbar-color: var(--dsw-alias-border-l3, #8b8f98) transparent;
           border: 1px solid var(--dsw-alias-border-l3, #8b8f98);
           border-radius: var(--dsw-radius-md, 10px);
           background: var(--dsw-alias-bg-layer-1, Canvas);
@@ -1588,8 +1593,9 @@ window.__ModuleLoader__.load({
           font-size: 13px;
         }
         .opm-root select.opm-category option {
-          margin: 2px 0;
-          padding: 6px 30px 6px 10px;
+          margin: 1px 0;
+          padding: 5px 8px;
+          overflow-wrap: anywhere;
           border-radius: var(--dsw-radius-sm, 8px);
           background: transparent;
           color: var(--dsw-alias-label-primary, CanvasText);
@@ -2542,34 +2548,50 @@ window.__ModuleLoader__.load({
       }, [root]);
     }
 
-    function attachHorizontalDrag(root) {
+    function attachMarketDrag(root) {
+      const selector = '.opm-rail, .opm-carousel-viewport, .opm-board-viewport';
       let gesture, suppress;
       function down(event) {
         if (event.pointerType !== 'mouse' || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-        const rail = event.target.closest('.opm-rail, .opm-carousel-viewport');
-        if (!rail || !root.contains(rail) || rail.scrollWidth <= rail.clientWidth + 1) return;
-        gesture = {rail, id: event.pointerId, x: event.clientX, y: event.clientY, left: rail.scrollLeft, dragging: false};
+        const rail = event.target.closest(selector);
+        if (!rail || !root.contains(rail)) return;
+        const vertical = rail.classList?.contains('opm-board-viewport');
+        const overflow = vertical ? rail.scrollHeight - rail.clientHeight : rail.scrollWidth - rail.clientWidth;
+        if (overflow <= 1) return;
+        gesture = {rail, vertical, id: event.pointerId, x: event.clientX, y: event.clientY,
+          offset: vertical ? rail.scrollTop : rail.scrollLeft, dragging: false};
       }
       function move(event) {
         if (!gesture || event.pointerId !== gesture.id) return;
         const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+        const along = gesture.vertical ? dy : dx, across = gesture.vertical ? dx : dy;
         if (!gesture.dragging) {
-          if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {gesture = undefined; return;}
-          if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+          if (Math.abs(across) > 8 && Math.abs(across) > Math.abs(along)) {gesture = undefined; return;}
+          if (Math.abs(along) < 8 || Math.abs(along) <= Math.abs(across)) return;
           gesture.dragging = true;
           gesture.rail.dataset.dragging = 'true';
           gesture.rail.setPointerCapture?.(event.pointerId);
         }
         event.preventDefault();
-        gesture.rail.scrollLeft = gesture.left - dx;
+        if (gesture.vertical) gesture.rail.scrollTop = gesture.offset - along;
+        else gesture.rail.scrollLeft = gesture.offset - along;
       }
       function finish(event) {
         if (!gesture || event.pointerId !== gesture.id) return;
         if (gesture.dragging) {
-          suppress = {rail: gesture.rail, until: event.timeStamp + 100};
-          delete gesture.rail.dataset.dragging;
-          if (gesture.rail.hasPointerCapture?.(event.pointerId)) gesture.rail.releasePointerCapture(event.pointerId);
+          const {rail, vertical, offset} = gesture;
+          suppress = {rail, until: event.timeStamp + 100};
+          const top = rail.scrollTop;
+          delete rail.dataset.dragging;
+          if (vertical && rail.clientHeight) {
+            const height = rail.clientHeight;
+            const delta = top - offset;
+            const crossed = event.type !== 'pointercancel' && Math.abs(delta) > height / 4;
+            const page = crossed ? (delta > 0 ? Math.ceil(top / height) : Math.floor(top / height)) : Math.round(top / height);
+            rail.scrollTo({top: page * height, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+          }
+          if (rail.hasPointerCapture?.(event.pointerId)) rail.releasePointerCapture(event.pointerId);
         }
         gesture = undefined;
       }
@@ -2580,7 +2602,7 @@ window.__ModuleLoader__.load({
         }
         suppress = undefined;
       }
-      function nativeDrag(event) { if (event.target.closest('.opm-rail, .opm-carousel-viewport')) event.preventDefault(); }
+      function nativeDrag(event) { if (event.target.closest(selector)) event.preventDefault(); }
       const doc = root.ownerDocument;
       root.addEventListener('pointerdown', down, true);
       root.addEventListener('click', click, true);
@@ -2708,9 +2730,11 @@ window.__ModuleLoader__.load({
 
     function PluginRail({ section, entries, ...props }) {
       const rail = React.useRef(null);
+      const track = React.useRef(null);
       const placed = React.useRef(false);
       const direction = React.useRef(1);
       const position = React.useRef(0);
+      const limit = React.useRef(0);
       const stoppedRef = React.useRef(false);
       const [edges, setEdges] = React.useState({ start: true, end: true });
       const [visible, setVisible] = React.useState(false);
@@ -2719,7 +2743,7 @@ window.__ModuleLoader__.load({
       const reduced = useReducedMotion();
       React.useLayoutEffect(() => {
         const node = rail.current;
-        const card = node?.firstElementChild;
+        const card = track.current?.firstElementChild;
         if (placed.current || !card) return;
         placed.current = true;
         const step = card.getBoundingClientRect().width + 10;
@@ -2733,6 +2757,7 @@ window.__ModuleLoader__.load({
         if (!node) return;
         setEdges(sameEdges(edgesOf(node)));
         const maximum = Math.max(0, node.scrollWidth - node.clientWidth);
+        limit.current = maximum;
         position.current = resync
           ? Math.min(maximum, Math.max(0, node.scrollLeft))
           : Math.min(maximum, Math.max(0, position.current));
@@ -2741,6 +2766,7 @@ window.__ModuleLoader__.load({
       function stopMotion() {
         if (stoppedRef.current) return;
         stoppedRef.current = true;
+        if (track.current) track.current.style.transform = '';
         setStopped(true);
       }
       React.useEffect(() => {
@@ -2774,29 +2800,43 @@ window.__ModuleLoader__.load({
       }, [entries.length]);
       React.useEffect(() => {
         const node = rail.current;
-        if (!node || reduced || stopped || !visible || !overflowing || typeof window.requestAnimationFrame !== 'function') return;
+        const content = track.current;
+        if (!node || !content || reduced || stopped || !visible || !overflowing || typeof window.requestAnimationFrame !== 'function') return;
         let frame = 0;
         let previous;
-        position.current = Math.min(Math.max(0, node.scrollLeft), Math.max(0, node.scrollWidth - node.clientWidth));
+        let snapped = node.scrollLeft;
+        position.current = Math.min(Math.max(0, snapped), limit.current);
+        content.style.willChange = 'transform';
         function step(timestamp) {
           if (stoppedRef.current) return;
           if (previous === undefined) previous = timestamp;
           const elapsed = Math.min(64, Math.max(0, timestamp - previous));
           previous = timestamp;
-          // Keep the sub-pixel position here: Chromium may round scrollLeft itself, which would swallow a ~0.2px frame.
-          const result = advanceRailScroll(position.current, node.scrollWidth - node.clientWidth, direction.current, elapsed);
+          const result = advanceRailScroll(position.current, limit.current, direction.current, elapsed);
           direction.current = result.direction;
           position.current = result.scrollLeft;
-          if (result.moving) node.scrollLeft = result.scrollLeft;
+          if (result.moving) {
+            // Chromium rounds native scroll offsets. Move the track by the remainder so each frame still makes progress.
+            const next = Math.round(result.scrollLeft);
+            if (next !== snapped) {
+              node.scrollLeft = next;
+              snapped = next;
+            }
+            content.style.transform = `translateX(${snapped - result.scrollLeft}px)`;
+          }
           frame = window.requestAnimationFrame(step);
         }
         frame = window.requestAnimationFrame(step);
-        return () => window.cancelAnimationFrame(frame);
+        return () => {
+          window.cancelAnimationFrame(frame);
+          content.style.transform = '';
+          content.style.willChange = '';
+        };
       }, [entries.length, overflowing, reduced, stopped, visible]);
       function scroll(direction) {
         stopMotion();
         const node = rail.current;
-        const card = node?.firstElementChild;
+        const card = track.current?.firstElementChild;
         if (!card) return;
         // Whole pages from the nearest card, so a press after a free scroll still leaves a clean edge.
         const step = card.getBoundingClientRect().width + 10;
@@ -2813,7 +2853,7 @@ window.__ModuleLoader__.load({
         h(SectionHeading, { section, t: props.t }),
         h('div', { className: 'opm-list opm-list-fade', 'data-fade-start': edges.start ? undefined : '', 'data-fade-end': edges.end ? undefined : '' },
           entries.length ? h('div', { className: 'opm-rail', ref: rail, tabIndex: 0, role: 'region', 'aria-label': title, onScroll: () => measure(false) },
-            entries.map(entry => h(PluginCard, { ...props, key: entry.name, entry })))
+            h('div', {className: 'opm-rail-track', ref: track}, entries.map(entry => h(PluginCard, { ...props, key: entry.name, entry }))))
             : h('p', { className: 'opm-muted' }, props.t('sectionEmpty')),
           h(FloatingArrows, { title, t: props.t, start: edges.start, end: edges.end, move: scroll })));
     }
@@ -2839,27 +2879,50 @@ window.__ModuleLoader__.load({
     }
 
     function LeaderboardBoard({ id, entries, expanded, paused, t, resolve, metadata, counts, onOpen }) {
+      const viewport = React.useRef(null);
       const [page, setPage] = React.useState(0);
       const [focused, setFocused] = React.useState(false);
+      const [hovered, setHovered] = React.useState(false);
       const reduced = useReducedMotion();
       const pages = Math.max(1, Math.ceil(Math.min(entries.length, BOARD_LIMIT) / BOARD_ROWS));
+      const paged = !expanded && pages > 1;
+      const currentPage = Math.min(page, pages - 1);
+      const pageAt = node => Math.min(pages - 1, Math.round(node.scrollTop / (node.clientHeight || 1)));
+      function scrollToPage(node, next) {
+        node.scrollTo({top: next * node.clientHeight, behavior: reduced ? 'auto' : 'smooth'});
+      }
+      React.useLayoutEffect(() => {
+        const node = viewport.current;
+        if (node) node.scrollTop = currentPage * node.clientHeight;
+      }, [paged, pages]);
       React.useEffect(() => {
-        if (expanded || paused || reduced || focused || pages <= 1) return;
-        const timer = window.setInterval(() => setPage(value => (value + 1) % pages), BOARD_ROTATE_MS);
+        const node = viewport.current;
+        if (!node) return;
+        let timer;
+        const settle = () => setPage(pageAt(node));
+        const debounce = () => { window.clearTimeout(timer); timer = window.setTimeout(settle, 120); };
+        const event = 'onscrollend' in node ? 'scrollend' : 'scroll';
+        const listener = event === 'scrollend' ? settle : debounce;
+        node.addEventListener(event, listener);
+        return () => { node.removeEventListener(event, listener); window.clearTimeout(timer); };
+      }, [paged, pages]);
+      React.useEffect(() => {
+        if (!paged || paused || reduced || focused || hovered) return;
+        const timer = window.setInterval(() => {
+          const node = viewport.current;
+          if (node && !node.dataset.dragging && document.visibilityState !== 'hidden') scrollToPage(node, (pageAt(node) + 1) % pages);
+        }, BOARD_ROTATE_MS);
         return () => window.clearInterval(timer);
-      }, [expanded, focused, pages, paused, reduced]);
-      const current = boardWindow(entries, expanded, page);
-      const rotating = !expanded && pages > 1 && !reduced;
-      const range = current.entries.length
-        ? t('rankingsRange').replace('{start}', current.start + 1).replace('{end}', current.start + current.entries.length)
-        : t(id);
-      return h('div', { className: 'opm-board opm-board-' + id,
-        onFocusCapture: () => setFocused(true),
-        onBlurCapture: event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); } },
-        h('h3', { className: 'opm-board-title' }, h('span', { className: 'opm-glyph opm-glyph-' + id, 'aria-hidden': true }, h(Glyph, { name: id })),
-          t(id), h('small', { title: t(BOARD_HINTS[id]) }, t(BOARD_HINTS[id]))),
-        h('ol', { key: expanded ? 'expanded' : page, className: 'opm-board-list', 'aria-label': range,
-          'data-rotating': rotating ? 'true' : undefined, 'data-page': expanded ? 'expanded' : page },
+      }, [paged, paused, reduced, focused, hovered, pages, currentPage]);
+      function renderPage(index) {
+        const current = boardWindow(entries, expanded, index);
+        const range = current.entries.length
+          ? t('rankingsRange').replace('{start}', current.start + 1).replace('{end}', current.start + current.entries.length)
+          : t(id);
+        return h('ol', { key: index, className: 'opm-board-list', 'aria-label': range,
+          'data-page': expanded ? 'expanded' : index,
+          ref: node => { if (node) node.inert = paged && index !== currentPage; },
+          start: current.start + 1 },
           current.entries.map((entry, at) => {
             const title = titleOf(entry, resolve);
             const value = boardValue(id, entry, { counts, metadata, resolve, t });
@@ -2872,7 +2935,23 @@ window.__ModuleLoader__.load({
                 h(PluginIcon, { entry, title }),
                 h('span', { className: 'opm-board-copy' }, h('strong', { title }, title), entry.author ? h('small', null, entry.author) : null),
                 value ? h('span', { className: 'opm-board-value' }, value) : null));
-          })));
+          }));
+      }
+      return h('div', { className: 'opm-board opm-board-' + id,
+        onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false),
+        onFocusCapture: () => setFocused(true),
+        onBlurCapture: event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); } },
+        h('h3', { className: 'opm-board-title' }, h('span', { className: 'opm-glyph opm-glyph-' + id, 'aria-hidden': true }, h(Glyph, { name: id })),
+          t(id), h('small', { title: t(BOARD_HINTS[id]) }, t(BOARD_HINTS[id]))),
+        paged ? h('div', { className: 'opm-board-viewport', ref: viewport, tabIndex: 0, role: 'region', 'aria-label': t(id),
+          onKeyDown: event => {
+            if (event.target !== event.currentTarget || !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) return;
+            event.preventDefault();
+            const node = event.currentTarget;
+            const next = pageAt(node) + (event.key.endsWith('Up') ? -1 : 1);
+            scrollToPage(node, Math.min(pages - 1, Math.max(0, next)));
+          } },
+          Array.from({length: pages}, (_, index) => renderPage(index))) : renderPage(0));
     }
 
     function Leaderboards({ boards, paused = false, t, resolve, metadata, counts, onOpen }) {
@@ -3819,7 +3898,7 @@ window.__ModuleLoader__.load({
       }, [panel]);
       const state = useMarket();
       useRowBleed(root);
-      React.useEffect(() => root.current ? attachHorizontalDrag(root.current) : undefined, [root]);
+      React.useEffect(() => root.current ? attachMarketDrag(root.current) : undefined, [root]);
       const [day, setDay] = React.useState(localDay);
       const preferences = useSettings();
       React.useEffect(() => {
@@ -4107,7 +4186,7 @@ window.__ModuleLoader__.load({
       npmVersionRegistry, declaredDshRanges, npmVersions, loadNpmVersions, versionChoices, versionInstall, versionCommand, installVersion, requestSelfUpdate, VERSION_CACHE_TTL,
       PluginDetails, OtherVersions, countSelfInstall, supportMarket, updateSettings, getLikes, FooterInvite,
       InstalledPanel, ManagementLauncher, Toolbar, managementRows, filterManaged, requestManagement, managementMessage, openNativePackage,
-      attachHorizontalDrag, advanceRailScroll, RAIL_SPEED, PluginRail, RuntimeOverview, PluginDiagnostics, Tags, FeaturedCarousel, ICON_PATHS, featuredPool,
+      attachMarketDrag, advanceRailScroll, RAIL_SPEED, PluginRail, RuntimeOverview, PluginDiagnostics, Tags, FeaturedCarousel, ICON_PATHS, featuredPool,
       railOffset, dailyRandom, Leaderboards, LeaderboardBoard, AllPlugins, boardValue, boardWindow, BOARD_ROTATE_MS,
       hydrateProfile, getProfileStatus, getSettings, getFavorites, writeFavorites, filterCatalog, requestBundleUpdate,
       extractScreenshots, extractVersionNotes, loadScreenshots, loadReleaseNotes, ReleaseNotes, Screenshots, zh, en, styles: STYLES,

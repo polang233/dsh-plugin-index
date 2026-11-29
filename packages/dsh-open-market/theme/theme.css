@@ -544,9 +544,7 @@ body[data-opm-theme] .opm-manage-controls select {
 }
 body[data-opm-theme] .opm-root select.opm-category::picker-icon { color: var(--opm-ink); }
 body[data-opm-theme] .opm-root select.opm-category::picker(select) {
-  max-height: min(320px, 50vh);
-  padding: 8px;
-  overflow: auto;
+  scrollbar-color: var(--opm-line) transparent;
   border: 0;
   border-radius: 14px;
   background: var(--opm-paper);
@@ -555,9 +553,7 @@ body[data-opm-theme] .opm-root select.opm-category::picker(select) {
   font-weight: 700;
 }
 body[data-opm-theme] .opm-root select.opm-category option {
-  margin: 2px 0;
-  padding: 7px 30px 7px 10px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--opm-paper);
   color: var(--opm-ink);
   font-weight: 700;
@@ -567,8 +563,8 @@ body[data-opm-theme] .opm-root select.opm-category option:focus,
 body[data-opm-theme] .opm-root select.opm-category option:focus-visible {
   background: var(--opm-sky);
   color: var(--opm-ink);
-  outline: 2px solid var(--opm-blue);
-  outline-offset: -2px;
+  outline: 1px solid var(--opm-blue);
+  outline-offset: -1px;
 }
 body[data-opm-theme] .opm-root select.opm-category option:checked {
   background: var(--opm-sun);
