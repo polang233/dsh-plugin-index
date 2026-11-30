@@ -11319,6 +11319,296 @@
       "reviewedAt": "2026-11-29T03:56:36.509Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-attestation",
+      "version": "3.1.8",
+      "integrity": "sha512-lnw71vU4eLg+gMcnvGlQhKwKHd1/pRSKydpvLXZ5Mo70CrYH8BYOMjSEUD69/vAklCjmbEEKevNtsY1avZyauQ==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.620Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-valuation",
+      "version": "3.1.10",
+      "integrity": "sha512-RrvFDPeCGPTxbj4130ycy2GJWwiDV5kiaFH2cp1t+KXxOblWL6Rn8lKoZS41C/wyhhypBGqQGUD3dqc+GmQfQg==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-compliance-check",
+      "version": "3.1.9",
+      "integrity": "sha512-/UZGZ2y53rS3Yt+uofsH1FgP+mhoCkSKCxdFRUbEdpPDkLlwUaeyaspC5KCs7FICeFlekBrz/bwxRyqfjN1OGQ==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-registration-helper",
+      "version": "3.1.9",
+      "integrity": "sha512-phAv3ILSLHUywViwp0lP6JuSMwwKjFx8SYfYF9rgbJkb04AzUBdiA2z+NLZrHtsunuAsYjC+jd6UXhnUfKAPVQ==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-data-circulation-assessor",
+      "version": "3.1.7",
+      "integrity": "sha512-Damsy9Fr4aL5nqKP5O7YL9m+JGFbTbm/6owj1EERVl06yK0wEA4q3kGT5PKV0t7nHLCgTQXn2pZ9YdwifBIf7g==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-generate-registration-docs",
+      "version": "3.0.6",
+      "integrity": "sha512-DEbxDMcOS/H0JH3IMwiTuiew/MEkPv/EzcjYUCWwn3ai+bLu3x23zaTwc0nNPzOGEvuVVapaYuUrPvjoT62Pog==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-match-registration-agency",
+      "version": "3.0.6",
+      "integrity": "sha512-VFNkRmmwbe4PN8ftg5BRTdncwsTMPin9CqyNvlkHE8yEhDoVhXsaJ3SKKPTyVOriXKKWNRuLlgP2vTt3wOHT0Q==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-registration-precheck",
+      "version": "3.0.6",
+      "integrity": "sha512-9vegANWTpZYiSH1gQl5Px14r9t5ccq7sm9vR4ShEca/EfTUNjLbNSwHiSqnNmCvPumZEH3XjpZftpesxUv0vYw==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "code2kb-dsh",
+      "version": "2.5.1",
+      "integrity": "sha512-9cmTTNusJI7VAuicUgJUEpljOR3j3ZDTPG2frKwCrpC3r5zc6jPa87JWnK4DKsMUDgFQjxFc2v9s6FbLkdm46g==",
+      "repository": "https://github.com/Ethereal-Space-one/code2kb-agent-toolkit",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-codex-subagent",
+      "version": "0.2.1",
+      "integrity": "sha512-dBBo3rlIQ5Emz7WlNqsAKMEsWtNGA9UU9vMbNJPAO36vM9bDrfCz3iu1oU86mcct9BOT3Sib3php7w90gTJ5MA==",
+      "repository": "https://github.com/A1311981684/dsh-codex-subagent",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "solopup-memory",
+      "version": "0.29.0-beta.2",
+      "integrity": "sha512-ZKkyKlCdWcGrUJ+PHFIYoFkCjc3tlGkjTt9KQwPwu6vhChiyypen8xJJCSo5cmyZWcyIraarUOxM+s3G1YmBAA==",
+      "repository": "https://github.com/OakcoderX/solopup-memory",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "ai-souls",
+      "version": "0.2.1",
+      "integrity": "sha512-yeEWE6CiNGENQuGsAzMpSZzbsVY7Ftlu3vIwyZNooHPyrlK3Tak160giZiujuHowJnsMJJ2PJIHRoGA6wDs9OA==",
+      "repository": "https://github.com/fooying/ai-souls",
+      "source": {
+        "type": "git",
+        "commit": "9243788ea471cf2b191821ecbe4ca3e0a0f46c4f"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@draft-canvas/host-dsh",
+      "version": "0.1.1",
+      "integrity": "sha512-K7EElscD4mXcXjgU38mIHuSAVtgtw8Q0dMeFrTaIKHC5VicX+2YBBhiJmFfTi53hDoh1THbFZfJNd6NBR4iI0w==",
+      "repository": "https://github.com/chenzhao1221/draft-canvas-kiro-crew",
+      "source": {
+        "type": "git",
+        "commit": "00aa67ebde57524a5a9a555a4f4bca6b7c88b85f"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-plugin-feishu-prompt-library",
+      "version": "1.0.4",
+      "integrity": "sha512-264smaGFsG4vPUmx+ixEiIKz1j8II1taof5u9SYR/74irmuv8nIMwu95etDqwpOagFEOaHiBVgjMzUrk+qH45Q==",
+      "repository": "https://github.com/bytedd/dsh-plugin-feishu-prompt-library",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.621Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@hellonil/dsh-rollback",
+      "version": "0.1.0",
+      "integrity": "sha512-krTiz1E0VIjqbusxTOw/fjQbg70AN88+MMnYtOrA/xDrpVtzR7FisQm/51TULrbYzTJw3mMNQL1c+ZsC6NsgVw==",
+      "repository": "https://github.com/hellonil/dsh-rollback",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@hellonil/dsh-whiteboard",
+      "version": "0.1.0",
+      "integrity": "sha512-+YWbCxCSq2Pcj9Gdbj0bx/RNm40WenXMI3hz4xQFK6lg0E2mAr18lDwbGUtE9luheF1PrfBGNltMUis3Vd7a4Q==",
+      "repository": "https://github.com/hellonil/dsh-whiteboard",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-cetacea-persona",
+      "version": "1.2.1",
+      "integrity": "sha512-wdRR8npm8RmGxTs77S93G6uriw03+GecpR3F3k0WzODBIJzM4Tk3C+ZsajxRqjbAyDhmb6/OuEyLlvs1AAeAIA==",
+      "repository": "https://github.com/redjack5678/dsh-cetacea-persona",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-english-gym",
+      "version": "0.9.5",
+      "integrity": "sha512-iztupoerp4wLHD4GJwBvoiisVPvaq+V0ELFdHyUR9iDqDLYFnMrpyUAiz+c5y56C9qRmkPWa5KbobgcHAgMjeQ==",
+      "repository": "https://github.com/KYCOMING/dsh-english-gym",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "long-task-runbook-dsh",
+      "version": "0.4.0",
+      "integrity": "sha512-uER/dDMwqQ3AMo5GUbAzn5HgbRLpZkriEylzS7NtItqeBJ8refiyXH30Pun202w5nTTXtEWp4Ko1YwNRsUf0Xw==",
+      "repository": "https://github.com/Ethereal-Space-one/long-task-runbook",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-ai-intel",
+      "version": "0.8.2",
+      "integrity": "sha512-jfNtOK6zx0QMgeV8YeU7shgHbpRx0d9R4u+RtalvnB6zi54uliH3+tUsdIXrAcenNf9VVRAflhZZ9YKS7L+U5Q==",
+      "repository": "https://github.com/k4104/dsh-ai-intel",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-mcp-lazy",
+      "version": "1.0.1",
+      "integrity": "sha512-4wkwq8Iigy+d9nZsv6iILdWC/n2teU0UL6Fnz4ho2YuKL46A2H9NkPEnx8Ys5j7rQnFIe0E4qVRkYQyufLZJiQ==",
+      "repository": "https://github.com/liuhange789/dsh-mcp-lazy",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-toolgate-plus",
+      "version": "1.0.2",
+      "integrity": "sha512-9UDjgx+pXjx95r2ZJ3KXVlzKvKWTJGalmnPc6RBT3JwPLxChZ0RhXCI4D8B7naX1rCrbg4t6mMWwb17rwgAeIQ==",
+      "repository": "https://github.com/liuhange789/dsh-toolgate-plus",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-design-audit-to-code",
+      "version": "0.1.0",
+      "integrity": "sha512-11fkGmyG6rQLBujeWrvx7UWNXZX7TILsx4TouEmqr1vBm3XJcEj0WGYeFJ9boWY04FTkPATJNACoZSGr4fvbyg==",
+      "repository": "https://github.com/liuhange789/dsh-design-audit-to-code",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-patient-education",
+      "version": "0.1.0",
+      "integrity": "sha512-a+jWsAuXMT4JykQQztUB4Le+EtpajNO5+QjanfrsKezqU/E5IdYvn9sfiRCly8LDztHfV2vXO/svijrW+J5/Kg==",
+      "repository": "https://github.com/liuhange789/dsh-patient-education",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-11-30T12:05:44.622Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

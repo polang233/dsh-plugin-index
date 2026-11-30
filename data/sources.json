@@ -17737,10 +17737,10 @@
       },
       "category": "memory",
       "description": {
-        "en": "Bring project-specific notes and evidence into resumed DSH sessions, with optional delivery review and background consolidation. Default auto-capture sends recent conversation excerpts to the configured model and can be disabled. Beta, requires Node 24.9 or later.",
-        "zh": "续接工作区时带回可追查来源的项目约定，可选交付物复核和后台整理。默认自动提取会把近期对话片段发给配置的模型，可关闭。测试版，需 Node 24.9 或更新。"
+        "en": "Resume work with project memory and seven-day workspace notes. Default auto-capture sends conversation excerpts to the configured model and can be switched off. Beta, requires Node 24.9+. Uses the same memory slot as dsh-fish-memory.",
+        "zh": "续接工作区时带回项目记忆和七天小记。默认自动提取会把对话片段发给配置的模型，可关闭。测试版，需 Node 24.9 或更新。与鱼圈记忆共用一个槽位。"
       },
-      "version": "0.26.0-beta.2"
+      "version": "0.29.0-beta.2"
     },
     {
       "name": "@dhr2333/dsh-ledger",
@@ -19503,8 +19503,8 @@
         "zh": "英语健身房"
       },
       "description": {
-        "en": "Practice English under the DSH composer with translation, spelling, FSRS reviews and a progress dashboard. Daily reading includes sentence explanations. Optional session-based questions send a redacted excerpt to the configured model.",
-        "zh": "在 DSH 输入框下方练习中译英和拼写，用 FSRS 安排复习并查看进度。今日文章支持逐句翻译和语法讲解。开启会话关联时，脱敏后的近期片段会交给配置的模型出题。"
+        "en": "Practice English with translation, spelling, FSRS reviews and annotated reading. Optional session-based questions and live coaching send selected text to your configured model. Coaching saves separate review notes.",
+        "zh": "练习中译英、拼写和 FSRS 复习，阅读今日文章的逐句讲解。启用会话关联出题或口语伴随后，符合条件的文字会发给已配置的模型，口语伴随单独保存复盘。"
       },
       "category": "tools"
     },
@@ -20349,6 +20349,274 @@
         "zh": "在 DSH 侧栏分类、搜索和收藏提示词模板，填好变量后可把内容插入会话草稿。"
       },
       "category": "tools"
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-attestation",
+      "category": "tools",
+      "title": {
+        "en": "Data Asset Attestation",
+        "zh": "数据资产认证报告"
+      },
+      "description": {
+        "en": "Draft an evidence-linked report from an existing data quality score and configured rules.",
+        "zh": "根据已有的数据质量评分和配置规则生成带证据的报告草稿。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-valuation",
+      "category": "tools",
+      "title": {
+        "en": "Data Asset Valuation",
+        "zh": "数据资产估值"
+      },
+      "description": {
+        "en": "Estimate data asset value using cost or income assumptions and compare comparable inputs.",
+        "zh": "根据输入的成本法或收益法参数估算数据资产价值。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-compliance-check",
+      "category": "tools",
+      "title": {
+        "en": "Data Asset Compliance Check",
+        "zh": "数据资产合规检查"
+      },
+      "description": {
+        "en": "Screen a supplied data asset description against configured source, processing and usage rules.",
+        "zh": "按配置规则对提交的数据资产说明做来源、处理和使用检查。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-data-asset-registration-helper",
+      "category": "tools",
+      "title": {
+        "en": "Data Asset Registration Helper",
+        "zh": "数据资产登记助手"
+      },
+      "description": {
+        "en": "Check ownership and disallowed scenarios and prepare a registration checklist from supplied details.",
+        "zh": "根据填入的权属和用途信息检查禁用场景，准备登记清单。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-data-circulation-assessor",
+      "category": "tools",
+      "title": {
+        "en": "Data Circulation Assessor",
+        "zh": "数据流通评估"
+      },
+      "description": {
+        "en": "Evaluate data sharing readiness and risks against configured rules using supplied facts.",
+        "zh": "根据提交的信息和配置规则评估数据流通准备度与风险。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-generate-registration-docs",
+      "category": "tools",
+      "title": {
+        "en": "Registration Document Generator",
+        "zh": "登记材料生成"
+      },
+      "description": {
+        "en": "Create local registration document drafts from a passing precheck and ownership details. Writes a timestamped folder under output/.",
+        "zh": "在登记预检通过后，根据权属资料生成本地材料草稿，写入 output/ 下的时间戳目录。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-match-registration-agency",
+      "category": "tools",
+      "title": {
+        "en": "Registration Agency Matcher",
+        "zh": "登记机构匹配"
+      },
+      "description": {
+        "en": "Suggest a registration agency based on the supplied data type and a local rules table.",
+        "zh": "根据填入的数据类型和本地配置表给出匹配的登记机构。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-registration-precheck",
+      "category": "tools",
+      "title": {
+        "en": "Registration Precheck",
+        "zh": "数据登记预检"
+      },
+      "description": {
+        "en": "Check registration inputs for required fields and ownership details before a human review.",
+        "zh": "在人工审核前，检查登记输入的必填项和权属材料。"
+      }
+    },
+    {
+      "name": "dsh-codex-subagent",
+      "category": "development",
+      "title": {
+        "en": "Codex Subagent",
+        "zh": "Codex 子智能体"
+      },
+      "description": {
+        "en": "Run an installed codex-dev CLI as a DSH child agent. Inspect and resume delegated sessions with local logs.",
+        "zh": "把已安装的 codex-dev CLI 接为 DSH 子智能体，可查看运行过程、恢复子会话并保留本机日志。"
+      }
+    },
+    {
+      "name": "ai-souls",
+      "category": "memory",
+      "title": {
+        "en": "AI Souls",
+        "zh": "AI 灵魂库"
+      },
+      "description": {
+        "en": "Manage portable personas per session. Changes that apply to all sessions ask for confirmation.",
+        "zh": "导入和管理可移植人格，可分会话选择。应用到全部会话前需要确认。"
+      },
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/fooying/ai-souls",
+        "commit": "9243788ea471cf2b191821ecbe4ca3e0a0f46c4f",
+        "integrity": "sha512-yeEWE6CiNGENQuGsAzMpSZzbsVY7Ftlu3vIwyZNooHPyrlK3Tak160giZiujuHowJnsMJJ2PJIHRoGA6wDs9OA==",
+        "publishedAt": "2026-11-29T05:11:03Z"
+      }
+    },
+    {
+      "name": "@draft-canvas/host-dsh",
+      "category": "interface",
+      "title": {
+        "en": "Draft Canvas",
+        "zh": "Draft Canvas 草稿画布"
+      },
+      "description": {
+        "en": "Edit and compare AI drafts in the DSH session sidebar. Windows Desktop, verified by the author on DSH 0.2.2-rc.3.",
+        "zh": "在 DSH 会话侧栏修改 AI 草稿、比较版本，并主动把改稿发回会话。作者验证环境为 Windows 桌面版 DSH 0.2.2-rc.3。"
+      },
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/chenzhao1221/draft-canvas-kiro-crew",
+        "commit": "00aa67ebde57524a5a9a555a4f4bca6b7c88b85f",
+        "integrity": "sha512-K7EElscD4mXcXjgU38mIHuSAVtgtw8Q0dMeFrTaIKHC5VicX+2YBBhiJmFfTi53hDoh1THbFZfJNd6NBR4iI0w==",
+        "publishedAt": "2026-11-28T19:29:03Z"
+      }
+    },
+    {
+      "name": "dsh-plugin-feishu-prompt-library",
+      "category": "integrations",
+      "title": {
+        "en": "Feishu Prompt Library",
+        "zh": "飞书提示词库"
+      },
+      "description": {
+        "en": "Browse, copy and sync prompts with Feishu Bitable. Requires Feishu app credentials for sync. Optional source imports can use the configured model and local media tools.",
+        "zh": "浏览、复制提示词，并与飞书多维表格同步。同步需飞书应用凭据，选用素材导入时可能调用配置的模型或本机媒体工具。"
+      }
+    },
+    {
+      "name": "@hellonil/dsh-rollback",
+      "category": "interface",
+      "title": {
+        "en": "DSH Rollback",
+        "zh": "会话回滚改发"
+      },
+      "description": {
+        "en": "Edit and resend an earlier user prompt in the same active session. Targets DSH Web 0.2.3-alpha.2.",
+        "zh": "在同一活动会话中编辑并重发较早的用户提示词。面向 DSH Web 0.2.3-alpha.2。"
+      }
+    },
+    {
+      "name": "@hellonil/dsh-whiteboard",
+      "category": "interface",
+      "title": {
+        "en": "DSH Whiteboard",
+        "zh": "DSH 白板"
+      },
+      "description": {
+        "en": "Draw in the sidebar with Excalidraw and send a PNG with your prompt. Declares DSH 0.2.2-rc.5 and 0.2.3-alpha.2 support.",
+        "zh": "在侧栏的 Excalidraw 画布上绘图，主动把 PNG 和提示词发到会话。包声明支持 DSH 0.2.2-rc.5 和 0.2.3-alpha.2。"
+      }
+    },
+    {
+      "name": "dsh-cetacea-persona",
+      "category": "appearance",
+      "title": {
+        "en": "Cetacea Persona",
+        "zh": "鲸鱼娘人格"
+      },
+      "description": {
+        "en": "Add a configurable whale-girl persona to the system prompt for a DSH profile, including its subagents.",
+        "zh": "把可配置的鲸鱼娘人格加入 DSH profile 的系统提示，也会影响该 profile 下的子智能体。"
+      }
+    },
+    {
+      "name": "long-task-runbook-dsh",
+      "category": "skills",
+      "title": {
+        "en": "Long Task Runbook",
+        "zh": "长程任务接手手册"
+      },
+      "description": {
+        "en": "Resume unfinished work by checking the working copy, available verification evidence and the last stopping point.",
+        "zh": "接手未完成的长程任务时，先对照工作副本、既有验证证据和停止点，再继续处理。"
+      }
+    },
+    {
+      "name": "dsh-ai-intel",
+      "category": "knowledge",
+      "title": {
+        "en": "AI Intel",
+        "zh": "AI 情报台"
+      },
+      "description": {
+        "en": "A dashboard for public AI, policy and developer news. Browse, filter and star items, with optional summaries from your configured model.",
+        "zh": "聚合公开 AI、政策与开发动态，可筛选、收藏并查看来源。可选摘要使用已配置的模型。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-mcp-lazy",
+      "category": "tools",
+      "title": {
+        "en": "MCP Lazy",
+        "zh": "MCP 工具按需加载"
+      },
+      "description": {
+        "en": "Hide non-core MCP tool definitions until the current DSH session asks to load them.",
+        "zh": "按会话隐藏非核心 MCP 工具定义，需要时再加载已注册工具。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-toolgate-plus",
+      "category": "workflow",
+      "title": {
+        "en": "Toolgate Plus",
+        "zh": "Toolgate Plus 阶段提示"
+      },
+      "description": {
+        "en": "Recognize exploration, editing and debugging from recent tool activity and send throttled suggestions to the current agent.",
+        "zh": "根据近期工具活动识别探索、编辑和调试阶段，并向当前会话发送限频提示。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-design-audit-to-code",
+      "category": "development",
+      "title": {
+        "en": "Design Audit to Code",
+        "zh": "设计规范代码审查"
+      },
+      "description": {
+        "en": "Audit pasted component code against design-system rules and return suggested changes as a diff.",
+        "zh": "检查提交给工具的组件代码是否符合设计规范，并返回建议修改的差异。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-patient-education",
+      "category": "tools",
+      "title": {
+        "en": "Patient Education",
+        "zh": "就诊须知排版"
+      },
+      "description": {
+        "en": "Format clinician-provided instructions into a Markdown after-visit guide for clinician review.",
+        "zh": "把医生已填写的诊疗说明整理成 Markdown 就诊须知，交由医生复核后使用。"
+      }
     }
   ]
 }

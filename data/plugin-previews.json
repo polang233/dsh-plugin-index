@@ -508,6 +508,38 @@
           "alt": "新建和编辑模板"
         }
       ]
+    },
+    "dsh-ai-intel": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/k4104/dsh-ai-intel/main/docs/screenshots/01-overview.png",
+          "alt": "情报看板总览"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/k4104/dsh-ai-intel/main/docs/screenshots/02-favorite.png",
+          "alt": "收藏条目优先展示"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/k4104/dsh-ai-intel/main/docs/screenshots/03-back-to-top.png",
+          "alt": "返回顶部"
+        }
+      ]
+    },
+    "dsh-plugin-feishu-prompt-library": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/bytedd/dsh-plugin-feishu-prompt-library/main/docs/images/feishu-prompt-library-preview.png",
+          "alt": "飞书提示词库概览"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/bytedd/dsh-plugin-feishu-prompt-library/main/docs/images/market-search-copy.png",
+          "alt": "提示词搜索与复制"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/bytedd/dsh-plugin-feishu-prompt-library/main/docs/images/market-feishu-sync.png",
+          "alt": "飞书多维表格同步"
+        }
+      ]
     }
   }
 }
