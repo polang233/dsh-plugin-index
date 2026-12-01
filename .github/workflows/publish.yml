@@ -168,14 +168,14 @@ jobs:
           DSH_GATEWAY_AUTH_SECRET: ${{ secrets.DSH_GATEWAY_AUTH_SECRET }}
       - name: Deploy the read counter and scheduler
         # Its Durable Object backs the main Worker, so it goes first. This also applies its cron triggers.
-        run: npx -y wrangler@4.151.1 deploy --config cloudflare/read-counter.wrangler.jsonc --keep-vars --secrets-file "$RUNNER_TEMP/gateway-secrets.json"
+        run: npx -y wrangler@4.156.2 deploy --config cloudflare/read-counter.wrangler.jsonc --keep-vars --secrets-file "$RUNNER_TEMP/gateway-secrets.json"
       - name: Deploy the Cloudflare origin
         # Upload and promote a version instead of `wrangler deploy`, so CI does not change the domain binding.
         # Wrangler may still need permission to read routes and domains when the latest upload came from the dashboard.
         run: |
           tag="run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          npx -y wrangler@4.151.1 versions upload --config cloudflare/wrangler.jsonc --tag "$tag" --strict --keep-vars --secrets-file "$RUNNER_TEMP/gateway-secrets.json"
-          npx -y wrangler@4.151.1 versions deploy --config cloudflare/wrangler.jsonc --version-tag "$tag@100" --yes
+          npx -y wrangler@4.156.2 versions upload --config cloudflare/wrangler.jsonc --tag "$tag" --strict --keep-vars --secrets-file "$RUNNER_TEMP/gateway-secrets.json"
+          npx -y wrangler@4.156.2 versions deploy --config cloudflare/wrangler.jsonc --version-tag "$tag@100" --yes
       - name: Check the Cloudflare origin without redirects
         run: node scripts/check-published.mjs https://dshopen.polang.workers.dev/index.json --retries 3 --wait 60
 
