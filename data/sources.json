@@ -2778,11 +2778,11 @@
       "name": "dsh-plugin-tether",
       "title": {
         "en": "DSH Tether",
-        "zh": "DSH Tether"
+        "zh": "DSH Tether 手机远程"
       },
       "description": {
         "en": "Mobile client for the DeepSeek Harness — use the dsh on your dev machine from your Android or iOS phone, remotely across networks, peer-to-peer over iroh with no server to set up (falls back to a relay that only sees ciphertext)",
-        "zh": "从 Android 或 iOS 手机远程使用电脑上的 DSH，支持点对点连接和中继转发。"
+        "zh": "手机远程控制电脑上的 dsh：安卓手机 / iPhone 装上手机端 App，用配对码连上电脑，手机上就是完整的 dsh 网页界面，审批请求以通知推送到手机。跨网络点对点直连，不用架服务器，打不通才退回只见密文的中转；安卓手机还能不靠电脑，在手机本地直接运行 dsh。"
       },
       "category": "integrations"
     },
@@ -13493,13 +13493,13 @@
     },
     {
       "name": "@skyrocks/dsh-go-quota",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "source": {
         "type": "git",
         "url": "https://github.com/skyrocks/dsh-go-quota",
-        "commit": "dc4682c282c6b74603dc769ef4e43e8854744ec0",
-        "integrity": "sha512-KEqSBHP6lAB2kX/htjeduryLc7dgj4SBfPNRNT/342gmqnkh1C6MNa45EPDS5RYpr41fsl6lp2nI3ZAMIv2QfA==",
-        "publishedAt": "2026-11-18T03:52:44Z"
+        "commit": "3f6dabb439bf672cf35dae2c64feaa2baeb3f3cc",
+        "integrity": "sha512-KASeCtYGSwuU+NcczfcrctZwpCeTDWD6nVR1GlV/H7b+zDGQ4OHAuxuPr6eRtVrJXxBXE+Wp/s6EJnPm2dHtoQ==",
+        "publishedAt": "2026-11-30T02:59:19Z"
       },
       "title": {
         "en": "OpenCode Go Quota",
@@ -19503,8 +19503,8 @@
         "zh": "英语健身房"
       },
       "description": {
-        "en": "Practice English with translation, spelling, FSRS reviews and annotated reading. Optional session-based questions and live coaching send selected text to your configured model. Coaching saves separate review notes.",
-        "zh": "练习中译英、拼写和 FSRS 复习，阅读今日文章的逐句讲解。启用会话关联出题或口语伴随后，符合条件的文字会发给已配置的模型，口语伴随单独保存复盘。"
+        "en": "Practice English with phrase translation, word-order explanations and reading feedback. AI grading and explanations use the configured model.",
+        "zh": "练习中译英和阅读，查看短语批改与语序解析。AI 批改和讲解使用已配置的模型。"
       },
       "category": "tools"
     },
@@ -19551,8 +19551,8 @@
         "zh": "REA 工具开关"
       },
       "description": {
-        "en": "Control whether REA tools are visible to each DSH session, with new sessions closed by default. Use the REA panel to install or update the separate REA runtime.",
-        "zh": "按会话控制 REA 工具是否对模型可见，新会话默认关闭。REA 运行时需另行安装，可在 REA 面板中管理。"
+        "en": "Control REA tools per session. The management panel installs REA and engines. Uninstalling REA can remove its registrations and skills for other clients.",
+        "zh": "按会话开关 REA 工具，在管理面板安装 REA 和引擎。卸载 REA 可能同时清理其他客户端的注册和技能。"
       },
       "category": "tools"
     },
@@ -19753,8 +19753,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Manage sessions, MCP servers and Skills in the sidebar, and rewrite drafts with the selected model. Recoverable session cleanup requires JSONL storage. MCP tests and Skill imports contact the servers and repositories you configure.",
-        "zh": "在侧栏管理会话、MCP 和 Skill，可用当前模型改写草稿。可恢复的会话清理需要 JSONL 存储，MCP 测试和 Skill 导入会连接你配置的服务与仓库。"
+        "en": "Explore session usage, diagnose MCP connections, manage Skills and view schedules and delivery history. Trash and restore require JSONL storage. MCP probes and imports contact configured servers and GitHub. Rewriting sends the draft and recent conversation to the selected model.",
+        "zh": "在侧栏查看会话用量趋势、诊断 MCP 连接、管理 Skill，并在日历中查看定时调度和投递记录。回收和恢复已删除的会话需要 JSONL 存储。MCP 探测会连接已配置的服务器，从仓库导入 Skill 会访问指定的 GitHub 仓库。改写草稿时，草稿和近期对话会发送给当前所选模型。"
       }
     },
     {
@@ -19844,13 +19844,13 @@
         "en": "Add approval checks for risky PowerShell and file operations on Windows. The local audit log can include command excerpts and paths. Requires the DSH PowerShell executor.",
         "zh": "在 Windows 上给高风险 PowerShell 和文件操作增加审批。本地审计台账可能包含命令片段和路径，需启用 DSH PowerShell 执行器。"
       },
-      "version": "0.7.0",
+      "version": "0.7.6",
       "source": {
         "type": "git",
         "url": "https://github.com/demoAlitalia/dsh-guard",
-        "commit": "61e9e7d65ebdbd35fffc46fdaed9385fe85b9f85",
-        "integrity": "sha512-7N8A3xPCi/mb9mE2+fQ+FQWVVI/HvA16JdusWvkwXGor7kfPYdeojt5Q8wulEsrKNdIFsDmSbMDHAMd9lUiFUQ==",
-        "publishedAt": "2026-11-25T16:22:59Z"
+        "commit": "c65d654bb79329417e836a650e174718d834f0cb",
+        "integrity": "sha512-v7YYYol30eNcxKorMrPq5TNdV5Sa1vzsEQ/pcL65P7x7YF4Wj8pcOAjR2Hy2QvaIi0Jgo9VXNv/W6CQnj1E9BQ==",
+        "publishedAt": "2026-11-30T12:40:00Z"
       }
     },
     {
@@ -20172,24 +20172,16 @@
       "category": "interface"
     },
     {
-      "name": "dsh-model-router",
+      "name": "@osirislambert/dsh-model-router",
       "title": {
         "en": "Auto Model Router",
         "zh": "自动模型路由"
       },
       "description": {
-        "en": "Route DSH requests from one Auto model to configured providers by task type. An optional classifier receives part of the request to choose a route.",
-        "zh": "在 DSH 选择 Auto 后，按任务类型转给已配置的模型。启用分类模型时会把部分请求发给它判断路由。"
+        "en": "Route requests to configured models. The optional classifier receives part of the request. Routing metadata can be exported as JSONL.",
+        "zh": "按任务将请求转给已配置的模型。可选分类器会收到部分请求内容，路由记录可导出为 JSONL。"
       },
-      "category": "providers",
-      "version": "0.1.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/osiris-lambert/dsh-model-router",
-        "commit": "2240d891e3100fd7782ad413de8ce883da5d08f4",
-        "integrity": "sha512-XGjDNcpmG7ZtGVPgE4HKhStGw88n7S04vcG1r7miy7GVLHc1XD0RfQSl3SR/fbmf90vKJvivCOHy0Jy1sYUgBQ==",
-        "publishedAt": "2026-11-27T08:51:49Z"
-      }
+      "category": "providers"
     },
     {
       "name": "dsh-capability-index",
@@ -20616,6 +20608,210 @@
       "description": {
         "en": "Format clinician-provided instructions into a Markdown after-visit guide for clinician review.",
         "zh": "把医生已填写的诊疗说明整理成 Markdown 就诊须知，交由医生复核后使用。"
+      }
+    },
+    {
+      "name": "dsh-fleetseek",
+      "category": "integrations",
+      "title": {
+        "en": "FleetSeek",
+        "zh": "千帆 FleetSeek"
+      },
+      "description": {
+        "en": "Search multiple providers in a configured order. Paid providers use their own keys. Remote PAC evaluation requires OS isolation by default.",
+        "zh": "按配置顺序切换搜索供应商。付费服务使用各自的密钥，远程 PAC 脚本默认要求操作系统隔离。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-contract-redline",
+      "category": "tools",
+      "title": {
+        "en": "Contract Redline",
+        "zh": "合同风险速查"
+      },
+      "description": {
+        "en": "Check pasted procurement, lease or service contract text against local rules and return a risk checklist.",
+        "zh": "用本地规则检查粘贴的采购、租赁或服务合同，列出值得复核的条款。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-visibility-doctor",
+      "category": "tools",
+      "title": {
+        "en": "Visibility Doctor",
+        "zh": "插件曝光度诊断"
+      },
+      "description": {
+        "en": "Check npm, GitHub and directory listings for a plugin. Writes local reports and can replace reports with the same name.",
+        "zh": "核查插件在 npm、GitHub 和目录中的展示，写入本地诊断报告，可能覆盖同名报告。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-dream-reflect-lite",
+      "category": "memory",
+      "title": {
+        "en": "Dream Reflect Lite",
+        "zh": "轻量反思卡片"
+      },
+      "description": {
+        "en": "Save reusable session notes under .dsh/reflections and reuse them in later sessions sharing the workspace. Model-based extraction uses the session model.",
+        "zh": "在工作区 .dsh/reflections 保存反思卡片，后续同目录会话可复用。启用模型提炼时会将会话摘要交给当前模型。"
+      }
+    },
+    {
+      "name": "@liuhange/dsh-cost-preflight",
+      "category": "usage",
+      "title": {
+        "en": "Cost Preflight",
+        "zh": "发送前成本预检"
+      },
+      "description": {
+        "en": "Estimate a draft’s cost tier before sending it using local heuristics.",
+        "zh": "在发送前用本地规则估算草稿的成本档位。"
+      }
+    },
+    {
+      "name": "@liuhange/party-eco-agent",
+      "category": "tools",
+      "title": {
+        "en": "Party Eco Agent",
+        "zh": "街道产业协同助手"
+      },
+      "description": {
+        "en": "Build enterprise profiles and match supplied policy, demand and industry data with four local tools.",
+        "zh": "用四个本地工具整理企业画像，匹配提供的政策、供需和产业数据。"
+      }
+    },
+    {
+      "name": "dsh-researchzy",
+      "category": "integrations",
+      "title": {
+        "en": "Researchzy",
+        "zh": "Researchzy"
+      },
+      "description": {
+        "en": "Search literature and manage a Researchzy library through its hosted MCP service. OAuth sign-in makes the account available to conversations on this host.",
+        "zh": "通过 Researchzy 托管的 MCP 服务检索文献、管理文库。OAuth 登录后，同一宿主上的会话可使用该账号。"
+      }
+    },
+    {
+      "name": "dsh-stand-reminder",
+      "category": "interface",
+      "title": {
+        "en": "Stand Reminder",
+        "zh": "久坐与喝水提醒"
+      },
+      "description": {
+        "en": "A pixel-art desk widget with separate stand and hydration timers. Saves progress locally.",
+        "zh": "桌面像素挂件分别记录起身和喝水提醒，进度保存在本机。"
+      }
+    },
+    {
+      "name": "ppt-master-dsh",
+      "category": "tools",
+      "title": {
+        "en": "PPT Master DSH",
+        "zh": "PPT Master DSH"
+      },
+      "description": {
+        "en": "Choose a template and review slides before exporting editable PowerPoint files. Requires separate Python environment initialization.",
+        "zh": "在对话中选模板、逐页审阅后导出可编辑的 PowerPoint，首次使用需单独初始化 Python 环境。"
+      }
+    },
+    {
+      "name": "dsh-session-accordion",
+      "category": "interface",
+      "title": {
+        "en": "Session History Accordion",
+        "zh": "会话历史折叠"
+      },
+      "description": {
+        "en": "Collapse older conversation turns in DSH Web and pin turns that should stay open.",
+        "zh": "在 DSH Web 中将历史对话轮次折成单行，可钉住需要持续展开的轮次。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-reading",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Reading",
+        "zh": "Researchzy 论文阅读"
+      },
+      "description": {
+        "en": "Standalone skills to read and annotate papers. No Researchzy account required.",
+        "zh": "用于阅读和批注论文的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-manuscript",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Manuscript",
+        "zh": "Researchzy 论文写作"
+      },
+      "description": {
+        "en": "Standalone skills to draft and revise manuscripts. No Researchzy account required.",
+        "zh": "用于撰写和修订论文的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-evidence",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Evidence",
+        "zh": "Researchzy 循证研究"
+      },
+      "description": {
+        "en": "Standalone skills to prepare systematic reviews and meta-analyses. No Researchzy account required.",
+        "zh": "用于开展系统综述与荟萃分析的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-language",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Language",
+        "zh": "Researchzy 学术语言"
+      },
+      "description": {
+        "en": "Standalone skills to translate and polish academic writing. No Researchzy account required.",
+        "zh": "用于翻译和润色学术文本的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-thesis",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Thesis",
+        "zh": "Researchzy 学位论文"
+      },
+      "description": {
+        "en": "Standalone skills to plan and revise a degree thesis. No Researchzy account required.",
+        "zh": "用于规划和修改学位论文的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-social",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Social",
+        "zh": "Researchzy 社会科学"
+      },
+      "description": {
+        "en": "Standalone skills to work with social-science methods. No Researchzy account required.",
+        "zh": "用于使用社会科学研究方法的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "dsh-researchzy-clinical",
+      "category": "skills",
+      "title": {
+        "en": "Researchzy Clinical",
+        "zh": "Researchzy 临床研究"
+      },
+      "description": {
+        "en": "Standalone skills to work with clinical research methods. No Researchzy account required.",
+        "zh": "用于使用临床研究方法的独立技能包，无需 Researchzy 账号。"
       }
     }
   ]

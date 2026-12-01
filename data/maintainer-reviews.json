@@ -11609,6 +11609,284 @@
       "reviewedAt": "2026-11-30T12:05:44.622Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@skyrocks/dsh-go-quota",
+      "version": "0.1.11",
+      "integrity": "sha512-KASeCtYGSwuU+NcczfcrctZwpCeTDWD6nVR1GlV/H7b+zDGQ4OHAuxuPr6eRtVrJXxBXE+Wp/s6EJnPm2dHtoQ==",
+      "repository": "https://github.com/skyrocks/dsh-go-quota",
+      "source": {
+        "type": "git",
+        "commit": "3f6dabb439bf672cf35dae2c64feaa2baeb3f3cc"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-rea-gate",
+      "version": "0.6.3",
+      "integrity": "sha512-uoG9Jk+WOjaAEmLHZjUrxPK2nxBjo2/XafUoUGKtQoILLVcEojzcJseuCVXr/LcjDbYT18+v1/vOjc5P52qQiw==",
+      "repository": "https://github.com/MistRipple/dsh-rea-gate",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-guard-native",
+      "version": "0.7.6",
+      "integrity": "sha512-v7YYYol30eNcxKorMrPq5TNdV5Sa1vzsEQ/pcL65P7x7YF4Wj8pcOAjR2Hy2QvaIi0Jgo9VXNv/W6CQnj1E9BQ==",
+      "repository": "https://github.com/demoAlitalia/dsh-guard",
+      "source": {
+        "type": "git",
+        "commit": "c65d654bb79329417e836a650e174718d834f0cb"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-fleetseek",
+      "version": "0.3.5",
+      "integrity": "sha512-+YvC8w9mQd7Gl/EB9RNO9l8SieScFfspJ3qoupSe9jWn5uIwf1TAaK8JrKD51pxvGGS5QjZpJqdk6V1Yn6+1pA==",
+      "repository": "https://github.com/AMindFlow/dsh-fleetseek",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@osirislambert/dsh-model-router",
+      "version": "0.1.1",
+      "integrity": "sha512-3x17lEiH3P+o66ieoeNh455zVyZkxqevT0ezk8epreykJatlmae6mq25ho3hD0C8YkAgH7Q3SCYp3jjKXT5Z6w==",
+      "repository": "https://github.com/osiris-lambert/dsh-model-router",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-contract-redline",
+      "version": "0.1.4",
+      "integrity": "sha512-LZL7XE3ZtSQF8oaW+uVvXVyInfGRiWZMSLNJpVYw7YE/EosyyHlFuA7OlxgxeFYBteX8xjKjE08X3p58+6bBdA==",
+      "repository": "https://github.com/liuhange789/dsh-contract-redline",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-visibility-doctor",
+      "version": "1.0.6",
+      "integrity": "sha512-uONHfpFNi2+YbkDCbe4lcntR/gL9wiBszWV6xLxgJby4IWfV1LpD/Zycw8gfaJwEsCUTjvmFn0p+Y9D9FRs9nw==",
+      "repository": "https://github.com/liuhange789/data-asset-inspector",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-dream-reflect-lite",
+      "version": "0.1.0",
+      "integrity": "sha512-D+4yQZMtUD6/phECmGrjVIQ/wKkl2J9pZn61YI/ecP+2NYyFl6ltfOS2Ajy5TrgLOFtUWgrsfVWXx0zch7Mbpg==",
+      "repository": "https://github.com/liuhange789/dsh-dream-reflect-lite",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/dsh-cost-preflight",
+      "version": "0.1.1",
+      "integrity": "sha512-+Sl9H8zBFIWHXMUHltIokWn1p1UbwI+S9bvULCWNhwH+unejfBqjCv3NaP8KqydrZbOqY2xXGvYLGJF0SZ92tA==",
+      "repository": "https://github.com/liuhange789/dsh-cost-preflight",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@liuhange/party-eco-agent",
+      "version": "1.0.2",
+      "integrity": "sha512-QDfyzQnTMhDoWzwd8bbQsMT0tEFbrSo4yqNUFl2+mpeT0CH8+mdlFVLaGIvvPxnFxLNy8d1NvJa7NWV/uji0VA==",
+      "repository": "https://github.com/liuhange789/party-eco-agent",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy",
+      "version": "2.4.0",
+      "integrity": "sha512-LrA2zdq6C7u5qoi3yHRnQOv5f2738ssPwtzwoAQypSpbRXKorPfiiKVkvGgBOltMlF+bq+PcT4SSsEtPbIU2ZQ==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-stand-reminder",
+      "version": "1.1.2",
+      "integrity": "sha512-jhdkUuGymJ7Ofz2ly6OO75Y/INtyjGJiP8mhUqLYtmfhUDAKVckYfdcN1OsyW0Ip3HRN9oDjAucfl71kPHLAYA==",
+      "repository": "https://github.com/zjhWater/BigWater4Workers",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "ppt-master-dsh",
+      "version": "0.2.1",
+      "integrity": "sha512-3Io0I9q6Phw54p8YBuxJWq4RmDTFB1PQ5+R5vj/8VRpP71i7t2ucgxNgY1XKrTABkzj+UMfi+Uv3idNLKsJlsg==",
+      "repository": "https://github.com/JasonYZzz/ppt-master-dsh",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-session-accordion",
+      "version": "3.2.3",
+      "integrity": "sha512-yRB3ToFsNVIj1FFQvIIhVQZKFMOQFgjNkhx9pzF3BWube3ETqiln3SXyLtuduLAbNlTw96SN4qasa2cSJiLSIA==",
+      "repository": "https://github.com/ayuanxx-max/dsh-session-accordion",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-english-gym",
+      "version": "0.9.6",
+      "integrity": "sha512-ihqWEnEGylEDCTaUDmwH09eDVdFRG+zFdSTaE+Esy96its3v3uxs/EPOYnMSjn9x41mhhZCqeQlWeyj3Pr1kbw==",
+      "repository": "https://github.com/KYCOMING/dsh-english-gym",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-powertools",
+      "version": "0.4.0",
+      "integrity": "sha512-88yaVE083+TUJwMOJfgbhyjM2jLUG3yMAe4TYTTMFR4r+pQsYAx4IKEgrGrNmMKWElMQ67lghe4ihc7WWMGggQ==",
+      "repository": "https://github.com/MistRipple/dsh-powertools",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-reading",
+      "version": "2.4.0",
+      "integrity": "sha512-8kW4lJDARP2E6oFa+GXaTahb1Bncq+gdDFMBA687Vbtg+wRRsZkROR2NzumcJZqM5Kv/MyBtUBcOT8kgfkI4yg==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-manuscript",
+      "version": "2.4.0",
+      "integrity": "sha512-YIEbjhnPhTS+qW3mi0P6j+0nsye03uzjLinvoqIWYXjIr2cKW1oWfzf26ICnL5uR1dAblDQnx1TfeUUZPfiYCA==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-evidence",
+      "version": "2.4.0",
+      "integrity": "sha512-/2VI7l1jDhPbxmvnMtnULAUt8jorFvxjzyc8wwlg1rtxdlIRFdtEnn7CL5Mm/3ETr6/NA5rBKbvEY+3KIoy0sQ==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-language",
+      "version": "2.4.0",
+      "integrity": "sha512-I8GFnUQCZBl1oQw7jS74FiiaFNLyzDBRSXVrv4H3NSjdEXyX7akMKmBtrWM71dxhnKAdjf1S99mI6UfBOr+f8w==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-thesis",
+      "version": "2.4.0",
+      "integrity": "sha512-iIMddqpUf7z3pBYcItmY0CF+9/KFzCEicCxpXfx4XvXSYDlprFq1qxRfYi/xk3D4V9oijz/ej5ubBV2KTgn3mw==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-social",
+      "version": "2.4.0",
+      "integrity": "sha512-+sbx/Gm4abT+9zURztkNEhvE+N/iGSujImrV/T54axHj31z2eewc/BJ1i4wpURd774OFLh5FXV8nuayvvm8fQQ==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-researchzy-clinical",
+      "version": "2.4.0",
+      "integrity": "sha512-DXCmRce+vVUh5BTZvl0u2KF61Fx93MlPmxutsKj2jljRSBN4iq8SzISRgd0Wtf0bXKZ6gz8b1lZ/9NyAC68h7A==",
+      "repository": "https://github.com/Researchzy/Researchzy-academic-skills",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-01T17:16:44.112Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

@@ -124,6 +124,10 @@
     "dsh-english-gym": {
       "screenshots": [
         {
+          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/2d6e852aa31b819843e84aeaa383922e05484c5a/docs/screenshots/phrase-analysis.webp",
+          "alt": "短语翻译与语序解析"
+        },
+        {
           "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/5cba6fb0ae316378bcb656e3dd31e979470dd25e/docs/screenshots/phrase-training.webp",
           "alt": "中译英练习"
         },
@@ -538,6 +542,22 @@
         {
           "url": "https://raw.githubusercontent.com/bytedd/dsh-plugin-feishu-prompt-library/main/docs/images/market-feishu-sync.png",
           "alt": "飞书多维表格同步"
+        }
+      ]
+    },
+    "dsh-plugin-tether": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zexadev/dsh-tether/4558a3eab1028e33ab3acbf9112bb36a179c5f67/assets/phone-cellular.png",
+          "alt": "手机远程会话"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/zexadev/dsh-tether/4558a3eab1028e33ab3acbf9112bb36a179c5f67/assets/phone-sidebar-drawer.png",
+          "alt": "手机端侧栏"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/zexadev/dsh-tether/4558a3eab1028e33ab3acbf9112bb36a179c5f67/assets/phone-settings.png",
+          "alt": "手机端连接设置"
         }
       ]
     }
