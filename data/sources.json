@@ -12501,13 +12501,13 @@
         "zh": "将归档会话与专属子代理移入回收站，按需恢复或永久清除所选日志，并查看存储占用。需 macOS 或 Windows、JSONL 存储和 Node 24 以上。支持的 DSH Desktop 版本见兼容范围。"
       },
       "category": "tools",
-      "version": "0.0.8",
+      "version": "0.0.9",
       "source": {
         "type": "git",
         "url": "https://github.com/QwQBiG/dsh-archive-delete",
-        "commit": "4e482f964b1bc448bf7100cdbaf7951b5eb72dc6",
-        "integrity": "sha512-L9y2yUqnSrofo+B2pEq7lb0EPS/PP+qFpbVl/ecdiEaQiCqOg2BRjy3VPz093RdEvBgvUkSB8Vab0euJoGUarw==",
-        "publishedAt": "2026-11-27T12:48:47Z"
+        "commit": "2c8567b0a74cdc34980c08bb31738a761d3f8013",
+        "integrity": "sha512-8TEs4bwmqVJd6EixqzQCgmWl9oHBvsi2tzLJNRYIkBqzCIhjGYsCxuPjB8ULuHdN2sfCYFrMglWw2dt5LOo57A==",
+        "publishedAt": "2026-12-02T07:39:48Z"
       }
     },
     {
@@ -14113,19 +14113,19 @@
     },
     {
       "name": "dsh-pets-multiworkers",
-      "version": "1.5.1",
+      "version": "1.7.5",
       "title": {
         "en": "DSH Pets Multiworkers",
         "zh": "DSH Pets Multiworkers（一池多宠）"
       },
       "description": {
-        "en": "Display a companion for each active conversation, with working animations, model colors and shared care. The board can keep a companion with a conversation. Download is about 184 MB. Native companions require Windows DSH Desktop. Local Host/Origin or paired-device checks apply on a trusted host.",
-        "zh": "为活跃会话显示不同的宠物，按工作状态和模型展示动作及配色，共享照料。看板可保持对话专宠。下载约 184 MB，原生桌宠需 Windows DSH 桌面版。宿主接口依赖本机 Host/Origin 或设备配对检查，宜在可信环境使用。"
+        "zh": "按会话模型切换桌宠形象，帧率可限制在 8–60 FPS。约 183 MiB，原生桌宠需 Windows DSH Desktop，与上游 dsh-pet 共用槽位。宿主接口适用于可信环境。",
+        "en": "Show a companion per session model with an optional 8–60 FPS limit. About 183 MiB. Native pets require Windows DSH Desktop. Shares a slot with upstream dsh-pet and expects a trusted host."
       },
       "category": "appearance",
       "archiveReview": {
-        "version": "1.5.1",
-        "integrity": "sha512-pIEMxj4TRSXgir7UMVK+o/zLZzab6Z/F4PYK5kYQFqP4m/2h4BONL1IBYuYlui0wA4RtfET/kWE3RcF7aGa9kQ==",
+        "version": "1.7.5",
+        "integrity": "sha512-GQJ6BnhHvxGYN2AX3Ji/tTlvziUydVnwPDP5zk/7RjhrvEaYAQA65UAFN61hHF9LswUVzNOUctkf7hQEBPE69Q==",
         "maxDownloadBytes": 209715200,
         "maxUnpackedBytes": 234881024,
         "timeoutMs": 120000
@@ -15362,8 +15362,8 @@
         "zh": "Ego 浏览器本机连接"
       },
       "description": {
-        "en": "Drive the official Windows ego lite app from DeepSeek Harness over authenticated loopback HTTP: create task spaces, navigate, read snapshots, click, fill and take screenshots. Requires Windows and the official Ego CLI installed locally; screenshots are saved to the desktop. Requires DSH >=0.2.0-rc.1.",
-        "zh": "通过带认证的本机回环连接，让 DeepSeek Harness 操作官方 Windows 版 ego lite：创建任务空间、导航、读取快照、点击、填写与截图。需 Windows 并在本机安装官方 Ego CLI，截图保存到桌面。需 DSH >=0.2.0-rc.1。"
+        "en": "Connect DSH to the official ego lite app on macOS and Windows to browse and automate with existing browser sign-ins. Requires the official Ego CLI.",
+        "zh": "在 macOS 和 Windows 上连接官方 ego lite 应用，使用现有浏览器登录状态浏览网页、填写表单和截图。 需安装官方 Ego CLI。"
       },
       "category": "tools"
     },
@@ -16359,13 +16359,13 @@
         "zh": "在模型选择器显示 OpenCode GO 各模型的月度额度，读取公开文档并在失败时使用缓存。"
       },
       "category": "usage",
-      "version": "0.1.4",
+      "version": "0.1.6",
       "source": {
         "type": "git",
         "url": "https://github.com/skyrocks/dsh-go-model-limits",
-        "commit": "bd52024b98db897f11adce325877ee807c3ba0c2",
-        "integrity": "sha512-Ch3hxk6GUJju0AoDSa1fWcYheoHxB7hhHgApS4fpssA7GvUZFaOgNMnN/aMIm4kGHMAgLdB5DaUtNcMqEosx7A==",
-        "publishedAt": "2026-11-18T03:58:20Z"
+        "commit": "b83f2decbb4b0d0f3db0b96cb3330107a217b4b7",
+        "integrity": "sha512-yE0Wp9/XMrCird1I99qkbWFNqiFWPSshERuCCpJfFkeXzXAKRzOrZgNugjQVHs/1dSyhdl6BeC9F2g4LAvYQPg==",
+        "publishedAt": "2026-12-01T10:03:48Z"
       }
     },
     {
@@ -20812,6 +20812,397 @@
       "description": {
         "en": "Standalone skills to work with clinical research methods. No Researchzy account required.",
         "zh": "用于使用临床研究方法的独立技能包，无需 Researchzy 账号。"
+      }
+    },
+    {
+      "name": "@kingsleyasher/dsh-knowledge-base",
+      "category": "knowledge",
+      "title": {
+        "en": "Personal Knowledge Base",
+        "zh": "个人知识库"
+      },
+      "description": {
+        "en": "Organize and search local documents. Optional model features use the configured provider.",
+        "zh": "在本机整理、检索文档；可选模型功能使用配置的服务。"
+      }
+    },
+    {
+      "name": "dsh-auto-todo",
+      "category": "workflow",
+      "title": {
+        "en": "Auto todo",
+        "zh": "自动待办"
+      },
+      "description": {
+        "en": "Manage required and optional tasks in the sidebar. Board changes use the host gateway.",
+        "zh": "在侧栏管理必做与选做待办，通过宿主网关保存任务。"
+      }
+    },
+    {
+      "name": "dsh-subagent-dispatch-control",
+      "category": "workflow",
+      "title": {
+        "en": "Subagent route badge",
+        "zh": "子代理路由徽标"
+      },
+      "description": {
+        "en": "Select subagent models per session and manage delegated tasks through the host. Requires Node 24.9+.",
+        "zh": "按会话选择子代理模型、跟踪和叫停派发任务，需 Node 24.9 或以上。"
+      }
+    },
+    {
+      "name": "dsh-xiaoman-sing",
+      "category": "tools",
+      "title": {
+        "en": "Xiaoman Sing",
+        "zh": "小满唱歌"
+      },
+      "description": {
+        "en": "Create covers locally from Bilibili or local audio on Windows. Initial setup downloads several GB of models and tools; a GPU is recommended.",
+        "zh": "在 Windows 上用 B 站或本地音频制作翻唱。首次准备需下载数 GB 模型和工具，建议使用独显。"
+      }
+    },
+    {
+      "name": "dsh-session-attachments",
+      "category": "interface",
+      "title": {
+        "en": "Session attachments",
+        "zh": "会话附件"
+      },
+      "description": {
+        "en": "Search uploads across sessions and preview attachments. Opening a file places a copy or link in its workspace.",
+        "zh": "跨会话搜索上传的文件和图片，打开时在对应工作区创建副本或链接。"
+      }
+    },
+    {
+      "name": "dsh-think-effort",
+      "category": "providers",
+      "title": {
+        "en": "Automatic thinking depth",
+        "zh": "自动思考档位"
+      },
+      "description": {
+        "en": "Set reasoning effort by request or subagent. Optional debugging shows routing decisions in the session UI.",
+        "zh": "按请求和子代理设置思考档位，可在会话界面查看调试记录。"
+      }
+    },
+    {
+      "name": "dsh-rss-news-daily",
+      "category": "tools",
+      "title": {
+        "en": "RSS News Daily",
+        "zh": "RSS 新闻日报"
+      },
+      "description": {
+        "en": "Aggregate RSS feeds, translate and rank articles with the configured model, and generate daily and hourly digests.",
+        "zh": "聚合 RSS 订阅，使用配置的模型翻译、评分并生成日报和快报。"
+      }
+    },
+    {
+      "name": "@morgan9668/dsh-llm-gateway",
+      "category": "integrations",
+      "title": {
+        "en": "DSH LLM gateway",
+        "zh": "DSH 大模型网关"
+      },
+      "description": {
+        "en": "Expose configured models through a local OpenAI-compatible gateway. Authentication is optional on loopback; notifications use configured webhooks.",
+        "zh": "将已配置模型提供给本机 OpenAI 兼容客户端。回环服务可选令牌认证，通知发送至配置的 Webhook。"
+      }
+    },
+    {
+      "name": "dsh-token-usage-board",
+      "category": "usage",
+      "title": {
+        "en": "Token Usage Board",
+        "zh": "Token 用量看板"
+      },
+      "description": {
+        "en": "View local token usage, estimated cost and activity heatmaps from the loopback dashboard.",
+        "zh": "在本机回环看板查看用量、估算费用和活跃热力图。"
+      }
+    },
+    {
+      "name": "@ds-hu/dsh-tailcat-remote",
+      "category": "integrations",
+      "title": {
+        "en": "Tailcat Remote",
+        "zh": "Tailcat 远程访问"
+      },
+      "description": {
+        "en": "Access the DSH Web interface over tailcat. Requires tailcat setup and device pairing.",
+        "zh": "通过 tailcat 访问 DSH Web 界面，需要配置 tailcat 并配对设备。"
+      }
+    },
+    {
+      "name": "@lemonsleet/dsh-selection-assistant",
+      "category": "interface",
+      "title": {
+        "en": "Selection assistant",
+        "zh": "划词助手"
+      },
+      "description": {
+        "en": "Quote, explain or rewrite selected conversation text using the configured model.",
+        "zh": "引用、解释或改写选中的对话文本，模型操作使用已配置的服务。"
+      }
+    },
+    {
+      "name": "dsh-browser-element-dimensions",
+      "version": "0.3.0",
+      "repositoryReview": {
+        "url": "https://github.com/Marsian/dimensions",
+        "integrity": "sha512-keRzRnsnXK/fHXM/ZkDQ5g3O2INM+Ermu9rfBlsZv/XAFxHl/XvCvz2RfIMWUCC1pHSDz0ussdk3mUBPLOQCEw==",
+        "commit": "5ac6f0c0840f97b7cb6b50bbcedcef93eb840ad9",
+        "version": "0.3.0"
+      },
+      "category": "development",
+      "title": {
+        "en": "Dimensions",
+        "zh": "Dimensions"
+      },
+      "description": {
+        "en": "Measure element sizes and spacing in the built-in browser.",
+        "zh": "在内置浏览器里测量元素尺寸与间距。"
+      }
+    },
+    {
+      "name": "dsh-openspec-bootstrap",
+      "category": "development",
+      "title": {
+        "en": "OpenSpec bootstrap",
+        "zh": "OpenSpec 初始化"
+      },
+      "description": {
+        "en": "Initialize OpenSpec in a selected workspace after confirmation. Requires the external OpenSpec CLI.",
+        "zh": "经确认后在选定工作区初始化 OpenSpec，需要外部 OpenSpec CLI。"
+      }
+    },
+    {
+      "name": "dsh-role-router",
+      "category": "providers",
+      "title": {
+        "en": "Model roles",
+        "zh": "模型分工"
+      },
+      "description": {
+        "en": "Assign configured models to task roles and inspect routing hints and usage.",
+        "zh": "为任务角色指定模型，查看路由提示和用量。"
+      }
+    },
+    {
+      "name": "dsh-houdini-vex",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/sulbon/dsh-houdini-vex",
+        "commit": "7a3cfe1bbb29c2de416c31257bbef8a52469bd29",
+        "integrity": "sha512-y2yistx7UjGuBEfRmFn9hoxLHFiFc8dorW5T9KAddZLwv1Srl4unwMBRLThrqzVbSCu53MM8oNFFqz9T7urJ+A==",
+        "publishedAt": "2026-12-02T13:37:19Z"
+      },
+      "category": "knowledge",
+      "title": {
+        "en": "Houdini VEX",
+        "zh": "Houdini VEX 离线速查"
+      },
+      "description": {
+        "en": "Look up Houdini VEX functions and examples offline in the sidebar.",
+        "zh": "在侧栏离线查询 Houdini VEX 函数、分类和示例。"
+      }
+    },
+    {
+      "name": "dsh-root-temp-guard",
+      "category": "development",
+      "title": {
+        "en": "Root temp guard",
+        "zh": "根目录临时文件守卫"
+      },
+      "description": {
+        "en": "Block tool calls that would place temporary files and directories at the workspace root.",
+        "zh": "阻止工具在工作区根目录写入临时文件或创建临时目录。"
+      }
+    },
+    {
+      "name": "dsh-lovideo",
+      "category": "tools",
+      "title": {
+        "en": "lovideo video",
+        "zh": "lovideo 视频"
+      },
+      "description": {
+        "en": "Render explainer videos locally using Chromium and FFmpeg. Optional speech providers may charge for synthesis.",
+        "zh": "用 Chromium 和 FFmpeg 在本机生成讲解视频；可选语音服务可能产生费用。"
+      }
+    },
+    {
+      "name": "dsh-remote-headless-bridge",
+      "category": "integrations",
+      "title": {
+        "en": "Remote Headless Bridge",
+        "zh": "无界面会话桥接"
+      },
+      "description": {
+        "en": "Run DSH prompts via a bearer-authenticated HTTP service. Requires a configured token and DSH runtime.",
+        "zh": "通过带令牌认证的 HTTP 服务运行 DSH 会话，需要配置令牌与 DSH 运行环境。"
+      }
+    },
+    {
+      "name": "dsh-audio-transcribe",
+      "category": "tools",
+      "title": {
+        "en": "Audio Transcribe",
+        "zh": "本地音频转写"
+      },
+      "description": {
+        "en": "Transcribe audio locally using an installed whisper.cpp executable and model.",
+        "zh": "使用本机已安装的 whisper.cpp 和模型将音频转为文字。"
+      }
+    },
+    {
+      "name": "@local/theme-background",
+      "version": "1.3.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/banka2101/dsh-md3-monet-background",
+        "commit": "d95fd74b04d63fec08535219acc258917f71c9d2",
+        "integrity": "sha512-1PYPGRuTGYhJa5XNq3oiYK5ayLxlXO736ZLeY5odlzv3pTd5PCcXaEC+WEP0dw7ABi7GK7q971ok8JAkhkbxfA==",
+        "publishedAt": "2026-12-01T09:21:36Z"
+      },
+      "category": "appearance",
+      "title": {
+        "en": "Theme background",
+        "zh": "主题背景"
+      },
+      "description": {
+        "en": "Use a local image for the window background and derive light and dark theme colors from it.",
+        "zh": "使用本地图片设置全窗背景，并从中提取浅色和深色主题配色。"
+      }
+    },
+    {
+      "name": "@local/ciallo-loop",
+      "version": "2.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/fangears/ciallo-loop",
+        "commit": "5463427a8da53d0819826c1c3899ad338be5d71a",
+        "integrity": "sha512-ZaEmpv4H+B8KXow+M8Zds4gOSc/aZ7dVTwpxxgqkQhyn+uBX6GZOPKfQ00XWJdYUo41Xa/F5QkK0BzWP8keKfQ==",
+        "publishedAt": "2026-12-03T03:59:51Z"
+      },
+      "category": "workflow",
+      "title": {
+        "en": "Plain-speak output loop",
+        "zh": "说人话"
+      },
+      "description": {
+        "en": "Review and rewrite eligible final answers with the current model. Up to three extra calls may add cost and latency.",
+        "zh": "用当前模型评审并改写符合条件的最终回复，最多增加三次调用及相应费用和延迟。"
+      }
+    },
+    {
+      "name": "dsh-zterm",
+      "category": "integrations",
+      "title": {
+        "en": "zTerm",
+        "zh": "zTerm"
+      },
+      "description": {
+        "en": "Use SSH and JumpServer terminals with host-managed credentials. Native local terminal support uses node-pty.",
+        "zh": "通过 SSH 和 JumpServer 操作终端，凭据由宿主管理；原生本地终端依赖 node-pty。"
+      }
+    },
+    {
+      "name": "dsh-grafana",
+      "category": "integrations",
+      "title": {
+        "en": "Grafana",
+        "zh": "Grafana"
+      },
+      "description": {
+        "en": "Query and edit dashboards on a configured Grafana instance. Supports credential references and read-only operation.",
+        "zh": "查询与维护指定 Grafana 实例的仪表板，支持凭据引用与只读模式。"
+      }
+    },
+    {
+      "name": "dsh-model-http-proxy",
+      "category": "providers",
+      "title": {
+        "en": "Model HTTP Proxy",
+        "zh": "模型 HTTP 代理"
+      },
+      "description": {
+        "en": "Apply HTTP or SOCKS proxy rules to selected model domains. Traffic for matching models travels through that proxy.",
+        "zh": "按模型域名设置 HTTP 或 SOCKS 代理，匹配模型的请求将经过所选代理。"
+      }
+    },
+    {
+      "name": "dsh-workspace-cake",
+      "category": "interface",
+      "title": {
+        "en": "Workspace cake",
+        "zh": "工作区Cake"
+      },
+      "description": {
+        "en": "Add workspace shortcuts, pinning and recent activity to the sidebar. Opening an editor requires it to be installed.",
+        "zh": "在侧栏置顶工作区、按最近活动排序并使用快捷入口，外部编辑器需另行安装。"
+      }
+    },
+    {
+      "name": "@fluxvita/saveslot-dsh-plugin",
+      "version": "0.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/fluxvita/saveslot-dsh-plugin",
+        "commit": "ca811cd1774f22a353063ca717d52b0f3c38b147",
+        "integrity": "sha512-4VRJ72kiQgt0IeAV0IPRjm5sylu9XYe0lYM6lSNqsz64t2dCjplYlZVIYjUT8zNrZusawwgxCPBbU04leyNz8Q==",
+        "publishedAt": "2026-12-03T07:25:31Z"
+      },
+      "category": "integrations",
+      "title": {
+        "en": "SaveSlot",
+        "zh": "SaveSlot"
+      },
+      "description": {
+        "en": "Connect to SaveSlot over hosted MCP to access personal records. Requires a SaveSlot token; self-hosting uses a configurable endpoint.",
+        "zh": "通过托管 MCP 访问 SaveSlot 个人记录，需要 SaveSlot 令牌；自部署可配置服务地址。"
+      }
+    },
+    {
+      "name": "dsh-gemini-skin",
+      "version": "0.1.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/gzg66/dsh-gemini-skin",
+        "commit": "19af82c7fb7ae013983f27d3876131975778b44d",
+        "integrity": "sha512-KCxRZwlXQBhVvnfljo3vwKMXoEWA0WWFEeiqniSQXCCo38jIazsVErOJhWroSsqZXTdbA2Lr59OeiS+vr3MpSQ==",
+        "publishedAt": "2026-12-03T11:05:25Z"
+      },
+      "category": "appearance",
+      "title": {
+        "en": "Gemini Aurora skin",
+        "zh": "Gemini Aurora 皮肤"
+      },
+      "description": {
+        "en": "Apply a dark Gemini-inspired skin to DSH.",
+        "zh": "为 DSH 启用 Gemini 风格的深色界面。"
+      }
+    },
+    {
+      "name": "@local/folia-ai-bridge",
+      "version": "1.6.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/songdongze/folia-ai-bridge",
+        "commit": "2fdfe33f966423fab9261b03a26ad4f5bef938b9",
+        "integrity": "sha512-vuzXsDB+A9N26EJyTdayIBMa8DEBO2VQ1JW42jHA5Opvwgq0pqqHz18YEAXKdUAk7JBxw94U8TbpYC4aoZIJaw==",
+        "publishedAt": "2026-11-29T13:26:17Z"
+      },
+      "category": "integrations",
+      "title": {
+        "en": "Folia AI bridge",
+        "zh": "Folia AI 桥接"
+      },
+      "description": {
+        "en": "Expose configured DSH models to Folia through an OpenAI-compatible API and store usage statistics locally.",
+        "zh": "让 Folia 通过兼容 OpenAI 的接口使用 DSH 模型，在本地记录调用统计。"
       }
     }
   ]

@@ -124,6 +124,10 @@
     "dsh-english-gym": {
       "screenshots": [
         {
+          "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/7c338f83136c26db25f37e2689d2d893565dca8c/docs/screenshots/weekly-report.webp",
+          "alt": "学习周报"
+        },
+        {
           "url": "https://raw.githubusercontent.com/KYCOMING/dsh-english-gym/2d6e852aa31b819843e84aeaa383922e05484c5a/docs/screenshots/phrase-analysis.webp",
           "alt": "短语翻译与语序解析"
         },
@@ -299,6 +303,18 @@
     },
     "dsh-tencent-meeting": {
       "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ikevss/dsh-tencent-meeting/main/docs/screenshots/home.png",
+          "alt": "腾讯会议 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ikevss/dsh-tencent-meeting/main/docs/screenshots/output-insight.png",
+          "alt": "腾讯会议 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ikevss/dsh-tencent-meeting/main/docs/screenshots/output-sprout.png",
+          "alt": "腾讯会议 界面"
+        },
         {
           "url": "https://raw.githubusercontent.com/ikevss/dsh-tencent-meeting/eaa68bbc2cd2a311eb58a8866738edca751e20aa/docs/screenshots/home.png",
           "alt": "腾讯会议列表和详情"
@@ -558,6 +574,245 @@
         {
           "url": "https://raw.githubusercontent.com/zexadev/dsh-tether/4558a3eab1028e33ab3acbf9112bb36a179c5f67/assets/phone-settings.png",
           "alt": "手机端连接设置"
+        }
+      ]
+    },
+    "@qwqbig/dsh-archive-delete": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/QwQBiG/dsh-archive-delete/ff2f106243690790f798eade1d8f567dc83273fe/assets/screenshots/zh-archives.png",
+          "alt": "归档会话批量管理，使用示例数据 / Batch archive management with sample data"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/QwQBiG/dsh-archive-delete/ff2f106243690790f798eade1d8f567dc83273fe/assets/screenshots/zh-storage.png",
+          "alt": "存储分类、文件类型和大文件，使用示例数据 / Storage categories, file types and large files with sample data"
+        }
+      ]
+    },
+    "@kingsleyasher/dsh-knowledge-base": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/5994bb20-fea4-4fe2-ad9c-8df37779bcf2",
+          "alt": "@kingsleyasher/dsh-knowledge-base 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/ae691f30-2378-445e-b2a0-81fb722ad02f",
+          "alt": "@kingsleyasher/dsh-knowledge-base 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/8d844213-cdce-4acd-8cb3-b39cf28da005",
+          "alt": "@kingsleyasher/dsh-knowledge-base 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/638421b1-1255-4795-a996-9db870e1ac4b",
+          "alt": "@kingsleyasher/dsh-knowledge-base 界面"
+        }
+      ]
+    },
+    "dsh-note-to-learn": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/shiyan688/dsh-note-to-learn/main/docs/images/capture-web.jpg",
+          "alt": "网页选中文字并右键加入对话草稿"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/shiyan688/dsh-note-to-learn/main/docs/images/save-answer.jpg",
+          "alt": "选中 AI 解释后写回笔记"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/shiyan688/dsh-note-to-learn/v0.1.11/docs/images/focus-reading.jpg",
+          "alt": "DSH 学习笔记 界面"
+        }
+      ]
+    },
+    "dsh-subagent-dispatch-control": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/ab8faf74-a9fd-4572-b1b2-8fb8f9f52369",
+          "alt": "头部"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/5e7095f3-7d03-4768-80c9-c799c743b92a",
+          "alt": "面板"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/86154dea-76e8-4db4-b25d-8e97073fddeb",
+          "alt": "dispatch"
+        }
+      ]
+    },
+    "dsh-xiaoman-sing": {
+      "screenshots": []
+    },
+    "dsh-session-attachments": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/e86e48bf-197a-43c6-b5e8-0c41802affdc",
+          "alt": "dsh-session-attachments 界面"
+        }
+      ]
+    },
+    "dsh-think-effort": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mhlywxl/dsh-think-effort/main/docs/settings-section.png",
+          "alt": "dsh-think-effort 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mhlywxl/dsh-think-effort/main/docs/debug-overlay.png",
+          "alt": "dsh-think-effort 界面"
+        }
+      ]
+    },
+    "dsh-token-usage-board": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/write31bug/dsh-token-usage-board/master/preview.png",
+          "alt": "dsh-token-usage-board 界面"
+        }
+      ]
+    },
+    "@ds-hu/dsh-tailcat-remote": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ds-hu/dsh-tailcat-remote/main/docs/screenshots/05-panel.png",
+          "alt": "侧栏「远程访问」入口：隧道概览、默认遮罩的 tailcat 地址、本地地址与二维码入口"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ds-hu/dsh-tailcat-remote/main/docs/screenshots/02-security.png",
+          "alt": "「安全」页：设备白名单、预共享密钥与混合握手开关、访问日志"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ds-hu/dsh-tailcat-remote/main/docs/screenshots/04-desktop.png",
+          "alt": "桌面版（Electron desktop profile）里的同一面板，标题旁有「桌面版」徽标"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ds-hu/dsh-tailcat-remote/main/docs/screenshots/03-install.png",
+          "alt": "缺少 tailcat 时的一键安装卡片：检测结果、安装方式与 SHA-256 校验说明"
+        }
+      ]
+    },
+    "@lemonsleet/dsh-selection-assistant": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lemonsleet/dsh-selection-assistant/main/docs/images/bubble.png",
+          "alt": "选中文字后出现的四个动作按钮"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lemonsleet/dsh-selection-assistant/main/docs/images/translate.png",
+          "alt": "翻译面板"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lemonsleet/dsh-selection-assistant/main/docs/images/explain.png",
+          "alt": "解释面板"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lemonsleet/dsh-selection-assistant/main/docs/images/ask-empty.png",
+          "alt": "追问面板"
+        }
+      ]
+    },
+    "dsh-browser-element-dimensions": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Marsian/dimensions/main/docs/screenshots/01-inline-text.jpg",
+          "alt": "inline text"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Marsian/dimensions/main/docs/screenshots/02-block-heading.jpg",
+          "alt": "block heading"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Marsian/dimensions/main/docs/screenshots/03-large-card.jpg",
+          "alt": "large card"
+        }
+      ]
+    },
+    "dsh-openspec-bootstrap": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-openspec-bootstrap/3c8ff2ca634ea908a0ef062fc07ac8e09572fb32/docs/market/01-new-workspace.png",
+          "alt": "dsh-openspec-bootstrap 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-openspec-bootstrap/3c8ff2ca634ea908a0ef062fc07ac8e09572fb32/docs/market/02-session-button.png",
+          "alt": "dsh-openspec-bootstrap 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-openspec-bootstrap/3c8ff2ca634ea908a0ef062fc07ac8e09572fb32/docs/market/05-confirm-init.png",
+          "alt": "dsh-openspec-bootstrap 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-openspec-bootstrap/3c8ff2ca634ea908a0ef062fc07ac8e09572fb32/docs/market/03-undo-dialog.png",
+          "alt": "dsh-openspec-bootstrap 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-openspec-bootstrap/3c8ff2ca634ea908a0ef062fc07ac8e09572fb32/docs/market/04-not-installed.png",
+          "alt": "dsh-openspec-bootstrap 界面"
+        }
+      ]
+    },
+    "dsh-role-router": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-role-router/main/docs/market/01-roles.png",
+          "alt": "角色配置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-role-router/main/docs/market/02-billing.png",
+          "alt": "计费口径"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-role-router/main/docs/market/03-stats.png",
+          "alt": "用量统计"
+        }
+      ]
+    },
+    "dsh-houdini-vex": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/sulbon/dsh-houdini-vex/7a3cfe1bbb29c2de416c31257bbef8a52469bd29/docs/screenshot.png",
+          "alt": "Houdini VEX 速查界面"
+        }
+      ]
+    },
+    "dsh-root-temp-guard": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lizhijie429/dsh-root-temp-guard/main/assets/plugin-card.png",
+          "alt": "插件页「内置插件配置」入口"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lizhijie429/dsh-root-temp-guard/main/assets/settings-page.png",
+          "alt": "图形化设置页（13 项配置，保存即生效）"
+        }
+      ]
+    },
+    "@local/theme-background": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/0c2b5c26-8d22-49b2-9b79-d85c4b59a020",
+          "alt": "@local/theme-background 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/fa6ae1c8-1c8e-4464-818b-04c8dabe0283",
+          "alt": "@local/theme-background 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/c81f5a28-f3c6-4c1a-950f-aa71ba646e59",
+          "alt": "@local/theme-background 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/a1c4114b-75aa-4d8b-a961-d6829a43f42a",
+          "alt": "@local/theme-background 界面"
+        }
+      ]
+    },
+    "@local/folia-ai-bridge": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/songdongze/folia-ai-bridge/main/docs/screenshots/settings-sync.png",
+          "alt": "@local/folia-ai-bridge 界面"
         }
       ]
     }

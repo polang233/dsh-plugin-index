@@ -11887,6 +11887,494 @@
       "reviewedAt": "2026-12-01T17:16:44.112Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@estelle-ge/dsh-plugin-session-cleaner",
+      "version": "0.2.1",
+      "integrity": "sha512-M9xlHpx2ufqn0guUcHQPUO0IUsFMSJAUXEDx1W+AIWL3cPHoVfKEsn628LEdeSr99JB4VkxYRZGzrFP1KRjV8Q==",
+      "repository": "https://github.com/gcggcg/dsh-plugin-session-cleaner",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@qwqbig/dsh-archive-delete",
+      "version": "0.0.9",
+      "integrity": "sha512-8TEs4bwmqVJd6EixqzQCgmWl9oHBvsi2tzLJNRYIkBqzCIhjGYsCxuPjB8ULuHdN2sfCYFrMglWw2dt5LOo57A==",
+      "repository": "https://github.com/QwQBiG/dsh-archive-delete",
+      "source": {
+        "type": "git",
+        "commit": "2c8567b0a74cdc34980c08bb31738a761d3f8013"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@kingsleyasher/dsh-knowledge-base",
+      "version": "3.1.7",
+      "integrity": "sha512-gIEgEq3lDd+ueyq17nUYXdPnlVwB3DGGyB/3SU4AV+Md2j6/OCUN1x/z3KUZUjyr/ohmg2YoZVZd/yLFXLn0Kw==",
+      "repository": "https://github.com/KingsleyAsher/Personal-Knowledge-Base",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@skyrocks/dsh-go-model-limits",
+      "version": "0.1.6",
+      "integrity": "sha512-yE0Wp9/XMrCird1I99qkbWFNqiFWPSshERuCCpJfFkeXzXAKRzOrZgNugjQVHs/1dSyhdl6BeC9F2g4LAvYQPg==",
+      "repository": "https://github.com/skyrocks/dsh-go-model-limits",
+      "source": {
+        "type": "git",
+        "commit": "b83f2decbb4b0d0f3db0b96cb3330107a217b4b7"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-note-to-learn",
+      "version": "0.1.11",
+      "integrity": "sha512-pzpS3dn262hPGn5YotBYTXO4zqEBMtMkfmMgTJtpXbviqc5SGP4CbXAPeVFlOu7Md3AM9tQKdt6rMEFiT2D3hw==",
+      "repository": "https://github.com/shiyan688/dsh-note-to-learn",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-submodel",
+      "version": "0.4.6",
+      "integrity": "sha512-xaY/rz14d92aGaN6HF0H5yZGqfo7hXeQ7jncR7BN9EWe7+Mf3MLrlnwXmh0gZSdpdWTaTkPyPtMbDoCe0QLaGg==",
+      "repository": "https://github.com/angel291592/dsh-submodel",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-fleetseek",
+      "version": "0.3.6",
+      "integrity": "sha512-vH6mGT1sh2+v5xnvi97jiuZ8rlBofj3+O5Z+H9qKQhSvJV0QoKg9K30+gOLEDWvIfrXqR5yByw13I96nI96qDQ==",
+      "repository": "https://github.com/AMindFlow/dsh-fleetseek",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-auto-todo",
+      "version": "0.1.2",
+      "integrity": "sha512-HKtyLV2tuRT/mSCvzeUMWAfjuYy+Vfeezzk3pXtrDXZeCd/zldwJllOjRi7GKNeIkRv4sxYaOLbrUUWSHNGZ7Q==",
+      "repository": "https://github.com/hellonil/dsh-auto-todo",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-subagent-dispatch-control",
+      "version": "1.1.1",
+      "integrity": "sha512-3kfkrkm8bBdI7/USsB0/k+MgdMyEYA/0rmxEIIffXjmzhf4I6valCzhFwbq9z+/jDWBJUXC/hrSWE4Yf8yxVkQ==",
+      "repository": "https://github.com/HACKED3056/dsh-subagent-dispatch-control",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-xiaoman-sing",
+      "version": "0.1.15",
+      "integrity": "sha512-mIqq4xkK/m068G7x83lUSe0AAq5AnifVEbhWj1lSSY7LEOWp4QpkrBNlzP6Y1RoYcd26tPxZeFKhgWXEkDNx9g==",
+      "repository": "https://github.com/xiaomanla2026/dsh-xiaoman-sing",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-session-attachments",
+      "version": "0.1.1",
+      "integrity": "sha512-c1cUTGtOKIJY1SX9bTtU6oyPgMNL4KpyE6SnQmOQ75W8u2VzkWuNopYa2CcYyl3E3wan2EtQpjpGqIhuNvCPeQ==",
+      "repository": "https://github.com/huoxingyue/dsh-session-attachments",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-think-effort",
+      "version": "0.7.4",
+      "integrity": "sha512-jDQRS121KjS4E24i2Hlk25dxAeBxvj5D1Cb+EKmZtVs7Or8+illsgHc0zg7vQyZGNsABvIh7+EfoYGLC5vcMDA==",
+      "repository": "https://github.com/mhlywxl/dsh-think-effort",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-rss-news-daily",
+      "version": "1.4.0",
+      "integrity": "sha512-eILhme2Qoh1RoBA4V3/5zgTkbFI1lT+ykDvs6M07HdZ6Q77JlknF2sjz4E0PzUnCyAzvxZqeloCF+K2oi+zAJQ==",
+      "repository": "https://github.com/terry2010/dsh-rss-news-daily",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@morgan9668/dsh-llm-gateway",
+      "version": "1.9.11",
+      "integrity": "sha512-RaCEsTEDtKr/BDRFxxNOjdjRAlDZiP/njSfB33q+IQVAgPtZGh29oqmi2afSgDiOOI68jUPDFf5V+Yuv13fmzg==",
+      "repository": "https://github.com/pinb9668/dsh-llm-gateway",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-token-usage-board",
+      "version": "0.2.9",
+      "integrity": "sha512-Y8o7dHNM8ISZ/9yfZCoHFuhCVS1yCA6Du7TFSAaSb3M+lkY0pm9RshzMfmdqhOYJQbqa89fARgqmID24heebIg==",
+      "repository": "https://github.com/write31bug/dsh-token-usage-board",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@ds-hu/dsh-tailcat-remote",
+      "version": "0.4.3",
+      "integrity": "sha512-RxIig6FUZAuxtteGxHuJ3MbphexhsdxfuzPXFG8D13BLAyR+7VD4H+zuSgTMHgzEr101ssLyqQiEQ9HZB+L1cg==",
+      "repository": "https://github.com/ds-hu/dsh-tailcat-remote",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@lemonsleet/dsh-selection-assistant",
+      "version": "0.1.0",
+      "integrity": "sha512-sKD0fC7XGKyDsVQ4Px80VDxG003cOr21VxASxGbJ7SbV9RHyB6B7TqFNpTX35uC+6nLKuW5bRrEl/Tt7KRlKJg==",
+      "repository": "https://github.com/lemonsleet/dsh-selection-assistant",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-browser-element-dimensions",
+      "version": "0.3.0",
+      "integrity": "sha512-keRzRnsnXK/fHXM/ZkDQ5g3O2INM+Ermu9rfBlsZv/XAFxHl/XvCvz2RfIMWUCC1pHSDz0ussdk3mUBPLOQCEw==",
+      "repository": "https://github.com/Marsian/dimensions",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-openspec-bootstrap",
+      "version": "0.1.0",
+      "integrity": "sha512-wHNvUTLrOXWrYGpCQnonDsZpCXfg67tgjZpOVcQlmcwzXiL+O/0HZA+mrndZBEWlEi3uP1mcLwJlTQ+Hjtrq4Q==",
+      "repository": "https://github.com/A1311981684/dsh-openspec-bootstrap",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-role-router",
+      "version": "0.1.0",
+      "integrity": "sha512-qzS2YnggGd+VeoM73NChR/KiDD/Ue9Ly7zNENyZCHv2dWvSNb0GHcgn/EK+lwWuWbdDcMscBW+sm+J/SSCj1fA==",
+      "repository": "https://github.com/A1311981684/dsh-role-router",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-english-gym",
+      "version": "0.9.9",
+      "integrity": "sha512-5gu4iZkEQXtkmSLyxuteY/dUpSP80wUkEg9DLIriA+j+8YT/Kz/qBAMB5y+CbVRo9t3swYwoO5crRzU58vhabA==",
+      "repository": "https://github.com/KYCOMING/dsh-english-gym",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-tencent-meeting",
+      "version": "1.5.3",
+      "integrity": "sha512-z2ZEvhzkSGh2UY/A0URNsQFiKQOswkrJzv0N6h5iOws88BN+ibBEACjj6KZmvHWhsbh6Ib2Mk/eyJobQWOQ54Q==",
+      "repository": "https://github.com/ikevss/dsh-tencent-meeting",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-houdini-vex",
+      "version": "1.0.0",
+      "integrity": "sha512-y2yistx7UjGuBEfRmFn9hoxLHFiFc8dorW5T9KAddZLwv1Srl4unwMBRLThrqzVbSCu53MM8oNFFqz9T7urJ+A==",
+      "repository": "https://github.com/sulbon/dsh-houdini-vex",
+      "source": {
+        "type": "git",
+        "commit": "7a3cfe1bbb29c2de416c31257bbef8a52469bd29"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-root-temp-guard",
+      "version": "0.9.2",
+      "integrity": "sha512-JVdgzotQ+n9Mxw5RIkVDPH9yDh02qx426A6pmJzUIzORY+SjGBtcbd+2dAfy/t8UL6mxd6zT78AJLOCLeCcy6A==",
+      "repository": "https://github.com/lizhijie429/dsh-root-temp-guard",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-lovideo",
+      "version": "0.6.9",
+      "integrity": "sha512-jF21p9KpAgkIwvg7cA2YK/XVpYybfgW235+8BMdWbyKdSah1BAzQyBzfaPK5NS8fOoSLkcIOSjgoc27lSfSYgw==",
+      "repository": "https://github.com/oceanz0312/dsh-lovideo",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-remote-headless-bridge",
+      "version": "0.1.2",
+      "integrity": "sha512-OBesn/1XXqx0MEV8JItPkdBrikWQtBB0TPbYV0eGC9WBsflZDeRvjZaDdph4/WHViy6fw/Sb+TpquwuefuUk5A==",
+      "repository": "https://github.com/liuhange789/dsh-remote-headless-bridge",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-audio-transcribe",
+      "version": "0.1.2",
+      "integrity": "sha512-RFP8NdZbB0KE1Ks4O3aSvBRDp2R03NjqBqPjdIZt3ZtkYOJwRfrjW6rxj83jlH39Ll2DZCwq8LYZ+dOr1jhD8g==",
+      "repository": "https://github.com/liuhange789/dsh-audio-transcribe",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@local/theme-background",
+      "version": "1.3.1",
+      "integrity": "sha512-1PYPGRuTGYhJa5XNq3oiYK5ayLxlXO736ZLeY5odlzv3pTd5PCcXaEC+WEP0dw7ABi7GK7q971ok8JAkhkbxfA==",
+      "repository": "https://github.com/banka2101/dsh-md3-monet-background",
+      "source": {
+        "type": "git",
+        "commit": "d95fd74b04d63fec08535219acc258917f71c9d2"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@local/ciallo-loop",
+      "version": "2.0.0",
+      "integrity": "sha512-ZaEmpv4H+B8KXow+M8Zds4gOSc/aZ7dVTwpxxgqkQhyn+uBX6GZOPKfQ00XWJdYUo41Xa/F5QkK0BzWP8keKfQ==",
+      "repository": "https://github.com/fangears/ciallo-loop",
+      "source": {
+        "type": "git",
+        "commit": "5463427a8da53d0819826c1c3899ad338be5d71a"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-pets-multiworkers",
+      "version": "1.7.5",
+      "integrity": "sha512-GQJ6BnhHvxGYN2AX3Ji/tTlvziUydVnwPDP5zk/7RjhrvEaYAQA65UAFN61hHF9LswUVzNOUctkf7hQEBPE69Q==",
+      "repository": "https://github.com/ltmroberthk915/dsh-pet",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-zterm",
+      "version": "0.3.0",
+      "integrity": "sha512-JECFUKp/fxrZT3mGWplX10fx/ttTSikT3YI2SKCN4lzR2PRMhU3WZcGY+YUMqhboVQlrp6DJiqsvunQbRln2wA==",
+      "repository": "https://github.com/guhanfei-ai/dsh-zterm",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-grafana",
+      "version": "0.18.6",
+      "integrity": "sha512-dWxEfW+tAVI2ie4pa2NqUI1RtSxZD2GN3bgWvleMjDMFd43Tk2OI7JO8IZjPBmvwfRZY6LHkHhBxtD7H6LKMOw==",
+      "repository": "https://github.com/guhanfei-ai/dsh-grafana",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-model-http-proxy",
+      "version": "0.3.0",
+      "integrity": "sha512-E7mvi83W0ijx/CqAQPWNzzfThuD+Z4PZFRAX2ktHQMXTZpKxLrtWV9O/18KLtZep5HoWu18VdrQzvIt25VJQgg==",
+      "repository": "https://github.com/guhanfei-ai/dsh-model-http-proxy",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-workspace-cake",
+      "version": "0.2.2",
+      "integrity": "sha512-xEcQMVh/moq1zBm9H8mTIszdJRnICpJtiDLIqLVYZ3sWVYgvUdRiEFMY0kWIRB5Riw7DRclnV3zpDAwukgtL8Q==",
+      "repository": "https://github.com/guhanfei-ai/dsh-workspace-cake",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@fluxvita/saveslot-dsh-plugin",
+      "version": "0.3.0",
+      "integrity": "sha512-4VRJ72kiQgt0IeAV0IPRjm5sylu9XYe0lYM6lSNqsz64t2dCjplYlZVIYjUT8zNrZusawwgxCPBbU04leyNz8Q==",
+      "repository": "https://github.com/fluxvita/saveslot-dsh-plugin",
+      "source": {
+        "type": "git",
+        "commit": "ca811cd1774f22a353063ca717d52b0f3c38b147"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-gemini-skin",
+      "version": "0.1.2",
+      "integrity": "sha512-KCxRZwlXQBhVvnfljo3vwKMXoEWA0WWFEeiqniSQXCCo38jIazsVErOJhWroSsqZXTdbA2Lr59OeiS+vr3MpSQ==",
+      "repository": "https://github.com/gzg66/dsh-gemini-skin",
+      "source": {
+        "type": "git",
+        "commit": "19af82c7fb7ae013983f27d3876131975778b44d"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@local/folia-ai-bridge",
+      "version": "1.6.2",
+      "integrity": "sha512-vuzXsDB+A9N26EJyTdayIBMa8DEBO2VQ1JW42jHA5Opvwgq0pqqHz18YEAXKdUAk7JBxw94U8TbpYC4aoZIJaw==",
+      "repository": "https://github.com/songdongze/folia-ai-bridge",
+      "source": {
+        "type": "git",
+        "commit": "2fdfe33f966423fab9261b03a26ad4f5bef938b9"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@cyrusxc5/better-ego-browser",
+      "version": "0.4.0",
+      "integrity": "sha512-36Fc1oN4Q+EXxOj3bf6PvjOSglSlxiNnDuKvKNgU2zmzfZYsYvhBpItEAb50KktfMyAjagkis0FtN4kiMIfuJA==",
+      "repository": "https://github.com/cyrus-xc/better-ego-browser",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@hellonil/dsh-rollback",
+      "version": "0.1.1",
+      "integrity": "sha512-rUDAA/Agi/faR1swP8uguB7aXOpHZo3Sw52ZaeqHKyG89hJccOuDT8eweWimWSQCRToPdMWzhFx1Yl1luud1mg==",
+      "repository": "https://github.com/hellonil/dsh-rollback",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@hellonil/dsh-whiteboard",
+      "version": "0.1.1",
+      "integrity": "sha512-/V5X7R6m0rtcKL8ChHK0OSgg1egvB2aSwAKAEm63MsTX5IM7FWvnCHe6V0o6qzOs73I/WS3Ff3Mk+VKeFckKkA==",
+      "repository": "https://github.com/hellonil/dsh-whiteboard",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-03T16:35:17.233474+00:00",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }
