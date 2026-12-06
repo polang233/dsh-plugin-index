@@ -20144,19 +20144,13 @@
         "zh": "把运行中的 DSH 会话画成像素小岛，由小狗演出工具调用、子 Agent 和审批。经宿主准入读取本机会话活动。"
       },
       "category": "interface",
-      "version": "0.6.1",
+      "version": "0.7.1",
       "source": {
         "type": "git",
         "url": "https://github.com/hgognav233-netizen/dsh-puppy-workflow",
-        "commit": "2f790359b4357de60c8942cf5b9e0785a36144cd",
-        "integrity": "sha512-coEJkNAdhOXzIt/03y9SUMKg6SttHyY0BGUBcrS+Tp0pQxfuVQ+SyD258Qb/adSRUhg18KcQkzkseOf3bbh3QQ==",
-        "publishedAt": "2026-11-27T14:15:20Z"
-      },
-      "repositoryReview": {
-        "version": "0.6.1",
-        "integrity": "sha512-coEJkNAdhOXzIt/03y9SUMKg6SttHyY0BGUBcrS+Tp0pQxfuVQ+SyD258Qb/adSRUhg18KcQkzkseOf3bbh3QQ==",
-        "commit": "2f790359b4357de60c8942cf5b9e0785a36144cd",
-        "url": "https://github.com/hgognav233-netizen/dsh-puppy-workflow"
+        "commit": "012eb0f84c4663f3657c876508720ec6663da3f1",
+        "integrity": "sha512-dZfRE/WmqK1/+66tjv+eiDmHbi4nQ1+ZZ5H82zlPbuh2Bi8k+R4qSusLxfEFMMjLNHt6io246Nvy6wrmaVERtg==",
+        "publishedAt": "2026-12-04T22:30:39Z"
       }
     },
     {
@@ -21079,13 +21073,13 @@
     },
     {
       "name": "@local/ciallo-loop",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "source": {
         "type": "git",
         "url": "https://github.com/fangears/ciallo-loop",
-        "commit": "5463427a8da53d0819826c1c3899ad338be5d71a",
-        "integrity": "sha512-ZaEmpv4H+B8KXow+M8Zds4gOSc/aZ7dVTwpxxgqkQhyn+uBX6GZOPKfQ00XWJdYUo41Xa/F5QkK0BzWP8keKfQ==",
-        "publishedAt": "2026-12-03T03:59:51Z"
+        "commit": "6c037ef92b0639b31e2a38f77072cd343c86e109",
+        "integrity": "sha512-n9mQF93/WPlEXUIRO3D4BPbl5YRouVwxrA7DW7ztCCRMBKtGWzgJZwHluG2mgZDhPLVgXD0/uAIzMO00QUpflQ==",
+        "publishedAt": "2026-12-03T12:17:10Z"
       },
       "category": "workflow",
       "title": {
@@ -21167,13 +21161,13 @@
     },
     {
       "name": "dsh-gemini-skin",
-      "version": "0.1.2",
+      "version": "0.1.4",
       "source": {
         "type": "git",
         "url": "https://github.com/gzg66/dsh-gemini-skin",
-        "commit": "19af82c7fb7ae013983f27d3876131975778b44d",
-        "integrity": "sha512-KCxRZwlXQBhVvnfljo3vwKMXoEWA0WWFEeiqniSQXCCo38jIazsVErOJhWroSsqZXTdbA2Lr59OeiS+vr3MpSQ==",
-        "publishedAt": "2026-12-03T11:05:25Z"
+        "commit": "528952c62cfed0a408b9ecfad79a050b35563ac5",
+        "integrity": "sha512-AEOWDeMsRSmXsxx+XV2DLfu9pX0Xa2ZdgCzl2kgaxz0fZL9UcUfDviibb/W+RukbBrV0NwkDSRtfr20R+/bWyg==",
+        "publishedAt": "2026-12-04T04:53:57Z"
       },
       "category": "appearance",
       "title": {
@@ -21203,6 +21197,298 @@
       "description": {
         "en": "Expose configured DSH models to Folia through an OpenAI-compatible API and store usage statistics locally.",
         "zh": "让 Folia 通过兼容 OpenAI 的接口使用 DSH 模型，在本地记录调用统计。"
+      }
+    },
+    {
+      "name": "dsh-skill-shelf",
+      "category": "skills",
+      "title": {
+        "en": "Skill Shelf",
+        "zh": "技能书架"
+      },
+      "description": {
+        "en": "Browse, install and manage local Skills. Management actions use host authorization.",
+        "zh": "浏览、安装和管理本机 Skill，管理操作需要宿主授权。"
+      }
+    },
+    {
+      "name": "dsh-parallel-tools",
+      "category": "tools",
+      "title": {
+        "en": "Parallel Tools",
+        "zh": "工具并行调度"
+      },
+      "description": {
+        "en": "Run eligible read-only shell, grep and glob calls concurrently and inspect batch results.",
+        "zh": "并行调度符合条件的只读 Shell、grep 与 glob 调用，并查看批次结果。"
+      }
+    },
+    {
+      "name": "dsh-tarkov-boot",
+      "version": "1.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Jackliu114514/dsh-tarkov-boot",
+        "commit": "f72a2a4fd8b032884079ef63691d7127d1e4dc7f",
+        "integrity": "sha512-uMpzQWmF8ryKV20Jf8h1INVNrDFItX2TJfFBPoOV1BRr1UBGh8+mRaUKLWuquRlEGIHCBxZj2jZ9larl6mUb1g==",
+        "publishedAt": "2026-12-04T05:15:44Z"
+      },
+      "category": "appearance",
+      "title": {
+        "en": "Tarkov Boot Screen",
+        "zh": "塔科夫启动画面"
+      },
+      "description": {
+        "en": "Show a Tarkov-inspired animated boot screen with lightning and a skippable intro.",
+        "zh": "启动时播放塔科夫风格的雷电动画，可按键或点击跳过。"
+      }
+    },
+    {
+      "name": "dsh-flash-presets",
+      "category": "providers",
+      "title": {
+        "en": "Flash Lean Presets",
+        "zh": "Flash 精简预设"
+      },
+      "description": {
+        "en": "Use lean DeepSeek Flash agent presets and runtime controls. The bundled Bash tool requires Windows x64.",
+        "zh": "使用 DeepSeek Flash 的精简预设与运行时控制，附带的 Bash 工具仅适用于 Windows x64。"
+      }
+    },
+    {
+      "name": "dsh-hardware-lite",
+      "category": "development",
+      "title": {
+        "en": "Hardware Lite",
+        "zh": "KiCad 硬件助手"
+      },
+      "description": {
+        "en": "Inspect KiCad project files and run board checks. Checks and previews require a local KiCad CLI.",
+        "zh": "读取 KiCad 工程文件并运行板级检查，检查和预览需要本机 KiCad CLI。"
+      }
+    },
+    {
+      "name": "@aiwayds/dsh-orchestrator",
+      "category": "workflow",
+      "title": {
+        "en": "Orchestrator",
+        "zh": "Orchestrator 工作流"
+      },
+      "description": {
+        "en": "Run planner, executor and review stages with configured models. Optional adjudication receives task context and may add model costs.",
+        "zh": "使用已配置的模型规划、执行和复核任务。可选裁决会将任务上下文发送给所选模型，可能增加费用。"
+      }
+    },
+    {
+      "name": "dsh-plugin-inner-voices",
+      "version": "0.2.8",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/takerG/disco-chat",
+        "commit": "9bf6e7c27c32548061aab024dc17240c091c882a",
+        "integrity": "sha512-43wwE+Cuq8wObyiNIwheZfkI9DBL2RpU1ImPf4XGiuShBENNrv7KNQ2gk3gIRwGrKBryB1AZcbuyoJXwSCmNKg==",
+        "publishedAt": "2026-12-04T09:59:47Z"
+      },
+      "category": "interface",
+      "title": {
+        "en": "Inner Voices",
+        "zh": "内在之声"
+      },
+      "description": {
+        "en": "Generate character cards alongside a DSH conversation. Uses the configured model for extra requests.",
+        "zh": "在对话旁生成角色卡片，会向已配置模型发起额外请求。"
+      }
+    },
+    {
+      "name": "@helan.airjelly/dsh-memory",
+      "category": "memory",
+      "title": {
+        "en": "AirJelly Memory",
+        "zh": "AirJelly Memory"
+      },
+      "description": {
+        "en": "Retrieve cross-app work context through a connected AirJelly account.",
+        "zh": "连接 AirJelly 账号后，可查找跨应用的工作记录和项目上下文。"
+      }
+    },
+    {
+      "name": "dsh-aegis",
+      "version": "1.2.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/krfenz/dsh-aegis",
+        "commit": "8b03d4112ab12bed0ed1a5b09605e3bc412d859c",
+        "integrity": "sha512-3H+Dme127nw0t3kSOGja3GQwbw7wcPWQQWcKCH4qlDj033Y7ApT/oHGCJsSaZWQ1URmrJrCluYcjCQfoi16rwA==",
+        "publishedAt": "2026-12-04T10:22:30Z"
+      },
+      "category": "workflow",
+      "title": {
+        "en": "Aegis Guard",
+        "zh": "Aegis 守门"
+      },
+      "description": {
+        "en": "Review tool calls and show local audit and context information in the composer.",
+        "zh": "通过输入栏面板审查工具调用，查看本地审计和上下文用量。"
+      }
+    },
+    {
+      "name": "dsh-plugin-log-doctor",
+      "category": "tools",
+      "title": {
+        "en": "Plugin Log Doctor",
+        "zh": "插件安装诊断"
+      },
+      "description": {
+        "en": "Analyze pasted plugin installation logs locally in the browser and find troubleshooting steps.",
+        "zh": "在浏览器本地分析粘贴的安装日志，查看常见错误及排查步骤。"
+      }
+    },
+    {
+      "name": "dsh-gongde",
+      "version": "1.0.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/krfenz/dsh-gongde",
+        "commit": "b2cfcec9f61700bba5e32ad735dc6a4b0251b72c",
+        "integrity": "sha512-HzGzJqhKdGy+ER7BuF7R3ilB5P+VuhNC9ui7LIdPyqkSym24iNTZrEzr88stAGLyfyarosZnBvjTEvm2+f49Hg==",
+        "publishedAt": "2026-12-04T11:14:41Z"
+      },
+      "category": "interface",
+      "title": {
+        "en": "Cyber Wooden Fish",
+        "zh": "赛博木鱼"
+      },
+      "description": {
+        "en": "Tap a wooden fish in the composer to play a sound and track local progress.",
+        "zh": "在输入栏敲木鱼播放音效，累计进度保存在本机。"
+      }
+    },
+    {
+      "name": "dsh-stock-tracker",
+      "category": "tools",
+      "title": {
+        "en": "Stock Tracker",
+        "zh": "股票台账"
+      },
+      "description": {
+        "en": "Track A-share positions and trading history locally. Market quotes and analysis query external data providers.",
+        "zh": "在本地记录 A 股持仓和交易历史，行情及分析会查询外部数据服务。"
+      }
+    },
+    {
+      "name": "dsh-beside",
+      "category": "integrations",
+      "title": {
+        "en": "Beside",
+        "zh": "Beside 手机访问"
+      },
+      "description": {
+        "en": "Use DSH from a phone through native pairing and switch between configured servers.",
+        "zh": "通过 DSH 原生配对在手机上访问会话，并切换已配置的服务器。"
+      }
+    },
+    {
+      "name": "dsh-finance-media-desk",
+      "category": "workflow",
+      "title": {
+        "en": "Finance Media Desk",
+        "zh": "财经自媒体工作台"
+      },
+      "description": {
+        "en": "Organize video topics, scripts, voiceover drafts, storyboards and assets in a local workspace.",
+        "zh": "在本地工作台整理视频选题、文案、配音稿、分镜和素材。"
+      }
+    },
+    {
+      "name": "@jhckevin/dsh-composer-prediction",
+      "category": "interface",
+      "title": {
+        "en": "Composer Prediction",
+        "zh": "下一条消息预测"
+      },
+      "description": {
+        "en": "Suggest an editable follow-up draft after an assistant reply. Uses a configured model and can incur extra charges.",
+        "zh": "助手回复结束后预测下一条消息，可按 Tab 填入草稿。使用配置的模型，可能产生额外费用。"
+      }
+    },
+    {
+      "name": "dsh-sidebar-fold",
+      "category": "interface",
+      "title": {
+        "en": "Sidebar More Fold",
+        "zh": "侧边栏「更多」折叠"
+      },
+      "description": {
+        "en": "Show, fold or hide plugin panels in the DSH sidebar. Saves preferences per window.",
+        "zh": "控制插件面板显示、折叠或隐藏，按窗口保存设置。"
+      }
+    },
+    {
+      "name": "dsh-patch-edit-plus",
+      "category": "development",
+      "title": {
+        "en": "Patch Edit Plus",
+        "zh": "补丁式编辑"
+      },
+      "description": {
+        "en": "Apply unified diffs through the host file APIs and workspace sandbox.",
+        "zh": "通过宿主文件接口及会话沙箱应用统一差异补丁。"
+      }
+    },
+    {
+      "name": "dsh-input-traffic",
+      "category": "interface",
+      "title": {
+        "en": "Input Traffic",
+        "zh": "输入队列"
+      },
+      "description": {
+        "en": "Queue drafts, reorder pending messages and steer a running conversation.",
+        "zh": "将消息加入队列、拖动重排待发草稿，并向进行中的会话插话。"
+      }
+    },
+    {
+      "name": "dsh-brief-sidebar",
+      "category": "interface",
+      "title": {
+        "en": "Session Brief",
+        "zh": "会话简报"
+      },
+      "description": {
+        "en": "Show tasks, artifacts and references in the right sidebar. Uses Better Sidebar.",
+        "zh": "在右侧栏汇总任务、产物和引用，需要 Better Sidebar。"
+      }
+    },
+    {
+      "name": "dsh-quickfind",
+      "version": "0.5.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Herdeny/dsh-quickfind",
+        "commit": "643942f3bb808a038430e0a7683b09b5f6c4b6f2",
+        "integrity": "sha512-TVj3ixx/PlccBdGMBWTNCFuPRAKfqU7oZEDjEMl6YkjtMSLkS+DpMdiY5+4yxG+COysA8m1/eJObzCQc3bMbWw==",
+        "publishedAt": "2026-12-05T08:51:51Z"
+      },
+      "category": "tools",
+      "title": {
+        "en": "DSH Quickfind",
+        "zh": "DSH Quickfind"
+      },
+      "description": {
+        "en": "Search local conversations by text, title, pinyin and optional offline semantic matching.",
+        "zh": "在本机按正文、标题和拼音检索会话，并可启用离线语义匹配。"
+      }
+    },
+    {
+      "name": "dsh-supermax",
+      "category": "workflow",
+      "title": {
+        "en": "SuperMax",
+        "zh": "SuperMax 多轮复核"
+      },
+      "description": {
+        "en": "Opt in to repeated same-model subagent reviews before delivery. May increase cost and latency, with no fixed upper limit on normal review rounds.",
+        "zh": "启用后，在交付前用同模型子代理进行多轮复核。默认关闭，正常复核轮数无固定上限，可能增加成本和耗时。"
       }
     }
   ]

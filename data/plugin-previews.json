@@ -416,6 +416,10 @@
     "puppy-workflow": {
       "screenshots": [
         {
+          "url": "https://raw.githubusercontent.com/hgognav233-netizen/dsh-puppy-workflow/main/media/island.png",
+          "alt": "island"
+        },
+        {
           "url": "https://raw.githubusercontent.com/hgognav233-netizen/dsh-puppy-workflow/2f790359b4357de60c8942cf5b9e0785a36144cd/media/island.png",
           "alt": "像素岛上的小狗工作台"
         },
@@ -431,6 +435,14 @@
     },
     "dsh-pet-remielle-desktop": {
       "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Cyrus0719/dsh-pet-remielle/main/docs/pet.png",
+          "alt": "蕾米埃尔桌宠 界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Cyrus0719/dsh-pet-remielle/main/docs/chat.png",
+          "alt": "蕾米埃尔桌宠 界面"
+        },
         {
           "url": "https://raw.githubusercontent.com/Cyrus0719/dsh-pet-remielle/1bc90368eee875aa2263681848da84bc7dbe1cfb/docs/pet.png",
           "alt": "Windows 桌面上的蕾米埃尔"
@@ -813,6 +825,70 @@
         {
           "url": "https://raw.githubusercontent.com/songdongze/folia-ai-bridge/main/docs/screenshots/settings-sync.png",
           "alt": "@local/folia-ai-bridge 界面"
+        }
+      ]
+    },
+    "dsh-skill-shelf": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Yituojuanjuana/dsh-skill-shelf/main/preview-real.png",
+          "alt": "技能书架 界面"
+        }
+      ]
+    },
+    "dsh-tarkov-boot": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Jackliu114514/dsh-tarkov-boot/main/assets/screenshot-1.webp",
+          "alt": "左侧雷击时只有左边的邪教徒浮现"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Jackliu114514/dsh-tarkov-boot/main/assets/screenshot-2.webp",
+          "alt": "右侧雷击时只有右边的邪教徒浮现"
+        }
+      ]
+    },
+    "dsh-plugin-inner-voices": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/takerG/disco-chat/9bf6e7c27c32548061aab024dc17240c091c882a/docs/evidence/market-preview.png",
+          "alt": "DSH Web 原生会话中，钢筋铁骨以游戏原图回应团建后站了一天的用户"
+        }
+      ]
+    },
+    "@helan.airjelly/dsh-memory": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/0145e700-bc56-4c9b-bb3d-d88b542e60b6",
+          "alt": "Harness 根据每日工作记录整理本周工作"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/372b49ef-5b96-4734-8833-5c13a310a404",
+          "alt": "Harness 根据最近的工作记录回答商业化进度问题"
+        }
+      ]
+    },
+    "@jhckevin/dsh-composer-prediction": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/jhckevin/dsh-composer-prediction/eb991393c62289ce3cd31e68f9a195e07882986f/plugin/assets/screenshots/desktop-demo-suggestion.jpg",
+          "alt": "回复结束后，空输入框显示灰色预测"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jhckevin/dsh-composer-prediction/eb991393c62289ce3cd31e68f9a195e07882986f/plugin/assets/screenshots/desktop-demo-tab.jpg",
+          "alt": "按 Tab 后成为可编辑草稿，仍未发送"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jhckevin/dsh-composer-prediction/eb991393c62289ce3cd31e68f9a195e07882986f/plugin/assets/screenshots/desktop-demo-costs.jpg",
+          "alt": "预测费用页显示本线程的费用和占比"
+        }
+      ]
+    },
+    "dsh-supermax": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/chengyuchen1037/SuperMax/main/docs/assets/composer-toggle-demo.webp",
+          "alt": "SuperMax composer toggle OFF vs ON"
         }
       ]
     }
