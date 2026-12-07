@@ -12666,25 +12666,11 @@
         "zh": "MarkPilot · Markdown × AI 工作台"
       },
       "description": {
-        "en": "Edit Markdown alongside files and DSH chat, with section-scoped edits, draft recovery and independent light or dark themes for the editor and report. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome. The standalone Windows desktop edition is available as MarkPilot 3.8.7 on GitHub Releases.",
-        "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。 独立 Windows 桌面版 MarkPilot 3.8.7 可从 GitHub Releases 下载。"
+        "en": "Edit Markdown alongside files and DSH chat, with section-scoped edits, draft recovery and independent light or dark themes for the editor and report. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
+        "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
       },
       "category": "interface",
-      "version": "2.1.18",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/ltmroberthk915/markpilot",
-        "commit": "a81e3b40eb176a4c06d53a42109c9273b01bf4bb",
-        "path": "dsh-markdown-editor-typora",
-        "integrity": "sha512-rcPsj7hmpi0EEvfF4aO3BpKwqmNCxTUPAsCx3dV04LiRnbYeygW7YXOMWbX507RNctYDFfDeqAzhH5vd94MK6w==",
-        "publishedAt": "2026-12-07T18:24:34Z"
-      },
-      "archiveReview": {
-        "version": "2.1.18",
-        "integrity": "sha512-rcPsj7hmpi0EEvfF4aO3BpKwqmNCxTUPAsCx3dV04LiRnbYeygW7YXOMWbX507RNctYDFfDeqAzhH5vd94MK6w==",
-        "maxUnpackedBytes": 120000000,
-        "timeoutMs": 60000
-      }
+      "version": "2.1.18"
     },
     {
       "name": "dsh-ntfy-notifier",
