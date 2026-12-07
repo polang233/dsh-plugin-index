@@ -12707,6 +12707,83 @@
       "reviewedAt": "2026-12-06T12:47:08.905411+00:00",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@moruteaven/dsh-workspace-thumbnail-rail",
+      "version": "1.0.0",
+      "integrity": "sha512-zjQC64Y87jaK8hbvZGqrHNg/WDt0BGTbWoWfA5SuVPdTIVUnnCAn40z9Xhk1GkemaD2XzPngznifisRaz0BT0w==",
+      "repository": "https://github.com/MoruTeaven/dsh-workspace-thumbnail-rail",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07T04:41:58Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-btw-sidecar",
+      "version": "0.2.0",
+      "integrity": "sha512-2Cxz5vRrhgRQ5BsvuxmfYb2E6YI4JF2LQGTzeL1eTOdwaWTQVe/k/xswVQ+pPhU6zD3R+RN6ePP+6XD7rF0BBw==",
+      "repository": "https://github.com/frederico-kluser/dsh-plugin-btw",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07T04:41:58Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-markdown-editor-typora",
+      "version": "2.1.16",
+      "integrity": "sha512-uTbPFNcUTsog1VgtXGpJjOrTzgzpBiMtCyojGgTX3sESQtAMu0DPFUyVI8EYqNdjIgPqZv7OCd81iyd5Fc0Yzw==",
+      "repository": "https://github.com/ltmroberthk915/markpilot",
+      "source": {
+        "type": "git",
+        "commit": "4734f8479dd70aab45b4a3767d0f62355cc2ad2f",
+        "path": "dsh-markdown-editor-typora"
+      },
+      "reviewedAt": "2026-12-07T04:41:58Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-ainews",
+      "version": "2.1.2",
+      "integrity": "sha512-ItEAKfolhTDsUsShfo9VDK0UmafRoNKhiqjFu2my/K7+5+HvhUg+aZcAq6mfUH0Zv1/l3u+dsEYADQqq94ZORQ==",
+      "repository": "https://github.com/krfenz/dsh-ainews",
+      "source": {
+        "type": "git",
+        "commit": "8e3a1ad01d3257675199ac0cc9539bca780ac010"
+      },
+      "reviewedAt": "2026-12-07T04:41:58Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-obsidian-prism",
+      "version": "0.0.7",
+      "integrity": "sha512-cVj6Lgo+lTuBPyAeArW81f5gUm8u/2RwirTA4O53+pw+XA7GRfaoUoP4pjDNZy+XzSSRWS8iNhD6kBrbnf17Fw==",
+      "repository": "https://github.com/daniei-chen/dsh-obsidian-prism",
+      "source": {
+        "type": "git",
+        "commit": "17f5d258497f2af2e3b8feb0c24322ca3bd7ceb2"
+      },
+      "reviewedAt": "2026-12-07T04:41:58Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-purge-community",
+      "version": "1.7.26",
+      "integrity": "sha512-lr8KIxh1lvt0BVidxLwjAt6XcBU0FJJM8GB8JWQXSbH97Thkja/jehjn0A/qVP3WmLijHU5hkmqG/zvqBtXvVA==",
+      "repository": "https://github.com/kingcharleslzy-ai/dsh-purge",
+      "source": {
+        "type": "git",
+        "commit": "a4e6c518c85876791612ec31b4816d25c0ccd6ae"
+      },
+      "reviewedAt": "2026-12-07T04:41:58Z",
+      "scope": "package",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

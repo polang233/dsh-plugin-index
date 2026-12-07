@@ -891,6 +891,50 @@
           "alt": "SuperMax composer toggle OFF vs ON"
         }
       ]
+    },
+    "dsh-btw-sidecar": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/frederico-kluser/dsh-plugin-btw/024758ccd371947873cd983f675b1ccf8d0e2c7b/docs/images/btw-hero.png",
+          "alt": "Side question answered in a card above the composer while the turn keeps running"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/frederico-kluser/dsh-plugin-btw/024758ccd371947873cd983f675b1ccf8d0e2c7b/docs/images/btw-thread.png",
+          "alt": "Follow-up questions in one /btw thread"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/frederico-kluser/dsh-plugin-btw/024758ccd371947873cd983f675b1ccf8d0e2c7b/docs/images/btw-expanded.png",
+          "alt": "Expanded /btw view docked in the right sidebar"
+        }
+      ]
+    },
+    "dsh-obsidian-prism": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/daniei-chen/dsh-obsidian-prism/v0.0.7/docs/images/prism-home.jpg",
+          "alt": "Harness home with the horizon glow and pixel companions"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/daniei-chen/dsh-obsidian-prism/v0.0.7/docs/images/prism-models.jpg",
+          "alt": "Model and reasoning controls with the Prism theme"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/daniei-chen/dsh-obsidian-prism/v0.0.7/docs/images/settings.png",
+          "alt": "Prism theme settings page"
+        }
+      ]
+    },
+    "dsh-purge-community": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/kingcharleslzy-ai/dsh-purge/a4e6c518c85876791612ec31b4816d25c0ccd6ae/docs/preview/dock-clean.png",
+          "alt": "Purge 维护面板停靠在侧栏"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kingcharleslzy-ai/dsh-purge/a4e6c518c85876791612ec31b4816d25c0ccd6ae/docs/preview/settings.png",
+          "alt": "Purge 设置与补丁状态"
+        }
+      ]
     }
   }
 }

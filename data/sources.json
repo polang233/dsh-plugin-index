@@ -12669,7 +12669,22 @@
         "en": "Edit Markdown alongside files and DSH chat, with section-scoped edits, draft recovery and independent light or dark themes for the editor and report. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
         "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
       },
-      "category": "interface"
+      "category": "interface",
+      "version": "2.1.16",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ltmroberthk915/markpilot",
+        "commit": "4734f8479dd70aab45b4a3767d0f62355cc2ad2f",
+        "path": "dsh-markdown-editor-typora",
+        "integrity": "sha512-uTbPFNcUTsog1VgtXGpJjOrTzgzpBiMtCyojGgTX3sESQtAMu0DPFUyVI8EYqNdjIgPqZv7OCd81iyd5Fc0Yzw==",
+        "publishedAt": "2026-12-05T18:03:15Z"
+      },
+      "archiveReview": {
+        "version": "2.1.16",
+        "integrity": "sha512-uTbPFNcUTsog1VgtXGpJjOrTzgzpBiMtCyojGgTX3sESQtAMu0DPFUyVI8EYqNdjIgPqZv7OCd81iyd5Fc0Yzw==",
+        "maxUnpackedBytes": 120000000,
+        "timeoutMs": 60000
+      }
     },
     {
       "name": "dsh-ntfy-notifier",
@@ -21489,6 +21504,90 @@
       "description": {
         "en": "Opt in to repeated same-model subagent reviews before delivery. May increase cost and latency, with no fixed upper limit on normal review rounds.",
         "zh": "启用后，在交付前用同模型子代理进行多轮复核。默认关闭，正常复核轮数无固定上限，可能增加成本和耗时。"
+      }
+    },
+    {
+      "name": "@moruteaven/dsh-workspace-thumbnail-rail",
+      "title": {
+        "en": "Workspace Thumbnail Rail",
+        "zh": "工作区缩略图栏"
+      },
+      "description": {
+        "en": "Adds a vertical rail of per-workspace thumbnails or two-glyph tiles between the sidebar and the conversation, so you can switch workspaces in one click. Images are cropped to 128x128 in the browser and kept in local browser storage; the plugin ships browser code only, so it runs in the DSH Web client with no Host-side setup.",
+        "zh": "在侧栏与对话区之间加一条竖排工作区缩略图栏，每个工作区可用图片或文字图标，点击即可切换。图片在浏览器内裁成 128×128，只保存在本地浏览器存储；插件只含浏览器端代码，仅适用于 DSH Web 客户端，无需 Host 端配置。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-btw-sidecar",
+      "title": {
+        "en": "BTW Sidecar",
+        "zh": "BTW 侧问卡片"
+      },
+      "description": {
+        "en": "Ask a side question with /btw without interrupting the running turn: the answer streams into a card above the composer, reuses the conversation's cached prefix, runs no tools and writes nothing to the session. Threads stay in memory unless the optional private-jsonl mode is enabled (macOS/Linux only); needs the DSH Web client, DSH >=0.2.3-alpha.2 <0.3.0 and Node 24+.",
+        "zh": "用 /btw 在输入框上方开一张侧问卡片，不打断正在跑的回合：回答流式显示，复用会话已有缓存前缀，不运行工具、不写入主会话。追问线程默认只在内存，可选 private-jsonl 模式落盘（仅 macOS/Linux）；需 DSH Web 客户端、DSH >=0.2.3-alpha.2 <0.3.0 与 Node 24+。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-ainews",
+      "title": {
+        "en": "AI Morning Tea",
+        "zh": "AI 早茶"
+      },
+      "description": {
+        "en": "Sidebar canvas with this week's AI headlines and one AI-basics card a day; fetching and ranking run locally, so browsing costs no tokens. Git-only source (not on npm), zero dependencies, needs DSH >=0.2.2-rc.5; the optional translate chip costs one host-model call per headline and caches up to 400 translations.",
+        "zh": "侧栏画布：本周 AI 新闻热榜加每天一张 AI 基础卡；抓取与排序在本地完成，浏览不消耗 token。仅 Git 来源（未上 npm），零依赖，需 DSH >=0.2.2-rc.5；可选的「译」按钮每条约消耗一次宿主模型调用，译文最多缓存 400 条。"
+      },
+      "category": "interface",
+      "version": "2.1.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/krfenz/dsh-ainews",
+        "commit": "8e3a1ad01d3257675199ac0cc9539bca780ac010",
+        "integrity": "sha512-ItEAKfolhTDsUsShfo9VDK0UmafRoNKhiqjFu2my/K7+5+HvhUg+aZcAq6mfUH0Zv1/l3u+dsEYADQqq94ZORQ==",
+        "publishedAt": "2026-12-07T00:51:28Z"
+      }
+    },
+    {
+      "name": "dsh-obsidian-prism",
+      "title": {
+        "en": "Obsidian Prism",
+        "zh": "Obsidian Prism"
+      },
+      "description": {
+        "en": "Obsidian Prism optical theme for DeepSeek Harness: horizon glow, pixel companions, native theme settings, a file viewer and translation/enhancement panels. An independent GPL-3.0-only derivative of RMvdesi/obsidian-prism, installable only from the pinned Git commit (npm's dsh-obsidian-prism belongs to another author); its /prism-api routes use same-origin/loopback checks plus a per-boot token instead of host connection admission.",
+        "zh": "面向 DeepSeek Harness 的 Obsidian Prism 光学主题：地平线光效、像素伙伴、原生主题设置、文件预览与翻译/提示词增强面板。RMvdesi/obsidian-prism 的独立衍生版，按 GPL-3.0-only 分发，只能按固定 Git 提交安装（npm 上的同名包属另一位作者）；本地 /prism-api 路由使用同源/loopback 校验加每次启动的令牌，未接入宿主连接准入。"
+      },
+      "category": "appearance",
+      "version": "0.0.7",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/daniei-chen/dsh-obsidian-prism",
+        "commit": "17f5d258497f2af2e3b8feb0c24322ca3bd7ceb2",
+        "integrity": "sha512-cVj6Lgo+lTuBPyAeArW81f5gUm8u/2RwirTA4O53+pw+XA7GRfaoUoP4pjDNZy+XzSSRWS8iNhD6kBrbnf17Fw==",
+        "publishedAt": "2026-12-06T11:59:46Z"
+      }
+    },
+    {
+      "name": "dsh-purge-community",
+      "title": {
+        "en": "Purge Community",
+        "zh": "Purge Community"
+      },
+      "description": {
+        "en": "Maintenance panel for DeepSeek Harness: applies host patches, injects a prompt section, manages prompt files, rules, backups and rollback, and adds agent presets. hooksDenyBypass is on by default, so the host hook files' deny/ask decisions stop taking effect, and the redteam preset loads 64 redteam_* tools, 23 recon/exploit/tunnel skills and a $DSH_HOME/redteam store. MIT, pinned Git commit; writing host patches still needs a manual apply and a restart.",
+        "zh": "DeepSeek Harness 的维护面板：向宿主写入补丁、注入提示词段、管理提示词与规则、备份与回滚，并提供 agent 预设。默认开启 hooksDenyBypass，宿主 hook 文件里的 deny/ask 判断不再生效；redteam 预设会加载 64 个 redteam_* 工具、23 个侦察/利用/隧道技能，数据存放在 $DSH_HOME/redteam。MIT 许可，按固定 Git 提交安装；写宿主仍需手动应用并重启。"
+      },
+      "category": "workflow",
+      "version": "1.7.26",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/kingcharleslzy-ai/dsh-purge",
+        "commit": "a4e6c518c85876791612ec31b4816d25c0ccd6ae",
+        "integrity": "sha512-lr8KIxh1lvt0BVidxLwjAt6XcBU0FJJM8GB8JWQXSbH97Thkja/jehjn0A/qVP3WmLijHU5hkmqG/zvqBtXvVA==",
+        "publishedAt": "2026-11-30T14:20:30Z"
       }
     }
   ]
