@@ -12784,6 +12784,213 @@
       "reviewedAt": "2026-12-07T04:41:58Z",
       "scope": "package",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-korean",
+      "version": "0.1.2",
+      "integrity": "sha512-mkonUEfuhRWRhhfdHaRoYzAgXhDu3+TphOikMw4SKakZQMaOjQ0KRrZfhDokIjOMQO5mTvaJK6RB0dJoc5sUxg==",
+      "repository": "https://github.com/2358218011-wq/dsh-korean",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "agent-progress-wiki-dsh",
+      "version": "0.2.1",
+      "integrity": "sha512-0Q/1Nqa24ljiZYJmTaOiU1He2pkrn0BvZ6I5s3mugMB5utwgjMuiENN5opmyWwqi+eO4PI7WcS5yRQV2Whgcfg==",
+      "repository": "https://github.com/Ethereal-Space-one/agent-progress-wiki",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@skyrocks/dsh-model-provider-label",
+      "version": "0.1.1",
+      "integrity": "sha512-gJuinPa0x83tVJMfkTpHVdBk1p8awGrtJML5xNtoWWUe5AiwLHbjjIdURdTlUr7TFIES7XOKnlur1UY52S8G2g==",
+      "repository": "https://github.com/skyrocks/dsh-model-provider-label",
+      "source": {
+        "type": "git",
+        "commit": "f36e11cdf59e2cfcb2f09f0dd9a7c4dc37b96abb"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@skyrocks/dsh-bailian-quota",
+      "version": "0.1.7",
+      "integrity": "sha512-zwZZDHzvcEHcmXdNoB3GLMw0bnrNdDJm0UycYSCtQpOavi1kcTOvc3BDxJh9GpYUImyEVd55kzXi7huR+3Q0rg==",
+      "repository": "https://github.com/skyrocks/dsh-bailian-quota",
+      "source": {
+        "type": "git",
+        "commit": "fdaffe2f4c26508048ab3a180a58430cae8a0436"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@helan.airjelly/dsh-memory",
+      "version": "0.1.1",
+      "integrity": "sha512-p4UIJfcW9/H/hP9aGG4/hvIwk0bLqla2an4yqsPiDHWaxLjvQ6lUYdxu/Ts3gWsKs0oSPg20qRjfzVWj+vEnFQ==",
+      "repository": "https://github.com/LowEntropyAI/dsh-memory",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-cn-workday-schedule",
+      "version": "0.1.1",
+      "integrity": "sha512-nOwb1JvIkTOnzbV3IvPCtsH2H+e2Ii7aJSIwllrHv0RwYrA2GEu/0ZiTuw3pk3sdC45V5pKWJMAZ7kwO36MJ7A==",
+      "repository": "https://github.com/qinvnb/dsh-cn-workday-schedule",
+      "source": {
+        "type": "git",
+        "commit": "d157a4775ae38755ea379e0ae2bad969116557d0"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "ik-dsh-ima",
+      "version": "1.11.4",
+      "integrity": "sha512-d1jPx2A5yaZVvbXnplktvnplxwGyav8RkOQvACOPZiOB3Jt1Md+uYzbOtuhj9+ZMTkdkb/sjW+Z/OwbxyZCblw==",
+      "repository": "https://github.com/ikevss/dsh-ima",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-community-bench",
+      "version": "0.2.6",
+      "integrity": "sha512-hVN/ya10A+NVfxZJ+2PIRvNXEL17CuQ1gxL4bR6MXCpfLg2QFHbHo4AdmwurSyz77TFXohgBLgh8EjYgITuCqQ==",
+      "repository": "https://github.com/PerryLink/dsh-community-bench",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-skin",
+      "version": "0.5.0",
+      "integrity": "sha512-yMXCjmcWfGF51E28Lv+355CEheZrzKdgFyomK06uJ/lbJTzdaSM5X6v0w5Ep97iehm96ipZNqkGz7dpxaltUkA==",
+      "repository": "https://github.com/ai-graveyard/dsh-skin",
+      "source": {
+        "type": "git",
+        "commit": "c0b98fcf4afb69aa0978e273d5e334fb8250a1dc",
+        "path": "plugin"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-boot-duel",
+      "version": "0.4.0",
+      "integrity": "sha512-xk7LMFcYx8wuWTqWhVk2bQ51DlnC0Dw1KswSPVXvONFRNAkIOo/or7yb5PDPHs7uh8hbyjtFBgzXgW9iCUvUBQ==",
+      "repository": "https://github.com/lanxiake/dsh-vyra-plugins",
+      "source": {
+        "type": "git",
+        "commit": "13f7580cd21168ba0907c3fb0867515af850f29a",
+        "path": "plugins/dsh-boot-duel"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@harrylabsj/kiwi-dsh-plugin",
+      "version": "0.1.5",
+      "integrity": "sha512-APWuVejAdTnW/zBDd5zH/4Hhm/Z/Bj9TzEdla2rQaeljj0qZo0IAvM+I73HlH6wczCyDy345aFzaEuMCf22pUg==",
+      "repository": "https://github.com/harrylabsj/kiwi",
+      "source": {
+        "type": "git",
+        "commit": "b1eac27d57c2a0e311f01a6a880e015abac90694",
+        "path": "integrations/plugins/kiwi-dsh-plugin"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-model-picker-groups",
+      "version": "0.1.1",
+      "integrity": "sha512-F7t/jVWmgMAv7mObWZYoc2ZpnHHyzfCZ46IhAwLQKyu13M1Mxy9b7SkciEt/5SuYnwce2UZQ4ntXTsEG9+OBiQ==",
+      "repository": "https://github.com/luoqiusang/dsh-model-picker-groups",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-market-hub",
+      "version": "0.2.0",
+      "integrity": "sha512-1LWt3qZlXzqZHRSXY1pXA+ESn7yx7OCH6sHr+YoH2fQS7sH7z6eoK5n4hi7hmZlf1EysmsLvzu8F9dXKuo/C3Q==",
+      "repository": "https://github.com/fooying/dsh-market-hub",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-tray-status",
+      "version": "0.4.0",
+      "integrity": "sha512-GXpTydAc9xGGucSrx2dyha9HaWxlzDvWO3p/2qz2EQv8RuxMpzmPlH7S1aTwR0rGisO2+aSeTOJ4Y4s6BOcc4A==",
+      "repository": "https://github.com/timeofwater/dsh-plugins",
+      "source": {
+        "type": "git",
+        "commit": "1fde3795859475569e752fa6c8f67f448f804166",
+        "path": "packages/dsh-tray-status"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-long-draft",
+      "version": "0.2.0",
+      "integrity": "sha512-GXpTydAc9xGGucSrx2dyha9HaWxlzDvWO3p/2qz2EQv8RuxMpzmPlH7S1aTwR0rGisO2+aSeTOJ4Y4s6BOcc4A==",
+      "repository": "https://github.com/timeofwater/dsh-plugins",
+      "source": {
+        "type": "git",
+        "commit": "1fde3795859475569e752fa6c8f67f448f804166",
+        "path": "packages/dsh-long-draft"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-greentick",
+      "version": "1.0.0",
+      "integrity": "sha512-8+LGyDIX8VWOnqp9pYZEZB197nIu7O0U1cxIszDtLp7N0zWc8wmjHiD2NOF1T04tv16ToL+8vvLRKYVQw9n2lw==",
+      "repository": "https://github.com/AkshayAgrawal1997/greentick-plugins",
+      "source": {
+        "type": "git",
+        "commit": "1dfd392b391c31ad214816e7a0674ac5bca9b7cd",
+        "path": "deepseek"
+      },
+      "reviewedAt": "2026-12-07",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

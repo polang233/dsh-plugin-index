@@ -17155,18 +17155,18 @@
         "zh": "皮肤大全"
       },
       "description": {
-        "en": "Eleven themes for DeepSeek Harness Desktop that follow its Light, Dark or System setting. Theme selection is saved locally.",
-        "zh": "DeepSeek Harness 桌面端的 11 套主题，随浅色、深色或跟随系统设置切换。主题选择保存在本机。"
+        "en": "Choose from 20 themes for DeepSeek Harness Desktop. Themes follow the app’s light, dark, or system setting, and the selection is saved locally.",
+        "zh": "为 DeepSeek Harness 桌面版提供 20 套主题。主题随应用的浅色、深色或系统设置切换，选择保存在本机。"
       },
       "category": "appearance",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "source": {
         "type": "git",
         "url": "https://github.com/ai-graveyard/dsh-skin",
-        "commit": "891859b83c673cd7c7689466a4483ca5ba4ae8af",
-        "path": "plugin",
-        "integrity": "sha512-2ntew2QYcPqlU/JRqhpT7m5HzkGFALLWHsI9eLMcPlKyooV8u+KiKJzpo1uknQ60KBxzBtcyGpoMV4rNz5lUGQ==",
-        "publishedAt": "2026-11-19T14:22:57Z"
+        "commit": "c0b98fcf4afb69aa0978e273d5e334fb8250a1dc",
+        "integrity": "sha512-yMXCjmcWfGF51E28Lv+355CEheZrzKdgFyomK06uJ/lbJTzdaSM5X6v0w5Ep97iehm96ipZNqkGz7dpxaltUkA==",
+        "publishedAt": "2026-11-25T14:29:23Z",
+        "path": "plugin"
       }
     },
     {
@@ -19738,7 +19738,8 @@
         "en": "Check coverage, topology, coordinates, and attributes in local pipeline JSON. Writes JSON and Markdown reports, replacing files with the same names in the selected output folder.",
         "zh": "检查本地地下管线 JSON 数据的覆盖率、拓扑、坐标和属性。将 JSON 和 Markdown 报告写入指定目录，覆盖同名报告。"
       },
-      "category": "tools"
+      "category": "tools",
+      "version": "1.0.8"
     },
     {
       "name": "dsh-gensokyo-status",
@@ -21589,6 +21590,263 @@
         "integrity": "sha512-lr8KIxh1lvt0BVidxLwjAt6XcBU0FJJM8GB8JWQXSbH97Thkja/jehjn0A/qVP3WmLijHU5hkmqG/zvqBtXvVA==",
         "publishedAt": "2026-11-30T14:20:30Z"
       }
+    },
+    {
+      "name": "dsh-korean",
+      "title": {
+        "en": "DSH Korean",
+        "zh": "DSH 韩语语言包"
+      },
+      "description": {
+        "en": "Add Korean interface translations and a sidebar language switcher. While enabled, the plugin also asks the model to reason in Korean. The machine-assisted translations have not been professionally proofread.",
+        "zh": "为 DSH 添加韩语界面和侧栏语言切换入口。启用后也会提示模型用韩语推理。译文由模型辅助生成，尚未经过专业校对。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "agent-progress-wiki-dsh",
+      "title": {
+        "en": "Agent Progress Wiki",
+        "zh": "Agent Progress Wiki"
+      },
+      "description": {
+        "en": "Give agents a skill for organizing project Wiki pages, attachments, artifacts, and handoff notes. The author verified skill discovery and loading on Linux with DSH Web 0.2.2-rc.5.",
+        "zh": "为 Agent 提供项目 Wiki 技能，用来整理项目文档、附件、交付物和交接索引。作者在 Linux 的 DSH Web 0.2.2-rc.5 验证了技能发现与加载。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "@skyrocks/dsh-model-provider-label",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/skyrocks/dsh-model-provider-label",
+        "commit": "f36e11cdf59e2cfcb2f09f0dd9a7c4dc37b96abb",
+        "integrity": "sha512-gJuinPa0x83tVJMfkTpHVdBk1p8awGrtJML5xNtoWWUe5AiwLHbjjIdURdTlUr7TFIES7XOKnlur1UY52S8G2g==",
+        "publishedAt": "2026-12-01T10:06:19Z"
+      },
+      "title": {
+        "en": "Model Provider Label",
+        "zh": "模型供应商标签"
+      },
+      "description": {
+        "en": "Show the provider beside the model name in the composer. When Go Model Limits is also enabled, that plugin supplies the label.",
+        "zh": "在输入框的模型按钮上同时显示供应商与模型名称。同时启用 Go Model Limits 时，由后者显示标签。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "@skyrocks/dsh-bailian-quota",
+      "version": "0.1.7",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/skyrocks/dsh-bailian-quota",
+        "commit": "fdaffe2f4c26508048ab3a180a58430cae8a0436",
+        "integrity": "sha512-zwZZDHzvcEHcmXdNoB3GLMw0bnrNdDJm0UycYSCtQpOavi1kcTOvc3BDxJh9GpYUImyEVd55kzXi7huR+3Q0rg==",
+        "publishedAt": "2026-12-01T08:56:58Z"
+      },
+      "title": {
+        "en": "Bailian Token Plan Quota",
+        "zh": "百炼 Token Plan 额度"
+      },
+      "description": {
+        "en": "Show Alibaba Cloud Bailian Token Plan usage and renewal details below the composer. Requires browser authorization for a Bailian console account. The dock appears on conversations using a configured Token Plan provider.",
+        "zh": "在输入框下方显示阿里云百炼 Token Plan 用量和到期信息。需在浏览器为百炼控制台账号授权，额度条仅在使用已配置的 Token Plan 供应商时显示。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-cn-workday-schedule",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/qinvnb/dsh-cn-workday-schedule",
+        "commit": "d157a4775ae38755ea379e0ae2bad969116557d0",
+        "integrity": "sha512-nOwb1JvIkTOnzbV3IvPCtsH2H+e2Ii7aJSIwllrHv0RwYrA2GEu/0ZiTuw3pk3sdC45V5pKWJMAZ7kwO36MJ7A==",
+        "publishedAt": "2026-12-07T08:09:05Z"
+      },
+      "title": {
+        "en": "Chinese Workday Schedule",
+        "zh": "中国法定工作日调度"
+      },
+      "description": {
+        "en": "Reschedule existing DSH automation tasks around Chinese statutory holidays and make-up workdays. Includes 2026–2027 calendars, next-run previews, and optional calendar downloads. Requires Node.js 22 or newer.",
+        "zh": "按中国法定节假日和调休补班规则调整已有的 DSH 自动化任务。内置 2026–2027 年节假日表，可预览下次触发时间及按需联网更新。需要 Node.js 22 或更新版本。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "ik-dsh-ima",
+      "version": "1.11.4",
+      "title": {
+        "en": "ima Knowledge Base",
+        "zh": "ima 知识库"
+      },
+      "description": {
+        "en": "Search, read, and add material to Tencent ima knowledge bases from DSH. Requires an ima account and API credentials.",
+        "zh": "在 DSH 中搜索、阅读和添加腾讯 ima 知识库资料。需要 ima 账号和 API 凭据。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-community-bench",
+      "title": {
+        "en": "Community Bench",
+        "zh": "Community Bench"
+      },
+      "description": {
+        "en": "View public plugin scores and rankings in DSH. The panel fetches the Community Bench public registry.",
+        "zh": "在 DSH 中查看公开的插件评分和排行。面板从 Community Bench 的公开索引读取数据。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "@nite07/dsh-search",
+      "title": {
+        "en": "Nite Search",
+        "zh": "Nite Search 多后端搜索"
+      },
+      "description": {
+        "en": "Search and extract web pages through configured backends. Provider requests can incur fees, and optional browser routes use the browser endpoint you configure.",
+        "zh": "使用已配置的后端搜索和提取网页。部分服务商可能收费，可选浏览器通道使用你配置的浏览器端点。"
+      },
+      "category": "tools",
+      "version": "0.1.20"
+    },
+    {
+      "name": "dsh-boot-duel",
+      "version": "0.4.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lanxiake/dsh-vyra-plugins",
+        "commit": "13f7580cd21168ba0907c3fb0867515af850f29a",
+        "integrity": "sha512-xk7LMFcYx8wuWTqWhVk2bQ51DlnC0Dw1KswSPVXvONFRNAkIOo/or7yb5PDPHs7uh8hbyjtFBgzXgW9iCUvUBQ==",
+        "publishedAt": "2026-11-27T03:53:46Z",
+        "path": "plugins/dsh-boot-duel"
+      },
+      "archiveReview": {
+        "version": "0.4.0",
+        "integrity": "sha512-xk7LMFcYx8wuWTqWhVk2bQ51DlnC0Dw1KswSPVXvONFRNAkIOo/or7yb5PDPHs7uh8hbyjtFBgzXgW9iCUvUBQ==",
+        "maxUnpackedBytes": 140509184,
+        "timeoutMs": 60000
+      },
+      "title": {
+        "en": "Clock In",
+        "zh": "开工大吉"
+      },
+      "description": {
+        "en": "Start the DSH Web home page with a short stick-figure duel. Press Esc to skip, or turn off the opener in Settings.",
+        "zh": "打开 DSH Web 首页时先打一局火柴人对决。按 Esc 可跳过，也可在设置中关闭开局。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "@harrylabsj/kiwi-dsh-plugin",
+      "version": "0.1.5",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/harrylabsj/kiwi",
+        "commit": "b1eac27d57c2a0e311f01a6a880e015abac90694",
+        "integrity": "sha512-APWuVejAdTnW/zBDd5zH/4Hhm/Z/Bj9TzEdla2rQaeljj0qZo0IAvM+I73HlH6wczCyDy345aFzaEuMCf22pUg==",
+        "publishedAt": "2026-12-07T05:07:05Z",
+        "path": "integrations/plugins/kiwi-dsh-plugin"
+      },
+      "title": {
+        "en": "Kiwi Buyer",
+        "zh": "Kiwi Buyer"
+      },
+      "description": {
+        "en": "Search suppliers, request quotes, negotiate, and prepare non-binding handoffs with Kiwi. Uses a pinned npm runtime and submits procurement requests to the configured Kiwi service.",
+        "zh": "用 Kiwi 找供应商、询价、议价并生成非约束性的交易交接信息。需要 npm 运行环境，采购请求会发往已配置的 Kiwi 服务。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-model-picker-groups",
+      "title": {
+        "en": "Model Picker Groups",
+        "zh": "模型选择器分组"
+      },
+      "description": {
+        "en": "Group models in the picker and keep favorites at hand. Favorites are saved in the current browser.",
+        "zh": "在模型选择器中分组展示模型，并将收藏保存在当前浏览器。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-market-hub",
+      "title": {
+        "en": "Market Hub",
+        "zh": "市场聚合中心"
+      },
+      "description": {
+        "en": "Browse multiple plugin indexes and follow installation progress in a floating dock. Installations use the DSH plugin manager and its approval prompts.",
+        "zh": "浏览多个插件索引，并在悬浮面板跟踪安装进度。安装由 DSH 插件管理器执行，沿用宿主的确认提示。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-tray-status",
+      "version": "0.4.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/timeofwater/dsh-plugins",
+        "commit": "1fde3795859475569e752fa6c8f67f448f804166",
+        "integrity": "sha512-GXpTydAc9xGGucSrx2dyha9HaWxlzDvWO3p/2qz2EQv8RuxMpzmPlH7S1aTwR0rGisO2+aSeTOJ4Y4s6BOcc4A==",
+        "publishedAt": "2026-12-01T19:38:29+00:00",
+        "path": "packages/dsh-tray-status"
+      },
+      "title": {
+        "en": "Status Icon",
+        "zh": "状态图标"
+      },
+      "description": {
+        "en": "Show DSH activity, unread results, and pending prompts in the Windows notification area. Uses a bundled PowerShell helper.",
+        "zh": "在 Windows 托盘显示 DSH 运行、未读结果和等待确认等状态。需要运行随包的 PowerShell 托盘程序。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-long-draft",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/timeofwater/dsh-plugins",
+        "commit": "1fde3795859475569e752fa6c8f67f448f804166",
+        "integrity": "sha512-GXpTydAc9xGGucSrx2dyha9HaWxlzDvWO3p/2qz2EQv8RuxMpzmPlH7S1aTwR0rGisO2+aSeTOJ4Y4s6BOcc4A==",
+        "publishedAt": "2026-12-01T19:38:29+00:00",
+        "path": "packages/dsh-long-draft"
+      },
+      "title": {
+        "en": "Long Draft",
+        "zh": "长对话区"
+      },
+      "description": {
+        "en": "Write longer messages in a dedicated sidebar editor and send them by clicking the send button. Drafts are stored in the current browser.",
+        "zh": "在侧栏专用编辑器中撰写长消息，点击发送按钮才发出。草稿保存在当前浏览器。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-greentick",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/AkshayAgrawal1997/greentick-plugins",
+        "commit": "1dfd392b391c31ad214816e7a0674ac5bca9b7cd",
+        "integrity": "sha512-8+LGyDIX8VWOnqp9pYZEZB197nIu7O0U1cxIszDtLp7N0zWc8wmjHiD2NOF1T04tv16ToL+8vvLRKYVQw9n2lw==",
+        "publishedAt": "2026-12-05T07:03:47Z",
+        "path": "deepseek"
+      },
+      "title": {
+        "en": "GreenTick",
+        "zh": "GreenTick"
+      },
+      "description": {
+        "en": "Manage WhatsApp Business messages, templates, and broadcasts through GreenTick. Requires a GreenTick account and OAuth consent. Message and contact data is handled by GreenTick and WhatsApp.",
+        "zh": "通过 GreenTick 管理 WhatsApp Business 消息、模板和群发。需要 GreenTick 账号和 OAuth 授权，消息和联系人数据由 GreenTick 与 WhatsApp 处理。"
+      },
+      "category": "workflow"
     }
   ]
 }

@@ -935,6 +935,106 @@
           "alt": "Purge 设置与补丁状态"
         }
       ]
+    },
+    "dsh-korean": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/fcd37aba-2109-4fe0-aea0-6cf01f1de3d0",
+          "alt": "DeepSeek Harness interface with the Korean language pack enabled"
+        }
+      ]
+    },
+    "@skyrocks/dsh-bailian-quota": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/skyrocks/dsh-bailian-quota/fdaffe2f4c26508048ab3a180a58430cae8a0436/docs/preview-dock.png",
+          "alt": "Bailian Token Plan usage dock below the composer"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/skyrocks/dsh-bailian-quota/fdaffe2f4c26508048ab3a180a58430cae8a0436/docs/preview-popover.png",
+          "alt": "Token Plan usage and expiry details on hover"
+        }
+      ]
+    },
+    "dsh-boot-duel": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lanxiake/dsh-vyra-plugins/13f7580cd21168ba0907c3fb0867515af850f29a/docs/images/boot-duel/01-opening.jpg",
+          "alt": "Clock In opening screen"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lanxiake/dsh-vyra-plugins/13f7580cd21168ba0907c3fb0867515af850f29a/docs/images/boot-duel/02-exchange.jpg",
+          "alt": "Exchange during a duel"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lanxiake/dsh-vyra-plugins/13f7580cd21168ba0907c3fb0867515af850f29a/docs/images/boot-duel/03-combo.jpg",
+          "alt": "Combining attacks"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lanxiake/dsh-vyra-plugins/13f7580cd21168ba0907c3fb0867515af850f29a/docs/images/boot-duel/04-finisher.jpg",
+          "alt": "The finishing move"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lanxiake/dsh-vyra-plugins/13f7580cd21168ba0907c3fb0867515af850f29a/docs/images/boot-duel/05-victory.jpg",
+          "alt": "The end of a round"
+        }
+      ]
+    },
+    "dsh-tray-status": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/dd4079a8-8fc3-4e2a-a379-19c4de837972",
+          "alt": "Windows notification-area icon showing DSH status"
+        }
+      ]
+    },
+    "dsh-long-draft": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/34a1e44e-1611-41c8-a3e4-8f7e55543fd2",
+          "alt": "Long Draft editor in the DSH sidebar"
+        }
+      ]
+    },
+    "dsh-greentick": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/c0792fca-95ba-4e75-b182-a6ab5514ee1d",
+          "alt": "GreenTick account and WhatsApp Business controls"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/f1684c60-a984-479c-8ad3-06e5f23c73d6",
+          "alt": "Using GreenTick in a DSH conversation"
+        }
+      ]
+    },
+    "dsh-community-bench": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PerryLink/dsh-community-bench/dbd388bb2b425a8338b4eae1db746f991e26099a/docs/assets/dsh-score-demo.gif",
+          "alt": "Browsing the Community Bench leaderboard in DSH"
+        }
+      ]
+    },
+    "dsh-market-hub": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/fooying/dsh-market-hub/363ddbc79b46a07fdb88ec6ff42afdafeff909c4/docs/screenshots/dock-installing.png",
+          "alt": "A plugin installing in the floating dock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fooying/dsh-market-hub/363ddbc79b46a07fdb88ec6ff42afdafeff909c4/docs/screenshots/dock-done.png",
+          "alt": "Installation complete in the dock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fooying/dsh-market-hub/363ddbc79b46a07fdb88ec6ff42afdafeff909c4/docs/screenshots/list.png",
+          "alt": "Browsing aggregated plugin indexes"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fooying/dsh-market-hub/363ddbc79b46a07fdb88ec6ff42afdafeff909c4/docs/screenshots/detail.png",
+          "alt": "Plugin details in Market Hub"
+        }
+      ]
     }
   }
 }
