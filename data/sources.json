@@ -12670,18 +12670,10 @@
         "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。 独立 Windows 桌面版 MarkPilot 3.8.7 可从 GitHub Releases 下载。"
       },
       "category": "interface",
-      "version": "2.1.16",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/ltmroberthk915/markpilot",
-        "commit": "4734f8479dd70aab45b4a3767d0f62355cc2ad2f",
-        "path": "dsh-markdown-editor-typora",
-        "integrity": "sha512-uTbPFNcUTsog1VgtXGpJjOrTzgzpBiMtCyojGgTX3sESQtAMu0DPFUyVI8EYqNdjIgPqZv7OCd81iyd5Fc0Yzw==",
-        "publishedAt": "2026-12-05T18:03:15Z"
-      },
+      "version": "2.1.17",
       "archiveReview": {
-        "version": "2.1.16",
-        "integrity": "sha512-uTbPFNcUTsog1VgtXGpJjOrTzgzpBiMtCyojGgTX3sESQtAMu0DPFUyVI8EYqNdjIgPqZv7OCd81iyd5Fc0Yzw==",
+        "version": "2.1.17",
+        "integrity": "sha512-IeXE8+oHgZiJoq8fz0DHxdR96m7AZqznAosDa7uUaH/k0LKsB9kJ80iixpG5nDkVQrLIVAh9rZIBhUHIFycy/Q==",
         "maxUnpackedBytes": 120000000,
         "timeoutMs": 60000
       }
