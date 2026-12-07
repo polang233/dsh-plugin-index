@@ -12671,9 +12671,17 @@
       },
       "category": "interface",
       "version": "2.1.17",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ltmroberthk915/markpilot",
+        "commit": "2d7ec39e96890bf929a98012054294987edfb203",
+        "path": "dsh-markdown-editor-typora",
+        "integrity": "sha512-q2OkuqIK3obqHAGSKBY5mb9djMPsbfiIrL3eHh1IkfB7guOjeNlneeZCb9Z8EYNMIHncaQml53L4GruGDcoxeA==",
+        "publishedAt": "2026-12-07T11:27:19Z"
+      },
       "archiveReview": {
         "version": "2.1.17",
-        "integrity": "sha512-IeXE8+oHgZiJoq8fz0DHxdR96m7AZqznAosDa7uUaH/k0LKsB9kJ80iixpG5nDkVQrLIVAh9rZIBhUHIFycy/Q==",
+        "integrity": "sha512-q2OkuqIK3obqHAGSKBY5mb9djMPsbfiIrL3eHh1IkfB7guOjeNlneeZCb9Z8EYNMIHncaQml53L4GruGDcoxeA==",
         "maxUnpackedBytes": 120000000,
         "timeoutMs": 60000
       }
