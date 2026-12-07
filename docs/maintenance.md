@@ -205,6 +205,8 @@ pnpm build:site
 
 Maintainer-approved Git entries pin `version` and declare `source: {type: "git", url, commit, integrity, publishedAt, path?}`. The source must be a canonical GitHub repository URL with a full commit SHA, SHA-512 of that commit archive, and a release date. The root, or the optional relative `path`, must contain the complete installable package. The generator downloads from `codeload.github.com` without redirects and applies the existing archive limits, identity, patch and entry-point checks to that directory. The official Git source tells DSH to install the same directory at that commit. Reviews bind the directory as well as the commit and archive. Git entries have no npm download or release-activity data. Updating requires reviewing the new commit and archive hash. No installation or lifecycle scripts run during generation.
 
+GitHub can change the archive root when a repository is renamed. After checking that the files and their relative paths match the reviewed release, record the new SHA-512 and the exact directory name in `source.archiveRoot`. The root must end with the pinned commit SHA. This field controls archive inspection and is omitted from the published install source.
+
 GitHub Release assets can be downloaded separately, but the current official market index supports npm and Git sources rather than a Release asset URL. A Release-only artifact therefore needs a matching installable npm package or Git directory to be listed.
 
 ## dsh-open-market releases

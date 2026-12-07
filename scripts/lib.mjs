@@ -271,15 +271,19 @@ export const releasesOf = evidence => Object.fromEntries((evidence?.packages ?? 
 async function packageRelease(input, {fetchImpl, now}) {
   if (input.source !== undefined) {
     const source = input.source;
-    if (!source || typeof source !== 'object' || Object.keys(source).some(key => !['type', 'url', 'commit', 'path', 'integrity', 'publishedAt'].includes(key))) throw new Error('Unsupported Git source fields');
+    if (!source || typeof source !== 'object' || Object.keys(source).some(key => !['type', 'url', 'commit', 'path', 'integrity', 'publishedAt', 'archiveRoot'].includes(key))) throw new Error('Unsupported Git source fields');
     const match = typeof source.url === 'string' && /^https:\/\/github\.com\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_.-]+)$/.exec(source.url);
     if (source.type !== 'git' || !match || !/^[0-9a-f]{40}$/.test(source.commit)) throw new Error('Git source requires a canonical GitHub URL and immutable commit');
     if (source.path !== undefined && !validPackageDirectory(source.path)) throw new Error('Invalid Git package directory');
+    if (source.archiveRoot !== undefined && (typeof source.archiveRoot !== 'string' || !/^[A-Za-z0-9_.-]+-[a-f0-9]{40}$/.test(source.archiveRoot) || !source.archiveRoot.endsWith(`-${source.commit}`))) {
+      throw new Error('Git archive root must use the pinned commit suffix');
+    }
     if (!semver.valid(input.version) || semver.valid(input.version) !== input.version || !/^sha512-[A-Za-z0-9+/]{86}==$/.test(source.integrity)) throw new Error('Git source requires an exact version and SHA-512 integrity');
     const time = Date.parse(source.publishedAt);
     if (!Number.isFinite(time) || time < 0 || time > now) throw new Error('Invalid Git release publication date');
     const tarball = `https://codeload.github.com/${match[1]}/${match[2]}/tar.gz/${source.commit}`;
-    const budget = {...archiveBudget(input, input.version, source.integrity), archiveRoot: `${match[2]}-${source.commit}`, ...(source.path === undefined ? {} : {packageSubdir: source.path})};
+    const archiveRoot = source.archiveRoot ?? `${match[2]}-${source.commit}`;
+    const budget = {...archiveBudget(input, input.version, source.integrity), archiveRoot, ...(source.path === undefined ? {} : {packageSubdir: source.path})};
     const bytes = await downloadArchive(tarball, {fetchImpl, timeoutMs: budget.timeoutMs, maxBytes: budget.maxDownloadBytes});
     verifyIntegrity(bytes, source.integrity);
     return {version: input.version, time, budget, bytes, published: {dist: {tarball, integrity: source.integrity}, gitHead: source.commit}, source: {type: 'git', url: source.url, commit: source.commit, ...(source.path === undefined ? {} : {path: source.path})}};

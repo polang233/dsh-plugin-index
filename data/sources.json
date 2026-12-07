@@ -17164,9 +17164,10 @@
         "type": "git",
         "url": "https://github.com/ai-graveyard/dsh-skin",
         "commit": "c0b98fcf4afb69aa0978e273d5e334fb8250a1dc",
-        "integrity": "sha512-yMXCjmcWfGF51E28Lv+355CEheZrzKdgFyomK06uJ/lbJTzdaSM5X6v0w5Ep97iehm96ipZNqkGz7dpxaltUkA==",
+        "integrity": "sha512-OsmAtn8FLKenSskV6A8OkALzoXOdJ0Rc/KUw1tMI/k1n4+/R6oaiOfnCOZvk9CfyjsCfS1/LVyNWTf8+0uJyjA==",
         "publishedAt": "2026-11-25T14:29:23Z",
-        "path": "plugin"
+        "path": "plugin",
+        "archiveRoot": "dsh-skin-com-c0b98fcf4afb69aa0978e273d5e334fb8250a1dc"
       }
     },
     {

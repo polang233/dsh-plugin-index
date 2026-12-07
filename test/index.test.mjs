@@ -164,6 +164,30 @@ test('a pinned Git subdirectory checks its own files and produces the official i
   assert.deepEqual(built.evidence.packages[0].clientEntries, ['package/client.js']);
 });
 
+test('renamed Git archive roots can be inspected with the original install source', async () => {
+  const commit = 'a'.repeat(40);
+  const archiveRoot = `renamed-repo-${commit}`;
+  const url = 'https://github.com/example/repo';
+  const manifest = {name: 'example-plugin', version: '1.2.3', repository: url, dsh: {bundle: {patch: 'patch.yml'}}};
+  const bytes = archive([
+    [`${archiveRoot}/plugin/package.json`, JSON.stringify(manifest)],
+    [`${archiveRoot}/plugin/patch.yml`, 'patch'],
+  ]);
+  const source = {type: 'git', url, commit, path: 'plugin', integrity: `sha512-${createHash('sha512').update(bytes).digest('base64')}`, publishedAt: '2026-01-01T00:00:00Z'};
+  const input = {name: manifest.name, version: manifest.version, source};
+  const options = {fetchImpl: async address => {
+    assert.equal(address, `https://codeload.github.com/example/repo/tar.gz/${commit}`);
+    return new Response(bytes);
+  }, now: Date.parse('2026-02-01')};
+
+  await assert.rejects(collectPackage(input, options), /Unexpected archive path/);
+  const {entry} = await collectPackage({...input, source: {...source, archiveRoot}}, options);
+  assert.deepEqual(entry.versions[0].source, {type: 'git', url, commit, path: 'plugin'});
+  await assert.rejects(collectPackage({...input, source: {...source, archiveRoot: `renamed-repo-${'b'.repeat(40)}`}}, {
+    fetchImpl: () => assert.fail('incorrect commit suffix must not fetch'),
+  }), /Git archive root must use the pinned commit suffix/);
+});
+
 test('Git subdirectory validation rejects traversal and never falls back to another manifest', async () => {
   const commit = 'a'.repeat(40), root = `repo-${commit}`;
   const bytes = archive([[`${root}/package.json`, '{}'], [`${root}/other/patch.yml`, 'x']]);
