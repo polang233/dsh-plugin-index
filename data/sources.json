@@ -12670,7 +12670,7 @@
         "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
       },
       "category": "interface",
-      "version": "2.1.18"
+      "version": "2.1.21"
     },
     {
       "name": "dsh-ntfy-notifier",
