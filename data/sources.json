@@ -11268,14 +11268,14 @@
       "category": "interface"
     },
     {
-      "name": "dsh-move-to-workspace",
+      "name": "dsh-workspace-studio",
       "title": {
-        "en": "Move to Workspace",
-        "zh": "会话迁移与整理"
+        "en": "Workspace Studio",
+        "zh": "Workspace Studio 会话工作台"
       },
       "description": {
-        "en": "Copy complete conversations to another workspace and archive their originals, with bulk organization, folder registration and renaming. Also offers confirmed permanent deletion of closed sessions. Log deletion assumes the standard JSONL backend. Requires DSH >=0.2.1-rc.3 <0.3.0-0.",
-        "zh": "复制完整会话到其他工作区并归档原记录，支持批量整理、注册目录和改名，也提供确认后永久删除已关闭会话的功能。日志删除依赖默认 JSONL 存储布局。需 DSH >=0.2.1-rc.3 <0.3.0-0。"
+        "en": "Move and group DSH conversations across workspaces, preview bulk organization and delete closed session logs after confirmation. Permanent deletion requires the standard JSONL log layout.",
+        "zh": "跨工作区迁移和分组 DSH 会话，预览批量整理结果，并可在确认后永久删除已关闭会话的日志。日志删除需默认 JSONL 存储布局。"
       },
       "category": "workflow"
     },
@@ -13434,8 +13434,8 @@
       },
       "category": "development",
       "description": {
-        "en": "Review and delete registered workspace directories and sessions with a recoverable trash, typed confirmation for permanent deletion, token-usage insight, a session family tree, projection-cache cleanup and a storage overview. Live sessions are refused; routes use DSH host authentication. Requires DSH ^0.2.2-alpha.3.",
-        "zh": "复核后删除已注册工作区目录和会话，默认移入可恢复的回收站，彻底删除需输入名称确认；另提供 token 用量、会话家族树、投影缓存清理和存储概览。正在使用的会话会被拒绝，接口使用 DSH 宿主认证。需 DSH ^0.2.2-alpha.3。"
+        "en": "Review registered workspace folders and session logs before moving them to a recoverable trash. Permanent deletion requires confirmation. Active sessions can be queued for cleanup after restart.",
+        "zh": "复核已注册的工作区目录和会话日志后移入可恢复的回收站。永久删除需确认，使用中的会话可安排在重启后清理。"
       }
     },
     {
@@ -19519,8 +19519,8 @@
         "zh": "英语健身房"
       },
       "description": {
-        "en": "Practice English with phrase translation, word-order explanations and reading feedback. AI grading and explanations use the configured model.",
-        "zh": "练习中译英和阅读，查看短语批改与语序解析。AI 批改和讲解使用已配置的模型。"
+        "en": "Practice phrase translation, vocabulary and reading, and follow your progress in weekly reports. AI grading and explanations use the configured model.",
+        "zh": "练习语块中译英、词汇和阅读，通过周报查看进度。AI 批改和讲解使用已配置的模型。"
       },
       "category": "tools"
     },
@@ -19671,12 +19671,13 @@
         "type": "git",
         "url": "https://github.com/shinji00222/dsh-persona-twin-bot",
         "commit": "03c0670b426d224f3b86392945dce73ca36057ec",
-        "integrity": "sha512-wS8cOd/edYZnnVj5xdFPt1v+0YWESzl2Rnie3ivVj3G4flNHbe+YMio0CPFvEF7f37W4LxSzmqinNhbfm61OUw==",
-        "publishedAt": "2026-11-24T12:35:13Z"
+        "integrity": "sha512-MR6XO5MBlYqp09fwLoFwA1+K8TmHl10wlHN0ZFeij1uSLSVtU+E+Q/n9thojPrlMNzbVDkxHEfKgHcxABkKX7w==",
+        "publishedAt": "2026-11-24T12:35:13Z",
+        "archiveRoot": "collective-intelligence-03c0670b426d224f3b86392945dce73ca36057ec"
       },
       "repositoryReview": {
         "version": "0.2.0-preview.17",
-        "integrity": "sha512-wS8cOd/edYZnnVj5xdFPt1v+0YWESzl2Rnie3ivVj3G4flNHbe+YMio0CPFvEF7f37W4LxSzmqinNhbfm61OUw==",
+        "integrity": "sha512-MR6XO5MBlYqp09fwLoFwA1+K8TmHl10wlHN0ZFeij1uSLSVtU+E+Q/n9thojPrlMNzbVDkxHEfKgHcxABkKX7w==",
         "commit": "03c0670b426d224f3b86392945dce73ca36057ec",
         "url": "https://github.com/shinji00222/dsh-persona-twin-bot"
       },
@@ -21848,6 +21849,266 @@
         "zh": "通过 GreenTick 管理 WhatsApp Business 消息、模板和群发。需要 GreenTick 账号和 OAuth 授权，消息和联系人数据由 GreenTick 与 WhatsApp 处理。"
       },
       "category": "workflow"
+    },
+    {
+      "name": "dsh-skill-dotnet-can-readonly",
+      "title": {
+        "en": "CAN Diagnostics (Read-only)",
+        "zh": "CAN 只读分析"
+      },
+      "description": {
+        "en": "Review saved CAN traces and .NET diagnostic assemblies offline using a bundled skill. Some analyses require Python or PowerShell.",
+        "zh": "用内置技能离线查看已保存的 CAN 记录和 .NET 诊断组件。部分分析需 Python 或 PowerShell。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "dsh-seasonal-touches",
+      "title": {
+        "en": "Seasonal Touches",
+        "zh": "Seasonal Touches 四季特效"
+      },
+      "description": {
+        "en": "Show seasonal effects around the DSH composer. The effect and visibility settings are stored in the browser.",
+        "zh": "给 DSH 输入框加上四季动效，主题和显示设置保存在浏览器本地。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-hsh64",
+      "title": {
+        "en": "HSH-64",
+        "zh": "HSH-64 会话检索"
+      },
+      "description": {
+        "en": "Keep an on-disk word index of compacted conversations and retrieve text in the current session. Optional semantic search requires a local model.",
+        "zh": "在本地建立压缩会话的词索引，找回当前会话中的原文。可选的语义检索需本地模型。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-wechat-deal-logger",
+      "title": {
+        "en": "WeChat Deal Logger",
+        "zh": "微信交易备忘"
+      },
+      "description": {
+        "en": "Turn pasted WeChat messages into searchable deal notes in a local SQLite database. Requires Node.js with built-in SQLite.",
+        "zh": "把主动粘贴的微信对话整理为可检索的交易备忘，存入本地 SQLite。需要带内置 SQLite 的 Node.js。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-framewake",
+      "title": {
+        "en": "FrameWake",
+        "zh": "FrameWake 启动动画"
+      },
+      "description": {
+        "en": "Choose a startup video, playback length and aspect ratio. Window sizing uses a bundled helper on Windows Desktop. Requires Node.js 24 or newer.",
+        "zh": "设置启动视频、时长和画面比例。调整窗口大小需 Windows 桌面版并调用随包工具。需要 Node.js 24 或以上。"
+      },
+      "category": "appearance",
+      "version": "0.4.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/qinvnb/dsh-framewake",
+        "commit": "cba26078ec248a4b9163257e2915935b96504e83",
+        "integrity": "sha512-TcXYFaNK8l/8cLDPHU8R16aD4H1VCFCBsrkc/VdDqBIASWNEwJtXwVDOqO4a2DMAoQ9alY9wzXUavbzoxa3QfQ==",
+        "publishedAt": "2026-12-07T06:45:03.000Z"
+      }
+    },
+    {
+      "name": "dsh-cursor-integration",
+      "title": {
+        "en": "Cursor Integration",
+        "zh": "Cursor Integration"
+      },
+      "description": {
+        "en": "Use Cursor SDK models in DSH with per-session accounts, checkpoints and usage reporting. Requires a Cursor API key and Node.js 24.9 or newer. Requests are sent to Cursor.",
+        "zh": "在 DSH 使用 Cursor SDK 的模型，支持按会话绑定账号、检查点和用量查看。需 Cursor API Key 与 Node.js 24.9 或以上，请求会发往 Cursor。"
+      },
+      "category": "providers",
+      "version": "0.2.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/qinvnb/dsh-cursor-integration",
+        "commit": "fc8c216410d0f7b0e7d8c3b79bedc00f730e8d31",
+        "integrity": "sha512-LgFxX34703jKnZoA0UmndyZoAoYlfWGU+Fbwx5+7QrHtl21md7xiHD7ZJJ+thPy38xlUVzX0jbnOVZi+GaK2oQ==",
+        "publishedAt": "2026-12-07T07:48:40.000Z"
+      }
+    },
+    {
+      "name": "dsh-theme-integration",
+      "title": {
+        "en": "DSH Theme Integration",
+        "zh": "DSH 主题集成"
+      },
+      "description": {
+        "en": "Customize themes, fonts and backgrounds, use a keyboard model picker and edit or rerun past messages. Requires Node.js 24.9 or newer.",
+        "zh": "自定义主题、字体和背景，支持键盘选模型及编辑、重跑历史消息。需要 Node.js 24.9 或以上。"
+      },
+      "category": "appearance",
+      "version": "0.6.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/qinvnb/dsh-theme-integration",
+        "commit": "7c2c6e49e6de85cd311c6ded29a42528cd42e1d8",
+        "integrity": "sha512-luHkLpPn7PRCd2Yv2th6y+44zJyW6a+HEjYnyAIq7FKSfDplQLP0ZBLfWRg9HSHvPkPfGQhJxkU0eIBBZV4UEg==",
+        "publishedAt": "2026-12-08T05:52:19.000Z"
+      }
+    },
+    {
+      "name": "dsh-memory-bond",
+      "title": {
+        "en": "Memory Bond",
+        "zh": "Memory Bond 记忆纽带"
+      },
+      "description": {
+        "en": "Keep local memories with source quotes and review them by profile or project. Model-assisted retrieval and maintenance use the configured DSH model when enabled.",
+        "zh": "在本地保存带原文引证的记忆，按配置或项目查看和复核。启用模型辅助检索与维护时使用 DSH 已配置的模型。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-autowatersimu-lite",
+      "title": {
+        "en": "AutoWaterSimu Lite",
+        "zh": "AutoWaterSimu Lite"
+      },
+      "description": {
+        "en": "Model wastewater treatment and run BSM1 simulations locally. Preparing the compute environment downloads a verified runtime or uses an offline bundle. Supports Apple Silicon and Windows x64.",
+        "zh": "在本地搭建污水处理流程并运行 BSM1 仿真。首次准备计算环境时下载并校验运行包，或手动导入离线包。支持 Apple Silicon 和 Windows x64。"
+      },
+      "category": "tools",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/endearqb/AutoWaterSimu-lite",
+        "commit": "cfcff8a305e16dfa08b3b3a2a2261f3c9fc270fa",
+        "integrity": "sha512-KxBz3E9ql7tdMO8UTpEGVIuClz+Y7Ha4nvFxOOMLQp83QL4KekTZpmMgrd5fO98El6+M9XIsLS6CI2y3SfPpTg==",
+        "publishedAt": "2026-12-08T13:36:14.000Z"
+      }
+    },
+    {
+      "name": "produce-interactive-deck-dsh",
+      "title": {
+        "en": "Produce Interactive Deck",
+        "zh": "互动演示制作与复审"
+      },
+      "description": {
+        "en": "Use a bundled skill to plan and build interactive HTML presentations and review their playback with screenshots.",
+        "zh": "使用内置技能编排和制作多幕互动 HTML 演示，通过实播截图复核讲解和交互。"
+      },
+      "category": "skills",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Ethereal-Space-one/produce-interactive-deck",
+        "commit": "41fec454436d1c87d1e882735d7535e4b92fdadd",
+        "integrity": "sha512-YRWj9Qka2nWjBzJTxIGoMZYqJLhEA/autYuOvEzxaQ8tD/hFs/UABmrzXQ2fGx+31+lv0ENSjl0JV4NfUdXS9Q==",
+        "publishedAt": "2026-12-09T09:31:29.000Z"
+      }
+    },
+    {
+      "name": "dsh-story-weaver",
+      "title": {
+        "en": "Story Weaver",
+        "zh": "Story Weaver 长篇小说创作"
+      },
+      "description": {
+        "en": "Develop long-form fiction in six stages and export an offline HTML reading archive. Generation and revision use the configured DSH model and may incur usage charges.",
+        "zh": "按六个环节创作长篇小说，导出离线 HTML 阅读档案。生成和复审使用已配置的 DSH 模型，可能产生用量费用。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-trigger-task",
+      "title": {
+        "en": "Trigger Task",
+        "zh": "Trigger Task 触发任务"
+      },
+      "description": {
+        "en": "Schedule DSH tasks using time, calendar or event triggers, with per-session scopes and run history. Shell probes require Linux bubblewrap and a configured allowlist.",
+        "zh": "为 DSH 按时间、日历或事件安排任务，支持会话级作用域和执行记录。Shell 探针需 Linux bubblewrap 与已配置的白名单。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-resource-nav",
+      "title": {
+        "en": "Resource Nav",
+        "zh": "Resource Nav 资源导航"
+      },
+      "description": {
+        "en": "Organize links, files, apps, snippets and commands in a sidebar. Opening an entry can run its configured program. The author verified Windows 11.",
+        "zh": "在侧栏整理网址、文件、应用、文本和命令。打开条目时可运行该条目配置的程序。作者已在 Windows 11 验证。"
+      },
+      "category": "workflow",
+      "version": "1.0.0"
+    },
+    {
+      "name": "dsh-mac-power",
+      "title": {
+        "en": "DSH Mac Power",
+        "zh": "DSH Mac Power 电源管理"
+      },
+      "description": {
+        "en": "Manage macOS sleep, temporary wake and power profiles. Setting up the privileged helper requires administrator approval and adds a scoped sudoers rule. Lid shading also requires Xcode Command Line Tools.",
+        "zh": "在 macOS 管理休眠、临时唤醒和电源配置。安装特权助手需管理员批准，并添加仅限该助手的 sudoers 规则。合盖遮罩还需 Xcode 命令行工具。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-pet-eyes",
+      "title": {
+        "en": "Pet Eyes",
+        "zh": "Pet Eyes 桌宠观察"
+      },
+      "description": {
+        "en": "Let dsh-pet describe a selected window. Starting observation sends screenshots to the configured vision model. Requires Windows x64, DSH Desktop 0.2.1-rc.5 and dsh-pet.",
+        "zh": "让桌宠描述你选中的窗口。开启观察后截图会发给配置的视觉模型。需要 Windows x64、DSH 桌面版 0.2.1-rc.5 和 dsh-pet。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-plugin-interview-room",
+      "title": {
+        "en": "Interview Room",
+        "zh": "Interview Room 面试陪练"
+      },
+      "description": {
+        "en": "Practice interviews with a resume and job description, then review transcripts and reports. Optional Chrome companion imports supported job postings. Configured models and speech services may receive materials used during practice.",
+        "zh": "用简历和职位描述练习面试，查看记录和复盘报告。可选 Chrome 扩展可导入受支持的职位页面。练习所用资料可能发送给已配置的模型和语音服务。"
+      },
+      "category": "tools",
+      "version": "0.13.1",
+      "repositoryReview": {
+        "version": "0.13.1",
+        "integrity": "sha512-AcpdGsBvQ07D6uLCPTib2TO9y5DBWPvrg/eqeWn531mHrXwTJ/KdAn0j7AxUCVORlmVtRxk16ud0mbCdwZzYNg==",
+        "commit": "d801dfe2f83c1243fd911c9b90bca5515df76746",
+        "url": "https://github.com/gcggcg/dsh-plugin-interview-room"
+      }
+    },
+    {
+      "name": "dsh-skills-index",
+      "version": "0.4.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/BoxerAndy/dsh-skills-index",
+        "commit": "69cf869b7ebdd1c53f6f60535cf229e3e0d07a42",
+        "integrity": "sha512-VY/1Bzefo75P9ZKUtxTT8YstBCVzXoiDEtv7DaUK4miVhO7Cd+CZbQ1qKw0rJAWSGIjZ2IyL0nXbHqhzKQgaaw==",
+        "publishedAt": "2026-12-10T04:47:53.000Z"
+      },
+      "title": {
+        "en": "Skills Index",
+        "zh": "Skills 浏览器"
+      },
+      "description": {
+        "en": "Browse and search installed skills beside the composer, read SKILL.md, and insert skill commands into the prompt. Requires a signed-in DSH session.",
+        "zh": "在输入框旁搜索和浏览已安装的技能，查看 SKILL.md，并将技能命令插入输入框。需登录 DSH 会话。"
+      },
+      "category": "skills"
     }
   ]
 }

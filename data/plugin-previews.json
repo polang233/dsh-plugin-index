@@ -220,11 +220,11 @@
     "dsh-persona-continuity": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/shinji00222/dsh-persona-twin-bot/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/standard-persona-picker.png",
+          "url": "https://raw.githubusercontent.com/shinji00222/collective-intelligence/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/standard-persona-picker.png",
           "alt": "会话输入区选择人格"
         },
         {
-          "url": "https://raw.githubusercontent.com/shinji00222/dsh-persona-twin-bot/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/memory-workbench.png",
+          "url": "https://raw.githubusercontent.com/shinji00222/collective-intelligence/03c0670b426d224f3b86392945dce73ca36057ec/docs/screenshots/memory-workbench.png",
           "alt": "人格工作台与 Markdown 记忆"
         }
       ]
@@ -1033,6 +1033,162 @@
         {
           "url": "https://raw.githubusercontent.com/fooying/dsh-market-hub/363ddbc79b46a07fdb88ec6ff42afdafeff909c4/docs/screenshots/detail.png",
           "alt": "Plugin details in Market Hub"
+        }
+      ]
+    },
+    "dsh-seasonal-touches": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/YttriumWillow/dsh-seasonal-animation/a284a510582bd90d0db67916b8c50227af61ff61/docs/seasons/spring.png",
+          "alt": "春季输入框动效"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YttriumWillow/dsh-seasonal-animation/a284a510582bd90d0db67916b8c50227af61ff61/docs/seasons/summer.png",
+          "alt": "夏季输入框动效"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YttriumWillow/dsh-seasonal-animation/a284a510582bd90d0db67916b8c50227af61ff61/docs/seasons/autumn.png",
+          "alt": "秋季输入框动效"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YttriumWillow/dsh-seasonal-animation/a284a510582bd90d0db67916b8c50227af61ff61/docs/seasons/winter.png",
+          "alt": "冬季输入框动效"
+        }
+      ]
+    },
+    "dsh-framewake": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/settings-light.jpg",
+          "alt": "启动视频设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/settings-dark.jpg",
+          "alt": "深色模式下的启动设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/library-preview.jpg",
+          "alt": "启动视频素材预览"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/window-size.jpg",
+          "alt": "Windows 启动窗口尺寸"
+        }
+      ]
+    },
+    "dsh-memory-bond": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PersistentJZH/dsh-memory-bond/20e55345ec5baa8f5f72083114014d72100d68c2/docs/media/memory-bond-name-zh.gif",
+          "alt": "在一个项目中保存偏好，在另一个项目中回忆"
+        }
+      ]
+    },
+    "dsh-story-weaver": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/hldz-top/dsh-story-weaver/e0b93602b96f56c0167759c55f8fce18d569bdab/assets/screenshots/02-settings.png",
+          "alt": "创作设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hldz-top/dsh-story-weaver/e0b93602b96f56c0167759c55f8fce18d569bdab/assets/screenshots/05-run-progress.png",
+          "alt": "创作任务进度"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hldz-top/dsh-story-weaver/e0b93602b96f56c0167759c55f8fce18d569bdab/assets/screenshots/04-archive-hero.png",
+          "alt": "暗色阅读档案首页"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hldz-top/dsh-story-weaver/e0b93602b96f56c0167759c55f8fce18d569bdab/assets/screenshots/08-archive-light.png",
+          "alt": "亮色阅读档案首页"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hldz-top/dsh-story-weaver/e0b93602b96f56c0167759c55f8fce18d569bdab/assets/screenshots/03-archive-graph.png",
+          "alt": "人物关系图"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/hldz-top/dsh-story-weaver/e0b93602b96f56c0167759c55f8fce18d569bdab/assets/screenshots/06-archive-reader.png",
+          "alt": "章节阅读"
+        }
+      ]
+    },
+    "dsh-resource-nav": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-board.png",
+          "alt": "资源卡片看板"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-list.png",
+          "alt": "资源列表与标签筛选"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-menu-item.png",
+          "alt": "条目菜单"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-app-picker.png",
+          "alt": "选择打开程序"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-side-search.png",
+          "alt": "侧栏资源搜索"
+        }
+      ]
+    },
+    "dsh-pet-eyes": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/31f6cf15-1745-4ff5-851d-571ea81f3eef",
+          "alt": "从桌宠观察打开预览"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/9bc2b4a1-9a8f-438b-8856-a51153ddaa7d",
+          "alt": "选择要观察的窗口"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/de9210f9-121b-4743-bf0d-55a5747e8350",
+          "alt": "预览所选窗口并确认观察"
+        }
+      ]
+    },
+    "dsh-plugin-interview-room": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/gcggcg/dsh-plugin-interview-room/d801dfe2f83c1243fd911c9b90bca5515df76746/docs/01-resume.png",
+          "alt": "简历材料"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gcggcg/dsh-plugin-interview-room/d801dfe2f83c1243fd911c9b90bca5515df76746/docs/02-job.png",
+          "alt": "职位描述"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gcggcg/dsh-plugin-interview-room/d801dfe2f83c1243fd911c9b90bca5515df76746/docs/03-rounds.png",
+          "alt": "安排面试轮次"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gcggcg/dsh-plugin-interview-room/d801dfe2f83c1243fd911c9b90bca5515df76746/docs/04-interview.png",
+          "alt": "面试练习"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gcggcg/dsh-plugin-interview-room/d801dfe2f83c1243fd911c9b90bca5515df76746/docs/05-report.png",
+          "alt": "面试复盘"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gcggcg/dsh-plugin-interview-room/d801dfe2f83c1243fd911c9b90bca5515df76746/docs/07-extension.png",
+          "alt": "Chrome 扩展导入职位"
+        }
+      ]
+    },
+    "dsh-skills-index": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/7a6a34fb-c87e-4653-ac60-8709eab6bca4",
+          "alt": "输入框旁的技能浏览面板"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/d31463a0-c017-4db2-956c-c1a427caa44e",
+          "alt": "技能列表和详情预览"
         }
       ]
     }
