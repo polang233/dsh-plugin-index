@@ -1112,30 +1112,6 @@
         }
       ]
     },
-    "dsh-resource-nav": {
-      "screenshots": [
-        {
-          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-board.png",
-          "alt": "资源卡片看板"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-list.png",
-          "alt": "资源列表与标签筛选"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-menu-item.png",
-          "alt": "条目菜单"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-app-picker.png",
-          "alt": "选择打开程序"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/MrLiushimin/dsh-resource-nav/df1fe4073b674692aeec3108e8178ee54a1dcc65/dist/preview-side-search.png",
-          "alt": "侧栏资源搜索"
-        }
-      ]
-    },
     "dsh-pet-eyes": {
       "screenshots": [
         {
@@ -1189,6 +1165,70 @@
         {
           "url": "https://github.com/user-attachments/assets/d31463a0-c017-4db2-956c-c1a427caa44e",
           "alt": "技能列表和详情预览"
+        }
+      ]
+    },
+    "dsh-whale-trail": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/a54b79c21bddf19dd7c02baaca82f965d57c87ba/docs/images/ocean-aquarium.png",
+          "alt": "鲸迹水族箱"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/a54b79c21bddf19dd7c02baaca82f965d57c87ba/docs/images/ocean-shop-2027.webp",
+          "alt": "年度商品图鉴"
+        }
+      ]
+    },
+    "dsh-desktop-remote": {
+      "screenshots": [
+        {
+          "url": "https://github.com/cjb1234567/dsh-desktop-remote/releases/download/v0.1.1/04-panel.png",
+          "alt": "远程工作区面板"
+        },
+        {
+          "url": "https://github.com/cjb1234567/dsh-desktop-remote/releases/download/v0.1.1/03-entry.png",
+          "alt": "局域网连接入口"
+        }
+      ]
+    },
+    "dsh-workspace-sessions": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/91eb93ad-4664-487f-ab9b-7af036396588",
+          "alt": "按会话标题创建的目录"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/0f80dfa9-dcdc-4415-abda-7b400cbf589e",
+          "alt": "工作区目录模式菜单"
+        }
+      ]
+    },
+    "dsh-dino-run": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/XianZiyu/dsh-dino-run/253d09ea63f324259e21055142a41584d06994f1/docs/gameplay.png",
+          "alt": "DeepSeek Dino 跑酷界面"
+        }
+      ]
+    },
+    "@byebyec/dsh-answer-variants": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/5401dc5a8ca2ebd8f261eb07bf9368e78e870224/assets/hero.png",
+          "alt": "切换回答版本"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/5401dc5a8ca2ebd8f261eb07bf9368e78e870224/assets/quick.png",
+          "alt": "选择改写风格"
+        }
+      ]
+    },
+    "dsh-workbase": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zhileyo/dsh-workbase/plugin-index-screens/docs/assets/plugin-index/workbench-home-light.png",
+          "alt": "工作台首页（浅色主题）"
         }
       ]
     }

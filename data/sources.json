@@ -12423,14 +12423,14 @@
       "category": "interface"
     },
     {
-      "name": "dsh-mini-remote",
+      "name": "dsh-everywhere",
       "title": {
-        "en": "Mini Remote",
-        "zh": "Mini Remote 远程控制"
+        "en": "DSH Everywhere",
+        "zh": "DSH Everywhere"
       },
       "description": {
-        "en": "Control a computer running DSH from a phone or another desktop. Supports remote commands, approvals and cross-machine tools; file writing, Shell and management permissions are disabled by default. Uses a generated access token, paired device credentials and optional network relays.",
-        "zh": "通过手机或另一台电脑远程操作 DSH，支持指令、审批和跨机工具。文件写入、Shell 和管理权限默认关闭；使用自动生成的访问口令、配对设备凭据，可选网络中继。"
+        "en": "Pair a phone or computer to control DSH sessions and approvals. Replaces Mini Remote. Cross-machine file writes, shell commands and management are off by default. Optional relays carry remote traffic.",
+        "zh": "配对手机或电脑，远程操作 DSH 会话和审批。接替 Mini Remote，跨机写文件、执行命令和管理目录默认关闭。可选用中继转发远程流量。"
       },
       "category": "integrations"
     },
@@ -19771,8 +19771,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Explore session usage, diagnose MCP connections, manage Skills and view schedules and delivery history. Trash and restore require JSONL storage. MCP probes and imports contact configured servers and GitHub. Rewriting sends the draft and recent conversation to the selected model.",
-        "zh": "在侧栏查看会话用量趋势、诊断 MCP 连接、管理 Skill，并在日历中查看定时调度和投递记录。回收和恢复已删除的会话需要 JSONL 存储。MCP 探测会连接已配置的服务器，从仓库导入 Skill 会访问指定的 GitHub 仓库。改写草稿时，草稿和近期对话会发送给当前所选模型。"
+        "en": "Open multiple project folders in one workspace and search files across them. Explore session usage, diagnose MCP connections, and manage skills and schedules. Session trash and restore require JSONL storage. MCP probes contact configured servers, and skill imports access the selected GitHub repository. Rewriting sends the draft and recent conversation to the selected model.",
+        "zh": "在同一个工作区打开多个工程目录并跨目录搜索文件。在侧栏查看会话用量、诊断 MCP、管理 Skill 和调度。回收与恢复会话需要 JSONL 存储。MCP 探测会连接已配置的服务器，导入 Skill 会访问指定的 GitHub 仓库。改写草稿时，草稿和近期对话会发送给所选模型。"
       }
     },
     {
@@ -21544,13 +21544,13 @@
         "zh": "侧栏画布：本周 AI 新闻热榜加每天一张 AI 基础卡；抓取与排序在本地完成，浏览不消耗 token。仅 Git 来源（未上 npm），零依赖，需 DSH >=0.2.2-rc.5；可选的「译」按钮每条约消耗一次宿主模型调用，译文最多缓存 400 条。"
       },
       "category": "interface",
-      "version": "2.1.2",
+      "version": "2.1.5",
       "source": {
         "type": "git",
         "url": "https://github.com/krfenz/dsh-ainews",
-        "commit": "8e3a1ad01d3257675199ac0cc9539bca780ac010",
-        "integrity": "sha512-ItEAKfolhTDsUsShfo9VDK0UmafRoNKhiqjFu2my/K7+5+HvhUg+aZcAq6mfUH0Zv1/l3u+dsEYADQqq94ZORQ==",
-        "publishedAt": "2026-12-07T00:51:28Z"
+        "commit": "704802e4d231922616e72ddd98ba34bcec859d0c",
+        "integrity": "sha512-yMHn3ruYKLoZiAwr7Tqv2//nFV66qeNtFwEsWUIv/a5bl8gjGnGLzaNlBSJkPDD6eeYJVP82+WHv4jtbvrtmxg==",
+        "publishedAt": "2026-12-10T10:49:27.000Z"
       }
     },
     {
@@ -22044,8 +22044,7 @@
         "en": "Organize links, files, apps, snippets and commands in a sidebar. Opening an entry can run its configured program. The author verified Windows 11.",
         "zh": "在侧栏整理网址、文件、应用、文本和命令。打开条目时可运行该条目配置的程序。作者已在 Windows 11 验证。"
       },
-      "category": "workflow",
-      "version": "1.0.0"
+      "category": "workflow"
     },
     {
       "name": "dsh-mac-power",
@@ -22109,6 +22108,350 @@
         "zh": "在输入框旁搜索和浏览已安装的技能，查看 SKILL.md，并将技能命令插入输入框。需登录 DSH 会话。"
       },
       "category": "skills"
+    },
+    {
+      "name": "dsh-whale-trail",
+      "version": "3.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ShawnRen57/dsh-whale-trail",
+        "commit": "a54b79c21bddf19dd7c02baaca82f965d57c87ba",
+        "integrity": "sha512-fgTR6ZY/NTE/NqHKxdVbzlqI9mWmBX4e8hTRMYEbZlF+P1gBnnvTf1V6kPf+9KuFylX/g4HEgtKtAbn6RorqPA==",
+        "publishedAt": "2026-12-11T07:45:47.000Z"
+      },
+      "title": {
+        "en": "Whale Trail",
+        "zh": "鲸迹"
+      },
+      "description": {
+        "en": "Collect badges and aquarium creatures as you use DSH. Progress stays on this device. The MIT license covers code only, with artwork under separate terms.",
+        "zh": "在新对话页收集徽章和水族生物，进度保存在本机。源码采用 MIT 许可，美术素材另有授权限制。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-wechat-studio",
+      "title": {
+        "en": "WeChat Studio",
+        "zh": "公众号成稿台"
+      },
+      "description": {
+        "en": "Turn Markdown drafts into WeChat articles with illustrations and layout previews. AI editing and image generation use configured services and may incur fees.",
+        "zh": "从 Markdown 备稿到公众号排版、配图和发布规划。AI 改稿与配图会调用所配置的服务，可能产生费用。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-ide-window",
+      "title": {
+        "en": "Code Workspace",
+        "zh": "代码工作区"
+      },
+      "description": {
+        "en": "Browse, edit and preview workspace files with Git history and language server navigation. Language features depend on local servers.",
+        "zh": "在 DSH 内编辑和预览工作区文件、查看 Git 历史。代码跳转等功能依赖本地语言服务器。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-rev-eng-review",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Stijnus/dsh-rev-eng",
+        "commit": "a402bb6925e94afdf1436620e7995d87220771d9",
+        "integrity": "sha512-ubSZEbJlkeGxsAHtzKl7SvafeCxJ87+MeuumID/8smyAOslIgagSITyTtaFB1AePtgmxxDWToGjGBsGcCRgZxw==",
+        "publishedAt": "2026-12-10T17:45:24.000Z"
+      },
+      "title": {
+        "en": "DSH Rev Eng Review",
+        "zh": "DSH Rev Eng 只读审查版"
+      },
+      "description": {
+        "en": "Review local artifacts with a skill and 41 allowlisted MCP tools. Starting MCP uses npx to fetch and run rea-agents 7.0.0. This listing covers the review build only.",
+        "zh": "通过技能和 41 个列入白名单的 MCP 工具检查本地文件。启动 MCP 时通过 npx 拉取并运行 rea-agents 7.0.0。仅收录独立审查版。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "dsh-skills-studio",
+      "title": {
+        "en": "Skills Studio",
+        "zh": "Skills Studio"
+      },
+      "description": {
+        "en": "Browse, validate, edit and install skills from DSH settings. Saving or installing changes local skill files and requires an authenticated session.",
+        "zh": "在 DSH 设置中浏览、校验、编辑和安装技能。需要登录会话，保存与安装会修改本地技能文件。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "dsh-ai-review",
+      "title": {
+        "en": "AI Review",
+        "zh": "异源模型独立审查"
+      },
+      "description": {
+        "en": "Send code, documents or plans to a second model family for review with quoted evidence. The reviewer receives the submitted content and may incur API charges.",
+        "zh": "将代码、文档或方案交给另一模型家族审查，返回原文依据。审查模型会收到提交内容，可能产生 API 费用。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-memory-domains",
+      "title": {
+        "en": "Memory Domains",
+        "zh": "领域记忆库"
+      },
+      "description": {
+        "en": "Search domain memory cards and approve AI drafts based on session history. Drafting uses a model and approved cards persist locally.",
+        "zh": "按领域检索记忆卡。模型根据会话轨迹起草卡片，逐条人工批准后存入本地记忆库。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-consult-advisor",
+      "title": {
+        "en": "Advisor",
+        "zh": "顾问"
+      },
+      "description": {
+        "en": "Consult a second model on the conversation, including tool arguments. Preview and masking are on by default but can miss secrets. A configured fallback may receive the same text.",
+        "zh": "将对话和工具参数交给第二个模型复核。默认发送前确认并脱敏，仍可能漏掉敏感内容。配置备用路由后可能向其重发同一份文本。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-yids-plugin-console",
+      "title": {
+        "en": "Plugin Manager",
+        "zh": "插件管理"
+      },
+      "description": {
+        "en": "Search installed plugins, add notes and check updates in one page. Signed-in users can enable, update or uninstall plugins from this panel.",
+        "zh": "在整页列表中搜索已装插件、添加备注和检查更新。登录后可直接启停、更新或卸载本机插件。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@lmxzsa/dsh-session-search",
+      "title": {
+        "en": "Session Search",
+        "zh": "跨会话搜索"
+      },
+      "description": {
+        "en": "Search message text across accessible sessions and jump to highlighted matches, including single Chinese characters. Requires host session authentication.",
+        "zh": "在有权访问的会话中搜索消息正文，支持中文单字和跳转高亮。需要宿主会话鉴权。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "@dsh-local/view-ddb4f4db-af94-4322-a17f-a5fa90ae9aa6",
+      "version": "3.7.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tingfeng007/deepseek-creator-studio",
+        "commit": "e04f84cf61f8a635c3ee7fead473deb84b92c559",
+        "integrity": "sha512-ZnC4XNSt/yF1i0BSiYAJuzQzTe7NyWmIt1l3dn5BiACrOcFyoZc77FUqtnIv2tLVhdL/ZMiejjP6gV2tY6SOVw==",
+        "publishedAt": "2026-12-08T12:36:01.000Z"
+      },
+      "title": {
+        "en": "QuillAxis",
+        "zh": "文枢工坊"
+      },
+      "description": {
+        "en": "Draft social posts, WeChat articles and novels with model and image services. Generation may cost money. Sending drafts to WeChat requires account credentials.",
+        "zh": "撰写小红书图文、公众号文章和小说。模型与配图服务可能收费，推送到公众号草稿箱需配置账号凭据。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-dl-server",
+      "title": {
+        "en": "DLS download queue",
+        "zh": "DLS 常驻下载队列"
+      },
+      "description": {
+        "en": "Queue resumable downloads across restarts. All agents share the queue and can see job details. Writes depend on the originating session’s permissions.",
+        "zh": "跨重启续传下载任务。所有 Agent 共用队列，可见任务详情。写入位置受发起会话权限限制。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-desktop-remote",
+      "title": {
+        "en": "DSH Desktop Remote",
+        "zh": "DSH Desktop Remote"
+      },
+      "description": {
+        "en": "Control another machine’s DSH workspace over a trusted LAN. Install the same version on both ends and verify the host fingerprint. Pairing grants remote workspace access.",
+        "zh": "通过可信局域网操作另一台电脑的 DSH 工作区。两端需安装相同版本并核对主机指纹，配对后对端可操作工作区。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "horon-harness",
+      "title": {
+        "en": "Horon",
+        "zh": "Horon"
+      },
+      "description": {
+        "en": "Build a persistent knowledge graph and use hooks to remind the agent or stop tool calls. First use can download uv, Python 3.12 and locked dependencies into a local environment.",
+        "zh": "通过知识图谱保留长期记忆，钩子可提醒 Agent 或阻止工具调用。首次加载可自动下载 uv、Python 3.12 和锁定的依赖，建立本地环境。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-hxm-bdmx",
+      "title": {
+        "en": "Local Models",
+        "zh": "本地模型"
+      },
+      "description": {
+        "en": "Match GGUF models to your hardware, download them from ModelScope and run them with llama.cpp. Starting a model installs llama-server and changes the default model. Tested on Apple silicon.",
+        "zh": "按硬件推荐并从魔搭下载 GGUF 模型。启动时会安装 llama-server 并切换默认模型。作者在 Apple 芯片的 Mac 上验证。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-sky-canvas",
+      "title": {
+        "en": "Sky Canvas",
+        "zh": "无界画布"
+      },
+      "description": {
+        "en": "Arrange media and documents on a canvas shared with the agent. Send selected nodes to the current conversation. Tested on DSH Web 0.2.3-alpha.4.",
+        "zh": "与 Agent 在无限画布上整理素材和文档，可将所选节点发给当前会话。作者验证了 DSH Web 0.2.3-alpha.4。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-workspace-sessions",
+      "title": {
+        "en": "Workspace session folders",
+        "zh": "工作区会话目录"
+      },
+      "description": {
+        "en": "Give each session a folder named after its title. The plugin creates and renames folders and refreshes SHARED_TOOLS.md in the workspace.",
+        "zh": "按会话标题自动创建和重命名工作目录，可切换回整个工作区。插件会在工作区更新 SHARED_TOOLS.md 工具索引。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-dino-run",
+      "version": "0.1.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/XianZiyu/dsh-dino-run",
+        "commit": "253d09ea63f324259e21055142a41584d06994f1",
+        "integrity": "sha512-/A9CeBTyIbEw+VVa9Nra1nM18383lK6n+bt4gokSxaE1YSB+n8J133MYEa9bidhZElFKzSMF8h5Isx2Ev5mVbw==",
+        "publishedAt": "2026-12-11T08:49:31.000Z"
+      },
+      "title": {
+        "en": "DeepSeek Dino",
+        "zh": "DeepSeek Dino"
+      },
+      "description": {
+        "en": "Play a pixel dinosaur runner above the composer while the model thinks. Press Space to jump.",
+        "zh": "模型思考时，点击输入框上方的小恐龙开始跑酷，按空格跳过障碍。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-pi-ai-next",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lengyuqu/dsh-pi-ai-next",
+        "commit": "2a22c7ee8f8a3523a9c18a380877914e5fe600d5",
+        "integrity": "sha512-nCGCdcQqvnlVnyjMLtQHzb5G6GHoVC4gAKdgfxv36NdPZbp1RUZggIIKOnqS5dycA+KeGFYpVivPT/9tjxT1rQ==",
+        "publishedAt": "2026-12-11T12:46:30.000Z"
+      },
+      "title": {
+        "en": "pi-ai SDK Overlay",
+        "zh": "pi-ai SDK 独立升级"
+      },
+      "description": {
+        "en": "Use pi-ai 1.9.1 for model requests on DSH 0.2.2-rc.5. Uses configured provider credentials and can modify model routing in the current profile. Requires Node.js 22.19+.",
+        "zh": "在 DSH 0.2.2-rc.5 独立加载 pi-ai 1.9.1，使用已有供应商凭据，可改写当前配置档的模型路由。需要 Node.js 22.19+。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "ib-dsh-roles",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mgeldi/ib-dsh-roles",
+        "commit": "9ab48ee27eb2e26998c89558c5d9bd1ab058ebfb",
+        "integrity": "sha512-4MpItHK9aZWdLzZ5/D+RaXlCasv6Hl3hZrBNIP7JAFp04tMNxfEWtbx+1TZ5jGwFSxfP0/ZoZmN1oz5ZnFA6aQ==",
+        "publishedAt": "2026-12-11T13:33:50.000Z"
+      },
+      "title": {
+        "en": "IB Role Selector",
+        "zh": "IB 角色选择器"
+      },
+      "description": {
+        "en": "Choose Inference Brain roles for orchestration and implementation. Requires Inference Brain 0.5.0 on the same host. German UI, tested on Linux with DSH Web 0.2.3-alpha.3.",
+        "zh": "为编排和执行选择 Inference Brain 角色，需同机部署 Inference Brain 0.5.0。界面为德语，作者在 Linux 的 DSH Web 0.2.3-alpha.3 验证。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-local-router",
+      "title": {
+        "en": "Local router",
+        "zh": "本地路由"
+      },
+      "description": {
+        "en": "Route requests to local models by purpose or user keywords. This fork of dsh-local-ai defaults to cloud fallback on failure. Select the error policy to stop instead.",
+        "zh": "按请求用途或用户关键词路由至本地模型。由 dsh-local-ai 派生，失败时默认回退到云端。仅限本地的请求请将失败策略设为报错。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "@byebyec/dsh-answer-variants",
+      "version": "0.1.0-rc.8",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ByeByeC/dsh-answer-variants",
+        "commit": "5401dc5a8ca2ebd8f261eb07bf9368e78e870224",
+        "integrity": "sha512-bestWy4epYVZv7uvmTDry0wo6XcLsa6qe6JERGruFfRwZbILfqwjuodWAHYH2ovF87Rm5j2XXC4syrU69oQVrA==",
+        "publishedAt": "2026-12-12T04:44:35.000Z"
+      },
+      "title": {
+        "en": "Answer Variants",
+        "zh": "回答增强"
+      },
+      "description": {
+        "en": "Rewrite a reply and continue from different versions. Rewriting makes a model call. Confirming a fresh answer can run tools again.",
+        "zh": "改写回答并沿不同版本分别续聊。改写会调用模型，确认“重新回答”后可能再次执行工具。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-workbase",
+      "title": {
+        "en": "Workbase",
+        "zh": "Workbase 工作台"
+      },
+      "description": {
+        "en": "Manage projects, sessions and tasks, update plugins and restore encrypted backups. Targets DSH 0.2.2-rc.5 Web and Desktop with Node.js 22.15+.",
+        "zh": "集中管理项目、会话和待办，支持插件更新和加密备份恢复。面向 DSH 0.2.2-rc.5 网页版和桌面版，需 Node.js 22.15+。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-cursor-whale",
+      "title": {
+        "en": "Cursor Whale",
+        "zh": "光标鲸鱼"
+      },
+      "description": {
+        "en": "Collapse dsh-mini into a whale that follows the pointer. Requires dsh-mini on Windows 10/11 x64 Desktop. Starts an unsigned helper for global hotkeys and mouse events.",
+        "zh": "把 dsh-mini 小窗收成跟随光标的鲸鱼。仅适用于 Windows 10/11 x64 桌面端，需另装 dsh-mini。会启动未签名的助手处理全局热键与鼠标事件。"
+      },
+      "category": "appearance"
     }
   ]
 }
