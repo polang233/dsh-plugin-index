@@ -9410,21 +9410,21 @@
     },
     {
       "name": "dsh-advanced-human-writing",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "source": {
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
-        "commit": "de30632812ca5afcfa843781855755c581c119ea",
-        "integrity": "sha512-y9CxS/T8CH3+JMajEGKO9vyqlB3SE/lFvmYYI4+dSAeGsvQG6rbYd3x9BnUVWYbb6XaWJjSDosuwxQvvE5EUGg==",
-        "publishedAt": "2026-11-15T00:56:54Z"
+        "commit": "3af16f47c41cc09498534d4bf82e2bf46cfe84d7",
+        "integrity": "sha512-/PkE1BwuKSqj42wrpTaGgYUBCEdcKqmNtML3OAMi37dd9rC5Zhd+oSb0OIsASwLNfz4boRauQuAjNzjPKd3vbA==",
+        "publishedAt": "2026-12-10T15:02:48Z"
       },
       "title": {
         "en": "Advanced Human Writing",
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Edit multilingual writing, coordinate long-form drafts and inspect DSH delegation tools on demand. Requires Python 3.9+.",
-        "zh": "多语言润色、长文分块协作与上下文一致性审查，按需检查 DSH 智能体委派工具。需要 Python 3.9+。"
+        "en": "Edit multilingual writing, coordinate long-form drafts and inspect DSH delegation tools on demand. Requires Python 3.10+.",
+        "zh": "多语言润色、长文分块协作与上下文一致性审查，按需检查 DSH 智能体委派工具。需要 Python 3.10+。"
       },
       "category": "skills"
     },
