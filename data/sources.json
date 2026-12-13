@@ -16051,14 +16051,14 @@
       "category": "workflow"
     },
     {
-      "name": "@delthin/dsh-fast",
+      "name": "@delthin/dsh-codex-bridge",
       "title": {
-        "en": "Fast Mode",
-        "zh": "Fast 档位"
+        "en": "Codex Bridge",
+        "zh": "Codex Bridge"
       },
       "description": {
-        "en": "Switch a session between Standard and Fast and adjust reasoning effort per model. Fast sets the priority service tier on matching Responses requests and forwards them, with their auth header, to the target endpoint the admin configures, so that target must be trusted; incomplete config rejects Fast requests. Requires DSH >=0.2.1-rc.5 and Node >=22.19.0.",
-        "zh": "在会话中切换 Standard / Fast 档位并按模型调整推理强度。Fast 为匹配的 Responses 请求设置 priority 服务档位，并连同授权头转发到管理员配置的目标端点，目标须可信；配置不完整时拒绝 Fast 请求。需 DSH >=0.2.1-rc.5、Node >=22.19.0。"
+        "en": "Set Ultra, timed Persistent and Fast modes. Fast forwards matching requests and authorization headers to a trusted endpoint you configure. GPT-6.3 Astra media analysis requires FFmpeg and sends selected frames and audio to the provider.",
+        "zh": "切换 Ultra、限时持续工作和 Fast 模式。Fast 将匹配请求和授权头转发到配置的端点，请仅使用可信地址。GPT-6.3 Astra 音视频分析需要 FFmpeg，所选画面和声音会发给模型服务商。"
       },
       "category": "providers"
     },
@@ -22411,14 +22411,6 @@
     },
     {
       "name": "@byebyec/dsh-answer-variants",
-      "version": "0.1.0-rc.8",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/ByeByeC/dsh-answer-variants",
-        "commit": "5401dc5a8ca2ebd8f261eb07bf9368e78e870224",
-        "integrity": "sha512-bestWy4epYVZv7uvmTDry0wo6XcLsa6qe6JERGruFfRwZbILfqwjuodWAHYH2ovF87Rm5j2XXC4syrU69oQVrA==",
-        "publishedAt": "2026-12-12T04:44:35.000Z"
-      },
       "title": {
         "en": "Answer Variants",
         "zh": "回答增强"
@@ -22427,7 +22419,8 @@
         "en": "Rewrite a reply and continue from different versions. Rewriting makes a model call. Confirming a fresh answer can run tools again.",
         "zh": "改写回答并沿不同版本分别续聊。改写会调用模型，确认“重新回答”后可能再次执行工具。"
       },
-      "category": "interface"
+      "category": "interface",
+      "version": "0.1.0-rc.10"
     },
     {
       "name": "dsh-workbase",
@@ -22452,6 +22445,115 @@
         "zh": "把 dsh-mini 小窗收成跟随光标的鲸鱼。仅适用于 Windows 10/11 x64 桌面端，需另装 dsh-mini。会启动未签名的助手处理全局热键与鼠标事件。"
       },
       "category": "appearance"
+    },
+    {
+      "name": "dsh-multiroute-dl",
+      "title": {
+        "en": "Multi-route Download",
+        "zh": "多路下载"
+      },
+      "description": {
+        "en": "Compare download routes and mirrors and save files within the session’s writable directories. Some routes require external tools. Read-only sessions cannot download or benchmark.",
+        "zh": "比较下载线路与镜像，在会话允许的目录保存文件。部分线路依赖外部程序，只读会话不能下载或测速。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@delthin/dsh-playground",
+      "title": {
+        "en": "DSH Playground",
+        "zh": "DSH Playground 评测工作台"
+      },
+      "description": {
+        "en": "Compare model fingerprints and task results across routes. Requires Python 3. Task runs also need Harbor 0.27.0 and Docker. Model requests can incur charges.",
+        "zh": "比较不同渠道的模型指纹和任务结果。需要 Python 3，任务评测另需 Harbor 0.27.0 和 Docker。调用模型可能产生费用。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "niltavi-dsh-theme",
+      "title": {
+        "en": "Niltavi theme",
+        "zh": "Niltavi 主题"
+      },
+      "description": {
+        "en": "Follow the system appearance with warm paper and green accents in light mode and night blue in dark mode. Uses a solid sidebar on macOS.",
+        "zh": "跟随系统明暗切换，浅色使用暖纸色与墨绿，深色使用夜蓝。macOS 侧边栏改为实色。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "@fxz729/dsh-paper-workbench",
+      "version": "1.4.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/fxz729/dsh-paper-workbench",
+        "commit": "5cabb21d5d3c3684bde0690b13836d8c451c9b74",
+        "integrity": "sha512-j6ZSQssQr1bCHYCCNs8elsQCuJQlrW3XUlGrLFUfn5vHChhyxU3BJEh0SjQAyBcYrtvf+lUajHPClRyR1MiLfw==",
+        "publishedAt": "2026-12-12T18:57:35.000Z"
+      },
+      "title": {
+        "en": "Paper Workbench by fxz729",
+        "zh": "文献工作台"
+      },
+      "description": {
+        "en": "Read and annotate PDFs, chat about papers and connect local Zotero. AI features send content to a model. Back up the shared library and use a separate profile from dsh-paper-reader. Optional Windows integration can patch the original app or use a copy.",
+        "zh": "阅读和批注 PDF，按篇对话并联动本机 Zotero。AI 功能会向模型发送内容。请备份共用文献库，与 dsh-paper-reader 分开配置档使用。Windows 独立窗口可使用副本，就地启用会修改原版应用归档。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-plugin-whale-pet",
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/GorwayWong/dsh-plugin-whale-maid",
+        "commit": "f08653e234a62033bdac6b3ce626b640b9b8539d",
+        "integrity": "sha512-sPrfaECmf/JtM4sa1qAsXc2Xq0hkVLZMPfTlZFS5KEkyFXyw84yWOC8IQoUIydq6WZGMI4l4vgdWK+FadUhrbg==",
+        "publishedAt": "2026-12-12T19:05:10.000Z",
+        "path": "dsh-plugin-whale-pet"
+      },
+      "title": {
+        "en": "Whale Desktop Pal",
+        "zh": "鲸鱼娘桌面伙伴"
+      },
+      "description": {
+        "en": "Follow task progress and return to pending approvals from a desktop pet. Starts a native helper on Windows or macOS. Use the pinned GorwayWong Git source. The npm namesake belongs to another repository.",
+        "zh": "桌宠随任务进度播放动画，可从信箱返回待审批会话。会启动 Windows 或 macOS 原生助手。请使用 GorwayWong 的固定 Git 来源，npm 同名包来自另一仓库。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-sidechat-plus",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/leliu/dsh-sidechat-plus",
+        "commit": "e048d6e756c03510e975e6178688c2708cf0bd5d",
+        "integrity": "sha512-knzLvi8X+b8VwaBMTO7N/eqT+J1LP38R6RNegCn0jJbbcEYXMrKQfJ2zhvMIdjQPDMAgsBoPHR1ENen59GWT/g==",
+        "publishedAt": "2026-12-13T02:44:51.000Z"
+      },
+      "title": {
+        "en": "SideChat Plus",
+        "zh": "会话增强 · SideChat Plus"
+      },
+      "description": {
+        "en": "Trace branches, quote history and send messages between sessions. The receiving model may process the text. Optional Git worktrees write local files. Tested on macOS Desktop 0.3.0-rc.1.",
+        "zh": "追溯分支、引用历史并跨会话投递消息。接收方模型可能处理发送的内容。可选的 Git 工作树会写入本地文件。作者在 macOS 桌面版 0.3.0-rc.1 验证。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "fundev-dsh",
+      "title": {
+        "en": "Fundev",
+        "zh": "Fundev"
+      },
+      "description": {
+        "en": "Check project status and restrict writes by work item and stage. Requires Python 3.10+ outside the project and the matching Fundev core. Declares DSH >=0.2.2 <0.3.0. The author tested Desktop 0.3.0-rc.1.",
+        "zh": "查询项目状态，按工作项和阶段限制写入。需在项目外配置 Python 3.10+ 和同版 Fundev 核心。清单声明 DSH >=0.2.2 <0.3.0，作者实测桌面版 0.3.0-rc.1。"
+      },
+      "category": "development"
     }
   ]
 }

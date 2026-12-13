@@ -1215,11 +1215,11 @@
     "@byebyec/dsh-answer-variants": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/5401dc5a8ca2ebd8f261eb07bf9368e78e870224/assets/hero.png",
+          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/cd066637d8492cec0dab358c03284ea9b3e9e517/assets/hero.png",
           "alt": "切换回答版本"
         },
         {
-          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/5401dc5a8ca2ebd8f261eb07bf9368e78e870224/assets/quick.png",
+          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/cd066637d8492cec0dab358c03284ea9b3e9e517/assets/quick.png",
           "alt": "选择改写风格"
         }
       ]
@@ -1229,6 +1229,26 @@
         {
           "url": "https://raw.githubusercontent.com/zhileyo/dsh-workbase/plugin-index-screens/docs/assets/plugin-index/workbench-home-light.png",
           "alt": "工作台首页（浅色主题）"
+        }
+      ]
+    },
+    "@delthin/dsh-codex-bridge": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Delthin/dsh-plugins/5c0b9efc91623a5e607a7fa44063a879a876be80/packages/codex-bridge/picker.png",
+          "alt": "模型选择器中的常规推理、Ultra 与限时持续工作"
+        }
+      ]
+    },
+    "fundev-dsh": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mixyoung/fundev/09b94a791e7e7eb907cd741fc219145af80fbe27/docs/assets/dsh-status.png",
+          "alt": "Fundev 项目状态查询"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mixyoung/fundev/09b94a791e7e7eb907cd741fc219145af80fbe27/docs/assets/dsh-write-gate.png",
+          "alt": "未绑定工作项时的写入提示"
         }
       ]
     }

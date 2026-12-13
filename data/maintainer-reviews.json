@@ -13655,6 +13655,130 @@
       "reviewedAt": "2026-12-12T05:11:02.758Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-fleetseek",
+      "version": "0.4.2",
+      "integrity": "sha512-+EH3xAcxq78kBaE2B9qOoCjnvn2nPuichWbfndkHJt9Wc4KJhQv8+ph8sq88X0uPE4S2h60+1itYLh8f2E4e3g==",
+      "repository": "https://github.com/AMindFlow/dsh-fleetseek",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@byebyec/dsh-answer-variants",
+      "version": "0.1.0-rc.10",
+      "integrity": "sha512-7JsK5upRLGH8dHVz/bnPt9T1IBin8WjHanr/UUvYcY8/AkWUW/UKCuPGcwUF9Km+WF9YM7ufWjpGh2R54DmIhA==",
+      "repository": "https://github.com/ByeByeC/dsh-answer-variants",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-multiroute-dl",
+      "version": "1.0.3",
+      "integrity": "sha512-+XDzpFRmgLSJGUTCBdS+VdH55DZJCzE/RCSpN2gQTzRBjNhG9GKlGO8Miobv3KDAheT8xxEPnFs5r7anxXHRPA==",
+      "repository": "https://github.com/Elgwia-dsh/dsh-download-router",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@delthin/dsh-playground",
+      "version": "1.1.0",
+      "integrity": "sha512-JhbciPH842cNDTQMXiiY4calYz0OI6s4KGw2dc6B6N4DEEtWnCYZqRuC0+j5yWeSn1NGpr8st6/A1wmg1bvPrQ==",
+      "repository": "https://github.com/Delthin/dsh-plugins",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "niltavi-dsh-theme",
+      "version": "0.1.0",
+      "integrity": "sha512-S5SnTLNtRkqbNk+XylIDb8ATiP4DAe95Dt67E9XUOpiyL44rNd6v+iStLqYSDXWXsww+zoj5rovLAouoXMsWhA==",
+      "repository": "https://github.com/niltavi/niltavi-dsh-theme",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@delthin/dsh-codex-bridge",
+      "version": "0.2.2",
+      "integrity": "sha512-BDNtlSgqOc0o+qvf5VPQuQE01fBY8fwLDDeTFHETYR8SMFg1nCk7DJJgBwS2MzXhOrEr8bGEMSpYvOv3kwiVKw==",
+      "repository": "https://github.com/Delthin/dsh-plugins",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@fxz729/dsh-paper-workbench",
+      "version": "1.4.2",
+      "integrity": "sha512-j6ZSQssQr1bCHYCCNs8elsQCuJQlrW3XUlGrLFUfn5vHChhyxU3BJEh0SjQAyBcYrtvf+lUajHPClRyR1MiLfw==",
+      "repository": "https://github.com/fxz729/dsh-paper-workbench",
+      "source": {
+        "type": "git",
+        "commit": "5cabb21d5d3c3684bde0690b13836d8c451c9b74"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-plugin-whale-pet",
+      "version": "0.2.1",
+      "integrity": "sha512-sPrfaECmf/JtM4sa1qAsXc2Xq0hkVLZMPfTlZFS5KEkyFXyw84yWOC8IQoUIydq6WZGMI4l4vgdWK+FadUhrbg==",
+      "repository": "https://github.com/GorwayWong/dsh-plugin-whale-maid",
+      "source": {
+        "type": "git",
+        "commit": "f08653e234a62033bdac6b3ce626b640b9b8539d",
+        "path": "dsh-plugin-whale-pet"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-sidechat-plus",
+      "version": "0.2.0",
+      "integrity": "sha512-knzLvi8X+b8VwaBMTO7N/eqT+J1LP38R6RNegCn0jJbbcEYXMrKQfJ2zhvMIdjQPDMAgsBoPHR1ENen59GWT/g==",
+      "repository": "https://github.com/leliu/dsh-sidechat-plus",
+      "source": {
+        "type": "git",
+        "commit": "e048d6e756c03510e975e6178688c2708cf0bd5d"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "fundev-dsh",
+      "version": "4.0.0",
+      "integrity": "sha512-bA687BDONA9EjTqvRVDbx2TedDM6sP9JIIFLKJuL6RBbNtvOMifakxjeRis44spYW8i5zz3d561EaXjIJyBoRA==",
+      "repository": "https://github.com/mixyoung/fundev",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T06:17:47.404Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }
