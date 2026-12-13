@@ -22452,6 +22452,54 @@
         "zh": "把 dsh-mini 小窗收成跟随光标的鲸鱼。仅适用于 Windows 10/11 x64 桌面端，需另装 dsh-mini。会启动未签名的助手处理全局热键与鼠标事件。"
       },
       "category": "appearance"
+    },
+    {
+      "name": "dsh-codemind",
+      "title": {
+        "en": "CodeMind",
+        "zh": "CodeMind 结构图"
+      },
+      "description": {
+        "en": "Draws a codebase as five interactive graphs — overview, interaction, code logic, flow and data flow — from a static AST (TypeScript's compiler API for JS/TS/TSX; CPython ast for Python). The conversation agent can annotate nodes and rewire edges; notes are written to the project's .dsh/codemind/overlay.json. On-demand explanations send the selected view or node to the configured model; the scan itself runs in-process and caches under ~/.dsh/codemind. Python 3.9+ is optional; without it .py files use a regex fallback the UI marks as such. Needs the DSH Web client. No engines.dsh declared; the README asks for DSH 0.2.0 or newer and Node.js 18+.",
+        "zh": "用静态 AST 把代码库画成五张可交互结构图：总览、交互层、代码逻辑、流程和数据流（JS/TS/TSX 使用 TypeScript 编译器 API，Python 使用 CPython ast）。对话中的 agent 可标注节点并改连线，注解写入项目内 .dsh/codemind/overlay.json。按需解读会把所选视图或节点发给当前配置的模型；扫描本身在进程内完成，缓存位于 ~/.dsh/codemind。Python 3.9+ 可选，没有时 .py 走正则通道并在界面标明。需要 DSH Web 客户端。未声明 engines.dsh；README 要求 DSH 0.2.0 或更新版本，以及 Node.js 18+。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-theme-qanta-hud",
+      "title": {
+        "en": "00 Qan[T] HUD",
+        "zh": "00 Qan[T] HUD 主题"
+      },
+      "description": {
+        "en": "Qan[T]-style HUD for the Web shell: a cockpit boot animation, a cockpit wallpaper with a sky-blue light sweep, and a sky-blue (#7DD3FC) on navy palette with a light-mode variant. Boot frames come from a Gundam 00 reference video with the uploader watermark removed; this is an unaffiliated fan theme. Boot and wallpaper need the Web shell (Desktop or dsh --profile web); without a webserver only the palette applies. Requires DSH >=0.2.2-rc.3 <0.4.0-0. Restart DSH once after the first enable.",
+        "zh": "00 Qan[T] 风格 HUD：驾驶舱启动动画、带天蓝光效的驾驶舱壁纸，以及深蓝底浅天蓝（#7DD3FC）配色和浅色变体。启动画面取自高达 00 参考视频并去掉了上传者水印，为非官方粉丝主题。启动动画和壁纸需要 Web 外壳（桌面版或 dsh --profile web）；没有 webserver 时只应用配色。需 DSH >=0.2.2-rc.3 <0.4.0-0。首次启用后重启一次 DSH。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "niltavi-dsh-theme",
+      "title": {
+        "en": "Niltavi theme",
+        "zh": "Niltavi 主题"
+      },
+      "description": {
+        "en": "Repaints the client in the Niltavi palette through theme tokens: warm paper and ink in light mode, night blue in dark mode, and niltava blue for focus and primary actions. Follows the system appearance and turns the translucent macOS sidebar into a solid panel. Layout and behaviour stay unchanged. Needs the DSH Web client. Requires DSH >=0.2.2-rc.5 <0.3.0. AGPL-3.0-only.",
+        "zh": "用主题令牌把客户端换成 Niltavi 配色：浅色为暖纸色配墨绿，深色为夜蓝，焦点和主按钮用 niltava 蓝。跟随系统明暗，并把 macOS 半透明侧栏换成实色面板。不改布局和行为。需要 DSH Web 客户端。需 DSH >=0.2.2-rc.5 <0.3.0。AGPL-3.0-only。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "@delthin/dsh-playground",
+      "title": {
+        "en": "Playground",
+        "zh": "Playground 评测工作台"
+      },
+      "description": {
+        "en": "Check model fingerprints across DSH routes with three number prompts, then compare models on 12 built-in tasks or your own Harbor tasks. Fingerprint prompts go through the selected route and can incur provider charges; scoring runs on the host against a Dubias reference bank downloaded from lm.ikale.io. Bundled tasks need python3. Task trials also need Docker and Harbor 0.27.0, and model trials call the selected route again; saved results can be regraded without another model call. Direct API mode passes DSH_PLAYGROUND_API_KEY into the task container. Requires DSH >=0.2.3-alpha.2 and Node >=22.19.0.",
+        "zh": "用三次数字采样核对不同 DSH 路由上的模型指纹，再在 12 道内置题或自备 Harbor 任务上比较模型。指纹题经所选路由发出并可能产生费用，打分在本机对照从 lm.ikale.io 下载的 Dubias 参考库完成。内置题需要宿主机上的 python3。任务评测还需 Docker 和 Harbor 0.27.0，模型试跑会再次请求所选路由；已保存的结果可以重新判分而不再调用模型。独立 API 模式会把 DSH_PLAYGROUND_API_KEY 传入任务容器。需 DSH >=0.2.3-alpha.2、Node >=22.19.0。"
+      },
+      "category": "development"
     }
   ]
 }
