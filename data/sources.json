@@ -14121,8 +14121,8 @@
         "zh": "Session Telecom（会话通话）"
       },
       "description": {
-        "en": "Send messages and hand off work between sessions on the same host. On Windows Desktop, a session can resume after a restart. Interrupting other active sessions requires confirmation.",
-        "zh": "同一宿主的会话之间可传消息、交接任务。Windows 桌面端支持重启后续接发起会话，打断其他活跃会话前会询问用户。"
+        "en": "Send messages and hand off work between sessions on one host. Interrupting an active session requires confirmation. Windows Desktop enables crash recovery by default. Resuming makes a model call and can be disabled in General settings.",
+        "zh": "在同一宿主的会话之间传消息、交接任务，打断活跃会话前需确认。Windows 桌面端默认开启崩溃恢复，每次续跑会调用模型，可在通用设置中关闭。"
       },
       "category": "workflow"
     },
@@ -22554,6 +22554,78 @@
         "zh": "查询项目状态，按工作项和阶段限制写入。需在项目外配置 Python 3.10+ 和同版 Fundev 核心。清单声明 DSH >=0.2.2 <0.3.0，作者实测桌面版 0.3.0-rc.1。"
       },
       "category": "development"
+    },
+    {
+      "name": "dsh-yache-pet",
+      "version": "0.1.7",
+      "archiveReview": {
+        "version": "0.1.7",
+        "integrity": "sha512-honHno8f78yjWSVIz54TncRt2IFMI1YRS+JKIVCV81kLlklg1zTAxYTu4Q3W3hMnpP2l1KdP2txQW9Yf4zNDxg==",
+        "maxDownloadBytes": 167772160,
+        "maxUnpackedBytes": 188743680,
+        "timeoutMs": 90000
+      },
+      "title": {
+        "en": "Yache",
+        "zh": "雅澈·本地语音桌宠"
+      },
+      "description": {
+        "en": "A Windows Desktop pet with voice wake-up, local transcription, voice cloning and glass effects. Voice features use the microphone and require Python 3.10+ and model downloads. CPU playback is supported.",
+        "zh": "Windows 桌面端桌宠，支持语音唤醒、本地转写、音色克隆与毛玻璃外观。语音功能会使用麦克风，需 Python 3.10+ 并下载模型，可用 CPU 合成语音。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-goalprior",
+      "title": {
+        "en": "GoalPrior Football Probabilities",
+        "zh": "GoalPrior 球尺"
+      },
+      "description": {
+        "en": "Query football schedules, match probabilities, expected goals and historical team ratings. Sends queries to the configured MCP service, which defaults to goalprior.com. No API key required.",
+        "zh": "查询足球赛程、赛果概率、预期进球和历史战力。查询参数会发给配置的 MCP 服务，默认使用 goalprior.com，无需 API 密钥。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-mermaid-inline",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/grassfish1122/dsh-mermaid-inline",
+        "commit": "6774d0f990a55c1294eb8124b7ff564af1f698bf",
+        "integrity": "sha512-M988GSEUqL0HX5eI2iOLenukhtVQ2boN2Qa2Z3U1IqjTb/wc+og4GvU5RehO5IXiUxywRKTKsAXSV9dZafCXBw==",
+        "publishedAt": "2026-12-13T11:51:09.000Z"
+      },
+      "title": {
+        "en": "Mermaid diagrams",
+        "zh": "Mermaid 图表"
+      },
+      "description": {
+        "en": "Render Mermaid diagrams offline when a reply finishes streaming. Switch to source, zoom and pan, copy PNGs or export SVG and PNG files.",
+        "zh": "回答输出完成后离线渲染 Mermaid 图表。可切换源码、缩放拖动、复制 PNG 或导出 SVG 和 PNG 文件。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-better-conversation-turn-jump",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/kyriez0427/dsh-better-conversation-turn-jump",
+        "commit": "6a204ced597b8c63b80d16b006425b058beff3d3",
+        "integrity": "sha512-72FOFzzdaBqk9TSzlED+rNWihaTcCW8YvJzjmR3OqroPFb93q+hIsZDAxz6GYH4Pzw36CGIuERLNuNGcjN84tg==",
+        "publishedAt": "2026-12-13T12:05:50.000Z"
+      },
+      "title": {
+        "en": "Better conversation turn jump",
+        "zh": "更好的对话轮次跳转"
+      },
+      "description": {
+        "en": "Move between conversation turns with arrows on the navigation rail or scroll over it with a mouse wheel or trackpad.",
+        "zh": "在对话轮次导航条两端添加箭头，也可将指针停在导航条上，用滚轮或触控板逐轮跳转。"
+      },
+      "category": "interface"
     }
   ]
 }

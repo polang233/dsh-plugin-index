@@ -1251,6 +1251,14 @@
           "alt": "未绑定工作项时的写入提示"
         }
       ]
+    },
+    "dsh-better-conversation-turn-jump": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/b3e2d7fe-1ca2-4c8e-abcc-6b8e28d243e7",
+          "alt": "对话轮次导航条的上下跳转箭头"
+        }
+      ]
     }
   }
 }

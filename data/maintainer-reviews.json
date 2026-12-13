@@ -13779,6 +13779,80 @@
       "reviewedAt": "2026-12-13T06:17:47.404Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-session-telecom",
+      "version": "1.8.1",
+      "integrity": "sha512-6w9E4CrN5d3R8dEs3kxqU+/UaGqIXkE3l4zf9rXswu2C6nl+gFGldZxWvld791nIZczuPxiN6cDXBDDCHbrpIg==",
+      "repository": "https://github.com/ltmroberthk915/dsh-session-telecom",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T14:12:15.896Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-fleetseek",
+      "version": "0.4.3",
+      "integrity": "sha512-1P2CjKmmq3hfjtUrhHE5eoavK1nBqq9rtgkAh96rbEXAN7Gtscj6hkAkVrTXaPWPcu6jz5xJevR3bbQuRnaZJg==",
+      "repository": "https://github.com/AMindFlow/dsh-fleetseek",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T14:12:15.896Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-yache-pet",
+      "version": "0.1.7",
+      "integrity": "sha512-honHno8f78yjWSVIz54TncRt2IFMI1YRS+JKIVCV81kLlklg1zTAxYTu4Q3W3hMnpP2l1KdP2txQW9Yf4zNDxg==",
+      "repository": "https://github.com/LuuMoss/dsh-yache-pet",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T14:12:15.896Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-goalprior",
+      "version": "1.0.0",
+      "integrity": "sha512-ro0XnYqIMT/r6n0zSU62TBFVt3/X/yKse+4Q08TmHd/zk8i8NCEwwFZjHwZH2m2nTuXbWzTTel+MuXrZhQu2qA==",
+      "repository": "https://github.com/gmhdsj/dsh-goalprior",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-13T14:12:15.896Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-mermaid-inline",
+      "version": "1.0.0",
+      "integrity": "sha512-M988GSEUqL0HX5eI2iOLenukhtVQ2boN2Qa2Z3U1IqjTb/wc+og4GvU5RehO5IXiUxywRKTKsAXSV9dZafCXBw==",
+      "repository": "https://github.com/grassfish1122/dsh-mermaid-inline",
+      "source": {
+        "type": "git",
+        "commit": "6774d0f990a55c1294eb8124b7ff564af1f698bf"
+      },
+      "reviewedAt": "2026-12-13T14:12:15.896Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-better-conversation-turn-jump",
+      "version": "0.1.0",
+      "integrity": "sha512-72FOFzzdaBqk9TSzlED+rNWihaTcCW8YvJzjmR3OqroPFb93q+hIsZDAxz6GYH4Pzw36CGIuERLNuNGcjN84tg==",
+      "repository": "https://github.com/kyriez0427/dsh-better-conversation-turn-jump",
+      "source": {
+        "type": "git",
+        "commit": "6a204ced597b8c63b80d16b006425b058beff3d3"
+      },
+      "reviewedAt": "2026-12-13T14:12:15.896Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }
