@@ -46,3 +46,16 @@ test('each cron runs its own job and an unknown one is an error', async () => {
   assert.match(urls[1], /dispatches/);
   await assert.rejects(runScheduled({ cron: '* * * * *' }, env, fetchImpl), /Unknown schedule/);
 });
+
+test('a failed EdgeOne copy still lets the build request go out, then fails the run', async () => {
+  const urls = [];
+  const fetchImpl = async input => {
+    const url = typeof input === 'string' ? input : input.url;
+    urls.push(url);
+    return url.includes('tencentcloudapi') ? new Response('down', { status: 500 }) : new Response(null, { status: 204 });
+  };
+  const DB = { prepare: () => ({ bind() { return this; } }) };
+  const env = { GITHUB_DISPATCH_TOKEN: 't', COUNTER_FROM_DAY: '2099-01-01', DB, EDGEONE_SECRET_ID: 'id', EDGEONE_SECRET_KEY: 'key', EDGEONE_ZONE_ID: 'zone-x', EDGEONE_DOMAIN: 'dshopen.org' };
+  await assert.rejects(runScheduled({ cron: BUILD_CRON, scheduledTime: Date.now() }, env, fetchImpl), /EdgeOne analytics failed: HTTP 500/);
+  assert.ok(urls.some(url => url.endsWith('/dispatches')));
+});

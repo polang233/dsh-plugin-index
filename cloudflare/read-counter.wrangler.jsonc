@@ -8,7 +8,8 @@
   "workers_dev": false,
   // Keep these in step with cloudflare/scheduled-tasks.js.
   "triggers": { "crons": ["7,22,37,52 * * * *", "17 4,10,16,22 * * *"] },
-  "vars": { "COUNTER_FROM_DAY": "2026-10-29", "LEGACY_READ_DAY": "2026-10-29" },
+  // EDGEONE_SECRET_ID and EDGEONE_SECRET_KEY (a read-only Tencent Cloud key) are Worker secrets; without them EdgeOne loads are not copied.
+  "vars": { "COUNTER_FROM_DAY": "2026-10-29", "LEGACY_READ_DAY": "2026-10-29", "EDGEONE_ZONE_ID": "zone-3wqw9k3t509a", "EDGEONE_DOMAIN": "dshopen.org" },
   "d1_databases": [{ "binding": "DB", "database_name": "dshopen-stats", "database_id": "408308fd-fe81-4fdd-8b5d-ce3447e53eb6" }],
   "durable_objects": {
     "bindings": [{ "name": "READ_COUNTER", "class_name": "DailyReadStats" }]

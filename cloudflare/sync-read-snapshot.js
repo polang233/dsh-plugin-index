@@ -3,9 +3,13 @@ import { isReadDay } from '../shared/read-event.js';
 /**
  * Add only previously unsynced increments to the existing D1 reports. The
  * watermark and report updates commit in one transaction, preserving legacy
- * counts and making retries and out-of-order snapshots harmless.
+ * counts and making retries and out-of-order snapshots harmless. Each source
+ * of counts keeps its own watermark table, so their increments add up.
  */
-export async function syncReadSnapshot(db, snapshot, counterFromDay) {
+const WATERMARKS = new Set(['read_counter_sync', 'edgeone_sync']);
+
+export async function syncReadSnapshot(db, snapshot, counterFromDay, { watermarks = 'read_counter_sync' } = {}) {
+  if (!WATERMARKS.has(watermarks)) throw new Error('Unknown watermark table');
   if (!isReadDay(counterFromDay) || !isReadDay(snapshot?.day) || snapshot.day < counterFromDay || !Array.isArray(snapshot.countries)) throw new Error('Invalid snapshot day');
   if (!Number.isSafeInteger(snapshot.reads) || !Number.isSafeInteger(snapshot.readers) || snapshot.reads < 0 || snapshot.readers < 0 || snapshot.readers > snapshot.reads) throw new Error('Invalid snapshot totals');
   const countries = new Set();
@@ -19,10 +23,10 @@ export async function syncReadSnapshot(db, snapshot, counterFromDay) {
   }
   if (reads !== snapshot.reads || readers !== snapshot.readers) throw new Error('Snapshot totals do not match countries');
   const day = snapshot.day;
-  const statements = [db.prepare(`CREATE TABLE IF NOT EXISTS read_counter_sync
+  const statements = [db.prepare(`CREATE TABLE IF NOT EXISTS ${watermarks}
     (day TEXT NOT NULL, country TEXT NOT NULL, reads INTEGER NOT NULL, readers INTEGER NOT NULL, PRIMARY KEY(day, country))`)];
-  const delta = column => `MAX(0, ? - COALESCE((SELECT ${column} FROM read_counter_sync WHERE day = ? AND country = ?), 0))`;
-  const watermark = (country, count, people) => db.prepare(`INSERT INTO read_counter_sync VALUES (?, ?, ?, ?)
+  const delta = column => `MAX(0, ? - COALESCE((SELECT ${column} FROM ${watermarks} WHERE day = ? AND country = ?), 0))`;
+  const watermark = (country, count, people) => db.prepare(`INSERT INTO ${watermarks} VALUES (?, ?, ?, ?)
     ON CONFLICT(day, country) DO UPDATE SET reads = MAX(reads, excluded.reads), readers = MAX(readers, excluded.readers)
     WHERE excluded.reads > reads OR excluded.readers > readers`)
     .bind(day, country, count, people);

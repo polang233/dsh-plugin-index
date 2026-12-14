@@ -171,7 +171,20 @@ pnpm check:published https://dshopen.org/index.json
 
 ## 读取统计
 
-EdgeOne 使用 Cloudflare 的共享统计接口。读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/api/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入统计。
+读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/api/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入 Worker 自己的统计。
+
+EdgeOne 上的 `index.json` 是静态文件，因为每次读取都跑边缘函数会用完 Makers 免费版的 CPU 配额。这部分读取改从 EdgeOne 的请求分析里复制：`dshopen-read-counter` Worker 调用 `DescribeTopL7AnalysisData`，按国家查询 `dshopen.org` 上 `/index.json` 成功（200 或 304）的加载次数，每次查一个 UTC 小时。每 15 分钟查最近 2 小时，每轮构建查最近 24 小时（免费版只能查最近 24 小时）。小时数据存在 `edgeone_hours`，再通过单独的水位表 `edgeone_sync` 累加到 `reads` 和 `countries`。这些加载没有用户数，用户数只来自 Worker 自己收到的读取。
+
+复制需要一把只能读这项分析数据的腾讯云 API 密钥：在 CAM 新建只允许编程访问的子用户，绑定下面这条只放行该接口的自定义策略，再把密钥存成 Worker secret。没有配置时会跳过复制。
+
+```json
+{"version":"2.0","statement":[{"effect":"allow","action":["teo:DescribeTopL7AnalysisData"],"resource":["*"]}]}
+```
+
+```sh
+npx wrangler secret put EDGEONE_SECRET_ID --config cloudflare/read-counter.wrangler.jsonc
+npx wrangler secret put EDGEONE_SECRET_KEY --config cloudflare/read-counter.wrangler.jsonc
+```
 
 `stats.json` 还按 Cloudflare 的两位国家或地区代号（`countries`）记录每天的加载次数和用户数，统计页按联合国地理分区汇总，并按联合国用法显示名称（如「中国香港」「中国台湾」）。需要先在 D1 里建好 `countries` 表才会有国家数据；没有这张表时 Worker 照常统计总数。首次部署、以及 `cloudflare/schema.sql` 变更后运行一次：
 

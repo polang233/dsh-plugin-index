@@ -155,7 +155,20 @@ pnpm check:published https://dshopen.org/index.json
 
 ## Read statistics
 
-EdgeOne uses Cloudflare's shared usage APIs. Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/api/stats.json`. Requests with the `dshopen-check` user agent are excluded from usage counts.
+Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/api/stats.json`. Requests with the `dshopen-check` user agent are excluded from the Worker's own counts.
+
+EdgeOne serves `index.json` as a static file, because running an edge function for every read used up the Makers free plan's CPU quota. Its reads are copied from EdgeOne's request analytics instead: the `dshopen-read-counter` Worker asks `DescribeTopL7AnalysisData` for successful (200 or 304) loads of `/index.json` on `dshopen.org` by country, one UTC hour at a time, every quarter hour for the last two hours and on each build round for the last 24 (the free plan answers only for the last 24 hours). Hours are kept in `edgeone_hours` and added to `reads` and `countries` through their own watermark, `edgeone_sync`. These loads carry no people counts, so people come only from reads the Worker sees itself.
+
+The copy needs a Tencent Cloud API key that can only read these analytics: create a CAM sub-user with programmatic access only, attach a custom policy that allows nothing else, and store its key as Worker secrets. Without them the copy is skipped.
+
+```json
+{"version":"2.0","statement":[{"effect":"allow","action":["teo:DescribeTopL7AnalysisData"],"resource":["*"]}]}
+```
+
+```sh
+npx wrangler secret put EDGEONE_SECRET_ID --config cloudflare/read-counter.wrangler.jsonc
+npx wrangler secret put EDGEONE_SECRET_KEY --config cloudflare/read-counter.wrangler.jsonc
+```
 
 `stats.json` also reports each day's reads and readers by Cloudflare's two-letter country or region code (`countries`), which the stats page groups into UN geographic regions and names in UN style (for example "Hong Kong SAR, China"). The `countries` table must exist before country data appears; the Worker keeps counting totals without it. Create it once, and again after any change to `cloudflare/schema.sql`:
 

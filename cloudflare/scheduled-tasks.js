@@ -1,5 +1,6 @@
 import { isReadDay } from '../shared/read-event.js';
 import { syncReadSnapshot } from './sync-read-snapshot.js';
+import { syncEdgeOneReads } from './edgeone-reads.js';
 
 // GitHub delays or drops frequent schedules, so Cloudflare keeps the clock for both jobs.
 export const REPLAY_CRON = '7,22,37,52 * * * *';
@@ -43,8 +44,16 @@ export async function syncRecentReports(env, scheduledTime) {
   }
 }
 
+// Each job runs even when another fails; the run still fails so the error shows in the Worker's logs.
+async function settle(jobs) {
+  const failed = (await Promise.allSettled(jobs)).find(result => result.status === 'rejected');
+  if (failed) throw failed.reason;
+}
+
 export async function runScheduled(controller, env, fetchImpl = fetch) {
-  if (controller.cron === REPLAY_CRON) return void await replayReads(env, fetchImpl);
+  const now = controller.scheduledTime;
+  // Every quarter hour refreshes the last two hours of EdgeOne loads; each build round re-reads the whole day the plan still holds.
+  if (controller.cron === REPLAY_CRON) return settle([replayReads(env, fetchImpl), syncEdgeOneReads(env, { now, hours: 2, fetchImpl })]);
   if (controller.cron !== BUILD_CRON) throw new Error('Unknown schedule: ' + controller.cron);
-  await Promise.all([requestBuild(env, fetchImpl), syncRecentReports(env, controller.scheduledTime)]);
+  await settle([requestBuild(env, fetchImpl), syncRecentReports(env, now), syncEdgeOneReads(env, { now, hours: 24, fetchImpl })]);
 }

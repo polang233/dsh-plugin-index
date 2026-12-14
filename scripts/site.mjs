@@ -117,7 +117,7 @@ export const COPY = {
     // Names follow United Nations usage.
     regionNames: { HK: 'Hong Kong SAR, China', MO: 'Macao SAR, China', TW: 'Taiwan Province of China' }, countriesEmpty: 'Country and region data has not started yet. It appears here from the first day it is collected.',
     unknownRegion: 'Unknown', otherRegions: 'Other {count}', share: 'Share', day: 'Day', region: 'Country or region', showTable: 'Show as a table',
-    methodTitle: 'How this is counted', methodText: 'A load is one fetch of index.json. People are distinct IP address and user agent pairs within one UTC day: the pair is hashed with a daily salt to dedupe the day and is never stored. Countries and regions come from Cloudflare’s network location as two-letter codes: the split by loads is read from Cloudflare’s own traffic analytics for the last 30 days, and nothing finer than the country is kept. Continents follow the United Nations geographic regions (M49). Cloudflare samples its traffic analytics, so the split by loads is an estimate. Checks made by this project are not counted.', rawStats: 'Raw data (stats.json)',
+    methodTitle: 'How this is counted', methodText: 'A load is one fetch of index.json. Loads through EdgeOne come from EdgeOne’s request analytics, arrive within about half an hour and carry no people counts. People are distinct IP address and user agent pairs within one UTC day: the pair is hashed with a daily salt to dedupe the day and is never stored. Countries and regions come from Cloudflare’s network location as two-letter codes: the split by loads is read from Cloudflare’s own traffic analytics for the last 30 days, and nothing finer than the country is kept. Continents follow the United Nations geographic regions (M49). Cloudflare samples its traffic analytics, so the split by loads is an estimate. Checks made by this project are not counted.', rawStats: 'Raw data (stats.json)',
     statsLoading: 'Loading usage stats…', statsFailed: 'Usage stats are unavailable right now. Try again later.'
   },
   zh: {
@@ -180,7 +180,7 @@ export const COPY = {
     regions: { Asia: '亚洲', Americas: '美洲', Europe: '欧洲', Oceania: '大洋洲', Africa: '非洲', Unknown: '未知' },
     regionNames: { HK: '中国香港', MO: '中国澳门', TW: '中国台湾' }, countriesEmpty: '国家和地区数据尚未开始统计，从统计开始的那天起会显示在这里。',
     unknownRegion: '未知', otherRegions: '其他 {count} 个', share: '占比', day: '日期', region: '国家或地区', showTable: '以表格查看',
-    methodTitle: '统计方式', methodText: '一次加载就是读取一次 index.json。用户按 UTC 日期内不同的 IP 地址和 UA 组合计算：两者加上每日更换的盐值做哈希，只用于当天去重，从不保存。国家和地区来自 Cloudflare 网络位置，只用两个字母的国家或地区代号：按加载次数的分布读取自 Cloudflare 自带的近 30 天流量分析，不保留比国家更细的信息。各洲按联合国地理分区（M49）划分。Cloudflare 流量分析为抽样统计，按加载次数的分布是估算值。本项目自己的检查请求不计入。', rawStats: '原始数据（stats.json）',
+    methodTitle: '统计方式', methodText: '一次加载就是读取一次 index.json。经 EdgeOne 的加载次数来自 EdgeOne 的请求分析，约半小时内更新，不含用户数。用户按 UTC 日期内不同的 IP 地址和 UA 组合计算：两者加上每日更换的盐值做哈希，只用于当天去重，从不保存。国家和地区来自 Cloudflare 网络位置，只用两个字母的国家或地区代号：按加载次数的分布读取自 Cloudflare 自带的近 30 天流量分析，不保留比国家更细的信息。各洲按联合国地理分区（M49）划分。Cloudflare 流量分析为抽样统计，按加载次数的分布是估算值。本项目自己的检查请求不计入。', rawStats: '原始数据（stats.json）',
     statsLoading: '正在加载使用统计…', statsFailed: '暂时无法获取使用统计，请稍后再试。'
   },
   // Japanese and Korean: DSH has no Japanese or Korean interface, so menu names stay as DSH's English interface shows them.
@@ -244,7 +244,7 @@ export const COPY = {
     regions: { Asia: 'アジア', Americas: '南北アメリカ', Europe: 'ヨーロッパ', Oceania: 'オセアニア', Africa: 'アフリカ', Unknown: '不明' },
     regionNames: { HK: '中国・香港特別行政区', MO: '中国・マカオ特別行政区', TW: '中国・台湾省' }, countriesEmpty: '国・地域のデータはまだ集計を始めていません。集計初日からここに表示されます。',
     unknownRegion: '不明', otherRegions: 'その他 {count}', share: '割合', day: '日付', region: '国・地域', showTable: '表で見る',
-    methodTitle: '集計方法', methodText: '読み込みは index.json の取得 1 回です。利用者は UTC の 1 日のうちで異なる IP アドレスとユーザーエージェントの組で数えます。この組は日ごとに変わるソルトでハッシュ化して当日の重複除去にだけ使い、保存はしません。国・地域は Cloudflare のネットワーク上の位置から 2 文字のコードで取得します。読み込み数による内訳は Cloudflare 自身の直近 30 日のトラフィック分析から読み取り、国より細かい情報は保持しません。大陸は国連の地理区分（M49）に従います。Cloudflare のトラフィック分析はサンプリングに基づくため、読み込み数による内訳は推定値です。このプロジェクト自身によるチェックは数えていません。', rawStats: '生データ（stats.json）',
+    methodTitle: '集計方法', methodText: '読み込みは index.json の取得 1 回です。EdgeOne 経由の読み込みは EdgeOne のリクエスト分析から取得し、30 分ほどで反映されます。利用者数は含みません。利用者は UTC の 1 日のうちで異なる IP アドレスとユーザーエージェントの組で数えます。この組は日ごとに変わるソルトでハッシュ化して当日の重複除去にだけ使い、保存はしません。国・地域は Cloudflare のネットワーク上の位置から 2 文字のコードで取得します。読み込み数による内訳は Cloudflare 自身の直近 30 日のトラフィック分析から読み取り、国より細かい情報は保持しません。大陸は国連の地理区分（M49）に従います。Cloudflare のトラフィック分析はサンプリングに基づくため、読み込み数による内訳は推定値です。このプロジェクト自身によるチェックは数えていません。', rawStats: '生データ（stats.json）',
     statsLoading: '利用統計を読み込み中…', statsFailed: '現在、利用統計を取得できません。しばらくしてからお試しください。'
   },
   ko: {
@@ -307,7 +307,7 @@ export const COPY = {
     regions: { Asia: '아시아', Americas: '아메리카', Europe: '유럽', Oceania: '오세아니아', Africa: '아프리카', Unknown: '알 수 없음' },
     regionNames: { HK: '중국 홍콩 특별행정구', MO: '중국 마카오 특별행정구', TW: '중국 타이완성' }, countriesEmpty: '국가 및 지역 데이터는 아직 집계를 시작하지 않았습니다. 집계 첫날부터 여기에 표시됩니다.',
     unknownRegion: '알 수 없음', otherRegions: '기타 {count}곳', share: '비율', day: '날짜', region: '국가 또는 지역', showTable: '표로 보기',
-    methodTitle: '집계 방법', methodText: '불러오기 1회는 index.json을 한 번 가져온 것입니다. 사용자는 UTC 하루 동안 서로 다른 IP 주소와 사용자 에이전트 조합의 수입니다. 이 조합은 매일 바뀌는 솔트와 함께 해시해 그날의 중복 제거에만 쓰고 저장하지 않습니다. 국가와 지역은 Cloudflare 네트워크 위치에서 두 글자 코드로 얻습니다. 불러오기 기준 분포는 Cloudflare 자체의 최근 30일 트래픽 분석에서 읽어 오며, 국가보다 자세한 정보는 보관하지 않습니다. 대륙은 UN 지리 구분(M49)을 따릅니다. Cloudflare 트래픽 분석은 표본 기반이므로 불러오기 기준 분포는 추정치입니다. 이 프로젝트 자체의 점검 요청은 집계하지 않습니다.', rawStats: '원본 데이터 (stats.json)',
+    methodTitle: '집계 방법', methodText: '불러오기 1회는 index.json을 한 번 가져온 것입니다. EdgeOne을 거친 불러오기는 EdgeOne 요청 분석에서 가져오며 30분쯤 뒤에 반영되고, 사용자 수는 포함하지 않습니다. 사용자는 UTC 하루 동안 서로 다른 IP 주소와 사용자 에이전트 조합의 수입니다. 이 조합은 매일 바뀌는 솔트와 함께 해시해 그날의 중복 제거에만 쓰고 저장하지 않습니다. 국가와 지역은 Cloudflare 네트워크 위치에서 두 글자 코드로 얻습니다. 불러오기 기준 분포는 Cloudflare 자체의 최근 30일 트래픽 분석에서 읽어 오며, 국가보다 자세한 정보는 보관하지 않습니다. 대륙은 UN 지리 구분(M49)을 따릅니다. Cloudflare 트래픽 분석은 표본 기반이므로 불러오기 기준 분포는 추정치입니다. 이 프로젝트 자체의 점검 요청은 집계하지 않습니다.', rawStats: '원본 데이터 (stats.json)',
     statsLoading: '사용 통계를 불러오는 중…', statsFailed: '지금은 사용 통계를 가져올 수 없습니다. 잠시 후 다시 시도하세요.'
   }
 };
