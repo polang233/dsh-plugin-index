@@ -12,11 +12,11 @@ const bytes = await readFile(join(artifact, 'index.json'));
 if (!Array.isArray(JSON.parse(bytes).plugins)) throw new Error('Invalid validated catalog');
 const expectedHash = createHash('sha256').update(bytes).digest('hex');
 await mkdir(output, { recursive: true });
-await cp(artifact, output, { recursive: true, filter: path => !['index.json', '_headers'].includes(path.slice(artifact.length + 1)) });
+await cp(artifact, output, { recursive: true, filter: path => path.slice(artifact.length + 1) !== '_headers' });
 const snapshotPath = `/_catalog/${expectedHash}.json`;
 await mkdir(join(output, '_catalog'));
 await writeFile(join(output, snapshotPath), bytes);
-// EdgeOne sends unmatched paths to the edge function, so it carries the site's 404 page: crawlers report a bare text reply as a page without a title.
+// Unknown paths under the function routes get the site's 404 page: crawlers report a bare text reply as a page without a title.
 const notFoundPage = await readFile(join(artifact, '404.html'), 'utf8');
 const release = { expectedHash, snapshotPath, cloudflareOrigin: 'https://dshopen.polang.workers.dev', githubIndex: 'https://polang233.github.io/dsh-plugin-index/index.json', notFoundPage };
 const headers = [];
@@ -28,14 +28,14 @@ for (const line of (await readFile(join(artifact, '_headers'), 'utf8')).split(/\
     if (at > 0 && headers.length) headers.at(-1).headers.push({ key: line.slice(0, at).trim(), value: line.slice(at + 1).trim() });
   }
 }
-headers.push({ source: '/index.json', headers: [{ key: 'Cache-Control', value: 'no-store' }, { key: 'Access-Control-Allow-Origin', value: '*' }] });
+headers.push({ source: '/index.json', headers: [{ key: 'Cache-Control', value: 'public, max-age=300' }, { key: 'Access-Control-Allow-Origin', value: '*' }] });
 await writeFile(join(output, 'edgeone.json'), JSON.stringify({ headers }, null, 2));
 await mkdir(join(output, 'edge-functions'));
-// A catch-all edge-functions/[[path]].js counted as a function run for nearly every request, static icons and
-// pages included. Functions now cover only the routes the handler serves. Makers drops dots from file-based
-// routes and never routes /index.json to a named matcher, so one-segment [file].js carries the root JSON files
-// (and the HTML 404 for unknown root paths); deeper unknown paths get the platform's own 404.html.
-const ROUTES = ['[file].js', 'api/[[default]].js', 'badge/[[default]].js'];
+// Every edge-function run is billed for CPU time, so the catalog and other root files are static.
+// A catch-all [[path]].js ran for nearly every request, static icons and pages included; a one-segment
+// [file].js (the only route Makers sends /index.json to) piped the 1.2 MB catalog through the function on
+// each read and used up the free plan's CPU quota in December 2026. Reads of this copy are not counted.
+const ROUTES = ['api/[[default]].js', 'badge/[[default]].js'];
 const releasePlugin = { name: 'release', setup(builder) {
   builder.onResolve({ filter: /\/release\.json$/ }, () => ({ path: 'release', namespace: 'release' }));
   builder.onLoad({ filter: /.*/, namespace: 'release' }, () => ({ contents: JSON.stringify(release), loader: 'json' }));

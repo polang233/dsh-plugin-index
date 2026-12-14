@@ -53,14 +53,16 @@ export async function onRequest(context) {
     }
   }
   if (url.pathname.startsWith('/internal/')) return new Response('Not found', { status: 404 });
-  const api = ['/stats.json', '/likes.json', '/api/like', '/api/stars'].includes(url.pathname) || url.pathname.startsWith('/badge/');
+  // Root paths are static on EdgeOne, so the site reads statistics through /api/; the Worker keeps the root names.
+  const upstreamPath = { '/api/stats.json': '/stats.json', '/api/likes.json': '/likes.json' }[url.pathname] ?? url.pathname;
+  const api = ['/stats.json', '/likes.json', '/api/like', '/api/stars'].includes(upstreamPath) || url.pathname.startsWith('/badge/');
   if (!api) return notFound(request);
   let upstream;
   if (url.pathname === '/api/like' && request.method === 'POST') {
     upstream = await signedLikeRequest(request, { endpoint: origin + '/api/like', secret, visitorSalt: env.VISITOR_SALT, ip: request.eo.clientIp });
   } else {
     if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
-    upstream = new Request(origin + url.pathname + url.search, { method: request.method, headers: { accept: 'application/json', 'user-agent': 'dshopen-check' } });
+    upstream = new Request(origin + upstreamPath + url.search, { method: request.method, headers: { accept: 'application/json', 'user-agent': 'dshopen-check' } });
   }
   try {
     const result = await timedFetch(upstream, {}, 8000);

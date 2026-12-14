@@ -4,7 +4,7 @@
 
 ## 使用统计
 
-**索引使用量**是 DSH 读取索引的总次数，每次在「发现」里打开或刷新这个市场都会读取一次（DSH 会缓存约 10 分钟）；**今日使用**是今天的次数。读取者按「IP + 浏览器标识」的加盐哈希按天去重，不保存 IP，明细见 [stats.json](https://dshopen.org/stats.json)。只统计 dshopen.org，旧的 github.io 地址无法统计。
+**索引使用量**是 DSH 读取索引的总次数，每次在「发现」里打开或刷新这个市场都会读取一次（DSH 会缓存约 10 分钟）；**今日使用**是今天的次数。读取者按「IP + 浏览器标识」的加盐哈希按天去重，不保存 IP，明细见 [stats.json](https://dshopen.org/api/stats.json)。只统计 dshopen.org，旧的 github.io 地址无法统计。
 
 ## 目录结构
 
@@ -171,7 +171,7 @@ pnpm check:published https://dshopen.org/index.json
 
 ## 读取统计
 
-EdgeOne 使用 Cloudflare 的共享统计接口。读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入统计。
+EdgeOne 使用 Cloudflare 的共享统计接口。读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/api/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入统计。
 
 `stats.json` 还按 Cloudflare 的两位国家或地区代号（`countries`）记录每天的加载次数和用户数，统计页按联合国地理分区汇总，并按联合国用法显示名称（如「中国香港」「中国台湾」）。需要先在 D1 里建好 `countries` 表才会有国家数据；没有这张表时 Worker 照常统计总数。首次部署、以及 `cloudflare/schema.sql` 变更后运行一次：
 

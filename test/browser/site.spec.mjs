@@ -12,12 +12,12 @@ const SITE = {
   ko: { route: './ko/', lang: 'ko', brand: 'Open Plugin Market', selected: '선택', updated: /업데이트/, plugins: 'en' }
 };
 const rankingLabel = { en: 'Show top', zh: '显示前几名', tw: '顯示前幾名', ja: '表示件数', ko: '표시 개수' };
-const stubRankingStats = page => page.route('https://dshopen.org/stats.json', route => route.fulfill({ json: {
+const stubRankingStats = page => page.route('https://dshopen.org/api/stats.json', route => route.fulfill({ json: {
   schema: 1, today: { reads: 0, readers: 0 }, last30Days: { reads: 0, readers: 0, daily: [] }
 } }));
 // Likes, the project's star count and README badges come from dshopen.org and shields.io; tests never reach them.
 test.beforeEach(async ({ page }) => {
-  await page.route('https://dshopen.org/likes.json', route => route.fulfill({ json: { schema: 1, likes: {} } }));
+  await page.route('https://dshopen.org/api/likes.json', route => route.fulfill({ json: { schema: 1, likes: {} } }));
   await page.route('https://dshopen.org/api/stars', route => route.fulfill({ json: { stars: 1234 } }));
   await page.route('https://img.shields.io/**', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="90" height="20"/>' }));
 });
@@ -217,7 +217,7 @@ for (const language of Object.keys(SITE)) {
   test(`${language}: usage stats page draws days and countries`, async ({ page }) => {
     const today = new Date().toISOString().slice(0, 10);
     const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-    await page.route('https://dshopen.org/stats.json', route => route.fulfill({ json: {
+    await page.route('https://dshopen.org/api/stats.json', route => route.fulfill({ json: {
       schema: 1, total: 5000, today: { reads: 900, readers: 400 },
       last30Days: { reads: 3000, readers: 1300, daily: [{ day: yesterday, reads: 2100, readers: 900 }, { day: today, reads: 900, readers: 400 }] },
       countries: { since: yesterday, today: [], last30Days: [{ country: 'CN', reads: 2000, readers: 900 }, { country: 'TW', reads: 600, readers: 250 }, { country: 'JP', reads: 300, readers: 100 }, { country: 'XX', reads: 100, readers: 50 }] }
@@ -270,7 +270,7 @@ test('content and the index URL remain available without JavaScript', async ({ b
 });
 
 test('usage stats page shows the Cloudflare split as shares of loads', async ({ page }) => {
-  await page.route('https://dshopen.org/stats.json', route => route.fulfill({ json: {
+  await page.route('https://dshopen.org/api/stats.json', route => route.fulfill({ json: {
     schema: 1, total: 100, today: { reads: 10, readers: 5 },
     last30Days: { reads: 100, readers: 50, daily: [{ day: new Date().toISOString().slice(0, 10), reads: 10, readers: 5 }] },
     countries: { source: 'cloudflare', metric: 'reads', since: null, today: [], last30Days: [{ country: 'CN', reads: 300 }, { country: 'MO', reads: 100 }] }
@@ -291,7 +291,7 @@ for (const language of Object.keys(SITE)) {
     Object.assign(names, { zero: ['Zero'], negative: ['Negative'], fractional: ['Fractional'] });
     Object.assign(likes, { zero: 0, negative: -1, fractional: 1.5, unlisted: 999 });
     const requests = { likes: 0, names: 0 };
-    await page.route('https://dshopen.org/likes.json', route => {
+    await page.route('https://dshopen.org/api/likes.json', route => {
       requests.likes++;
       return route.fulfill({ json: { schema: 1, likes } });
     });
@@ -323,7 +323,7 @@ for (const count of [0, 3]) {
   test(`likes ranking handles ${count} liked plugins`, async ({ page }) => {
     await stubRankingStats(page);
     const names = Object.fromEntries(Array.from({ length: count }, (_, at) => [`demo-${at}`, [`Demo ${at}`, null, '../../plugins/demo/']]));
-    await page.route('https://dshopen.org/likes.json', route => route.fulfill({ json: { likes: Object.fromEntries(Object.keys(names).map(name => [name, 1])) } }));
+    await page.route('https://dshopen.org/api/likes.json', route => route.fulfill({ json: { likes: Object.fromEntries(Object.keys(names).map(name => [name, 1])) } }));
     await page.route('**/stats/plugins.json', route => route.fulfill({ json: names }));
     await page.goto('./stats/');
     const section = page.locator('section[aria-labelledby="likes-title"]');
@@ -341,7 +341,7 @@ for (const count of [0, 3]) {
 
 test('likes ranking failure keeps the selector hidden', async ({ page }) => {
   await stubRankingStats(page);
-  await page.route('https://dshopen.org/likes.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
+  await page.route('https://dshopen.org/api/likes.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.goto('./stats/');
   await expect(page.locator('section[aria-labelledby="likes-title"]')).toBeHidden();
   await expect(page.getByRole('combobox', { name: rankingLabel.en, exact: true })).toBeHidden();

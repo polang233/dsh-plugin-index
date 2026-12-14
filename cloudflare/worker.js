@@ -18,6 +18,8 @@ const LIKE_DECAY_FROM_DAY = '2026-11-09';
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // The site reads statistics under /api/ because EdgeOne serves root paths statically.
+    if (url.pathname === '/api/stats.json' || url.pathname === '/api/likes.json') url.pathname = url.pathname.slice(4);
     if (url.pathname === '/internal/read') return receiveRead(request, env);
     // The authenticated gateway needs the same non-credential salt to preserve
     // daily reader identities. It is never returned by public statistics APIs.

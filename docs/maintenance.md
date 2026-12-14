@@ -4,7 +4,7 @@
 
 ## Usage stats
 
-*Index usage* counts every time DSH loads this market from dshopen.org, which happens when Discover opens or refreshes (DSH caches it for about ten minutes). *Usage today* is today's share. Readers are deduplicated per day with a salted hash of IP and user agent; IPs are never stored. Details live in [stats.json](https://dshopen.org/stats.json). Only dshopen.org is counted; the earlier github.io endpoint has no usage statistics.
+*Index usage* counts every time DSH loads this market from dshopen.org, which happens when Discover opens or refreshes (DSH caches it for about ten minutes). *Usage today* is today's share. Readers are deduplicated per day with a salted hash of IP and user agent; IPs are never stored. Details live in [stats.json](https://dshopen.org/api/stats.json). Only dshopen.org is counted; the earlier github.io endpoint has no usage statistics.
 
 ## Directory structure
 
@@ -155,7 +155,7 @@ pnpm check:published https://dshopen.org/index.json
 
 ## Read statistics
 
-EdgeOne uses Cloudflare's shared usage APIs. Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/stats.json`. Requests with the `dshopen-check` user agent are excluded from usage counts.
+EdgeOne uses Cloudflare's shared usage APIs. Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/api/stats.json`. Requests with the `dshopen-check` user agent are excluded from usage counts.
 
 `stats.json` also reports each day's reads and readers by Cloudflare's two-letter country or region code (`countries`), which the stats page groups into UN geographic regions and names in UN style (for example "Hong Kong SAR, China"). The `countries` table must exist before country data appears; the Worker keeps counting totals without it. Create it once, and again after any change to `cloudflare/schema.sql`:
 

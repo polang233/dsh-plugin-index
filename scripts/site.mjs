@@ -11,7 +11,7 @@ import { websiteScreenshots } from './screenshots.mjs';
 
 const ORIGIN = 'https://dshopen.org/';
 const INDEX_URL = `${ORIGIN}index.json`;
-const STATS_URL = `${ORIGIN}stats.json`;
+const STATS_URL = `${ORIGIN}api/stats.json`;
 const REPOSITORY = 'https://github.com/polang233/dsh-plugin-index';
 const DOCS = `${REPOSITORY}/blob/main/README.en.md`;
 const SUBMIT = `${REPOSITORY}/issues/new?template=plugin-add.yml`;
@@ -512,7 +512,7 @@ function layout({ language, path, title, description, body, site, structured = [
     : `<a href="${esc(target(id))}" lang="${entry.tag}" hreflang="${entry.tag}" data-lang="${id}" title="${entry.name}">${entry.label}</a>`).join('');
   const messages = { usage: text.usage, copy: text.copy, copied: text.copied, copySuccess: text.copySuccess, copyFailure: text.copyFailure, nameCopied: text.nameCopied, dshOpened: text.dshOpened, dshMissed: text.dshMissed, getFailure: text.getFailure, results: text.results, more: text.more, moreLoading: text.moreLoading, moreFailed: text.moreFailed, shown: text.shown,
     like: text.like, liked: text.liked, likeTitle: text.likeTitle, likeFailed: text.likeFailed, likeLimit: text.likeLimit, copyCommand: text.copyCommand, copiedShort: text.copiedShort, screenshotPosition: text.screenshotPosition,
-    statsUrl: STATS_URL, likesUrl: `${ORIGIN}likes.json`, likeApi: `${ORIGIN}api/like`, starsApi: `${ORIGIN}api/stars` };
+    statsUrl: STATS_URL, likesUrl: `${ORIGIN}api/likes.json`, likeApi: `${ORIGIN}api/like`, starsApi: `${ORIGIN}api/stars` };
   // The English home page is the x-default: send visitors on to their remembered or browser language.
   const redirect = language === 'en' && onHome ? `<script>try{var l=localStorage.getItem('opm-lang'),n=navigator.language||'';if(!l)l=/^zh-(tw|hk|mo|hant)/i.test(n)?'tw':/^zh/i.test(n)?'zh':/^ja/i.test(n)?'ja':/^ko/i.test(n)?'ko':'';var d={zh:'zh/',tw:'zh-tw/',ja:'ja/',ko:'ko/'}[l];if(d)location.replace(d+location.search+location.hash)}catch(e){}</script>` : '';
   return finish(`<!doctype html>
@@ -740,7 +740,7 @@ function statsPage(language, context) {
   const { text, site, root } = context;
   const tiles = Object.entries(text.statsTiles).map(([id, label]) => `<li class="stat-tile" data-tile="${id}"><span class="stat-label">${esc(label)}${id === 'monthReaders' ? `<span class="stat-note" title="${esc(text.monthReadersNote)}" aria-label="${esc(text.monthReadersNote)}">?</span>` : ''}</span><strong data-value>–</strong><span class="stat-sub" data-sub></span></li>`).join('');
   // Catalog facts the page needs no request for: the catalog size at the end of each listed day, and recent additions.
-  const messages = { locale: LANGUAGES[language].tag, tileNotes: text.tileNotes, plugins: site.plugins, addedWeek: site.addedWeek, catalogDaily: site.catalogDaily, series: text.series, starsHistory: `${root}stars.json`, likesUrl: `${ORIGIN}likes.json`, likesEmpty: text.likesEmpty, metricReaders: text.metricReaders, metricReads: text.metricReads, countriesNote: text.countriesNote, countriesNoteLoads: text.countriesNoteLoads, unknownRegion: text.unknownRegion, otherRegions: text.otherRegions, regions: text.regions, regionNames: text.regionNames, failed: text.statsFailed };
+  const messages = { locale: LANGUAGES[language].tag, tileNotes: text.tileNotes, plugins: site.plugins, addedWeek: site.addedWeek, catalogDaily: site.catalogDaily, series: text.series, starsHistory: `${root}stars.json`, likesUrl: `${ORIGIN}api/likes.json`, likesEmpty: text.likesEmpty, metricReaders: text.metricReaders, metricReads: text.metricReads, countriesNote: text.countriesNote, countriesNoteLoads: text.countriesNoteLoads, unknownRegion: text.unknownRegion, otherRegions: text.otherRegions, regions: text.regions, regionNames: text.regionNames, failed: text.statsFailed };
   const body = `    <div class="stats-page shell" data-stats="${STATS_URL}">
       <header class="stats-intro"><div><div class="stats-title"><h1 id="page-title">${esc(text.statsHeading)}</h1><p class="live-note"><span class="usage-dot" aria-hidden="true"></span>${esc(text.liveNote)}</p></div><p>${esc(text.statsLead)}</p><p class="stats-status" data-stats-status role="status">${esc(text.statsLoading)}</p></div></header>
       <ul class="stat-tiles">${tiles}</ul>
