@@ -21387,8 +21387,8 @@
         "zh": "Beside 手机访问"
       },
       "description": {
-        "en": "Use DSH from a phone through native pairing and switch between configured servers.",
-        "zh": "通过 DSH 原生配对在手机上访问会话，并切换已配置的服务器。"
+        "en": "Access this DSH instance from a phone over LAN, .local, or a custom remote URL using DSH's native QR pairing and device list. Updates connection.trustedHosts in cordis.patch.yml when approved.",
+        "zh": "通过局域网、.local 或自定义远程地址用手机访问本机 DSH，走原生扫码配对并管理已配对设备。确认后可写入 cordis.patch.yml 的信任主机列表。"
       }
     },
     {
