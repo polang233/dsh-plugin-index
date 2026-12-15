@@ -1115,16 +1115,24 @@
     "dsh-pet-eyes": {
       "screenshots": [
         {
-          "url": "https://github.com/user-attachments/assets/31f6cf15-1745-4ff5-851d-571ea81f3eef",
-          "alt": "从桌宠观察打开预览"
+          "url": "https://raw.githubusercontent.com/W5U7/dsh-pet-eye/97c55a3c230088f67f450c08bbe1bfef6a9347c8/docs/images/preview-light.jpg",
+          "alt": "在本机预览快照，确认左下角的接收域名后，选择「看一下」或「开始陪看」。"
         },
         {
-          "url": "https://github.com/user-attachments/assets/9bc2b4a1-9a8f-438b-8856-a51153ddaa7d",
-          "alt": "选择要观察的窗口"
+          "url": "https://raw.githubusercontent.com/W5U7/dsh-pet-eye/97c55a3c230088f67f450c08bbe1bfef6a9347c8/docs/images/home.png",
+          "alt": "从观察窗首页选择一个窗口，或直接进入「跟随前台」。"
         },
         {
-          "url": "https://github.com/user-attachments/assets/de9210f9-121b-4743-bf0d-55a5747e8350",
-          "alt": "预览所选窗口并确认观察"
+          "url": "https://raw.githubusercontent.com/W5U7/dsh-pet-eye/97c55a3c230088f67f450c08bbe1bfef6a9347c8/docs/images/follow.png",
+          "alt": "只跟随勾选的浏览器和编辑器，切到未勾选的便笺时暂停。"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/W5U7/dsh-pet-eye/97c55a3c230088f67f450c08bbe1bfef6a9347c8/docs/images/personas.png",
+          "alt": "切换五种内置性格，或复制一份，写下自己的称呼和口吻示例。"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/W5U7/dsh-pet-eye/97c55a3c230088f67f450c08bbe1bfef6a9347c8/docs/images/privacy.jpg",
+          "alt": "核对图片接收方、模型、整个窗口的观察范围和自动发送条件。"
         }
       ]
     },
@@ -1257,6 +1265,42 @@
         {
           "url": "https://github.com/user-attachments/assets/b3e2d7fe-1ca2-4c8e-abcc-6b8e28d243e7",
           "alt": "对话轮次导航条的上下跳转箭头"
+        }
+      ]
+    },
+    "@delthin/dsh-gen-card": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Delthin/dsh-plugins/ba3f66ae59f4032703399c39af66023c524624af/packages/gen-card/design/prototypes/gallery/display.png",
+          "alt": "多图画册"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Delthin/dsh-plugins/ba3f66ae59f4032703399c39af66023c524624af/packages/gen-card/design/prototypes/annotated-image/display.png",
+          "alt": "看图标注"
+        }
+      ]
+    },
+    "dsh-assist-approval": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ltw2522/dsh-assist-approval/1b1de8aa6cfe36d90821c69a50bb517165a1c8d6/docs/permission-menu.png",
+          "alt": "权限选择器第四档 帮我审批"
+        }
+      ]
+    },
+    "@kfz/dsh-forge-mode": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/d9ed7ea8-11e1-4401-9ea0-62545347be15",
+          "alt": "DSH Forge"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/e4e86fdb-9ee4-4995-bf1b-5e14456bd9a3",
+          "alt": "DSH Forge"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/66e67f35-cdf6-412a-a28c-4178b44b8e4d",
+          "alt": "DSH Forge"
         }
       ]
     }
