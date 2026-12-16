@@ -9418,21 +9418,21 @@
     },
     {
       "name": "dsh-advanced-human-writing",
-      "version": "0.3.3",
+      "version": "0.5.0",
       "source": {
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
-        "commit": "3af16f47c41cc09498534d4bf82e2bf46cfe84d7",
-        "integrity": "sha512-/PkE1BwuKSqj42wrpTaGgYUBCEdcKqmNtML3OAMi37dd9rC5Zhd+oSb0OIsASwLNfz4boRauQuAjNzjPKd3vbA==",
-        "publishedAt": "2026-12-10T15:02:48Z"
+        "commit": "c079a3a270a7751248bcfd6776462a6a918cbe64",
+        "integrity": "sha512-R/+dc8H0bRDy23xH4thYP6oRAjF7oqHGLYIKCzQ/GSBq6C9BPmOVM04ft61W+8kkRAnGPJ72otmei4xRKlxW5Q==",
+        "publishedAt": "2026-12-16T11:01:12Z"
       },
       "title": {
         "en": "Advanced Human Writing",
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Edit multilingual writing, coordinate long-form drafts and inspect DSH delegation tools on demand. Requires Python 3.10+.",
-        "zh": "多语言润色、长文分块协作与上下文一致性审查，按需检查 DSH 智能体委派工具。需要 Python 3.10+。"
+        "en": "Edit multilingual writing with narrative-anchoring lint, chunked long-form boards, and Frosted Glass Studio UI. Requires Python 3.10+.",
+        "zh": "多语言去 AI 润色、叙事衔接锚点诊断、长篇分块协作与透明毛玻璃 Studio 工作台，兼容 DSH 0.3。需要 Python 3.10+。"
       },
       "category": "skills"
     },
