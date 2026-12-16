@@ -9418,13 +9418,13 @@
     },
     {
       "name": "dsh-advanced-human-writing",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "source": {
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
-        "commit": "c079a3a270a7751248bcfd6776462a6a918cbe64",
-        "integrity": "sha512-R/+dc8H0bRDy23xH4thYP6oRAjF7oqHGLYIKCzQ/GSBq6C9BPmOVM04ft61W+8kkRAnGPJ72otmei4xRKlxW5Q==",
-        "publishedAt": "2026-12-16T11:01:12Z"
+        "commit": "bccdf9238971a16b6bca86897dadf315a619fb7f",
+        "integrity": "sha512-AoyxVK4dBK7PJmqSRrfUKc5hP8ilo4EDunJyNeM0JKUYEJ+Nlwsk6oQD2EDsucTB8z5OsXIlpllIrghlAow8RQ==",
+        "publishedAt": "2026-12-16T11:47:48Z"
       },
       "title": {
         "en": "Advanced Human Writing",
