@@ -77,7 +77,9 @@ const api = async (url, init) => {
   let failure = new Error('unavailable');
   for (const candidate of candidates) {
     try {
-      const response = await fetch(candidate, init);
+      // Where workers.dev is blocked the request can hang instead of failing, so the Worker gets a few seconds.
+      const signal = candidate.startsWith(WORKER_ORIGIN) ? AbortSignal.timeout?.(5000) : undefined;
+      const response = await fetch(candidate, signal ? { ...init, signal } : init);
       if (response.ok || response.headers.get('content-type')?.includes('json')) return response;
       failure = new Error(String(response.status));
     } catch (error) { failure = error; }
