@@ -341,8 +341,26 @@ for (const count of [0, 3]) {
 
 test('likes ranking failure keeps the selector hidden', async ({ page }) => {
   await stubRankingStats(page);
-  await page.route('https://dshopen.org/api/likes.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
+  // The site falls back to the Worker and then to the static copy, so all three fail here.
+  for (const url of ['https://dshopen.org/api/likes.json', 'https://dshopen.polang.workers.dev/api/likes.json', 'https://dshopen.org/likes.json']) {
+    await page.route(url, route => route.fulfill({ status: 503, body: 'Unavailable' }));
+  }
   await page.goto('./stats/');
   await expect(page.locator('section[aria-labelledby="likes-title"]')).toBeHidden();
   await expect(page.getByRole('combobox', { name: rankingLabel.en, exact: true })).toBeHidden();
+});
+
+test('statistics fall back to the static copy when the edge functions and the Worker are unavailable', async ({ page }) => {
+  const suspended = { status: 429, contentType: 'text/html', body: '<p>Edge function quota exceeded.</p>' };
+  await page.route('https://dshopen.org/api/stats.json', route => route.fulfill(suspended));
+  await page.route('https://dshopen.polang.workers.dev/**', route => route.abort());
+  await page.route('https://dshopen.org/stats.json', route => route.fulfill({ json: {
+    total: 30, today: { day: '2026-12-16', reads: 3, readers: 2 },
+    last30Days: { reads: 30, readers: 9, daily: [{ day: '2026-12-16', reads: 3, readers: 2 }] }, countries: { reads: [], readers: [] }
+  } }));
+  await page.route('https://dshopen.org/api/likes.json', route => route.fulfill(suspended));
+  await page.route('https://dshopen.org/likes.json', route => route.fulfill({ json: { schema: 1, likes: {} } }));
+  await page.goto('./stats/');
+  await expect(page.locator('[data-daily-table] tr')).toHaveCount(1);
+  await expect(page.locator('.stats-page .is-error')).toHaveCount(0);
 });
