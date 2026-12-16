@@ -1223,6 +1223,14 @@
     "@byebyec/dsh-answer-variants": {
       "screenshots": [
         {
+          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/dbd3a7c7826ca797f890b7591c7bab365f6aa462/assets/en/hero.png",
+          "alt": "Switch between two versions · 切换回答版本"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/dbd3a7c7826ca797f890b7591c7bab365f6aa462/assets/en/quick.png",
+          "alt": "Choose a quick style or write instructions · 选择风格或输入要求"
+        },
+        {
           "url": "https://raw.githubusercontent.com/ByeByeC/dsh-answer-variants/cd066637d8492cec0dab358c03284ea9b3e9e517/assets/hero.png",
           "alt": "切换回答版本"
         },
@@ -1301,6 +1309,54 @@
         {
           "url": "https://github.com/user-attachments/assets/66e67f35-cdf6-412a-a28c-4178b44b8e4d",
           "alt": "DSH Forge"
+        }
+      ]
+    },
+    "dsh-invest-workbench": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/LinXueyuanStdio/dsh-invest/f164408273ebcd1a3889f3b81fb12417000ee1e8/assets/readme/hero.png",
+          "alt": "dsh-invest-workbench 在 DSH 右侧栏中：BTC/USDT 1h，叠加布林带、BOP 与 MACD"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LinXueyuanStdio/dsh-invest/f164408273ebcd1a3889f3b81fb12417000ee1e8/assets/readme/home-discover.png",
+          "alt": "首页：今天炒什么、热门股票、热门板块与涨停聚焦"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LinXueyuanStdio/dsh-invest/f164408273ebcd1a3889f3b81fb12417000ee1e8/assets/readme/chart-signal.png",
+          "alt": "图表：Pine BUY/SELL 标记、布林带与 MACD"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LinXueyuanStdio/dsh-invest/f164408273ebcd1a3889f3b81fb12417000ee1e8/assets/readme/watchlist.png",
+          "alt": "自选表：动态分组与 AI 列"
+        }
+      ]
+    },
+    "dsh-context-cleaner": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/ee79fce6-413b-4dc6-90dd-62d370d0e4cc",
+          "alt": "会话上下文管理"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/20137fe7-4c46-4bc5-ab7e-e8fb347903e7",
+          "alt": "会话上下文管理"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/0d457f48-63ec-4602-bb7e-62da00cd735c",
+          "alt": "会话上下文管理"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/6e28dfd1-6bb1-4dc6-8ab8-370a10ed9b9a",
+          "alt": "会话上下文管理"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/3da99aa9-408e-4a64-8d55-b41ecc9cae76",
+          "alt": "会话上下文管理"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/052200ed-9471-40aa-88a6-59d21a9f00df",
+          "alt": "会话上下文管理"
         }
       ]
     }

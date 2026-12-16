@@ -11921,15 +11921,7 @@
         "en": "Manage manual and automatic model or mechanical context compaction, with fallback models. Requires Node >=24 and the host compaction-basic plugin.",
         "zh": "管理手动和自动的模型或机械上下文压缩，支持备用模型；需要 Node >=24，并保留宿主 compaction-basic 插件。"
       },
-      "category": "tools",
-      "version": "1.0.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/tony92921/dsh-compact-manager",
-        "commit": "e9c8bfffa229770d2148922d970725901f6503cb",
-        "integrity": "sha512-O9kPUjg6+vEuSkquX4n0WYgpbuqql5AOtdTfMuftI4LafD0HKUbg7CQ/0dGhM0/D9unQLbfySQVXyv8KairCsQ==",
-        "publishedAt": "2026-10-30T04:30:51.000Z"
-      }
+      "category": "tools"
     },
     {
       "name": "dsh-proteus",
@@ -16968,8 +16960,8 @@
         "zh": "钉钉消息自动化"
       },
       "description": {
-        "en": "Receive DingTalk private messages and group mentions with a signed-in dws CLI. Suggestions and optional automatic replies send recent messages to your configured model. DWS installation or update is available from the settings panel.",
-        "zh": "借助已登录的 dws CLI 接收钉钉私信和群 @。生成建议或开启自动回复时，会把近期消息交给配置的模型。可在设置页安装或更新 dws。"
+        "en": "Receive DingTalk messages through a signed-in dws CLI. Suggestions and auto-replies send recent messages to your model. The settings API still requires the legacy Connection check and may return 503 on DSH 0.3.",
+        "zh": "通过已登录的 dws CLI 接收钉钉消息，生成建议或自动回复时会把近期消息发送给模型。设置接口仍依赖旧版 Connection 校验，在 DSH 0.3 上可能返回 503。"
       },
       "category": "integrations"
     },
@@ -17311,8 +17303,8 @@
       },
       "category": "knowledge",
       "description": {
-        "en": "Browse design styles and DESIGN.md tokens in the sidebar or through an agent tool. Favorites and recent style IDs are shared locally through an endpoint without DSH login checks.",
-        "zh": "在侧栏或通过 Agent 工具查阅设计风格及 DESIGN.md token。收藏和最近使用的风格 ID 由本机接口共享，该接口尚无 DSH 登录校验。"
+        "en": "Browse 84 brand styles in the sidebar, insert a design brief into chat and export CSS variables, tokens.json or a Tailwind configuration. Favorites and recent styles use DSH authentication.",
+        "zh": "在侧栏浏览 84 套品牌设计风格，把含 DESIGN.md 规范的提示词插入对话，或导出 CSS 变量、tokens.json 和 Tailwind 配置。收藏和最近使用记录由宿主认证保护。"
       }
     },
     {
@@ -20607,8 +20599,8 @@
         "zh": "千帆 FleetSeek"
       },
       "description": {
-        "en": "Search multiple providers in a configured order. Paid providers use their own keys. Remote PAC evaluation requires OS isolation by default.",
-        "zh": "按配置顺序切换搜索供应商。付费服务使用各自的密钥，远程 PAC 脚本默认要求操作系统隔离。"
+        "en": "Search providers in sequence or enable parallel searches with a concurrency limit. Parallel requests can use multiple paid quotas. Remote PAC evaluation requires OS isolation by default.",
+        "zh": "按顺序调用搜索供应商，也可开启并行搜索并设置并发上限。并行请求可能消耗多家付费额度，远程 PAC 脚本默认要求系统隔离。"
       }
     },
     {
@@ -22356,21 +22348,21 @@
     },
     {
       "name": "ib-dsh-roles",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": {
         "type": "git",
         "url": "https://github.com/mgeldi/ib-dsh-roles",
-        "commit": "9ab48ee27eb2e26998c89558c5d9bd1ab058ebfb",
-        "integrity": "sha512-4MpItHK9aZWdLzZ5/D+RaXlCasv6Hl3hZrBNIP7JAFp04tMNxfEWtbx+1TZ5jGwFSxfP0/ZoZmN1oz5ZnFA6aQ==",
-        "publishedAt": "2026-12-11T13:33:50.000Z"
+        "commit": "35ed8c103f78ddabda50836bb88c1671fb47eb12",
+        "integrity": "sha512-MHtVHKGL6Bvse0B7su7UZsBnvDzOJXRyoO5jU1xqRdWF1ryZc8VwfNvvm2NHqqllnbHCACk7ldU98uju63iAUw==",
+        "publishedAt": "2026-12-15T15:32:58.000Z"
       },
       "title": {
         "en": "IB Role Selector",
         "zh": "IB 角色选择器"
       },
       "description": {
-        "en": "Choose Inference Brain roles for orchestration and implementation. Requires Inference Brain 0.5.0 on the same host. German UI, tested on Linux with DSH Web 0.2.3-alpha.3.",
-        "zh": "为编排和执行选择 Inference Brain 角色，需同机部署 Inference Brain 0.5.0。界面为德语，作者在 Linux 的 DSH Web 0.2.3-alpha.3 验证。"
+        "en": "Choose Inference Brain roles for planning and execution in DSH Web. Requires Inference Brain on the same machine. German UI. Tested on Linux, with experimental Windows 11 and macOS support.",
+        "zh": "在 DSH Web 中为编排和执行选择 Inference Brain 角色。需同机部署 Inference Brain，界面为德语。作者已验证 Linux，Windows 11 和 macOS 支持仍属实验性。"
       },
       "category": "providers"
     },
@@ -22393,11 +22385,11 @@
         "zh": "回答增强"
       },
       "description": {
-        "en": "Rewrite a reply and continue from different versions. Rewriting makes a model call. Confirming a fresh answer can run tools again.",
-        "zh": "改写回答并沿不同版本分别续聊。改写会调用模型，确认“重新回答”后可能再次执行工具。"
+        "en": "Shorten or restyle the last reply without rerunning tools. Switch versions and continue each branch separately. Rewrites use a model. Confirming a rerun can invoke tools again.",
+        "zh": "精简或改写上一条回答，切换版本并分别续聊。改写会调用模型，确认重新执行原任务后可能再次调用工具。"
       },
       "category": "interface",
-      "version": "0.1.0-rc.10"
+      "version": "0.1.0-rc.12"
     },
     {
       "name": "dsh-workbase",
@@ -22776,8 +22768,8 @@
         "zh": "Cheso 创意设计"
       },
       "description": {
-        "en": "Create slides, images and videos through Cheso. Requires sign-in. Prompts and approved files go to Cheso and generation may use paid credits.",
-        "zh": "通过 Cheso 制作演示文稿、图片和视频。需登录，提示词和获准上传的文件会发送到 Cheso，生成可能消耗付费额度。"
+        "en": "Create PPT slides, images, posters and videos through Cheso. Requires sign-in. Prompts and approved files go to Cheso and generation may use paid credits.",
+        "zh": "通过 Cheso 制作 PPT、图片、海报和视频。需登录，提示词和获准上传的文件会发送到 Cheso，生成可能消耗付费额度。"
       },
       "category": "integrations"
     },
@@ -22873,8 +22865,8 @@
         "zh": "DSH股票行情助手"
       },
       "description": {
-        "en": "A-share, index and Hong Kong quotes in the DSH right sidebar and composer, with multiple groups and group management, drag-to-edit custom ordering, sorting by name, change or added time, search, breadth summary, pinning and import/export. The Host fetches Sina and Tencent directly, so quotes cost no model credits; watchlist data stays on this client.",
-        "zh": "在 DSH 右侧栏和对话栏查看 A 股、指数与港股自选行情，支持多分组与分组管理、自定义拖动排序、名称/涨跌幅/添加时间排序、搜索添加、涨跌概览、置顶与导入导出。行情由 Host 直连新浪、腾讯获取，不消耗模型额度；自选数据仅保存在本机。"
+        "en": "Track mainland Chinese and Hong Kong stocks and indices in the sidebar or composer. Group, sort, pin and import or export local watchlists. Quotes come directly from Sina and Tencent.",
+        "zh": "在右侧栏和输入框查看 A 股、港股和指数行情，支持自选分组、拖动排序、涨跌概览、置顶与导入导出。自选列表保存在本机，行情直连新浪和腾讯。"
       },
       "category": "interface"
     },
@@ -22929,6 +22921,167 @@
         "zh": "在桌面端或 Web 设置中切换林翩翩、苏怜烟和满穗的昼夜皮肤。请先停用旧版独立皮肤。代码限非商业使用，美术素材另有授权条款。"
       },
       "category": "appearance"
+    },
+    {
+      "name": "dsh-mindmap",
+      "title": {
+        "en": "DSH Mindmap",
+        "zh": "DSH 思维导图"
+      },
+      "description": {
+        "en": "View and edit Markdown mind maps in the workspace. The panel requires an authenticated owner session. Review file access before granting it.",
+        "zh": "在工作区用 Markdown 编辑思维导图，侧栏同步展示。面板需宿主所有者身份，授权前请核对文件范围。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-im-bubble",
+      "title": {
+        "en": "IM Bubble",
+        "zh": "IM 气泡连发"
+      },
+      "description": {
+        "en": "Split replies into multiple chat bubbles. Requires @xmanrui/dsh-im. Recent group messages can be added to the context. Optional patches modify its group message handling and QQ message batching.",
+        "zh": "将回复拆成多条气泡发送。需先安装 @xmanrui/dsh-im，可将近期群消息加入上下文。可选补丁会修改其群消息处理和 QQ 连发合并逻辑。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-zh-thinking-toggle",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/shenzh21/dsh-zh-thinking-toggle",
+        "commit": "e5296382fff9c3538a02ef4ad094e93638aaecbc",
+        "integrity": "sha512-j943iA/fmg5O+a3fxSw+mb/ifGl9T4Wce2v6+SuhpJd50u4etZ8nlab4mizkbTilFiu7ch60arQ0P8UXzEdVEQ==",
+        "publishedAt": "2026-12-16T05:15:49.000Z"
+      },
+      "title": {
+        "en": "Chinese Thinking Toggle",
+        "zh": "中文思考开关"
+      },
+      "description": {
+        "en": "Ask the model to reason in Simplified Chinese from the composer. The switch is saved per conversation and starts off in new chats.",
+        "zh": "在输入框旁切换简体中文思考提示，按会话保存，新对话默认关闭。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-priority-subagent",
+      "title": {
+        "en": "Priority Subagent",
+        "zh": "子智能体模型优先级"
+      },
+      "description": {
+        "en": "Set an ordered model queue and reasoning effort for PTC subagents. Authorized routes are checked in order before falling back to the host default.",
+        "zh": "在子智能体设置中为 PTC 委派配置模型顺序和推理强度。按序预检已授权的候选，必要时回退到宿主默认模型。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-invest-workbench",
+      "title": {
+        "en": "DSH Invest Workbench",
+        "zh": "大烧货投资"
+      },
+      "description": {
+        "en": "Bundle quotes, watchlists, portfolios, Pine charts and scheduled jobs. Configured brokers can place real orders. Cloud diagnostics are on by default and include the host name. The Pine component uses AGPL-3.0-only.",
+        "zh": "组合安装行情、自选、资产、Pine 图表和定时任务。配置交易接口后可实盘下单。默认开启云端诊断，包含主机名，可关闭。Pine 组件采用 AGPL-3.0-only。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-context-cleaner",
+      "title": {
+        "en": "Context Cleaner",
+        "zh": "会话上下文清理"
+      },
+      "description": {
+        "en": "Remove selected turns from future model requests without deleting chat history. Branch a new session from a completed turn. Requires DSH >=0.2.2-rc.5 <0.3.0.",
+        "zh": "按轮次从后续模型请求中移除选中内容，保留原聊天记录，也可从已完成的轮次分叉新会话。需 DSH >=0.2.2-rc.5 <0.3.0。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-buzbuzz",
+      "title": {
+        "en": "BuzBuzz",
+        "zh": "BuzBuzz 养大肥鱼"
+      },
+      "description": {
+        "en": "Pair DSH with BuzBuzz for private messages and persona edits. The service handles messages and attachments and controls who can reach the bot. Optional history imports use your model.",
+        "zh": "扫码连接 BuzBuzz，收发私信、修改人设。消息和附件经平台传输与存储，创建者身份限制依赖平台。可选的历史导入会调用模型。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-whip-supervisor",
+      "title": {
+        "en": "Whip Supervisor",
+        "zh": "监工鞭策"
+      },
+      "description": {
+        "en": "Have a second model prompt the main agent to report progress after silent steps. Tool names go to the supervisor model and extra calls may incur charges.",
+        "zh": "主模型连续多步未输出文字时，由独立监督模型提醒它汇报进展。工具名会发送给监督模型，额外调用可能收费。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "@liuhange/dsh-first-run",
+      "title": {
+        "en": "DSH First Run",
+        "zh": "DSH 初次使用引导"
+      },
+      "description": {
+        "en": "Check the runtime, profile and provider setup. The optional workspace demo writes and reads .dsh-first-run/hello.md and may overwrite an existing file.",
+        "zh": "分步检查运行环境、配置档和模型供应商。工作区演示会写入并读回 .dsh-first-run/hello.md，可能覆盖同名文件。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-explain",
+      "title": {
+        "en": "DSH Explain",
+        "zh": "DSH 报错解释"
+      },
+      "description": {
+        "en": "Use offline rules to explain DSH, pnpm and Node errors. Paste an error or use the log command to inspect recent local logs.",
+        "zh": "用离线规则解释 DSH、pnpm 和 Node 报错，给出处理建议。可粘贴错误或通过命令读取近期本机日志。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-paper-translate",
+      "version": "1.3.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Recatcher27/zotero-dsh-translate",
+        "commit": "e64c97be69dcb449774401e61f16df54f5ddc278",
+        "integrity": "sha512-wxKgrTk+DZyWDHYRxQDHe8gtQwFJG12gPgtRtwQeujh9EaaRK13I4ABeOe+p85IqLFvF+93QC2RW7yD2SZETeA==",
+        "publishedAt": "2026-12-16T11:29:04.000Z",
+        "path": "dsh"
+      },
+      "title": {
+        "en": "Zotero DSH Translate",
+        "zh": "译页"
+      },
+      "description": {
+        "en": "Translate papers through a selected model and return PDFs to Zotero. Requires Windows x64, the Zotero 10 add-on and a paired local layout service. Model charges may apply.",
+        "zh": "通过所选模型翻译文献，由本地服务排版并交回 Zotero。需 Windows x64、Zotero 10 插件及配对的本地排版服务，模型调用可能收费。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-hypr-cua",
+      "title": {
+        "en": "Hypr CUA",
+        "zh": "Hyprland 电脑操作"
+      },
+      "description": {
+        "en": "Enable DSH screen capture and desktop input on Linux with Hyprland and Wayland. Requires grim, hyprctl, wl-clipboard and AT-SPI. Uses the host CUA permission controls.",
+        "zh": "在 Linux 的 Hyprland 与 Wayland 环境中启用截图和桌面输入，沿用宿主 CUA 权限控制。需 grim、hyprctl、wl-clipboard 和 AT-SPI。"
+      },
+      "category": "tools"
     }
   ]
 }
