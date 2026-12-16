@@ -22869,12 +22869,12 @@
     {
       "name": "dsh-fish-stock",
       "title": {
-        "en": "DSH Stock Quotes",
-        "zh": "DSH 股票行情助手"
+        "en": "DSH Stock Watch",
+        "zh": "DSH股票行情助手"
       },
       "description": {
-        "en": "Follow mainland Chinese and Hong Kong stocks and indices in the sidebar or composer. Quotes come directly from Sina and Tencent.",
-        "zh": "在侧栏或输入框查看 A 股、港股和指数自选行情，可分组排序。行情直接从新浪和腾讯获取。"
+        "en": "A-share, index and Hong Kong quotes in the DSH right sidebar and composer: multiple groups with group management, drag-to-edit custom order, sorting by name, change or added time, search, breadth summary, pinning and import/export. The Host fetches Sina and Tencent directly, so quotes cost no model credits; watchlist data stays on this client.",
+        "zh": "在 DSH 右侧栏和对话栏查看 A 股、指数与港股自选行情：多分组与分组管理、自定义拖动排序、按名称/涨跌幅/添加时间排序、搜索添加、涨跌概览、置顶与导入导出。行情由 Host 直连新浪、腾讯，不消耗模型额度；自选数据只保存在本机。"
       },
       "category": "interface"
     },

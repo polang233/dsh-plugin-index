@@ -1303,6 +1303,18 @@
           "alt": "DSH Forge"
         }
       ]
+    },
+    "dsh-fish-stock": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/coyomii/dsh-fish-stock/380a12c568300ac02184fd91c8ed8dcb8060b5ca/docs/images/panel.png",
+          "alt": "右侧栏自选行情面板：分组胶囊、涨跌概览与自选列表"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/coyomii/dsh-fish-stock/380a12c568300ac02184fd91c8ed8dcb8060b5ca/docs/images/ticker.png",
+          "alt": "固定在对话栏的行情芯片，可右键打开详情、取消固定或移除"
+        }
+      ]
     }
   }
 }
