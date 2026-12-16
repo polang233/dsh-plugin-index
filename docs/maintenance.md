@@ -155,7 +155,7 @@ pnpm check:published https://dshopen.org/index.json
 
 ## Read statistics
 
-Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/api/stats.json`. Requests with the `dshopen-check` user agent are excluded from the Worker's own counts.
+Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/api/stats.json`. Requests with the `dshopen-check` user agent are excluded from the Worker's own counts. The README badges read the Worker directly (`https://dshopen.polang.workers.dev/stats.json`). Each EdgeOne release also publishes copies of `stats.json` and `likes.json` as static files at the site root; when the edge functions are unavailable the site falls back to the Worker and then to these copies.
 
 EdgeOne serves `index.json` as a static file, because running an edge function for every read used up the Makers free plan's CPU quota. Its reads are copied from EdgeOne's request analytics instead: the `dshopen-read-counter` Worker asks `DescribeTopL7AnalysisData` for successful (200 or 304) loads of `/index.json` on `dshopen.org` by country, one UTC hour at a time, every quarter hour for the last two hours and on each build round for the last 24 (the free plan answers only for the last 24 hours). Hours are kept in `edgeone_hours` and added to `reads` and `countries` through their own watermark, `edgeone_sync`. These loads carry no people counts, so people come only from reads the Worker sees itself.
 

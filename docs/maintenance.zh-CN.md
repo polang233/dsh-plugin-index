@@ -171,7 +171,7 @@ pnpm check:published https://dshopen.org/index.json
 
 ## 读取统计
 
-读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/api/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入 Worker 自己的统计。
+读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/api/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入 Worker 自己的统计。README 徽章直接读取 Worker（`https://dshopen.polang.workers.dev/stats.json`）。每次发布 EdgeOne 时还会把 `stats.json` 和 `likes.json` 的副本作为静态文件放在站点根目录；边缘函数不可用时，网站先改读 Worker，再读这些副本。
 
 EdgeOne 上的 `index.json` 是静态文件，因为每次读取都跑边缘函数会用完 Makers 免费版的 CPU 配额。这部分读取改从 EdgeOne 的请求分析里复制：`dshopen-read-counter` Worker 调用 `DescribeTopL7AnalysisData`，按国家查询 `dshopen.org` 上 `/index.json` 成功（200 或 304）的加载次数，每次查一个 UTC 小时。每 15 分钟查最近 2 小时，每轮构建查最近 24 小时（免费版只能查最近 24 小时）。小时数据存在 `edgeone_hours`，再通过单独的水位表 `edgeone_sync` 累加到 `reads` 和 `countries`。这些加载没有用户数，用户数只来自 Worker 自己收到的读取。
 

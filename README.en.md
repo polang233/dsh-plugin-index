@@ -7,13 +7,13 @@
 **The plugin index and daily picks for DeepSeek Harness (DSH)**
 
 [![Plugins](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.org%2Findex.json&query=%24.plugins.length&label=plugins&color=2563eb)](https://dshopen.org/)
-[![Index usage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.org%2Fstats.json&query=%24.total&label=index%20usage&color=16a34a)](https://dshopen.org/stats.json)
-[![Usage today](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.org%2Fstats.json&query=%24.today.reads&label=usage%20today&color=7c3aed)](https://dshopen.org/stats.json)
+[![Index usage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fstats.json&query=%24.total&label=index%20usage&color=16a34a)](https://dshopen.org/stats/)
+[![Usage today](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fstats.json&query=%24.today.reads&label=usage%20today&color=7c3aed)](https://dshopen.org/stats/)
 [![Stars](https://img.shields.io/github/stars/polang233/dsh-plugin-index?style=flat&label=stars&color=f59e0b)](https://github.com/polang233/dsh-plugin-index/stargazers)
 [![npm](https://img.shields.io/npm/v/dsh-open-market?label=npm&color=0891b2&logo=npm)](https://www.npmjs.com/package/dsh-open-market)
-[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-open-market.json%3Flang%3Den&color=db2777)](https://dshopen.org/plugins/dsh-open-market/)
+[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-open-market.json%3Flang%3Den&color=db2777)](https://dshopen.org/plugins/dsh-open-market/)
 
-[Website](https://dshopen.org/) &nbsp;|&nbsp; [Usage stats](https://dshopen.org/stats/) &nbsp;|&nbsp; [Submit a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [简体中文](README.md)
+[Website](https://dshopen.org/) &nbsp;|&nbsp; [Usage stats](https://dshopen.org/stats/) &nbsp;|&nbsp; [Submit a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [简体中文](README.md) &nbsp;|&nbsp; [日本語](README.ja.md)
 
 </div>
 
@@ -65,7 +65,7 @@ Once listed, put the badge in your README. It shows likes and links to your plug
 [![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
 ```
 
-[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
+[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
 
 ## Spare a star ⭐
 

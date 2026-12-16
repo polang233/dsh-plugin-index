@@ -63,6 +63,27 @@ const numbers = new Intl.NumberFormat(document.documentElement.lang);
 let apiOrigin;
 try { apiOrigin = localStorage.getItem('opm-api-origin') || undefined; } catch { /* Private mode. */ }
 const worker = url => apiOrigin ? new URL(new URL(url).pathname, apiOrigin).href : url;
+// dshopen.org answers /api/ through EdgeOne's edge functions, which a used-up plan quota suspends with an HTML 429.
+// Requests then go straight to the Cloudflare Worker, which mainland China often cannot reach, and reads end at the
+// copy of the statistics each release publishes as a static file. A JSON answer, an error included, is the server's own.
+const WORKER_ORIGIN = 'https://dshopen.polang.workers.dev';
+const api = async (url, init) => {
+  const target = new URL(worker(url));
+  const candidates = [target.href];
+  if (!apiOrigin && target.origin === 'https://dshopen.org' && target.pathname.startsWith('/api/')) {
+    candidates.push(WORKER_ORIGIN + target.pathname + target.search);
+    if (!init && target.pathname.endsWith('.json')) candidates.push(target.origin + target.pathname.slice(4));
+  }
+  let failure = new Error('unavailable');
+  for (const candidate of candidates) {
+    try {
+      const response = await fetch(candidate, init);
+      if (response.ok || response.headers.get('content-type')?.includes('json')) return response;
+      failure = new Error(String(response.status));
+    } catch (error) { failure = error; }
+  }
+  throw failure;
+};
 
 // The page ships the first cards; later ones arrive in batches for "Show more", or all at once for search and sorting.
 let rows = [...document.querySelectorAll('[data-plugin]')];
@@ -400,7 +421,7 @@ if (viewer && viewer.showModal) {
 // Today's readers of the index, from the Worker; the line keeps its height while loading and stays blank if the stats are unavailable.
 const usage = document.querySelector('[data-usage]');
 if (usage) {
-  fetch(text.statsUrl).then(response => response.ok ? response.json() : Promise.reject()).then(({ today }) => {
+  api(text.statsUrl).then(response => response.ok ? response.json() : Promise.reject()).then(({ today }) => {
     if (!Number.isSafeInteger(today?.readers) || today.readers < 1) return;
     const parts = text.usage.split(/(\{\w+\})/).map(part => {
       const key = part.match(/^\{(\w+)\}$/)?.[1];
@@ -532,7 +553,7 @@ function setupLike(button) {
     button.classList.remove('is-pop'); void button.offsetWidth; button.classList.add('is-pop');
     document.querySelectorAll('[data-like]').forEach(other => { if (other.dataset.like === name) paintLike(other); });
     try {
-      const response = await fetch(worker(text.likeApi), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, source: 'like' }) });
+      const response = await api(text.likeApi, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, source: 'like' }) });
       const answer = await response.json().catch(() => ({}));
       if (response.status === 429) throw Object.assign(new Error('limit'), { note: text.likeLimit });
       if (!response.ok || !Number.isSafeInteger(answer.likes)) throw new Error(String(response.status));
@@ -547,7 +568,7 @@ function setupLike(button) {
     document.querySelectorAll('[data-like]').forEach(other => { if (other.dataset.like === name) paintLike(other); });
   });
 }
-const likesFeed = document.querySelector('[data-like]') ? fetch(worker(text.likesUrl)).then(response => response.ok ? response.json() : Promise.reject()) : undefined;
+const likesFeed = document.querySelector('[data-like]') ? api(text.likesUrl).then(response => response.ok ? response.json() : Promise.reject()) : undefined;
 if (document.querySelector('[data-like]')) {
   likesFeed.then(data => {
     if (data?.likes && typeof data.likes === 'object') likes.counts = { ...data.likes, ...Object.fromEntries(Object.entries(likes.counts).filter(([name]) => likes.liked.has(name))) };
@@ -678,7 +699,7 @@ for (const button of document.querySelectorAll('[data-copy-text]')) {
 // The project's live star count, for the GitHub link's hover and the footer.
 const starSlots = document.querySelectorAll('[data-gh-stars]');
 if (starSlots.length) {
-  fetch(worker(text.starsApi)).then(response => response.ok ? response.json() : Promise.reject()).then(({ stars }) => {
+  api(text.starsApi).then(response => response.ok ? response.json() : Promise.reject()).then(({ stars }) => {
     if (!Number.isSafeInteger(stars)) return;
     starSlots.forEach(slot => { slot.textContent = numbers.format(stars); slot.closest('a')?.classList.add('has-stars'); });
   }).catch(() => {});
@@ -957,7 +978,7 @@ if (statsRoot) {
     }));
   };
 
-  fetch(statsRoot.dataset.stats).then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status)))).then(data => {
+  api(statsRoot.dataset.stats).then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status)))).then(data => {
     status.hidden = true;
     days = daysOf((data.last30Days?.daily ?? []).filter(row => /^\d{4}-\d{2}-\d{2}$/.test(row.day)));
     const yesterday = days.length > 1 ? days[days.length - 2] : undefined;
@@ -983,7 +1004,7 @@ if (statsRoot) {
   tile('plugins', words.plugins, words.addedWeek > 0 && words.addedWeek < words.plugins ? catalogNote('added', words.addedWeek) : '');
   const ranking = statsRoot.querySelector('[data-like-ranking]');
   const liked = Promise.all([
-    fetch(worker(words.likesUrl)).then(response => response.ok ? response.json() : Promise.reject()),
+    api(words.likesUrl).then(response => response.ok ? response.json() : Promise.reject()),
     fetch(new URL(ranking.dataset.names, location.href)).then(response => response.ok ? response.json() : Promise.reject())
   ]).then(([likes, names]) => [Object.entries(likes?.likes ?? {}).filter(([name, value]) => names[name] && Number.isSafeInteger(value) && value > 0), names]);
   liked.then(([entries]) => tile('likes', entries.reduce((sum, [, value]) => sum + value, 0), catalogNote('likedPlugins', entries.length)), () => tile('likes', undefined));

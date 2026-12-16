@@ -7,13 +7,13 @@
 **DeepSeek Harness（DSH）插件索引与每日插件推荐** · Open Plugin Market
 
 [![插件](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.org%2Findex.json&query=%24.plugins.length&label=%E6%8F%92%E4%BB%B6&color=2563eb)](https://dshopen.org/zh/)
-[![索引使用量](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.org%2Fstats.json&query=%24.total&label=%E7%B4%A2%E5%BC%95%E4%BD%BF%E7%94%A8%E9%87%8F&color=16a34a)](https://dshopen.org/stats.json)
-[![今日使用](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.org%2Fstats.json&query=%24.today.reads&label=%E4%BB%8A%E6%97%A5%E4%BD%BF%E7%94%A8&color=7c3aed)](https://dshopen.org/stats.json)
+[![索引使用量](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fstats.json&query=%24.total&label=%E7%B4%A2%E5%BC%95%E4%BD%BF%E7%94%A8%E9%87%8F&color=16a34a)](https://dshopen.org/zh/stats/)
+[![今日使用](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fstats.json&query=%24.today.reads&label=%E4%BB%8A%E6%97%A5%E4%BD%BF%E7%94%A8&color=7c3aed)](https://dshopen.org/zh/stats/)
 [![Star](https://img.shields.io/github/stars/polang233/dsh-plugin-index?style=flat&label=Star&color=f59e0b)](https://github.com/polang233/dsh-plugin-index/stargazers)
 [![npm](https://img.shields.io/npm/v/dsh-open-market?label=npm&color=0891b2&logo=npm)](https://www.npmjs.com/package/dsh-open-market)
-[![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-open-market.json&color=db2777)](https://dshopen.org/zh/plugins/dsh-open-market/)
+[![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-open-market.json&color=db2777)](https://dshopen.org/zh/plugins/dsh-open-market/)
 
-[官网](https://dshopen.org/zh/) &nbsp;|&nbsp; [使用统计](https://dshopen.org/zh/stats/) &nbsp;|&nbsp; [提交插件](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [English](README.en.md)
+[官网](https://dshopen.org/zh/) &nbsp;|&nbsp; [使用统计](https://dshopen.org/zh/stats/) &nbsp;|&nbsp; [提交插件](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [English](README.en.md) &nbsp;|&nbsp; [日本語](README.ja.md)
 
 </div>
 
@@ -75,7 +75,7 @@ dsh plugin --profile desktop add dsh-open-market
 [![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json)](https://dshopen.org/zh/plugins/dsh-pet/)
 ```
 
-[![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json)](https://dshopen.org/zh/plugins/dsh-pet/)
+[![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-pet.json)](https://dshopen.org/zh/plugins/dsh-pet/)
 
 ## 别吝啬你的 star ⭐
 

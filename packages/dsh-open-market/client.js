@@ -140,6 +140,20 @@ window.__ModuleLoader__.load({
     const REPOSITORY_URL = 'https://github.com/' + REPOSITORY;
     const GITHUB_MARK = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z';
     const LIKES_ORIGIN = 'https://dshopen.org';
+
+    // DSH 0.3 refuses a client call to listBundles without its options and lists every bundle for {}; earlier
+    // versions declare no argument and refuse one, so the call falls back when the Host names zero arguments.
+    const ARITY_ZERO = /expected 0 argument/;
+    async function listAllBundles(service) {
+      if (!service?.listBundles) return undefined;
+      try {
+        const answer = await service.listBundles({});
+        return answer?.ok === false && ARITY_ZERO.test(String(answer.error?.message ?? answer.error)) ? await service.listBundles() : answer;
+      } catch (error) {
+        if (ARITY_ZERO.test(String(error?.message ?? error))) return service.listBundles();
+        throw error;
+      }
+    }
     const CONTRIBUTING_URL = REPOSITORY_URL + '/blob/main/.github/CONTRIBUTING.md';
 
     // The catalog runs to megabytes and localStorage is synchronous and shared with favorites, so it lives in IndexedDB.
@@ -723,7 +737,7 @@ window.__ModuleLoader__.load({
 
     async function refreshInstallation(manager) {
       try {
-        const answer = await manager()?.listBundles?.();
+        const answer = await listAllBundles(manager());
         if (!answer?.ok) return;
         if (market.entries) {
           const entries = withInstallation(market.entries, answer.value);
@@ -3145,7 +3159,7 @@ window.__ModuleLoader__.load({
             const management = await requestManagement(undefined, {signal: abort.signal}).catch(() => null);
             const [bundles, plugins] = management?.ok && management.inventory
               ? [{ok: true, value: management.inventory.bundles}, {ok: true, value: management.inventory.plugins}]
-              : await Promise.all([service?.listBundles?.(), service?.listPlugins?.()]);
+              : await Promise.all([listAllBundles(service), service?.listPlugins?.()]);
             if (!bundles?.ok) throw Error(errorText(bundles?.error, t('manageUnavailable')));
             if (alive.current) setInventory({status: 'ready', bundles: bundles.value, plugins: plugins?.ok ? plugins.value : [], management});
           } catch (error) {
@@ -3519,7 +3533,7 @@ window.__ModuleLoader__.load({
       const group = groups.find(item => item.id === current) || groups[0];
       const byName = React.useMemo(() => new Map(entries.map(entry => [entry.name, entry])), [entries]);
       const readBundles = React.useCallback(async () => {
-        const answer = await manager()?.listBundles?.();
+        const answer = await listAllBundles(manager());
         if (answer?.ok) setBundles(new Map(answer.value.filter(bundle => bundle.installed).map(bundle => [bundle.name, bundle])));
       }, [manager]);
       React.useEffect(() => {
@@ -4182,7 +4196,7 @@ window.__ModuleLoader__.load({
     }
 
     // Test seams; DSH reads only apply and inject.
-    const internals = { sortCatalog, listingOf, installDirectly, sidebarWanted, normalizeSettings, registryUrl, installTarget, bleedFor, needsRefresh, validCatalog, withInstallation, getMarket, syncMarket, enterMarket, REFRESH_INTERVAL, CACHE_SCHEMA, INDEX_URL,
+    const internals = { sortCatalog, listAllBundles, listingOf, installDirectly, sidebarWanted, normalizeSettings, registryUrl, installTarget, bleedFor, needsRefresh, validCatalog, withInstallation, getMarket, syncMarket, enterMarket, REFRESH_INTERVAL, CACHE_SCHEMA, INDEX_URL,
       npmVersionRegistry, declaredDshRanges, npmVersions, loadNpmVersions, versionChoices, versionInstall, versionCommand, installVersion, requestSelfUpdate, VERSION_CACHE_TTL,
       PluginDetails, OtherVersions, countSelfInstall, supportMarket, updateSettings, getLikes, FooterInvite,
       InstalledPanel, ManagementLauncher, Toolbar, managementRows, filterManaged, requestManagement, managementMessage, openNativePackage,

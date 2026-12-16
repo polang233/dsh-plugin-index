@@ -1328,3 +1328,23 @@ test('today’s picks draw their opening slide once the row is measured, evenly,
   assert.ok(new Set(single).size > 3, 'a one-slide view opens on different slides: ' + single.join(' '));
   for (const few of [[], ['only'], ['one', 'two']]) assert.equal(shown((await open(few, 3)).node), 0);
 });
+
+test('bundle listing passes options to DSH 0.3 and none to hosts that declare no argument', async () => {
+  const plugin = await client();
+  const {listAllBundles} = plugin.internals;
+  const strict = expected => ({calls: [], listBundles(...args) {
+    this.calls.push(args.length);
+    if (args.length !== expected) throw new Error(`client api: pluginManager/listBundles expected ${expected} argument(s), got ${args.length}`);
+    return Promise.resolve({ok: true, value: [{name: 'a'}]});
+  }});
+  const current = strict(1);
+  assert.deepEqual(plain(await listAllBundles(current)), {ok: true, value: [{name: 'a'}]});
+  assert.deepEqual(current.calls, [1]);
+  const older = strict(0);
+  assert.deepEqual(plain(await listAllBundles(older)), {ok: true, value: [{name: 'a'}]});
+  assert.deepEqual(older.calls, [1, 0]);
+  const refused = {listBundles: async () => ({ok: false, error: {message: 'client api: pluginManager/listBundles expected 0 argument(s), got 1'}})};
+  assert.equal((await listAllBundles(refused)).ok, false);
+  await assert.rejects(listAllBundles({listBundles: async () => { throw new Error('offline'); }}), /offline/);
+  assert.equal(await listAllBundles(undefined), undefined);
+});

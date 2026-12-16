@@ -16,9 +16,23 @@ await cp(artifact, output, { recursive: true, filter: path => path.slice(artifac
 const snapshotPath = `/_catalog/${expectedHash}.json`;
 await mkdir(join(output, '_catalog'));
 await writeFile(join(output, snapshotPath), bytes);
+const cloudflareOrigin = 'https://dshopen.polang.workers.dev';
+// Static copies of the statistics, as fresh as this release: the site reads them when the edge functions are suspended,
+// and badges that name /stats.json keep working. A Worker outage leaves them out rather than failing the release.
+const statistics = [];
+for (const name of ['stats.json', 'likes.json']) {
+  try {
+    const response = await fetch(`${cloudflareOrigin}/${name}`, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const body = await response.text();
+    JSON.parse(body);
+    await writeFile(join(output, name), body);
+    statistics.push(name);
+  } catch (error) { console.warn(`Leaving out ${name}: ${error.message}`); }
+}
 // Unknown paths under the function routes get the site's 404 page: crawlers report a bare text reply as a page without a title.
 const notFoundPage = await readFile(join(artifact, '404.html'), 'utf8');
-const release = { expectedHash, snapshotPath, cloudflareOrigin: 'https://dshopen.polang.workers.dev', githubIndex: 'https://polang233.github.io/dsh-plugin-index/index.json', notFoundPage };
+const release = { expectedHash, snapshotPath, cloudflareOrigin, githubIndex: 'https://polang233.github.io/dsh-plugin-index/index.json', notFoundPage };
 const headers = [];
 for (const line of (await readFile(join(artifact, '_headers'), 'utf8')).split(/\r?\n/)) {
   if (!line.trim() || line.trimStart().startsWith('#')) continue;
@@ -29,6 +43,7 @@ for (const line of (await readFile(join(artifact, '_headers'), 'utf8')).split(/\
   }
 }
 headers.push({ source: '/index.json', headers: [{ key: 'Cache-Control', value: 'public, max-age=300' }, { key: 'Access-Control-Allow-Origin', value: '*' }] });
+for (const name of statistics) headers.push({ source: `/${name}`, headers: [{ key: 'Cache-Control', value: 'public, max-age=300' }, { key: 'Access-Control-Allow-Origin', value: '*' }] });
 await writeFile(join(output, 'edgeone.json'), JSON.stringify({ headers }, null, 2));
 await mkdir(join(output, 'edge-functions'));
 // Every edge-function run is billed for CPU time, so the catalog and other root files are static.
@@ -46,4 +61,4 @@ for (const route of ROUTES) {
     bundle: true, format: 'esm', platform: 'neutral', outfile: join(output, 'edge-functions', route), plugins: [releasePlugin],
   });
 }
-console.log(JSON.stringify({ output, expectedHash, bytes: bytes.length }));
+console.log(JSON.stringify({ output, expectedHash, bytes: bytes.length, statistics }));

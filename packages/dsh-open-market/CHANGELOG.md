@@ -7,12 +7,14 @@
 - Align the category menu with its trigger and use a themed, slim scrollbar.
 - Drag leaderboard rows up or down to move between groups of five, with touch and keyboard paging.
 - Smooth out the slow glide of the recommendation rails while keeping each rail's stop-on-interaction behavior.
+- Manage plugins opens again on DSH 0.3.0, which requires an argument when listing bundles; earlier DSH versions keep working.
 
 ### 中文
 
 - 分类菜单与按钮对齐，长列表使用随主题配色的细滚动条。
 - 排行榜支持上下拖动，每组五名，兼顾触屏滑动和键盘翻页。
 - 推荐横排的慢速滑动更平滑，与某一横排交互后只停止该横排。
+- 修复 DSH 0.3.0 上「插件管理」无法打开的问题（新版读取插件列表时要求传入参数），旧版 DSH 不受影响。
 
 
 ## 0.5.0
