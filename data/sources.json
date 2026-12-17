@@ -10509,21 +10509,21 @@
     },
     {
       "name": "@feiwell/dsh-enhance-prompt",
-      "version": "0.2.0",
+      "version": "0.4.1",
       "source": {
         "type": "git",
         "url": "https://github.com/feiwell/dsh-enhance-prompt",
-        "commit": "72524db41749dd6faa0820e58cd94dcbcd47d1e6",
-        "integrity": "sha512-IKIzKQyLmtVlvQ/5NX9Ev040PBTYQfnXIdnuKwkIg5DWHtDcpvId5ztU4sZqWzUydQ+B3VmVLZmKVu4fBDNUNw==",
-        "publishedAt": "2026-10-24T15:25:28Z"
+        "commit": "37daf07122fa642b990dcde049aa3d266ff5bc83",
+        "integrity": "sha512-AiDB88snhMyt1v+Zaz+0dslhHFFBmbgXkd7iaCRbZFIxrj8oK0hT+huaV4wysrUS76XN82v473mSTqBb/j5Hlw==",
+        "publishedAt": "2026-12-17T12:09:22.000Z"
       },
       "title": {
         "en": "Prompt Enhancer",
         "zh": "提示词增强"
       },
       "description": {
-        "en": "Rewrite the composer draft in the DeepSeek Harness desktop app with work, code and design modes, and restore the original text with one click.",
-        "zh": "在 DeepSeek Harness 桌面版的输入栏改写提示词，提供日常办公、代码开发和设计创意三种模式，支持一键还原原文。"
+        "en": "Rewrite a draft in the Web or Desktop composer for work, coding or design, then undo it in one click. The draft goes to the default model and may incur charges. Requires DSH ^0.3.0-rc.3 and Node ^24.22.3 or >=26.13.1.",
+        "zh": "在网页端或桌面端输入栏按办公、编程或设计场景改写草稿，可一键还原。草稿会发送给默认模型，可能产生费用。需 DSH ^0.3.0-rc.3，Node ^24.22.3 或 >=26.13.1。"
       },
       "category": "interface"
     },
@@ -22092,21 +22092,21 @@
     },
     {
       "name": "dsh-whale-trail",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "source": {
         "type": "git",
         "url": "https://github.com/ShawnRen57/dsh-whale-trail",
-        "commit": "a54b79c21bddf19dd7c02baaca82f965d57c87ba",
-        "integrity": "sha512-fgTR6ZY/NTE/NqHKxdVbzlqI9mWmBX4e8hTRMYEbZlF+P1gBnnvTf1V6kPf+9KuFylX/g4HEgtKtAbn6RorqPA==",
-        "publishedAt": "2026-12-11T07:45:47.000Z"
+        "commit": "4a414df7576765d24d7bec8ab6b5b4bbbf93d350",
+        "integrity": "sha512-JLqOKg/HmeWckxoP5uhBxeC02g0s56EB0GcLBbV840zaQb1gQgUBkdDhRvfh2dot+1sDlLJujWQ2Dp0xpBKZvg==",
+        "publishedAt": "2026-12-17T14:04:36.000Z"
       },
       "title": {
         "en": "Whale Trail",
         "zh": "鲸迹"
       },
       "description": {
-        "en": "Collect badges and aquarium creatures as you use DSH. Progress stays on this device. The MIT license covers code only, with artwork under separate terms.",
-        "zh": "在新对话页收集徽章和水族生物，进度保存在本机。源码采用 MIT 许可，美术素材另有授权限制。"
+        "en": "Turn local DSH activity into a year-in-review passport, arrange a pixel aquarium and follow agent tasks. The optional macOS desktop companion requires a local build. Code is MIT licensed. Artwork has separate terms.",
+        "zh": "用本机 DSH 使用记录生成年度航海护照，自由布置像素水族馆，查看智能体任务状态。可选的 macOS 跨应用浮窗需自行构建。源码采用 MIT 许可，美术素材另有授权限制。"
       },
       "category": "interface"
     },
@@ -22642,21 +22642,21 @@
     },
     {
       "name": "dsh-fish-mind-dafeiyu",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "source": {
         "type": "git",
         "url": "https://github.com/zhangpan-soft/dsh-fish-mind-dafeiyu",
-        "commit": "8e926e7d791ef4328746f939e260bb62b79bcd76",
-        "integrity": "sha512-c4lA00LWPANq1A3zBRSlsyEylPjCDj70kK4EP159B7+EFG+yR6gRukMxy4ehw3P2lxGH+sxhpFD79snvU3nrRw==",
-        "publishedAt": "2026-12-14T09:07:11.000Z"
+        "commit": "1bb7661a8b64e9923ae646cbaa33682d4bf5e393",
+        "integrity": "sha512-F+A8YF/u/xzAmOINMIDBqQEHJRvhfOnTM36eDuxItfsxvI3HnbkfkmdDdRjMSdeSTXGYV03VIXZC+Mka1D6Hnw==",
+        "publishedAt": "2026-12-17T10:21:21.000Z"
       },
       "title": {
         "en": "Dafeiyu Memory Map",
         "zh": "大肥鱼记忆星图"
       },
       "description": {
-        "en": "Explore dafeiyu-life memories and QQ conversations in a searchable graph. Requires local dafeiyu-life data and Node 22.5+. Notes and handover summaries are saved locally.",
-        "zh": "把 dafeiyu-life 的记忆和 QQ 会话绘成可搜索的星图，在本机保存人物备注和交接摘要。需要本地记忆库及 Node 22.5 以上。"
+        "en": "Explore dafeiyu-life memories and QQ chats in a graph. On context overflow, the plugin uses local DSH credentials to save recent messages to long-term memory via the configured DSH service. Requires DSH ^0.3.0-rc.2 and Node 22.5+.",
+        "zh": "把 dafeiyu-life 记忆和 QQ 会话绘成星图，支持人物备注。主会话上下文溢出时，会使用本机 DSH 凭据，通过配置的 DSH 服务将最近几条消息写入长期记忆。需 DSH ^0.3.0-rc.2 和 Node 22.5 以上。"
       },
       "category": "memory"
     },
@@ -23356,6 +23356,42 @@
         "zh": "在对话中展示交互曲线、思维导图、公式和三维场景。模型生成的程序在客户端沙箱运行，自动纠错可能增加模型调用费用。需 Node 20 以上，作者在 macOS 上验证。"
       },
       "category": "interface"
+    },
+    {
+      "name": "@hao0311/dsh-qqmail",
+      "title": {
+        "en": "QQ Mail and Petal Mail",
+        "zh": "QQ 邮箱与花瓣邮箱"
+      },
+      "description": {
+        "en": "List and archive QQ Mail and Petal Mail locally. Matching messages can enter the model conversation automatically. Proactive delivery requires confirmation. QQ supports IMAP. Browser access requires kimi-webbridge and may mark mail as read.",
+        "zh": "查询 QQ 邮箱和花瓣邮箱并在本机归档正文。普通订阅命中的邮件可自动送入模型对话，主动投递模式需用户确认。QQ 邮箱支持 IMAP，花瓣邮箱需通过 kimi-webbridge 接入浏览器，读信可能标为已读。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-deferred-approvals",
+      "title": {
+        "en": "Deferred Approvals and Timed Questions",
+        "zh": "非阻塞审批与定时提问"
+      },
+      "description": {
+        "en": "Queue tool approvals while the agent continues working. Approve one retry or allow similar calls for the session. Replaces the standard preset configuration so unanswered questions stay pending after 20 seconds.",
+        "zh": "将工具审批挂起，让智能体继续处理其他任务。可放行一次重试，或允许本会话中的同类调用。会覆盖 standard 预设配置，提问等待 20 秒后转为待答。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-pstack-mode",
+      "title": {
+        "en": "PStack Coding Mode",
+        "zh": "psatck编程模式"
+      },
+      "description": {
+        "en": "Plan, implement and independently verify coding tasks with optional UI design guidance. Review agents can use shell and browser tools under host permissions. Select the psatck preset in DSH 0.2.2-rc.5 or 0.3.0-rc.3.",
+        "zh": "用工程剧本规划、实现和独立验证开发任务，按需加载 UI 设计指导。验证角色可在宿主权限内使用终端和浏览器。需在 DSH 0.2.2-rc.5 或 0.3.0-rc.3 中选择「psatck编程模式」。"
+      },
+      "category": "development"
     }
   ]
 }

@@ -14855,6 +14855,81 @@
       "reviewedAt": "2026-12-17T09:09:58.087Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@feiwell/dsh-enhance-prompt",
+      "version": "0.4.1",
+      "integrity": "sha512-AiDB88snhMyt1v+Zaz+0dslhHFFBmbgXkd7iaCRbZFIxrj8oK0hT+huaV4wysrUS76XN82v473mSTqBb/j5Hlw==",
+      "repository": "https://github.com/feiwell/dsh-enhance-prompt",
+      "source": {
+        "type": "git",
+        "commit": "37daf07122fa642b990dcde049aa3d266ff5bc83"
+      },
+      "reviewedAt": "2026-12-17T14:57:59.226Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-whale-trail",
+      "version": "4.0.0",
+      "integrity": "sha512-JLqOKg/HmeWckxoP5uhBxeC02g0s56EB0GcLBbV840zaQb1gQgUBkdDhRvfh2dot+1sDlLJujWQ2Dp0xpBKZvg==",
+      "repository": "https://github.com/ShawnRen57/dsh-whale-trail",
+      "source": {
+        "type": "git",
+        "commit": "4a414df7576765d24d7bec8ab6b5b4bbbf93d350"
+      },
+      "reviewedAt": "2026-12-17T14:57:59.305Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-fish-mind-dafeiyu",
+      "version": "0.1.3",
+      "integrity": "sha512-F+A8YF/u/xzAmOINMIDBqQEHJRvhfOnTM36eDuxItfsxvI3HnbkfkmdDdRjMSdeSTXGYV03VIXZC+Mka1D6Hnw==",
+      "repository": "https://github.com/zhangpan-soft/dsh-fish-mind-dafeiyu",
+      "source": {
+        "type": "git",
+        "commit": "1bb7661a8b64e9923ae646cbaa33682d4bf5e393"
+      },
+      "reviewedAt": "2026-12-17T14:57:59.308Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@hao0311/dsh-qqmail",
+      "version": "0.4.2",
+      "integrity": "sha512-hRAxrvqtov+rAJ1W2qQDnGMjjSndt7JtkeMKNQO49d5BGMGJNWKWV8+CUlsnLCIU5izS8F4mYxhiGBaWySOxHA==",
+      "repository": "https://github.com/Haoming0311/dsh-qqmail",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-17T14:57:59.308Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-deferred-approvals",
+      "version": "0.4.6",
+      "integrity": "sha512-Y8lOo5mBzkINUsHK1Bclqg+uGFlzyLIhf9rpgdj76T+iqElrYHipwMKWwtzM8RrJx09dnA/tLA+1uiOK07r4TA==",
+      "repository": "https://github.com/Haoming0311/dsh-deferred-approvals",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-17T14:57:59.309Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-pstack-mode",
+      "version": "1.5.0-rc.5",
+      "integrity": "sha512-8CFaaiN9mkZQxWn/OG2Ak8e9h7aazNMkqsJexFE3ods7KkO/uQu2Cc6sfiz4YtoCyjocWnr+HpjSUwp87vhIOA==",
+      "repository": "https://github.com/zhangmuchangqing/dsh-pstack-mode",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-17T14:57:59.310Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

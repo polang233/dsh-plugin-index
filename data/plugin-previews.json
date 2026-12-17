@@ -1179,12 +1179,28 @@
     "dsh-whale-trail": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/a54b79c21bddf19dd7c02baaca82f965d57c87ba/docs/images/ocean-aquarium.png",
-          "alt": "鲸迹水族箱"
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/4a414df7576765d24d7bec8ab6b5b4bbbf93d350/docs/images/v40-aquarium.png",
+          "alt": "新会话页的像素水族馆与随身船队"
         },
         {
-          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/a54b79c21bddf19dd7c02baaca82f965d57c87ba/docs/images/ocean-shop-2027.webp",
-          "alt": "年度商品图鉴"
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/4a414df7576765d24d7bec8ab6b5b4bbbf93d350/docs/images/v40-tides.webp",
+          "alt": "年度航海护照中的活跃时段"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/4a414df7576765d24d7bec8ab6b5b4bbbf93d350/docs/images/v40-persona.webp",
+          "alt": "年度人格与建议"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/4a414df7576765d24d7bec8ab6b5b4bbbf93d350/docs/images/v40-routes.png",
+          "alt": "首次抵达的日期和航线"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/4a414df7576765d24d7bec8ab6b5b4bbbf93d350/docs/images/v40-forms.png",
+          "alt": "航海收藏册中的鲸鱼与蝠鲼形态"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ShawnRen57/dsh-whale-trail/4a414df7576765d24d7bec8ab6b5b4bbbf93d350/docs/images/v40-studio.png",
+          "alt": "自由布景与陈设层次"
         }
       ]
     },
@@ -1413,6 +1429,14 @@
         {
           "url": "https://raw.githubusercontent.com/lishibin/dsh-skill-delta/e7de67c731f44db6167fbfe1e925b9917f8ed224/docs/pair.png",
           "alt": "会话中的单条对照"
+        }
+      ]
+    },
+    "dsh-fish-mind-dafeiyu": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zhangpan-soft/dsh-fish-mind-dafeiyu/1bb7661a8b64e9923ae646cbaa33682d4bf5e393/docs/preview.png",
+          "alt": "记忆星图与人物备注"
         }
       ]
     }
