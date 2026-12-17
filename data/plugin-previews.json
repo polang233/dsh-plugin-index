@@ -1359,6 +1359,62 @@
           "alt": "会话上下文管理"
         }
       ]
+    },
+    "dsh-plugin-slim": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-plugin-slim/463cfcca058ad0b46456216bdc17dd7eba6f9c1a/assets/readme/01-overview-dark.png",
+          "alt": "三层工作台总览"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-plugin-slim/463cfcca058ad0b46456216bdc17dd7eba6f9c1a/assets/readme/02-sleep-confirm.png",
+          "alt": "休眠减负与确认"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-plugin-slim/463cfcca058ad0b46456216bdc17dd7eba6f9c1a/assets/readme/03-overlap-official.png",
+          "alt": "功能重合官方优先"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-plugin-slim/463cfcca058ad0b46456216bdc17dd7eba6f9c1a/assets/readme/04-compat-era.png",
+          "alt": "DSH 0.3 兼容排查"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-plugin-slim/463cfcca058ad0b46456216bdc17dd7eba6f9c1a/assets/readme/05-all-plugins-sort.png",
+          "alt": "全部插件清单与排序"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-plugin-slim/463cfcca058ad0b46456216bdc17dd7eba6f9c1a/assets/readme/06-sleep-undo.png",
+          "alt": "休眠完成与一键撤销"
+        }
+      ]
+    },
+    "@czh869452912/dsh-world-engine": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/czh869452912/dsh-world-engine/v0.1.0-alpha.3/docs/overview/images/network-day.png",
+          "alt": "设定阶段的人物与势力图谱"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/czh869452912/dsh-world-engine/v0.1.0-alpha.3/docs/overview/images/worldlines.png",
+          "alt": "世界线观测"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/czh869452912/dsh-world-engine/v0.1.0-alpha.3/docs/overview/images/forecast.png",
+          "alt": "试演不同选择"
+        }
+      ]
+    },
+    "dsh-skill-delta": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lishibin/dsh-skill-delta/e7de67c731f44db6167fbfe1e925b9917f8ed224/docs/panel.png",
+          "alt": "侧栏实测对照"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lishibin/dsh-skill-delta/e7de67c731f44db6167fbfe1e925b9917f8ed224/docs/pair.png",
+          "alt": "会话中的单条对照"
+        }
+      ]
     }
   }
 }

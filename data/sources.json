@@ -9623,12 +9623,12 @@
     {
       "name": "dsh-training-lens",
       "title": {
-        "en": "Training Lens",
-        "zh": "Training Lens（训练视窗）"
+        "en": "Training Lens · TensorBoard Curves",
+        "zh": "训练视窗 · TensorBoard 训练曲线"
       },
       "description": {
-        "en": "Start a local TensorBoard scalar dashboard from a DSH tool: pick primary and secondary metrics, set the improvement direction and optional EMA smoothing for existing training logs. Read-only; requires Python 3.10+ and TensorBoard.",
-        "zh": "通过 DSH 工具启动本地 TensorBoard 标量监控页，可选主要和辅助指标、改善方向与 EMA 平滑，查看已有训练日志。只读取日志，需要 Python 3.10+ 和 TensorBoard。"
+        "en": "Open TensorBoard curves from the sidebar, find the lowest validation loss and compare up to three runs. Try the built-in demo without setup. Local logs require TensorBoard and a confirmed Python 3.10+ interpreter path.",
+        "zh": "从侧栏查看 TensorBoard 训练曲线，定位验证损失最低的一步，最多对比三次实验。内置示例可直接体验。读取本机日志需 TensorBoard，并由所有者确认 Python 3.10 以上解释器的绝对路径。"
       },
       "category": "development"
     },
@@ -15774,8 +15774,8 @@
         "zh": "数字书房"
       },
       "description": {
-        "en": "Browse and search your WeRead bookshelf, highlights and thoughts, with reading statistics, Markdown export and local backups. Requires your WeRead Agent gateway key and DSH >=0.2.2-rc.1; optional chat uses configured DSH models and may incur fees.",
-        "zh": "在侧栏浏览和搜索微信读书书架、划线与想法，查看阅读统计，导出 Markdown 并备份到本机。需自备微信读书 Agent 网关 Key 与 DSH >=0.2.2-rc.1；可选聊天使用宿主模型，可能产生费用。"
+        "en": "Browse your WeRead library and notes, create quote cards and export Markdown. Requires a WeRead Agent gateway key. AI insights use your model and may cost extra. The legacy authentication API may block access on DSH 0.3.",
+        "zh": "浏览微信读书书架、划线和想法，生成书摘图并导出 Markdown。需自备微信读书 Agent 网关 Key。AI 洞察调用所选模型，可能收费。接口依赖旧版认证，在 DSH 0.3 上可能无法访问。"
       },
       "category": "knowledge"
     },
@@ -16972,8 +16972,8 @@
         "zh": "钉钉消息自动化"
       },
       "description": {
-        "en": "Receive DingTalk messages through a signed-in dws CLI. Suggestions and auto-replies send recent messages to your model. The settings API still requires the legacy Connection check and may return 503 on DSH 0.3.",
-        "zh": "通过已登录的 dws CLI 接收钉钉消息，生成建议或自动回复时会把近期消息发送给模型。设置接口仍依赖旧版 Connection 校验，在 DSH 0.3 上可能返回 503。"
+        "en": "Receive DingTalk direct messages and group mentions through a signed-in dws CLI. Suggestions and auto-replies send recent messages to the configured model. The settings panel can install or update dws.",
+        "zh": "通过已登录的 dws CLI 接收钉钉私信和群 @。生成建议或开启自动回复时，近期消息会发送给配置的模型。可在设置页安装或更新 dws。"
       },
       "category": "integrations"
     },
@@ -19752,8 +19752,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Open multiple project folders in one workspace and search files across them. Explore session usage, diagnose MCP connections, and manage skills and schedules. Session trash and restore require JSONL storage. MCP probes contact configured servers, and skill imports access the selected GitHub repository. Rewriting sends the draft and recent conversation to the selected model.",
-        "zh": "在同一个工作区打开多个工程目录并跨目录搜索文件。在侧栏查看会话用量、诊断 MCP、管理 Skill 和调度。回收与恢复会话需要 JSONL 存储。MCP 探测会连接已配置的服务器，导入 Skill 会访问指定的 GitHub 仓库。改写草稿时，草稿和近期对话会发送给所选模型。"
+        "en": "Search across project folders in one workspace. On Desktop, drag folders into the sidebar or project dialog. Session recovery requires JSONL. MCP checks contact configured servers, skill imports access GitHub and rewriting sends drafts and recent messages to your model.",
+        "zh": "在同一工作区跨工程目录搜索。桌面端可将文件夹拖入侧栏或项目弹窗。支持会话用量、MCP 诊断、技能和调度管理。会话恢复需 JSONL，MCP 探测会连接配置的服务器，导入技能会访问 GitHub，改写会把草稿和近期对话发给所选模型。"
       }
     },
     {
@@ -23022,7 +23022,7 @@
       },
       "description": {
         "en": "Pair DSH with BuzBuzz for private messages and persona edits. The service handles messages and attachments and controls who can reach the bot. Optional history imports use your model.",
-        "zh": "扫码连接 BuzBuzz，收发私信、修改人设。消息和附件经平台传输与存储，创建者身份限制依赖平台。可选的历史导入会调用模型。"
+        "zh": "扫码连接 BuzBuzz，在手机和电脑浏览器里和自己的大肥鱼聊天、互发表情包，创建时可导入历史聊天记录。消息和附件经平台传输与存储，创建者身份限制依赖平台。可选的历史导入会调用模型。"
       },
       "category": "integrations"
     },
@@ -23094,6 +23094,242 @@
         "zh": "在 Linux 的 Hyprland 与 Wayland 环境中启用截图和桌面输入，沿用宿主 CUA 权限控制。需 grim、hyprctl、wl-clipboard 和 AT-SPI。"
       },
       "category": "tools"
+    },
+    {
+      "name": "dsh-theme-nier",
+      "version": "1.1.8",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tinb/dsh-theme-nier",
+        "commit": "e220dbfcfc3052156a8994591efeffe4c611c378",
+        "integrity": "sha512-/KPICSPx8loWFBiHpV1oLBq/lfNXAjhX5UgefzmePKbVzpZXM7B8C4VQJIE9quLc0ynbc3EhYonK+vmYoXMDNA==",
+        "publishedAt": "2026-12-17T01:10:32.000Z"
+      },
+      "title": {
+        "en": "NieR:Automata Theme",
+        "zh": "尼尔：机械纪元主题"
+      },
+      "description": {
+        "en": "Give DSH Web a menu-inspired light or dark theme with a rotating ASCII flower, animated cubes and character rain made locally from your images. Unofficial fan project.",
+        "zh": "为 DSH Web 换上菜单风格的浅色或深色主题，带旋转字符花和立方体动效。可在本机用自选图片生成字符雨。非官方粉丝作品。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-plugin-slim",
+      "title": {
+        "en": "Plugin Slim",
+        "zh": "轻装 Plugin Slim"
+      },
+      "description": {
+        "en": "Estimate plugin context costs and inspect usage and compatibility. Putting plugins to sleep changes the profile patch and creates a rollback snapshot. Updates use the host plugin manager.",
+        "zh": "估算插件的上下文占用，检查用量和兼容性。休眠会修改配置档补丁并保留回滚快照，升级通过宿主插件管理器执行。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-global-selection",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/MarcoHoo/dsh-global-selection",
+        "commit": "8d79d7a214141bd34c6ac30e4e85ea00f297b2bd",
+        "integrity": "sha512-eZZa8kR7DJMtu4OGQNPxiPmZhEqhFTwWWxVG57zw3Aul9vtmQFnp/Y7eSXgGSChpQT9EBy2yZMOk2sGgE5WyQw==",
+        "publishedAt": "2026-12-17T01:19:47.000Z"
+      },
+      "title": {
+        "en": "Global Selection",
+        "zh": "全局划词"
+      },
+      "description": {
+        "en": "Select text in Windows apps to translate or copy it. Translation sends selected text to the configured model and keeps local history. Includes a native helper for Windows 10/11 x64 with .NET Framework 4.8.",
+        "zh": "在 Windows 应用中划词翻译或复制。翻译时选中文字会发给所选模型，原文和译文保存在本机。内含原生助手，需 Windows 10/11 x64 和 .NET Framework 4.8。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@zhubai0528/dsh-client-ui-aqua-community-fix",
+      "version": "2.4.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ZHUBAI0528/dsh-client-ui-aqua-community-fix",
+        "commit": "dc00ae5739d62c04b0aec3b364849b4e4c18a0fa",
+        "integrity": "sha512-LyTthVC2qQgjLCP/6o1o4iOvmpZCNy4IMm3cHl16nMrj7y6vZCa+M9k5sGjhmDPwxKGvdXeSyFUKhlCzdgv73Q==",
+        "publishedAt": "2026-12-17T06:45:08.000Z"
+      },
+      "title": {
+        "en": "Aqua Community Fix",
+        "zh": "Aqua 玻璃主题社区维护版"
+      },
+      "description": {
+        "en": "Customize glass effects, fonts, colors, animations and wallpapers. Imports stay in browser storage. The theme fetches the star count from GitHub. Installed from a pinned Git commit.",
+        "zh": "自定义玻璃质感、字体、配色、动效和壁纸。导入的素材保存在本机浏览器中，主题会向 GitHub 查询星标数。使用固定 Git 提交安装。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "@hao0311/dsh-tool-gate",
+      "title": {
+        "en": "Tool Gate",
+        "zh": "工具组用量与折叠"
+      },
+      "description": {
+        "en": "Estimate context usage by tool group and hide or restore groups in the current session. Call counts and suggestions require local dsh-plugin-usage logs.",
+        "zh": "按工具组估算上下文占用，在当前会话中折叠或恢复工具组。调用统计和折叠建议依赖 dsh-plugin-usage 的本地日志。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@hao0311/dsh-toolbox",
+      "title": {
+        "en": "DSH Toolbox",
+        "zh": "DSH 网络工具箱"
+      },
+      "description": {
+        "en": "Check DSH Web connectivity, Wi-Fi and transfer speed. Public IP checks contact external services. The browser freeze monitor writes a local log.",
+        "zh": "在 DSH Web 中检查连接、Wi-Fi 和传输速度。查询公网 IP 时会访问外部服务，页面卡顿监测会写入本机日志。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-timebox",
+      "title": {
+        "en": "Timebox",
+        "zh": "时间盒"
+      },
+      "description": {
+        "en": "Set a delivery deadline and show the model how much time remains. After a two-minute grace period, selected exploration tools are blocked while work can still be delivered.",
+        "zh": "为任务设置交付时限，向模型提示剩余时间。到期宽限两分钟后限制部分探索工具，仍可整理并交付结果。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-model-price",
+      "title": {
+        "en": "Model Price",
+        "zh": "模型价格时段提示"
+      },
+      "description": {
+        "en": "Show the estimated DeepSeek API pricing period and countdown in the composer and model prompt. The schedule is bundled and may differ from actual billing.",
+        "zh": "在输入框显示 DeepSeek API 峰谷时段和倒计时，并将时段提示加入模型上下文。按内置时间表估算，实际费用以账单为准。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-acp-idea",
+      "title": {
+        "en": "DSH ACP for IntelliJ IDEA",
+        "zh": "IntelliJ IDEA ACP 桥接"
+      },
+      "description": {
+        "en": "Connect IntelliJ IDEA AI Chat to DSH over ACP. Desktop and Web use a token-protected local bridge. Run the setup script to back up and update the JetBrains ACP configuration.",
+        "zh": "通过 ACP 将 IntelliJ IDEA 的 AI Chat 接入 DSH。桌面端和 Web 使用令牌认证的本地桥接，需手动运行设置脚本备份并更新 JetBrains 的 ACP 配置。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-plugin-pwa-bootstrap",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/genius-alray/dsh-plugin-pwa-bootstrap",
+        "commit": "a7d4a1e23f24ed5ea2680dcd705afca3130ecabc",
+        "integrity": "sha512-qAioVrcF6TE9vaj1DX3rQ/5BzFglorBujPtC1A2vfej3zZSeRiefMJ+c+7j/6MrJrRASVMJO6Ktxzjhl0w2okQ==",
+        "publishedAt": "2026-12-16T17:32:00.000Z"
+      },
+      "title": {
+        "en": "DSH Web PWA Bootstrap",
+        "zh": "DSH Web PWA 启动修复"
+      },
+      "description": {
+        "en": "Retry the initial navigation when a browser withholds the session cookie on PWA launch. For DSH Web on a configured trusted host. Tested by the author on 0.3.0-rc.3.",
+        "zh": "在浏览器冷启动 PWA 未携带会话 Cookie 时重新发起同源导航。适用于已配置受信任主机的外部 DSH Web，作者验证了 0.3.0-rc.3。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@czh869452912/dsh-world-engine",
+      "version": "0.1.0-alpha.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/czh869452912/dsh-world-engine",
+        "commit": "06d5c921a845ffe20cf55ec49673dbbe326cd1c3",
+        "integrity": "sha512-lGFdILzjXiWT0d9qiPyVfz0mSATn0s93d+DsSff9jhX1nfeuy1DU7VdKtAKni5fIaREt2pfbY+Emj/azB7e/wQ==",
+        "publishedAt": "2026-12-17T07:20:26.000Z"
+      },
+      "title": {
+        "en": "DSH World Engine",
+        "zh": "DSH World Engine 小说创作与关系沙盘"
+      },
+      "description": {
+        "en": "Write fiction in DSH Web, map character relationships and compare alternate timelines. Drafts enter the main story after review. This preview targets DSH 0.3.0-rc.1 through rc.3.",
+        "zh": "在 DSH Web 创作小说、追踪人物与势力关系，比较不同世界线。草稿经确认后进入正史。此预览版适配 DSH 0.3.0-rc.1 至 rc.3。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-isolated-workspaces",
+      "title": {
+        "en": "Isolated Workspaces",
+        "zh": "多工作空间隔离"
+      },
+      "description": {
+        "en": "Run shared or isolated DSH workspaces with separate plugin copies, credentials and ports in isolated mode. Delegate tasks across workspaces. Editing main-profile extensions from an isolated workspace requires approval. Tested on Windows.",
+        "zh": "在共享与隔离工作空间之间分派任务。隔离模式使用独立的插件副本、凭据和端口，修改主界面扩展需经用户审批。作者在 Windows 上验证。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "@guiyuan77/dsh-todo",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/guiyuan77/dsh-todo",
+        "commit": "ccc1466b3e2290ff4c9fb797724e7928d7588075",
+        "integrity": "sha512-kb5MemEGpjfjncLx+9WIWy2zt8AGjZlsFcKIQGtuP/QnI0uCiuBFF8Qop1CDHKweHa5OFmqSxvzEspcM7neYmg==",
+        "publishedAt": "2026-12-17T08:11:33.000Z"
+      },
+      "title": {
+        "en": "DSH Todo",
+        "zh": "全局共享待办与记事"
+      },
+      "description": {
+        "en": "Manage to-dos and notes in a floating window. All workspaces and their agents can read and edit the same local board.",
+        "zh": "在悬浮窗中管理待办和记事。所有工作区及其智能体都能读写同一份本地清单。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-skill-delta",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lishibin/dsh-skill-delta",
+        "commit": "e7de67c731f44db6167fbfe1e925b9917f8ed224",
+        "integrity": "sha512-v+i50OxaLO/4sa7p/JVjZ3Q+2dr/n4At/KzW/9s3STTiQhKhKo92HGWUUY8/0WFleWum6+ncHimcO7IArEt04Q==",
+        "publishedAt": "2026-12-16T16:53:52.000Z"
+      },
+      "title": {
+        "en": "Skill Delta",
+        "zh": "Skill Delta 技能段落对照"
+      },
+      "description": {
+        "en": "Compare replies with and without individual SKILL.md sections. Replay a sample offline or confirm a request budget to send skill text and test inputs to the configured model. Charges may apply.",
+        "zh": "逐段移除 SKILL.md 内容，对照同一用例的回答。可离线回放样例，确认预算后运行真实实验会将技能正文与用例发给所选模型，可能产生费用。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "dsh-scene-presets",
+      "title": {
+        "en": "Scene Presets",
+        "zh": "场景预设"
+      },
+      "description": {
+        "en": "Choose MCP servers, skills and a persona for each session. Changes take effect next turn. Agents can edit or delete shared presets. Local skill links require symlink support.",
+        "zh": "按会话选择 MCP 服务器、技能和人设，切换后下一轮生效。智能体可修改和删除共享预设，生成本地技能目录需支持符号链接。"
+      },
+      "category": "workflow"
     }
   ]
 }
