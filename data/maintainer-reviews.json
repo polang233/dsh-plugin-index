@@ -14830,6 +14830,18 @@
       "reviewedAt": "2026-12-17T08:43:50.965Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@estelle-ge/dsh-plugin-session-cleaner",
+      "version": "0.3.0",
+      "integrity": "sha512-cjyglabiPrrq6A7O6O3P1YnSP3qV4KFlQ4/yTcpMLGo+5BsFgvJgUCq4H5LXbM5ek/v+axHgU5adjVNyOQagqA==",
+      "repository": "https://github.com/gcggcg/dsh-plugin-session-cleaner",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-17T08:50:03.153Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

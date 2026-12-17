@@ -11671,8 +11671,8 @@
         "zh": "会话清理"
       },
       "description": {
-        "en": "Permanently delete sessions from the sidebar after confirmation and show or hide archived sessions. Requires DSH >=0.2.1-rc.3 <0.3.0.",
-        "zh": "在侧栏确认后永久删除会话，可显示或隐藏归档会话。需 DSH >=0.2.1-rc.3 <0.3.0。"
+        "en": "Permanently delete a session from the sidebar after confirmation, stopping its agent first if needed. Show or hide archived sessions across workspaces. Requires DSH >=0.3.0-rc.3 <0.4.0-0.",
+        "zh": "在侧栏确认后永久删除会话，运行中的智能体会先停止。可统一显示或隐藏各工作区的归档会话。需 DSH >=0.3.0-rc.3 <0.4.0-0。"
       },
       "category": "interface"
     },
