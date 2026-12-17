@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { handleSearch, reserveQuery } from '../cloudflare/search.js';
-import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, plan, searchDocument } from '../cloudflare/search-sync.js';
+import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, plan, publishedCatalog, searchDocument } from '../cloudflare/search-sync.js';
 
 const request = (path, method = 'GET') => new Request('https://search.dshopen.org' + path, { method });
 const route = '/.well-known/search';
@@ -59,8 +59,8 @@ function fixture(t) {
   const docs = new Map();
   const writes = [];
   const items = {
-    list: async ({ page, per_page }) => ({
-      result: [...docs.keys()].slice((page-1)*per_page, page*per_page).map(key => ({ id: key, key, status: 'completed', source_id: 'builtin' })),
+    list: async ({ page = 1, per_page = 50, key: filter }) => ({
+      result: [...docs.keys()].filter(key => !filter || key === filter).slice((page-1)*per_page, page*per_page).map(key => ({ id: key, key, status: 'completed', source_id: 'builtin' })),
       result_info: { page, per_page, total_count: docs.size }
     }),
     get: id => ({ download: async () => new Response(docs.get(id)) }),
@@ -132,7 +132,7 @@ test('a missing, partial or invalid catalog keeps the last good snapshot', async
   assert.throws(() => searchDocument({ ...plugin('big'), description: { en: 'a', zh: '大'.repeat(1000) } }));
 });
 
-test('an interrupted acknowledgement and a retired package cannot cause an unbounded resync', async t => {
+test('lost acknowledgements are recovered by key before a retry, without a second upload', async t => {
   const { sql, docs, prepare, items, next } = fixture(t);
   const plugins = [plugin('example')];
   await prepare(plugins);
@@ -140,7 +140,6 @@ test('an interrupted acknowledgement and a retired package cannot cause an unbou
   items.upload = async (...args) => { await upload(...args); throw Error('lost response'); };
   await assert.rejects(next(), /lost response/);
   const used = sql.exec('SELECT used FROM ingestion').one().used;
-  await prepare(plugins);
   assert.equal(await next(), 'complete');
   assert.equal(sql.exec('SELECT used FROM ingestion').one().used, used);
   assert.equal(docs.size, 1);
@@ -166,4 +165,14 @@ test('all site languages advertise search beyond the original pilot', async t =>
       assert.doesNotMatch(html, /two-plugin DSH pilot/);
     }
   }
+});
+
+test('the Worker reads only the service catalog and rejects redirects before parsing', async () => {
+  const site = { async fetch(url, options) {
+    assert.equal(url, 'https://dshopen.polang.workers.dev/index.json');
+    assert.equal(options.redirect, 'manual');
+    assert.equal(options.headers['user-agent'], 'dshopen-check');
+    return new Response(null, { status: 302, headers: { location: 'https://example.com/' } });
+  } };
+  await assert.rejects(publishedCatalog(site), /HTTP 302/);
 });

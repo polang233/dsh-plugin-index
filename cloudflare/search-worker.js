@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { handleSearch, reserveQuery } from './search.js';
-import { MONTHLY_LIMIT, initSync, loadCatalog, inventory, plan, drain } from './search-sync.js';
+import { MONTHLY_LIMIT, initSync, publishedCatalog, loadCatalog, inventory, plan, drain } from './search-sync.js';
 
 const INTERVAL = 6 * 60 * 60 * 1000;
 
@@ -53,11 +53,7 @@ export class SearchBudget extends DurableObject {
     const items = this.env.SEARCH.items;
     try {
       if (state.phase === 'source') {
-        const response = await this.env.SITE.fetch('https://dshopen.polang.workers.dev/index.json', {
-          redirect: 'error', headers: { 'user-agent': 'dshopen-check' }
-        });
-        if (!response.ok) throw new Error('Catalog unavailable');
-        const index = await response.json();
+        const index = await publishedCatalog(this.env.SITE);
         loadCatalog(storage, index);
         state.packages = index.plugins.length;
         state.page = 1;

@@ -45,6 +45,15 @@ export function charge(sql, month, units) {
     WHERE used + excluded.used <= ? RETURNING used`, month, units, MONTHLY_LIMIT).toArray().length === 1;
 }
 
+export async function publishedCatalog(site) {
+  // Workers accepts manual redirect handling. Do not follow a redirect to another data source.
+  const response = await site.fetch('https://dshopen.polang.workers.dev/index.json', {
+    redirect: 'manual', headers: { 'user-agent': 'dshopen-check' }
+  });
+  if (!response.ok) throw new Error(`Catalog unavailable (HTTP ${response.status})`);
+  return response.json();
+}
+
 export function loadCatalog(storage, index) {
   if (index?.format !== 1 || !Array.isArray(index.plugins) || !index.plugins.length) throw new Error('Empty or invalid catalog');
   const sql = storage.sql;
@@ -103,13 +112,19 @@ async function apply(sql, items, row, now) {
   } else {
     let remoteId = id;
     let same = false;
-    if (action === 'compare') {
+    if (action === 'recover') {
+      // The previous attempt may have reached Cloudflare before the response was lost.
+      const { result } = await items.list({ source: 'builtin', key });
+      remoteId = result.find(item => item.key === key && item.status !== 'error')?.id;
+    }
+    if (action === 'compare' || (action === 'recover' && remoteId)) {
       // Adopt unchanged pilot files, or recover an upload interrupted before the local acknowledgement.
-      const stored = await items.get(id).download();
+      const stored = await items.get(remoteId).download();
       same = await new Response(stored.body).text() === body;
     }
     if (!same) {
       if (!charge(sql, now().toISOString().slice(0, 7), units)) return 'limited';
+      sql.exec("UPDATE work SET action='recover' WHERE key=?", key);
       const uploaded = await items.upload(key, body);
       if (uploaded.key !== key || !uploaded.id) throw new Error('Unacknowledged upload');
       remoteId = uploaded.id;
