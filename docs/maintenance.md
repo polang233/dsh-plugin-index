@@ -206,15 +206,19 @@ After the EdgeOne checks, IndexNow receives changed pages plus home and stats pa
 
 ### Search for Agents pilot
 
-Keep the main site on EdgeOne and leave the DSH index URL unchanged. Check [AI Search limits and billing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/) first. Start an isolated [upload-only instance](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/) with two public Markdown files. Distinguish `@aiwayds/dsh-cron` and `@maci0/dsh-cron` by full package name. Include the version, names, descriptions and canonical links in English and Simplified Chinese. No site-wide crawl is needed.
+The [pilot](https://search.dshopen.org/) runs on the separate `dshopen-search` Worker. It queries the `dshopen-plugins` Cloudflare AI Search instance through a binding. The Worker serves a compatible GET endpoint and enforces a daily limit. Leave the zone-wide feature off to avoid a second entry point outside that limit. EdgeOne continues to serve the primary domain. Only the English and Simplified Chinese pages for `@aiwayds/dsh-cron` and `@maci0/dsh-cron` advertise the endpoint.
 
-Use the [setup guide](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) to bind the instance to a Cloudflare-proxied subdomain in the same account. Set `PILOT_HOST` and check discovery and results. Expect both packages for `dsh-cron`, `@aiwayds/dsh-cron` for `定时调度`, and `@maci0/dsh-cron` for `/cron`. Verify that the Markdown links to the original detail pages. Test cross-origin discovery from an EdgeOne page with the intended agent before advertising the endpoint. Unlinking the pilot hostname leaves the index in storage, so review retention separately.
+Every six hours the service binding reads public structured data from the deployed plugin pages. Each package has one bilingual Markdown file in [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/). Sync uploads changed files only and removes a pilot document only when both language pages return 404. It never requests index.json or increments load statistics.
+
+The pilot allows ten searches across all visitors per UTC day. Each request counts before retrieval, including failed searches. The endpoint returns 429 after the limit. This cap covers only this Worker. Check [shared account allowances and pricing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/) before expanding. The three queries below count toward the limit.
+
+Deploy search changes separately from the repository root with `npx -y wrangler@4.173.1 deploy --config cloudflare/search.wrangler.jsonc`. Verify the instance, service and hostname bindings before deployment. The site workflow only publishes discovery tags. To roll back, remove those tags first, then disable the search route and schedule. Unbinding leaves the index in storage.
 
 ```sh
-curl -fsS "https://${PILOT_HOST:?}/" | grep 'agent:endpoint'
-curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=dsh-cron'
-curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=定时调度'
-curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=/cron'
+curl -fsS "https://search.dshopen.org/" | grep 'agent:endpoint'
+curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=dsh-cron'
+curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=定时调度'
+curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=/cron'
 ```
 
 ## Images

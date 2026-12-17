@@ -1,0 +1,15 @@
+// Isolated pilot. No route on the production origin or the DSH catalog.
+{
+  "name": "dshopen-search",
+  "main": "search-worker.js",
+  "compatibility_date": "2026-12-17",
+  "account_id": "f3ec0933397fd17fe1e7d472f4c95927",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "search.dshopen.org", "custom_domain": true }],
+  "ai_search": [{ "binding": "SEARCH", "instance_name": "dshopen-plugins" }],
+  "services": [{ "binding": "SITE", "service": "dshopen" }],
+  "durable_objects": { "bindings": [{ "name": "LIMIT", "class_name": "SearchBudget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SearchBudget"] }],
+  "triggers": { "crons": ["37 1,7,13,19 * * *"] }
+}

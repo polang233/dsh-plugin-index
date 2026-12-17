@@ -6,6 +6,7 @@ import { releaseAge } from './market-display.mjs';
 import { addedTimestamp } from './added.mjs';
 import { SOURCES } from './endorsements.mjs';
 import { INDEXNOW_KEY } from './indexnow.mjs';
+import { discovery, PILOT } from '../cloudflare/search.js';
 import { stripStarPrefix } from './descriptions.mjs';
 import { websiteScreenshots } from './screenshots.mjs';
 
@@ -490,7 +491,7 @@ const addressBar = text => `<label class="address-label visually-hidden" for="in
  * The shell every page shares: head tags with alternates in every language, header, footer and messages.
  * `path` is the page's address under the language folder; `site` carries the catalog numbers for the footer.
  */
-function layout({ language, path, title, description, body, site, structured = [], type = 'website', image, hasScreenshots = false }) {
+function layout({ language, path, title, description, body, site, structured = [], type = 'website', image, hasScreenshots = false, agentSearch = false }) {
   const text = COPY[language];
   const from = LANGUAGES[language].dir + path;
   const root = '../'.repeat(depth(from));
@@ -524,7 +525,7 @@ function layout({ language, path, title, description, body, site, structured = [
   <meta name="robots" content="index,follow">
   <meta name="baidu-site-verification" content="codeva-9pYW4WJpFf" />
   <link rel="canonical" href="${canonical}">
-  ${alternates}
+  ${alternates}${agentSearch ? '\n  ' + discovery : ''}
   <link rel="icon" href="${root}favicon.ico" sizes="48x48">
   <link rel="icon" href="${root}assets/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png" sizes="180x180">
@@ -757,7 +758,8 @@ function pluginPage(plugin, index, language, context, related) {
     { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: heading, alternateName: info.namedTitle ? info.packageName : undefined, description: info.description, url, applicationCategory: 'DeveloperApplication', applicationSubCategory: info.categoryId ? info.categoryTitle : undefined, operatingSystem: 'DeepSeek Harness', softwareVersion: version?.version, datePublished: version?.publishTimestamp ? new Date(version.publishTimestamp * 1000).toISOString().slice(0, 10) : undefined, author: author ? { '@type': 'Person', name: author } : undefined, codeRepository: info.sourceUrl, downloadUrl: info.npmUrl, keywords: keywords.join(', ') || undefined, inLanguage: LANGUAGES[language].tag, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: text.home, item: absolute(language) }, { name: text.plugins, item: absolute(language, 'plugins/') }, { name: heading, item: url }].map((entry, at) => ({ '@type': 'ListItem', position: at + 1, ...entry })) }
   ];
-  return layout({ language, path: pluginPath(plugin.name), title: pluginPageTitle(heading, language), description: text.pluginDescription(heading, info.description.replace(/[。.]?$/, LANGUAGES[language].data === 'en' ? '.' : '。'), { category: info.categoryId ? info.categoryTitle : undefined, version: version?.version }), body, site, structured, type: 'article', hasScreenshots: !!gallery });
+  return layout({ language, path: pluginPath(plugin.name), title: pluginPageTitle(heading, language), description: text.pluginDescription(heading, info.description.replace(/[。.]?$/, LANGUAGES[language].data === 'en' ? '.' : '。'), { category: info.categoryId ? info.categoryTitle : undefined, version: version?.version }), body, site, structured, type: 'article', hasScreenshots: !!gallery,
+    agentSearch: (language === 'en' || language === 'zh') && PILOT.has(plugin.name) });
 }
 
 function statsPage(language, context) {
