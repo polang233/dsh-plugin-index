@@ -211,9 +211,20 @@ jobs:
         with:
           name: validated-index
           path: public/
-      - name: Keep the live page manifest for IndexNow
-        # Read before this release replaces it; a missing manifest means every page is submitted once.
-        run: curl -fsS --max-time 30 -A dshopen-check https://dshopen.org/page-versions.json -o "$RUNNER_TEMP/previous-page-versions.json" || echo '{}' > "$RUNNER_TEMP/previous-page-versions.json"
+      # Compare with the last accepted submission. The live site may already contain a failed batch.
+      - name: Cache the IndexNow baseline between releases
+        uses: actions/cache@v6
+        continue-on-error: true
+        with:
+          path: .cache/indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Seed a cold cache from the site before deployment
+        run: |
+          if [ ! -s .cache/indexnow.json ]; then
+            mkdir -p .cache
+            curl -fsS --max-time 30 -A dshopen-check https://dshopen.org/page-versions.json -o .cache/indexnow.json || echo '{}' > .cache/indexnow.json
+          fi
       - run: node scripts/package-edgeone.mjs public "$RUNNER_TEMP/edgeone-release"
       - run: node scripts/deploy-edgeone.mjs "$RUNNER_TEMP/edgeone-release"
         env:
@@ -227,4 +238,6 @@ jobs:
       - name: Tell search engines about changed pages
         # IndexNow is a courtesy to Bing, Yandex and others; an outage there must not mark the release as failed.
         continue-on-error: true
-        run: node scripts/indexnow.mjs public/page-versions.json "$RUNNER_TEMP/previous-page-versions.json"
+        run: |
+          node scripts/indexnow.mjs public/page-versions.json .cache/indexnow.json || exit 1
+          cp public/page-versions.json .cache/indexnow.json

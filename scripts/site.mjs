@@ -11,7 +11,7 @@ import { websiteScreenshots } from './screenshots.mjs';
 
 const ORIGIN = 'https://dshopen.org/';
 const INDEX_URL = `${ORIGIN}index.json`;
-const STATS_URL = `${ORIGIN}api/stats.json`;
+const WORKER = 'https://dshopen.polang.workers.dev/';
 const REPOSITORY = 'https://github.com/polang233/dsh-plugin-index';
 const DOCS = `${REPOSITORY}/blob/main/README.en.md`;
 const SUBMIT = `${REPOSITORY}/issues/new?template=plugin-add.yml`;
@@ -60,8 +60,8 @@ export const COPY = {
     methodIndex: 'Add the index', methodPlugin: 'Install the plugin', methods: 'Ways to set it up',
     pluginCommand: 'Run one line in a terminal:', pluginInApp: 'Or in DSH, open Plugins → Add plugin and enter the package name', pluginNote: 'Either way it switches on Custom plugin markets, adds this index and an Open Market tab to the Plugins page; restart DSH afterwards.',
     shotDiscover: 'Discover', shotMarket: 'Open Market tab', shotMarketAlt: 'The Open Market tab that dsh-open-market adds to the DSH Plugins page: today\'s picks and rows of recommended plugins', pageLink: 'Page',
-    footerBrowse: 'Browse', footerJoin: 'Take part', reportIssue: 'Report an issue', footerIndex: 'Index URL', likesLimit: 'Show top',
-    likesTitle: 'Most liked plugins', likesNote: 'Likes from the website and the Open Market tab. Below 50, likes do not decay. At 50 or more, they decrease every three days by 1% of the current count, rounded down, with a minimum decrease of one like.', likesEmpty: 'No likes yet. Like a plugin in the directory and it shows up here.', liveNote: 'Live · refreshed every few minutes',
+    footerBrowse: 'Browse', allPlugins: 'All plugins by category', footerJoin: 'Take part', reportIssue: 'Report an issue', footerIndex: 'Index URL', likesLimit: 'Show top',
+    likesTitle: 'Most liked plugins', likesNote: 'Likes from the website and the Open Market tab. Below 50, likes do not decay. At 50 or more, they decrease every three days by 1% of the current count, rounded down, with a minimum decrease of one like.', likesEmpty: 'No likes yet. Like a plugin in the directory and it shows up here.', liveNote: 'Updated periodically',
     tileNotes: { yesterday: 'Yesterday {value}', average: '{value} a day on average', added: '{value} new in the last 7 days', likedPlugins: 'Across {value} plugins' },
     statPlugins: 'plugins', statCategories: 'categories', more: 'Show more', moreLoading: 'Loading…', moreFailed: 'Could not load more. Try again', sort: 'Sort', sorts: { default: 'Default', recommended: '⊙ Smart picks', likes: '♥ Most liked', stars: '★ Most stars', starsWeek: '▲ Recent growth', published: 'Recently updated', random: '⚄ Random' }, shown: 'Showing {shown} of {count}',
     description: 'DSH plugin market and plugin index for DeepSeek Harness: {count} community plugins (tools, skills, memory, UI and more), with daily picks by growth, updates and likes. Add one URL to browse and install them in DSH.',
@@ -81,7 +81,7 @@ export const COPY = {
     headline: 'Everything can be a plugin.<br><em>Find them here.</em>', headlineKicker: 'DSH plugin market · Open Plugin Market', logoAlt: 'Open Plugin Market whale maid logo',
     eyebrow: 'The open DSH plugin market · plugin index · daily picks', intro: 'A plugin index with daily picks for DeepSeek Harness. Since the October 15 update DSH reads plugin markets, so copying the address below into Discover is all it takes to browse and install hundreds of community plugins.',
     address: 'Index URL', copy: 'Copy URL', copyTitle: 'Click to copy',
-    copied: 'Copied', usage: '{readers} people using it today', usageNote: 'People whose DSH loaded this index today (UTC date), counted once per IP and user agent; neither is stored.', copySuccess: 'URL copied. Open DSH and add it as an index source.', details: 'Details', copyOpen: 'Copy name & open DSH', nameCopied: 'Copied, opening…', dshOpened: 'Opened, paste it', dshMissed: 'Copied, open DSH', getFailure: 'Name selected, copy it', getHint: 'Paste the name into DSH Discover search to install.', pluginName: 'Name', copyFailure: 'The address is selected. Press Ctrl+C or ⌘C, or use the selection menu to copy it.',
+    copied: 'Copied', usage: '{reads} index loads today', usageNote: 'Successful requests for index.json today (UTC).', copySuccess: 'URL copied. Open DSH and add it as an index source.', details: 'Details', copyOpen: 'Copy name & open DSH', nameCopied: 'Copied, opening…', dshOpened: 'Opened, paste it', dshMissed: 'Copied, open DSH', getFailure: 'Name selected, copy it', getHint: 'Paste the name into DSH Discover search to install.', pluginName: 'Name', copyFailure: 'The address is selected. Press Ctrl+C or ⌘C, or use the selection menu to copy it.',
     showcase: { title: 'How it looks in DSH', text: 'Stars aren\'t everything here. The default picks change every six hours and put fast-growing, actively shipped, genuinely good plugins first, with verification, downloads and stars as supporting signals.', points: ['No single author can flood the list, so a newcomer can make the first screen', 'Rising, Frequent updates and Reviewed labels at a glance', 'Default order, ⊙ Smart picks and Random: every visit turns up something new'], image: 'dsh-discover-en.webp', alt: 'The Discover tab of DeepSeek Harness listing Open Plugin Market plugins with labels and install buttons' },
     zoom: 'Enlarge screenshot', close: 'Close', stepAlts: ['The Custom plugin markets switch under Plugins → Experimental plugins', 'The Add index source button in Discover', 'The index source dialog with the dshopen.org URL and the Add button'],
     setup: 'Quick start', steps: [
@@ -107,17 +107,16 @@ export const COPY = {
     installPluginTitle: 'Easier: install the Open Market plugin', installPluginNote: 'It adds this index for you and an Open Market tab to the Plugins page: search for {name} there to install it, and update it there when a new version comes out.', install: 'Install in DSH', installSteps: ['Add Open Plugin Market as an index source once: Plugins → Experimental → Custom plugin markets, then Discover → Add index source, and paste this URL.', 'Copy the plugin name, open DSH and paste it into Discover search to install.'],
     facts: 'Plugin details', author: 'Author', keywords: 'Keywords', related: 'More in {category}', browseAll: 'Browse all plugins', npmMonth: 'npm downloads in the last 30 days', review: 'Review', reviewRecord: 'Review record',
     // Usage stats page.
-    statsTitle: 'Usage stats — Open Plugin Market', statsHeading: 'Usage stats', statsDescription: 'How many people use Open Plugin Market in DeepSeek Harness each day, and where they are: daily users and loads for the last 30 days, by country and region.',
-    statsLead: 'DSH fetches this market’s index each time it loads or refreshes it. The numbers below come straight from those fetches and refresh every few minutes.',
-    statsTiles: { todayReaders: 'People today', monthReaders: 'People, last 30 days', plugins: 'Plugins listed', likes: 'Likes' },
-    monthReadersNote: 'Sum of each day’s people; someone who uses DSH on several days counts once per day.',
-    dailyTitle: 'Trends, last 30 days', series: { reads: 'Loads', readers: 'People', plugins: 'Plugins listed', stars: 'GitHub stars' }, seriesLabel: 'Lines to show', metricReaders: 'People', metricReads: 'Loads', metric: 'Show',
-    countriesTitle: 'Where people use it', countriesNote: 'Share of people over the last 30 days. Collected since {since}.', countriesNoteLoads: 'Share of loads over the last 30 days, estimated from Cloudflare traffic analytics.', regionsTitle: 'By UN geographic region', countriesSub: 'By country or region',
+    statsTitle: 'Usage stats — Open Plugin Market', statsHeading: 'Usage stats', statsDescription: 'Index loads by day and region over the last 30 days, plus plugin and GitHub star counts for Open Plugin Market.',
+    statsLead: 'DSH loads the index when it checks this market for updates. Repeated requests count separately.',
+    statsTiles: { todayReads: 'Loads today', monthReads: 'Loads, last 30 days', plugins: 'Plugins listed', likes: 'Likes' },
+    dailyTitle: 'Trends, last 30 days', series: { reads: 'Loads', plugins: 'Plugins listed', stars: 'GitHub stars' }, seriesLabel: 'Lines to show', metricReads: 'Loads', metric: 'Show',
+    countriesTitle: 'Loads by region', countriesNote: 'Share of index loads over the last 30 days.', countriesNoteLoads: 'Share of loads over the last 30 days, estimated from Cloudflare traffic analytics.', regionsTitle: 'By UN geographic region', countriesSub: 'By country or region',
     regions: { Asia: 'Asia', Americas: 'Americas', Europe: 'Europe', Oceania: 'Oceania', Africa: 'Africa', Unknown: 'Unknown' },
     // Names follow United Nations usage.
     regionNames: { HK: 'Hong Kong SAR, China', MO: 'Macao SAR, China', TW: 'Taiwan Province of China' }, countriesEmpty: 'Country and region data has not started yet. It appears here from the first day it is collected.',
     unknownRegion: 'Unknown', otherRegions: 'Other {count}', share: 'Share', day: 'Day', region: 'Country or region', showTable: 'Show as a table',
-    methodTitle: 'How this is counted', methodText: 'A load is one fetch of index.json. Loads through EdgeOne come from EdgeOne’s request analytics, arrive within about half an hour and carry no people counts. People are distinct IP address and user agent pairs within one UTC day: the pair is hashed with a daily salt to dedupe the day and is never stored. Countries and regions come from Cloudflare’s network location as two-letter codes: the split by loads is read from Cloudflare’s own traffic analytics for the last 30 days, and nothing finer than the country is kept. Continents follow the United Nations geographic regions (M49). Cloudflare samples its traffic analytics, so the split by loads is an estimate. Checks made by this project are not counted.', rawStats: 'Raw data (stats.json)',
+    methodTitle: 'How this is counted', methodText: 'Each successful request for index.json counts as one load. Days follow UTC. EdgeOne reports can lag by about 30 minutes. If live data is unavailable, the site shows a saved snapshot.', rawStats: 'Raw data (stats.json)',
     statsLoading: 'Loading usage stats…', statsFailed: 'Usage stats are unavailable right now. Try again later.'
   },
   zh: {
@@ -125,8 +124,8 @@ export const COPY = {
     methodIndex: '添加索引源', methodPlugin: '安装插件', methods: '两种使用方式',
     pluginCommand: '在终端输入一行命令：', pluginInApp: `或者在 DSH「${ui('插件 → 添加插件')}」里输入包名`, pluginNote: `两种方式都会自动打开「${ui('自定义插件市场')}」、加入本索引，并在「${ui('插件')}」页多出「开放市场」标签，重启 DSH 后生效。`,
     shotDiscover: `「${ui('发现')}」页`, shotMarket: '「开放市场」标签', shotMarketAlt: 'dsh-open-market 在 DSH「插件」页加入的「开放市场」标签：今日推荐和多行推荐列表', pageLink: '详情页',
-    footerBrowse: '浏览', footerJoin: '参与', reportIssue: '提交问题', footerIndex: '索引地址', likesLimit: '显示前几名',
-    likesTitle: '点赞最多的插件', likesNote: '来自网站和「开放市场」标签的点赞。低于 50 赞不衰减；达到 50 赞后，每 3 天减当前赞数的 1%，向下取整且至少减 1 赞。', likesEmpty: '还没有点赞。去插件目录给喜欢的插件点个赞，它就会出现在这里。', liveNote: '实时 · 每隔几分钟更新',
+    footerBrowse: '浏览', allPlugins: '按分类浏览全部插件', footerJoin: '参与', reportIssue: '提交问题', footerIndex: '索引地址', likesLimit: '显示前几名',
+    likesTitle: '点赞最多的插件', likesNote: '来自网站和「开放市场」标签的点赞。低于 50 赞不衰减；达到 50 赞后，每 3 天减当前赞数的 1%，向下取整且至少减 1 赞。', likesEmpty: '还没有点赞。去插件目录给喜欢的插件点个赞，它就会出现在这里。', liveNote: '定期更新',
     tileNotes: { yesterday: '昨日 {value}', average: '日均 {value}', added: '近 7 天新增 {value}', likedPlugins: '来自 {value} 个插件' },
     statPlugins: '个插件', statCategories: '个分类', more: '查看更多', moreLoading: '正在加载…', moreFailed: '加载失败，点击重试', sort: '排序', sorts: { default: '默认排序', recommended: '⊙ 智能推荐', likes: '♥ 点赞最多', stars: '★ 星数最多', starsWeek: '▲ 近期增长', published: '最近更新', random: '⚄ 随机' }, shown: '已显示 {shown} / {count}',
     description: `DSH 插件市场与插件索引：收录 {count} 个 DeepSeek Harness 社区插件，工具、技能、记忆、界面应有尽有，每天按增长、更新和点赞推荐。复制索引地址，在 DSH「${ui('发现')}」里浏览和安装；或安装开放市场插件，在「${ui('插件')}」页直接搜索、安装和一键更新。`,
@@ -146,7 +145,7 @@ export const COPY = {
     headline: '万物皆可插件，<br><em>插件来这里找。</em>', headlineKicker: 'DSH 插件市场 · 开放插件市场', logoAlt: '开放插件市场鲸鱼娘 Logo',
     eyebrow: 'DSH 开放插件市场 · 插件索引 · 每日插件推荐', intro: `DeepSeek Harness 的社区插件索引与每日推荐。10 月 15 日起 DSH 支持插件市场，复制下面的地址粘贴到「${ui('发现')}」，就能直接浏览、安装几百个社区插件。`,
     address: '索引地址', copy: '复制地址', copyTitle: '点击复制',
-    copied: '已复制', usage: '今日已有 {readers} 位用户在使用', usageNote: '今天（UTC 日期）在 DSH 中加载过这份索引的用户数，按 IP 和 UA 每日去重，两者都不保存。', copySuccess: '地址已复制。打开 DSH，把它添加为索引源。', details: '详情', copyOpen: '复制插件名并打开 DSH', nameCopied: '已复制，正在打开…', dshOpened: '已打开，粘贴搜索', dshMissed: '已复制，请手动打开', getFailure: '已选中，请手动复制', getHint: `在 DSH「${ui('发现')}」里粘贴搜索即可安装。`, pluginName: '插件名', copyFailure: '地址已选中。按 Ctrl+C 或 ⌘C，或使用选中文字的菜单复制。',
+    copied: '已复制', usage: '今日已加载 {reads} 次', usageNote: '今天（UTC）成功读取 index.json 的次数。', copySuccess: '地址已复制。打开 DSH，把它添加为索引源。', details: '详情', copyOpen: '复制插件名并打开 DSH', nameCopied: '已复制，正在打开…', dshOpened: '已打开，粘贴搜索', dshMissed: '已复制，请手动打开', getFailure: '已选中，请手动复制', getHint: `在 DSH「${ui('发现')}」里粘贴搜索即可安装。`, pluginName: '插件名', copyFailure: '地址已选中。按 Ctrl+C 或 ⌘C，或使用选中文字的菜单复制。',
     showcase: { title: '在 DSH 里的样子', text: '不唯 star 🌟 论。默认推荐每 6 小时轮换，以最近增长快、更新勤、优质的插件为主，同时参考验证、下载量和 star。', points: ['同一作者不会霸榜，小开发者的新作品也能上首屏', '增长快、更新勤、已审查等标签一眼可见', '默认排序、⊙ 智能推荐和随机，每次都有新发现'], image: 'dsh-discover-zh.webp', alt: 'DeepSeek Harness 的「发现」页面，列出开放插件市场的插件、标签和安装按钮' },
     zoom: '放大截图', close: '关闭', stepAlts: [`「${ui('插件 → 实验性插件')}」中的「${ui('自定义插件市场')}」开关`, `「${ui('发现')}」里的「${ui('添加索引源')}」按钮`, '填好 dshopen.org 地址的索引源窗口和「添加」按钮'],
     setup: '最简单使用教程', steps: [
@@ -171,16 +170,15 @@ export const COPY = {
     pluginDescription: (title, description, { category, version } = {}) => `${title}：${description}${category ? `分类：${category}。` : ''}DeepSeek Harness（DSH）社区插件${version ? `，最新版本 ${version}` : ''}，收录于开放插件市场。可在 DSH「${ui('发现')}」里搜索安装，也可用开放市场插件一键更新。`,
     installPluginTitle: '更省事：安装开放市场插件', installPluginNote: `它会自动加入本索引，并在「${ui('插件')}」页多一个「开放市场」标签：在里面搜索「{name}」即可安装，以后有新版本也能在那里一键更新。`, install: '在 DSH 中安装', installSteps: [`先把开放插件市场添加为索引源（只需一次）：${ui('插件 → 实验性插件 → 自定义插件市场')}，再到「${ui('发现 → 添加索引源')}」粘贴这个地址。`, `复制插件名，打开 DSH，在「${ui('发现')}」里粘贴搜索即可安装。`],
     facts: '插件信息', author: '作者', keywords: '关键词', related: '更多「{category}」插件', browseAll: '浏览全部插件', npmMonth: '近 30 天 npm 下载量', review: '审查', reviewRecord: '审查记录',
-    statsTitle: '使用统计 — 开放插件市场', statsHeading: '使用统计', statsDescription: '开放插件市场的公开使用统计：DeepSeek Harness 用户每天有多少人在用、来自哪些国家和地区。这里展示近 30 天每日用户数和加载次数、地区分布、收录插件数与点赞趋势，数据直接来自索引读取，每隔几分钟更新。',
-    statsLead: 'DSH 每次加载或刷新这个市场，都会读取一次索引。下面的数字直接来自这些读取，每隔几分钟更新。',
-    statsTiles: { todayReaders: '今日用户', monthReaders: '近 30 天用户', plugins: '收录插件', likes: '累计点赞' },
-    monthReadersNote: '每天用户数之和；同一个人在不同的日子使用，每天各算一次。',
-    dailyTitle: '近 30 天趋势', series: { reads: '使用次数', readers: '用户', plugins: '收录插件', stars: 'GitHub star' }, seriesLabel: '显示的数据', metricReaders: '用户', metricReads: '加载次数', metric: '显示',
-    countriesTitle: '使用地区分布', countriesNote: '近 30 天用户占比，自 {since} 起统计。', countriesNoteLoads: '近 30 天加载次数占比，来自 Cloudflare 流量分析的估算值。', regionsTitle: '按联合国地理分区', countriesSub: '按国家和地区',
+    statsTitle: '使用统计 — 开放插件市场', statsHeading: '使用统计', statsDescription: '查看开放插件市场近 30 天的每日索引加载次数、地区分布、插件收录量和 GitHub Star 趋势。',
+    statsLead: 'DSH 检查市场更新时会读取索引。每次成功读取都计一次，重复读取也会计入。',
+    statsTiles: { todayReads: '今日加载次数', monthReads: '近 30 天加载次数', plugins: '收录插件', likes: '累计点赞' },
+    dailyTitle: '近 30 天趋势', series: { reads: '加载次数', plugins: '收录插件', stars: 'GitHub star' }, seriesLabel: '显示的数据', metricReads: '加载次数', metric: '显示',
+    countriesTitle: '加载地区分布', countriesNote: '近 30 天各地区的索引加载次数占比。', countriesNoteLoads: '近 30 天加载次数占比，来自 Cloudflare 流量分析的估算值。', regionsTitle: '按联合国地理分区', countriesSub: '按国家和地区',
     regions: { Asia: '亚洲', Americas: '美洲', Europe: '欧洲', Oceania: '大洋洲', Africa: '非洲', Unknown: '未知' },
     regionNames: { HK: '中国香港', MO: '中国澳门', TW: '中国台湾' }, countriesEmpty: '国家和地区数据尚未开始统计，从统计开始的那天起会显示在这里。',
     unknownRegion: '未知', otherRegions: '其他 {count} 个', share: '占比', day: '日期', region: '国家或地区', showTable: '以表格查看',
-    methodTitle: '统计方式', methodText: '一次加载就是读取一次 index.json。经 EdgeOne 的加载次数来自 EdgeOne 的请求分析，约半小时内更新，不含用户数。用户按 UTC 日期内不同的 IP 地址和 UA 组合计算：两者加上每日更换的盐值做哈希，只用于当天去重，从不保存。国家和地区来自 Cloudflare 网络位置，只用两个字母的国家或地区代号：按加载次数的分布读取自 Cloudflare 自带的近 30 天流量分析，不保留比国家更细的信息。各洲按联合国地理分区（M49）划分。Cloudflare 流量分析为抽样统计，按加载次数的分布是估算值。本项目自己的检查请求不计入。', rawStats: '原始数据（stats.json）',
+    methodTitle: '统计方式', methodText: '每次成功读取 index.json 计为一次加载，按 UTC 日期统计。EdgeOne 数据可能延迟约半小时。实时数据不可用时，页面会显示最近保存的快照。', rawStats: '原始数据（stats.json）',
     statsLoading: '正在加载使用统计…', statsFailed: '暂时无法获取使用统计，请稍后再试。'
   },
   // Japanese and Korean: DSH has no Japanese or Korean interface, so menu names stay as DSH's English interface shows them.
@@ -191,8 +189,8 @@ export const COPY = {
     methodIndex: 'インデックスを追加', methodPlugin: 'プラグインを入れる', methods: '設定方法',
     pluginCommand: 'ターミナルで 1 行実行します：', pluginInApp: 'または DSH の「Plugins → Add plugin」でパッケージ名を入力', pluginNote: 'どちらの方法でも「Custom plugin markets」がオンになり、このインデックスが追加され、Plugins ページに「Open Market」タブが加わります。設定後に DSH を再起動してください。',
     shotDiscover: 'Discover', shotMarket: 'Open Market タブ', shotMarketAlt: 'dsh-open-market が DSH の Plugins ページに追加する Open Market タブ：今日のおすすめと、おすすめプラグインの一覧', pageLink: '詳細',
-    footerBrowse: '見る', footerJoin: '参加する', reportIssue: '問題を報告', footerIndex: 'インデックス URL', likesLimit: '表示件数',
-    likesTitle: 'いいねの多いプラグイン', likesNote: 'サイトと Open Market タブからのいいね。50 未満では減少しません。50 以上の場合は 3 日ごとに現在のいいね数の 1% が減ります。小数点以下は切り捨て、減少数は最低 1 です。', likesEmpty: 'まだいいねはありません。プラグイン一覧で気に入ったものにいいねすると、ここに表示されます。', liveNote: 'リアルタイム · 数分ごとに更新',
+    footerBrowse: '見る', allPlugins: '全プラグイン一覧（英語）', footerJoin: '参加する', reportIssue: '問題を報告', footerIndex: 'インデックス URL', likesLimit: '表示件数',
+    likesTitle: 'いいねの多いプラグイン', likesNote: 'サイトと Open Market タブからのいいね。50 未満では減少しません。50 以上の場合は 3 日ごとに現在のいいね数の 1% が減ります。小数点以下は切り捨て、減少数は最低 1 です。', likesEmpty: 'まだいいねはありません。プラグイン一覧で気に入ったものにいいねすると、ここに表示されます。', liveNote: '定期更新',
     tileNotes: { yesterday: '昨日 {value}', average: '1 日平均 {value}', added: '直近 7 日で {value} 件追加', likedPlugins: '{value} 件のプラグインから' },
     statPlugins: '件のプラグイン', statCategories: 'カテゴリ', more: 'もっと見る', moreLoading: '読み込み中…', moreFailed: '読み込めませんでした。もう一度お試しください', sort: '並べ替え', sorts: { default: '標準', recommended: '⊙ スマートおすすめ', likes: '♥ いいね順', stars: '★ スター順', starsWeek: '▲ 最近の伸び', published: '最近の更新', random: '⚄ ランダム' }, shown: '{count} 件中 {shown} 件を表示',
     description: 'DeepSeek Harness（DSH）のプラグインマーケット兼プラグインインデックス。ツール、スキル、メモリ、UI など {count} 件のコミュニティプラグインを掲載し、伸び・更新・いいねをもとに毎日おすすめを紹介します。URL を 1 つ追加するだけで DSH から閲覧・インストールできます。',
@@ -211,7 +209,7 @@ export const COPY = {
     headline: 'なんでもプラグインになる。<br><em>見つけるならここ。</em>', headlineKicker: 'DSH プラグインマーケット · Open Plugin Market', logoAlt: 'Open Plugin Market のクジラメイドのロゴ',
     eyebrow: 'オープンな DSH プラグインマーケット · プラグインインデックス · 毎日のおすすめ', intro: 'DeepSeek Harness 向けのプラグインインデックスと毎日のおすすめ。10 月 15 日のアップデートで DSH はプラグインマーケットに対応しました。下のアドレスを Discover に貼り付けるだけで、数百のコミュニティプラグインを閲覧・インストールできます。',
     address: 'インデックス URL', copy: 'URL をコピー', copyTitle: 'クリックしてコピー',
-    copied: 'コピーしました', usage: '今日 {readers} 人が利用中', usageNote: '今日（UTC 日付）DSH でこのインデックスを読み込んだ人数。IP とユーザーエージェントの組で 1 日 1 回数え、どちらも保存しません。', copySuccess: 'URL をコピーしました。DSH を開いてインデックスソースとして追加してください。', details: '詳細', copyOpen: '名前をコピーして DSH を開く', nameCopied: 'コピーしました。開いています…', dshOpened: '開きました。貼り付けてください', dshMissed: 'コピー済み。DSH を開いてください', getFailure: '名前を選択しました。コピーしてください', getHint: '名前を DSH の Discover の検索欄に貼り付けるとインストールできます。', pluginName: '名前', copyFailure: 'アドレスを選択しました。Ctrl+C か ⌘C を押すか、選択メニューからコピーしてください。',
+    copied: 'コピーしました', usage: '本日の読み込み {reads} 回', usageNote: '本日（UTC）に index.json の取得に成功した回数です。', copySuccess: 'URL をコピーしました。DSH を開いてインデックスソースとして追加してください。', details: '詳細', copyOpen: '名前をコピーして DSH を開く', nameCopied: 'コピーしました。開いています…', dshOpened: '開きました。貼り付けてください', dshMissed: 'コピー済み。DSH を開いてください', getFailure: '名前を選択しました。コピーしてください', getHint: '名前を DSH の Discover の検索欄に貼り付けるとインストールできます。', pluginName: '名前', copyFailure: 'アドレスを選択しました。Ctrl+C か ⌘C を押すか、選択メニューからコピーしてください。',
     showcase: { title: 'DSH ではこう見えます', text: 'スター数だけでは決めません。標準のおすすめは 6 時間ごとに入れ替わり、伸びが速く、活発に更新され、本当に役立つプラグインを先に表示します。検証、ダウンロード数、スターは補助的な指標です。', points: ['同じ作者が一覧を独占しないので、新しい作品も最初の画面に載れます', '急上昇（Rising）、更新が活発（Frequent updates）、レビュー済み（Reviewed）などのラベルがひと目でわかります', '標準、⊙ スマートおすすめ、ランダム：開くたびに新しい発見があります'], image: 'dsh-discover-en.webp', alt: 'DeepSeek Harness の Discover タブ。Open Plugin Market のプラグインがラベルとインストールボタン付きで並んでいる' },
     zoom: 'スクリーンショットを拡大', close: '閉じる', stepAlts: ['Plugins → Experimental plugins にある Custom plugin markets のスイッチ', 'Discover にある Add index source ボタン', 'dshopen.org の URL を入力したインデックスソースのダイアログと Add ボタン'],
     setup: 'クイックスタート', steps: [
@@ -235,16 +233,15 @@ export const COPY = {
     pluginDescription: (title, description, { category } = {}) => `${title}：${description}${category ? ` カテゴリ：${category}。` : ' '}DeepSeek Harness（DSH）向けのコミュニティプラグインで、Open Plugin Market に掲載されています。`,
     installPluginTitle: 'もっと簡単に：Open Market プラグインを入れる', installPluginNote: 'このインデックスを自動で追加し、Plugins ページに Open Market タブを加えます。そこで {name} を検索してインストールでき、新しいバージョンが出たらそこで更新できます。', install: 'DSH にインストール', installSteps: ['最初に一度だけ Open Plugin Market をインデックスソースとして追加します：Plugins → Experimental → Custom plugin markets をオンにし、Discover → Add index source でこの URL を貼り付けます。', 'プラグイン名をコピーし、DSH を開いて Discover の検索欄に貼り付け、インストールします。'],
     facts: 'プラグイン情報', author: '作者', keywords: 'キーワード', related: '{category} のほかのプラグイン', browseAll: 'すべてのプラグインを見る', npmMonth: '直近 30 日の npm ダウンロード数', review: 'レビュー', reviewRecord: 'レビュー記録',
-    statsTitle: '利用統計 — Open Plugin Market', statsHeading: '利用統計', statsDescription: 'DeepSeek Harness で Open Plugin Market を毎日何人が使い、どの国や地域から利用しているか。直近 30 日の 1 日あたりの利用者数と読み込み回数を、国・地域別に公開しています。',
-    statsLead: 'DSH はこのマーケットを読み込むか更新するたびにインデックスを取得します。以下の数字はその取得から直接集計したもので、数分ごとに更新されます。',
-    statsTiles: { todayReaders: '今日の利用者', monthReaders: '直近 30 日の利用者', plugins: '掲載プラグイン', likes: 'いいね' },
-    monthReadersNote: '各日の利用者数の合計です。複数の日に DSH を使った人は、日ごとに 1 人として数えます。',
-    dailyTitle: '直近 30 日の推移', series: { reads: '読み込み', readers: '利用者', plugins: '掲載プラグイン', stars: 'GitHub スター' }, seriesLabel: '表示する系列', metricReaders: '利用者', metricReads: '読み込み', metric: '表示',
-    countriesTitle: '利用されている地域', countriesNote: '直近 30 日の利用者の割合。{since} から集計。', countriesNoteLoads: '直近 30 日の読み込みの割合。Cloudflare のトラフィック分析による推定値です。', regionsTitle: '国連の地理区分別', countriesSub: '国・地域別',
+    statsTitle: '利用統計 — Open Plugin Market', statsHeading: '利用統計', statsDescription: '直近 30 日間のインデックスの読み込み回数と地域別の割合、プラグイン数、GitHub スター数の推移です。',
+    statsLead: 'DSH はマーケットの更新を確認するときにインデックスを読み込みます。同じ端末からの読み込みも毎回集計します。',
+    statsTiles: { todayReads: '本日の読み込み', monthReads: '直近 30 日の読み込み', plugins: '掲載プラグイン', likes: 'いいね' },
+    dailyTitle: '直近 30 日の推移', series: { reads: '読み込み', plugins: '掲載プラグイン', stars: 'GitHub スター' }, seriesLabel: '表示する系列', metricReads: '読み込み', metric: '表示',
+    countriesTitle: '地域別の読み込み', countriesNote: '直近 30 日間の読み込み回数の割合です。', countriesNoteLoads: '直近 30 日の読み込みの割合。Cloudflare のトラフィック分析による推定値です。', regionsTitle: '国連の地理区分別', countriesSub: '国・地域別',
     regions: { Asia: 'アジア', Americas: '南北アメリカ', Europe: 'ヨーロッパ', Oceania: 'オセアニア', Africa: 'アフリカ', Unknown: '不明' },
     regionNames: { HK: '中国・香港特別行政区', MO: '中国・マカオ特別行政区', TW: '中国・台湾省' }, countriesEmpty: '国・地域のデータはまだ集計を始めていません。集計初日からここに表示されます。',
     unknownRegion: '不明', otherRegions: 'その他 {count}', share: '割合', day: '日付', region: '国・地域', showTable: '表で見る',
-    methodTitle: '集計方法', methodText: '読み込みは index.json の取得 1 回です。EdgeOne 経由の読み込みは EdgeOne のリクエスト分析から取得し、30 分ほどで反映されます。利用者数は含みません。利用者は UTC の 1 日のうちで異なる IP アドレスとユーザーエージェントの組で数えます。この組は日ごとに変わるソルトでハッシュ化して当日の重複除去にだけ使い、保存はしません。国・地域は Cloudflare のネットワーク上の位置から 2 文字のコードで取得します。読み込み数による内訳は Cloudflare 自身の直近 30 日のトラフィック分析から読み取り、国より細かい情報は保持しません。大陸は国連の地理区分（M49）に従います。Cloudflare のトラフィック分析はサンプリングに基づくため、読み込み数による内訳は推定値です。このプロジェクト自身によるチェックは数えていません。', rawStats: '生データ（stats.json）',
+    methodTitle: '集計方法', methodText: 'index.json の取得に成功するたびに 1 回と数え、UTC の日付で集計します。EdgeOne の反映には約 30 分かかることがあります。最新のデータを取得できない場合は、保存済みの値を表示します。', rawStats: '生データ（stats.json）',
     statsLoading: '利用統計を読み込み中…', statsFailed: '現在、利用統計を取得できません。しばらくしてからお試しください。'
   },
   ko: {
@@ -254,8 +251,8 @@ export const COPY = {
     methodIndex: '인덱스 추가', methodPlugin: '플러그인 설치', methods: '설정 방법',
     pluginCommand: '터미널에서 한 줄을 실행하세요:', pluginInApp: '또는 DSH의 Plugins → Add plugin에서 패키지 이름을 입력하세요', pluginNote: '어느 방법이든 Custom plugin markets가 켜지고 이 인덱스가 추가되며, Plugins 페이지에 Open Market 탭이 생깁니다. 설정 후 DSH를 다시 시작하세요.',
     shotDiscover: 'Discover', shotMarket: 'Open Market 탭', shotMarketAlt: 'dsh-open-market이 DSH Plugins 페이지에 추가하는 Open Market 탭: 오늘의 추천과 추천 플러그인 목록', pageLink: '자세히',
-    footerBrowse: '둘러보기', footerJoin: '참여하기', reportIssue: '문제 신고', footerIndex: '인덱스 URL', likesLimit: '표시 개수',
-    likesTitle: '좋아요가 많은 플러그인', likesNote: '웹사이트와 Open Market 탭에서 받은 좋아요입니다. 50개 미만이면 줄어들지 않습니다. 50개 이상이면 3일마다 현재 좋아요 수의 1%씩 줄어듭니다. 소수점 이하는 버리며 최소 1개가 줄어듭니다.', likesEmpty: '아직 좋아요가 없습니다. 플러그인 목록에서 마음에 드는 플러그인에 좋아요를 누르면 여기에 표시됩니다.', liveNote: '실시간 · 몇 분마다 갱신',
+    footerBrowse: '둘러보기', allPlugins: '전체 플러그인 목록 (영어)', footerJoin: '참여하기', reportIssue: '문제 신고', footerIndex: '인덱스 URL', likesLimit: '표시 개수',
+    likesTitle: '좋아요가 많은 플러그인', likesNote: '웹사이트와 Open Market 탭에서 받은 좋아요입니다. 50개 미만이면 줄어들지 않습니다. 50개 이상이면 3일마다 현재 좋아요 수의 1%씩 줄어듭니다. 소수점 이하는 버리며 최소 1개가 줄어듭니다.', likesEmpty: '아직 좋아요가 없습니다. 플러그인 목록에서 마음에 드는 플러그인에 좋아요를 누르면 여기에 표시됩니다.', liveNote: '주기적으로 업데이트',
     tileNotes: { yesterday: '어제 {value}', average: '하루 평균 {value}', added: '최근 7일간 {value}개 추가', likedPlugins: '플러그인 {value}개에서' },
     statPlugins: '개 플러그인', statCategories: '개 카테고리', more: '더 보기', moreLoading: '불러오는 중…', moreFailed: '불러오지 못했습니다. 다시 시도하세요', sort: '정렬', sorts: { default: '기본', recommended: '⊙ 스마트 추천', likes: '♥ 좋아요순', stars: '★ 스타순', starsWeek: '▲ 최근 상승', published: '최근 업데이트', random: '⚄ 무작위' }, shown: '{count}개 중 {shown}개 표시',
     description: 'DeepSeek Harness(DSH) 플러그인 마켓이자 플러그인 인덱스입니다. 도구, 스킬, 메모리, UI 등 {count}개의 커뮤니티 플러그인을 모아 성장세, 업데이트, 좋아요를 바탕으로 매일 추천합니다. URL 하나만 추가하면 DSH에서 둘러보고 설치할 수 있습니다.',
@@ -274,7 +271,7 @@ export const COPY = {
     headline: '무엇이든 플러그인이 됩니다.<br><em>여기서 찾아보세요.</em>', headlineKicker: 'DSH 플러그인 마켓 · Open Plugin Market', logoAlt: 'Open Plugin Market 고래 메이드 로고',
     eyebrow: '열린 DSH 플러그인 마켓 · 플러그인 인덱스 · 오늘의 추천', intro: 'DeepSeek Harness를 위한 플러그인 인덱스와 오늘의 추천입니다. 10월 15일 업데이트부터 DSH가 플러그인 마켓을 지원하므로, 아래 주소를 Discover에 붙여 넣기만 하면 수백 개의 커뮤니티 플러그인을 둘러보고 설치할 수 있습니다.',
     address: '인덱스 URL', copy: 'URL 복사', copyTitle: '클릭하여 복사',
-    copied: '복사됨', usage: '오늘 {readers}명이 사용 중', usageNote: '오늘(UTC 날짜) DSH에서 이 인덱스를 불러온 사람 수입니다. IP와 사용자 에이전트 조합으로 하루 한 번만 세며, 둘 다 저장하지 않습니다.', copySuccess: 'URL을 복사했습니다. DSH를 열고 인덱스 소스로 추가하세요.', details: '자세히', copyOpen: '이름 복사 후 DSH 열기', nameCopied: '복사했습니다. 여는 중…', dshOpened: '열렸습니다. 붙여 넣으세요', dshMissed: '복사됨. DSH를 여세요', getFailure: '이름을 선택했습니다. 복사하세요', getHint: 'DSH Discover 검색창에 이름을 붙여 넣으면 설치할 수 있습니다.', pluginName: '이름', copyFailure: '주소를 선택했습니다. Ctrl+C 또는 ⌘C를 누르거나 선택 메뉴에서 복사하세요.',
+    copied: '복사됨', usage: '오늘 인덱스 불러오기 {reads}회', usageNote: '오늘(UTC) index.json을 성공적으로 불러온 횟수입니다.', copySuccess: 'URL을 복사했습니다. DSH를 열고 인덱스 소스로 추가하세요.', details: '자세히', copyOpen: '이름 복사 후 DSH 열기', nameCopied: '복사했습니다. 여는 중…', dshOpened: '열렸습니다. 붙여 넣으세요', dshMissed: '복사됨. DSH를 여세요', getFailure: '이름을 선택했습니다. 복사하세요', getHint: 'DSH Discover 검색창에 이름을 붙여 넣으면 설치할 수 있습니다.', pluginName: '이름', copyFailure: '주소를 선택했습니다. Ctrl+C 또는 ⌘C를 누르거나 선택 메뉴에서 복사하세요.',
     showcase: { title: 'DSH에서는 이렇게 보입니다', text: '스타 수가 전부는 아닙니다. 기본 추천은 6시간마다 바뀌며, 빠르게 성장하고 꾸준히 업데이트되는 좋은 플러그인을 먼저 보여 줍니다. 검증 여부, 다운로드 수, 스타는 보조 지표입니다.', points: ['한 작성자가 목록을 독차지하지 않아 새로운 작품도 첫 화면에 오를 수 있습니다', '급상승(Rising), 활발한 업데이트(Frequent updates), 검토됨(Reviewed) 같은 라벨을 한눈에 볼 수 있습니다', '기본, ⊙ 스마트 추천, 무작위: 열 때마다 새로운 발견이 있습니다'], image: 'dsh-discover-en.webp', alt: 'DeepSeek Harness의 Discover 탭에 Open Plugin Market 플러그인이 라벨과 설치 버튼과 함께 나열된 모습' },
     zoom: '스크린샷 확대', close: '닫기', stepAlts: ['Plugins → Experimental plugins에 있는 Custom plugin markets 스위치', 'Discover에 있는 Add index source 버튼', 'dshopen.org URL을 입력한 인덱스 소스 대화상자와 Add 버튼'],
     setup: '빠른 시작', steps: [
@@ -298,16 +295,15 @@ export const COPY = {
     pluginDescription: (title, description, { category } = {}) => `${title}: ${description}${category ? ` 카테고리: ${category}.` : ''} Open Plugin Market에 등록된 DeepSeek Harness(DSH) 커뮤니티 플러그인입니다.`,
     installPluginTitle: '더 쉽게: Open Market 플러그인 설치', installPluginNote: '이 인덱스를 자동으로 추가하고 Plugins 페이지에 Open Market 탭을 만들어 줍니다. 그곳에서 {name}을(를) 검색해 설치하고, 새 버전이 나오면 그곳에서 업데이트할 수 있습니다.', install: 'DSH에 설치', installSteps: ['처음 한 번만 Open Plugin Market을 인덱스 소스로 추가합니다: Plugins → Experimental → Custom plugin markets를 켠 다음, Discover → Add index source에 이 URL을 붙여 넣으세요.', '플러그인 이름을 복사하고 DSH를 열어 Discover 검색창에 붙여 넣은 뒤 설치하세요.'],
     facts: '플러그인 정보', author: '작성자', keywords: '키워드', related: '{category}의 다른 플러그인', browseAll: '전체 플러그인 보기', npmMonth: '최근 30일 npm 다운로드 수', review: '검토', reviewRecord: '검토 기록',
-    statsTitle: '사용 통계 — Open Plugin Market', statsHeading: '사용 통계', statsDescription: 'DeepSeek Harness에서 Open Plugin Market을 매일 몇 명이 어느 나라와 지역에서 사용하는지 보여 줍니다. 최근 30일간의 일별 사용자 수와 불러오기 횟수를 국가·지역별로 공개합니다.',
-    statsLead: 'DSH는 이 마켓을 불러오거나 새로 고칠 때마다 인덱스를 가져옵니다. 아래 숫자는 그 요청에서 바로 집계한 것으로, 몇 분마다 갱신됩니다.',
-    statsTiles: { todayReaders: '오늘 사용자', monthReaders: '최근 30일 사용자', plugins: '등록된 플러그인', likes: '좋아요' },
-    monthReadersNote: '날마다의 사용자 수를 더한 값입니다. 여러 날 DSH를 사용한 사람은 날마다 한 번씩 셉니다.',
-    dailyTitle: '최근 30일 추이', series: { reads: '불러오기', readers: '사용자', plugins: '등록된 플러그인', stars: 'GitHub 스타' }, seriesLabel: '표시할 항목', metricReaders: '사용자', metricReads: '불러오기', metric: '표시',
-    countriesTitle: '사용 지역', countriesNote: '최근 30일 사용자 비율. {since}부터 집계했습니다.', countriesNoteLoads: '최근 30일 불러오기 비율. Cloudflare 트래픽 분석에 따른 추정치입니다.', regionsTitle: 'UN 지리 구분별', countriesSub: '국가 또는 지역별',
+    statsTitle: '사용 통계 — Open Plugin Market', statsHeading: '사용 통계', statsDescription: '최근 30일간 인덱스를 불러온 횟수와 지역별 비율, 플러그인 수 및 GitHub 스타 추이를 확인하세요.',
+    statsLead: 'DSH는 마켓의 업데이트를 확인할 때 인덱스를 불러옵니다. 같은 기기에서 반복해서 불러와도 매번 집계합니다.',
+    statsTiles: { todayReads: '오늘 불러온 횟수', monthReads: '최근 30일 불러온 횟수', plugins: '등록된 플러그인', likes: '좋아요' },
+    dailyTitle: '최근 30일 추이', series: { reads: '불러오기', plugins: '등록된 플러그인', stars: 'GitHub 스타' }, seriesLabel: '표시할 항목', metricReads: '불러오기', metric: '표시',
+    countriesTitle: '지역별 불러오기', countriesNote: '최근 30일 동안 지역별로 인덱스를 불러온 비율입니다.', countriesNoteLoads: '최근 30일 불러오기 비율. Cloudflare 트래픽 분석에 따른 추정치입니다.', regionsTitle: 'UN 지리 구분별', countriesSub: '국가 또는 지역별',
     regions: { Asia: '아시아', Americas: '아메리카', Europe: '유럽', Oceania: '오세아니아', Africa: '아프리카', Unknown: '알 수 없음' },
     regionNames: { HK: '중국 홍콩 특별행정구', MO: '중국 마카오 특별행정구', TW: '중국 타이완성' }, countriesEmpty: '국가 및 지역 데이터는 아직 집계를 시작하지 않았습니다. 집계 첫날부터 여기에 표시됩니다.',
     unknownRegion: '알 수 없음', otherRegions: '기타 {count}곳', share: '비율', day: '날짜', region: '국가 또는 지역', showTable: '표로 보기',
-    methodTitle: '집계 방법', methodText: '불러오기 1회는 index.json을 한 번 가져온 것입니다. EdgeOne을 거친 불러오기는 EdgeOne 요청 분석에서 가져오며 30분쯤 뒤에 반영되고, 사용자 수는 포함하지 않습니다. 사용자는 UTC 하루 동안 서로 다른 IP 주소와 사용자 에이전트 조합의 수입니다. 이 조합은 매일 바뀌는 솔트와 함께 해시해 그날의 중복 제거에만 쓰고 저장하지 않습니다. 국가와 지역은 Cloudflare 네트워크 위치에서 두 글자 코드로 얻습니다. 불러오기 기준 분포는 Cloudflare 자체의 최근 30일 트래픽 분석에서 읽어 오며, 국가보다 자세한 정보는 보관하지 않습니다. 대륙은 UN 지리 구분(M49)을 따릅니다. Cloudflare 트래픽 분석은 표본 기반이므로 불러오기 기준 분포는 추정치입니다. 이 프로젝트 자체의 점검 요청은 집계하지 않습니다.', rawStats: '원본 데이터 (stats.json)',
+    methodTitle: '집계 방법', methodText: 'index.json을 성공적으로 불러올 때마다 1회로 집계하며 날짜는 UTC 기준입니다. EdgeOne 데이터는 약 30분 늦게 반영될 수 있습니다. 실시간 데이터를 가져올 수 없으면 최근 저장된 값을 표시합니다.', rawStats: '원본 데이터 (stats.json)',
     statsLoading: '사용 통계를 불러오는 중…', statsFailed: '지금은 사용 통계를 가져올 수 없습니다. 잠시 후 다시 시도하세요.'
   }
 };
@@ -512,7 +508,7 @@ function layout({ language, path, title, description, body, site, structured = [
     : `<a href="${esc(target(id))}" lang="${entry.tag}" hreflang="${entry.tag}" data-lang="${id}" title="${entry.name}">${entry.label}</a>`).join('');
   const messages = { usage: text.usage, copy: text.copy, copied: text.copied, copySuccess: text.copySuccess, copyFailure: text.copyFailure, nameCopied: text.nameCopied, dshOpened: text.dshOpened, dshMissed: text.dshMissed, getFailure: text.getFailure, results: text.results, more: text.more, moreLoading: text.moreLoading, moreFailed: text.moreFailed, shown: text.shown,
     like: text.like, liked: text.liked, likeTitle: text.likeTitle, likeFailed: text.likeFailed, likeLimit: text.likeLimit, copyCommand: text.copyCommand, copiedShort: text.copiedShort, screenshotPosition: text.screenshotPosition,
-    statsUrl: STATS_URL, likesUrl: `${ORIGIN}api/likes.json`, likeApi: `${ORIGIN}api/like`, starsApi: `${ORIGIN}api/stars` };
+    statsUrl: site.statsUrl, likesUrl: `${site.readOrigin}api/likes.json`, likeApi: `${ORIGIN}api/like`, starsApi: `${site.readOrigin}api/stars`, starsHistory: `${root}stars.json` };
   // The English home page is the x-default: send visitors on to their remembered or browser language.
   const redirect = language === 'en' && onHome ? `<script>try{var l=localStorage.getItem('opm-lang'),n=navigator.language||'';if(!l)l=/^zh-(tw|hk|mo|hant)/i.test(n)?'tw':/^zh/i.test(n)?'zh':/^ja/i.test(n)?'ja':/^ko/i.test(n)?'ko':'';var d={zh:'zh/',tw:'zh-tw/',ja:'ja/',ko:'ko/'}[l];if(d)location.replace(d+location.search+location.hash)}catch(e){}</script>` : '';
   return finish(`<!doctype html>
@@ -568,7 +564,7 @@ ${body}
   <footer class="site-footer">
     <div class="footer-grid shell">
       <div class="footer-brand"><a class="footer-logo" href="${esc(home)}"><img src="${root}assets/mark-256.png" alt="${esc(text.logoAlt)}" width="48" height="48"><span>${esc(text.brand)}</span></a><p>${esc(text.footerTagline)}</p><div class="star-wrap"><a class="star-cta" href="${REPOSITORY}" aria-describedby="star-note"><span aria-hidden="true">⭐</span>${esc(text.starCta)}<b class="star-count" data-gh-stars></b></a><p class="star-note" id="star-note" role="tooltip">${esc(text.starNote)}</p></div></div>
-      <nav aria-labelledby="footer-browse"><h2 id="footer-browse">${esc(text.footerBrowse)}</h2><ul class="footer-links"><li><a href="${onHome ? '' : esc(home)}#plugins">${esc(text.plugins)}</a></li><li><a href="${esc(link(from, language, 'stats/'))}">${esc(text.stats)}</a></li><li><a href="${root}index.json">${esc(text.raw)}</a></li><li><a href="${root}status.json">${esc(text.status)}</a></li></ul></nav>
+      <nav aria-labelledby="footer-browse"><h2 id="footer-browse">${esc(text.footerBrowse)}</h2><ul class="footer-links"><li><a href="${onHome ? '' : esc(home)}#plugins">${esc(text.plugins)}</a></li><li><a href="${esc(link(from, pluginLanguage(language), 'plugins/'))}">${esc(text.allPlugins)}</a></li><li><a href="${esc(link(from, language, 'stats/'))}">${esc(text.stats)}</a></li><li><a href="${root}index.json">${esc(text.raw)}</a></li><li><a href="${root}status.json">${esc(text.status)}</a></li></ul></nav>
       <nav aria-labelledby="footer-join"><h2 id="footer-join">${esc(text.footerJoin)}</h2><ul class="footer-links"><li><a href="${esc(SUBMIT)}">${esc(text.submit)}</a></li><li><a href="${esc(REPORT)}">${esc(text.reportIssue)}</a></li><li><a href="${docsUrl}">${esc(text.readDocs)}</a></li><li><a href="${REPOSITORY}">GitHub</a></li></ul></nav>
     </div>
     <div class="footer-bottom shell"><p>${esc(text.independent)} ${esc(text.scope)}</p><p class="footer-meta"><span class="footer-languages">${Object.entries(LANGUAGES).map(([id, entry]) => id === language ? `<span lang="${entry.tag}">${entry.name}</span>` : `<a href="${esc(target(id))}" lang="${entry.tag}" hreflang="${entry.tag}">${entry.name}</a>`).join('')}</span></p></div>
@@ -604,7 +600,7 @@ function homePage(index, language, context, rows, rest) {
       <h1 id="page-title"><span class="h1-kicker">${esc(text.headlineKicker)}</span>${text.headline}</h1>
       <p class="hero-lead">${esc(text.intro)}</p>
       ${addressBar(text)}
-      <div class="hero-foot"><a class="usage" href="${esc(link(context.from, language, 'stats/'))}" data-usage="${STATS_URL}" title="${esc(text.usageNote)}"><span class="usage-dot" aria-hidden="true"></span><span data-usage-text></span><span class="usage-arrow" aria-hidden="true">→</span></a><p class="eyebrow">${esc(text.eyebrow)}</p></div>
+      <div class="hero-foot"><a class="usage" href="${esc(link(context.from, language, 'stats/'))}" data-usage="${site.statsUrl}" title="${esc(text.usageNote)}"><span class="usage-dot" aria-hidden="true"></span><span data-usage-text></span><span class="usage-arrow" aria-hidden="true">→</span></a><p class="eyebrow">${esc(text.eyebrow)}</p></div>
       </div>
       <div class="hero-art" aria-hidden="true"><div class="art-blob"></div><img src="${root}assets/logo.webp" alt="${esc(text.logoAlt)}" width="560" height="560" decoding="async">${stickers}</div>
       <div class="steps-head" data-reveal><h2 class="section-title steps-title" id="setup-title">${esc(text.setup)}</h2><div class="method-tabs" role="tablist" aria-label="${esc(text.methods)}" hidden><button type="button" role="tab" id="method-index-tab" aria-controls="method-index" aria-selected="true" data-method-tab="index">${esc(text.methodIndex)}</button><button type="button" role="tab" id="method-plugin-tab" aria-controls="method-plugin" aria-selected="false" tabindex="-1" data-method-tab="plugin">${esc(text.methodPlugin)}</button></div></div>
@@ -624,7 +620,7 @@ function homePage(index, language, context, rows, rest) {
       <figure class="app-frame" data-reveal data-shots><div class="app-bar"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><div class="app-tabs" role="tablist" hidden><button type="button" role="tab" aria-selected="true" data-shot-tab="discover">${esc(text.shotDiscover)}</button><button type="button" role="tab" aria-selected="false" data-shot-tab="market">${esc(text.shotMarket)}</button></div></div><picture><source media="(max-width: 620px)" srcset="${root}assets/${text.showcase.image.replace('.webp', '-narrow.webp')}" width="800" height="1028"><img src="${root}assets/${text.showcase.image}" alt="${esc(text.showcase.alt)}" width="1600" height="1000" loading="lazy" decoding="async"></picture><picture class="app-light"><source media="(max-width: 620px)" srcset="${root}assets/${text.showcase.image.replace('.webp', '-narrow-light.webp')}"><img src="${root}assets/${text.showcase.image.replace('.webp', '-light.webp')}" alt="${esc(text.showcase.alt)}" width="1600" height="1000" loading="lazy" decoding="async"></picture><img class="app-market" data-shot="market" src="${root}assets/open-market-${guide}.webp" alt="${esc(text.shotMarketAlt)}" width="1600" height="1000" loading="lazy" decoding="async"><img class="app-market app-market-light" src="${root}assets/open-market-${guide}-light.webp" alt="${esc(text.shotMarketAlt)}" width="1600" height="1000" loading="lazy" decoding="async"></figure>
     </section><div class="directory-zone"><div class="directory shell" id="plugins">
       <div class="directory-heading" data-reveal><h2 class="section-title" id="directory-title">${esc(text.directory)}</h2></div>
-      <div class="directory-meta"><ul class="stats"><li><strong>${plugins.length}</strong> ${esc(text.statPlugins)}</li><li><strong>${site.usedCategories.length}</strong> ${esc(text.statCategories)}</li>${updated ? `<li>${esc(text.updated)} <strong>${esc(updated)}</strong></li>` : ''}</ul></div>
+      <div class="directory-meta"><ul class="stats"><li><strong>${plugins.length}</strong> ${esc(text.statPlugins)}</li><li><strong>${site.usedCategories.length}</strong> ${esc(text.statCategories)}</li>${updated ? `<li>${esc(text.updated)} <strong>${esc(updated)}</strong></li>` : ''}</ul><a class="directory-link" href="${esc(link(context.from, pluginLanguage(language), 'plugins/'))}">${esc(text.allPlugins)}</a></div>
       <form class="filters" data-filters hidden role="search" aria-label="${esc(text.search)}">
         <div class="field"><label class="visually-hidden" for="plugin-search">${esc(text.search)}</label><div class="search-box"><input type="search" id="plugin-search" placeholder="${esc(text.searchPlaceholder)}" autocomplete="off"><p class="result-count" id="result-count" role="status" aria-live="polite">${esc(text.initialCount(plugins.length))}</p></div></div>
         <div class="field chips-field"><span class="field-label visually-hidden" id="sort-label">${esc(text.sort)}</span><div class="chips sort-chips" role="group" aria-labelledby="sort-label">${sortChips}</div></div>
@@ -656,9 +652,37 @@ function homePage(index, language, context, rows, rest) {
 
 // The shields.io badge the README section documents, for this plugin and the page's language.
 function readmeBadge(name, language, label) {
-  const endpoint = `${ORIGIN}badge/${name.replace('@', '%40')}.json${LANGUAGES[language].data === 'en' ? '?lang=en' : ''}`;
+  const endpoint = `${WORKER}badge/${name.replace('@', '%40')}.json${LANGUAGES[language].data === 'en' ? '?lang=en' : ''}`;
   const image = `https://img.shields.io/endpoint?url=${encodeURIComponent(endpoint)}`;
   return { image, markdown: `[![${label}](${image})](${absolute(language, pluginPath(name))})` };
+}
+
+// A regular HTML path to every detail page, independent of the interactive directory's lazy batches.
+function pluginDirectory(plugins, language, context) {
+  const { text, site, categories } = context;
+  const data = LANGUAGES[language].data;
+  const groups = Map.groupBy(plugins, plugin => plugin.metadata?.category ?? '');
+  const anchors = [], sections = [];
+  for (const [id, entries] of groups) {
+    const label = esc(categoryName(categories, id, data, text, id || text.other));
+    const anchor = `category-${sections.length + 1}`;
+    anchors.push(`<a href="#${anchor}">${label} <small>${entries.length}</small></a>`);
+    const items = entries.sort((a, b) => a.name.localeCompare(b.name, 'en')).map(plugin => {
+      const title = localize(plugin.title, data, plugin.name);
+      const name = title === plugin.name ? '' : ` <small>${esc(plugin.name)}</small>`;
+      return `<li><a href="${esc(plugin.name)}/">${esc(title)}${name}</a></li>`;
+    });
+    sections.push(`<section id="${anchor}"><h2>${label}</h2><ul>${items.join('\n')}</ul></section>`);
+  }
+  const body = `<div class="shell plugin-directory"><h1>${esc(text.allPlugins)}</h1><nav aria-label="${esc(text.allPlugins)}">${anchors.join('')}</nav>${sections.join('\n')}</div>`;
+  return layout({ language, path: 'plugins/', title: `${text.allPlugins} · ${text.brand}`, description: text.description.replace('{count}', plugins.length), body, site });
+}
+
+// Drop boilerplate before shortening a name. Keep the full heading and package ID in the page.
+export function pluginPageTitle(heading, language) {
+  const text = COPY[language];
+  const candidates = [text.pluginTitle(heading), `${heading} — ${text.brand}`, `${heading} · DSH`, heading];
+  return candidates.find(value => Array.from(value).length <= 70) ?? Array.from(heading).slice(0, 69).join('') + '…';
 }
 
 function pluginPage(plugin, index, language, context, related) {
@@ -731,24 +755,24 @@ function pluginPage(plugin, index, language, context, related) {
   const version = info.version;
   const structured = [
     { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: heading, alternateName: info.namedTitle ? info.packageName : undefined, description: info.description, url, applicationCategory: 'DeveloperApplication', applicationSubCategory: info.categoryId ? info.categoryTitle : undefined, operatingSystem: 'DeepSeek Harness', softwareVersion: version?.version, datePublished: version?.publishTimestamp ? new Date(version.publishTimestamp * 1000).toISOString().slice(0, 10) : undefined, author: author ? { '@type': 'Person', name: author } : undefined, codeRepository: info.sourceUrl, downloadUrl: info.npmUrl, keywords: keywords.join(', ') || undefined, inLanguage: LANGUAGES[language].tag, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: text.home, item: absolute(language) }, { name: text.plugins, item: `${absolute(language)}#plugins` }, { name: heading, item: url }].map((entry, at) => ({ '@type': 'ListItem', position: at + 1, ...entry })) }
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: text.home, item: absolute(language) }, { name: text.plugins, item: absolute(language, 'plugins/') }, { name: heading, item: url }].map((entry, at) => ({ '@type': 'ListItem', position: at + 1, ...entry })) }
   ];
-  return layout({ language, path: pluginPath(plugin.name), title: text.pluginTitle(heading), description: text.pluginDescription(heading, info.description.replace(/[。.]?$/, LANGUAGES[language].data === 'en' ? '.' : '。'), { category: info.categoryId ? info.categoryTitle : undefined, version: version?.version }), body, site, structured, type: 'article', hasScreenshots: !!gallery });
+  return layout({ language, path: pluginPath(plugin.name), title: pluginPageTitle(heading, language), description: text.pluginDescription(heading, info.description.replace(/[。.]?$/, LANGUAGES[language].data === 'en' ? '.' : '。'), { category: info.categoryId ? info.categoryTitle : undefined, version: version?.version }), body, site, structured, type: 'article', hasScreenshots: !!gallery });
 }
 
 function statsPage(language, context) {
   const { text, site, root } = context;
-  const tiles = Object.entries(text.statsTiles).map(([id, label]) => `<li class="stat-tile" data-tile="${id}"><span class="stat-label">${esc(label)}${id === 'monthReaders' ? `<span class="stat-note" title="${esc(text.monthReadersNote)}" aria-label="${esc(text.monthReadersNote)}">?</span>` : ''}</span><strong data-value>–</strong><span class="stat-sub" data-sub></span></li>`).join('');
+  const tiles = Object.entries(text.statsTiles).map(([id, label]) => `<li class="stat-tile" data-tile="${id}"><span class="stat-label">${esc(label)}</span><strong data-value>–</strong><span class="stat-sub" data-sub></span></li>`).join('');
   // Catalog facts the page needs no request for: the catalog size at the end of each listed day, and recent additions.
-  const messages = { locale: LANGUAGES[language].tag, tileNotes: text.tileNotes, plugins: site.plugins, addedWeek: site.addedWeek, catalogDaily: site.catalogDaily, series: text.series, starsHistory: `${root}stars.json`, likesUrl: `${ORIGIN}api/likes.json`, likesEmpty: text.likesEmpty, metricReaders: text.metricReaders, metricReads: text.metricReads, countriesNote: text.countriesNote, countriesNoteLoads: text.countriesNoteLoads, unknownRegion: text.unknownRegion, otherRegions: text.otherRegions, regions: text.regions, regionNames: text.regionNames, failed: text.statsFailed };
-  const body = `    <div class="stats-page shell" data-stats="${STATS_URL}">
+  const messages = { locale: LANGUAGES[language].tag, tileNotes: text.tileNotes, plugins: site.plugins, addedWeek: site.addedWeek, catalogDaily: site.catalogDaily, series: text.series, starsHistory: `${root}stars.json`, likesUrl: `${site.readOrigin}api/likes.json`, likesEmpty: text.likesEmpty, metricReads: text.metricReads, countriesNote: text.countriesNote, countriesNoteLoads: text.countriesNoteLoads, unknownRegion: text.unknownRegion, otherRegions: text.otherRegions, regions: text.regions, regionNames: text.regionNames, failed: text.statsFailed };
+  const body = `    <div class="stats-page shell" data-stats="${site.statsUrl}">
       <header class="stats-intro"><div><div class="stats-title"><h1 id="page-title">${esc(text.statsHeading)}</h1><p class="live-note"><span class="usage-dot" aria-hidden="true"></span>${esc(text.liveNote)}</p></div><p>${esc(text.statsLead)}</p><p class="stats-status" data-stats-status role="status">${esc(text.statsLoading)}</p></div></header>
       <ul class="stat-tiles">${tiles}</ul>
       <div class="stats-grid">
       <section class="detail-panel chart-panel" aria-labelledby="daily-title">
         <div class="chart-head"><h2 id="daily-title">${esc(text.dailyTitle)}</h2><div class="series-toggles" role="group" aria-label="${esc(text.seriesLabel)}">${Object.entries(text.series).map(([id, label]) => `<button type="button" class="series-toggle" data-series="${id}" aria-pressed="${id === 'reads'}"><span class="series-dot" aria-hidden="true"></span>${esc(label)}</button>`).join('')}</div></div>
         <div class="daily-chart" data-daily></div>
-        <details class="chart-table"><summary>${esc(text.showTable)}</summary><div class="table-wrap"><table><thead><tr><th scope="col">${esc(text.day)}</th><th scope="col">${esc(text.metricReaders)}</th><th scope="col">${esc(text.metricReads)}</th></tr></thead><tbody data-daily-table></tbody></table></div></details>
+        <details class="chart-table"><summary>${esc(text.showTable)}</summary><div class="table-wrap"><table><thead><tr><th scope="col">${esc(text.day)}</th><th scope="col">${esc(text.metricReads)}</th></tr></thead><tbody data-daily-table></tbody></table></div></details>
       </section>
       <section class="detail-panel chart-panel" aria-labelledby="countries-title">
         <div class="chart-head"><h2 id="countries-title">${esc(text.countriesTitle)}</h2><p class="chart-note" data-countries-note></p></div>
@@ -763,7 +787,7 @@ function statsPage(language, context) {
         <div class="chart-head"><h2 id="likes-title">${esc(text.likesTitle)}</h2><label class="field ranking-limit" hidden data-like-limit-field><span>${esc(text.likesLimit)}</span><select data-like-limit aria-controls="like-ranking" disabled>${[10, 20, 30, 40, 50].map(value => `<option value="${value}"${value === 10 ? ' selected' : ''}>Top ${value}</option>`).join('')}</select></label><p class="chart-note ranking-note">${esc(text.likesNote)}</p></div>
         <ol id="like-ranking" class="like-ranking" data-like-ranking data-names="plugins.json" data-placeholder="${root}assets/placeholder-whale.webp" aria-live="polite" aria-relevant="additions"></ol>
       </section>
-      <section class="detail-panel method" aria-labelledby="method-title"><h2 id="method-title">${esc(text.methodTitle)}</h2><p>${esc(text.methodText)}</p><p><a href="${STATS_URL}">${esc(text.rawStats)}</a></p></section>
+      <section class="detail-panel method" aria-labelledby="method-title"><h2 id="method-title">${esc(text.methodTitle)}</h2><p>${esc(text.methodText)}</p><p><a href="${site.statsUrl}">${esc(text.rawStats)}</a></p></section>
       <script id="stats-messages" type="application/json">${json(messages)}</script>
     </div>`;
   const structured = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: text.statsHeading, url: absolute(language, 'stats/'), inLanguage: LANGUAGES[language].tag, description: text.statsDescription }];
@@ -778,10 +802,10 @@ function relatedPlugins(plugins, at) {
     .sort((a, b) => Math.abs(a.position - at) - Math.abs(b.position - at)).slice(0, 6).sort((a, b) => a.position - b.position).map(({ plugin }) => plugin);
 }
 
-function sitemap(paths, updated) {
-  const lastmod = updated ? `<lastmod>${updated.slice(0, 10)}</lastmod>` : '';
+// A build timestamp says nothing about the last substantive edit to each plugin.
+function sitemap(paths) {
   const alternates = path => hreflangFor(path).map(([tag, id]) => `<xhtml:link rel="alternate" hreflang="${tag}" href="${esc(absolute(id, path))}"/>`).join('');
-  const urls = paths.flatMap(path => languagesFor(path).map(id => `  <url><loc>${esc(absolute(id, path))}</loc>${lastmod}${alternates(path)}</url>`));
+  const urls = paths.flatMap(path => languagesFor(path).map(id => `  <url><loc>${esc(absolute(id, path))}</loc>${alternates(path)}</url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
@@ -795,8 +819,22 @@ async function write(path, html, output) {
   await writeFile(file, html, 'utf8');
 }
 
+// A suspended function returns EdgeOne's HTML quota page even on the lightweight health route.
+// Transient failures and ordinary rate limits should leave the normal gateway-first order intact.
+export async function edgeQuotaExceeded(fetchImpl = fetch) {
+  try {
+    const response = await fetchImpl(`${ORIGIN}api/network-health`, {
+      redirect: 'error', headers: { 'user-agent': 'dshopen-check' }, signal: AbortSignal.timeout(5000)
+    });
+    return response.status === 429 && /^text\/html\b/i.test(response.headers.get('content-type')) &&
+      /Edge function quota exceeded/i.test(await response.text());
+  } catch {
+    return false;
+  }
+}
+
 /** Write the static site in English, Simplified and Traditional Chinese, Japanese and Korean alongside the canonical format-1 index. */
-export async function writeSite(index, evidence, snapshot = {}, downloads = {}, display = {}, {output = defaultOutput} = {}) {
+export async function writeSite(index, evidence, snapshot = {}, downloads = {}, display = {}, {output = defaultOutput, edgeSuspended = false} = {}) {
   if (index?.format !== 1 || !Array.isArray(index.plugins)) throw new Error('writeSite expects a format-1 plugin index');
   await mkdir(new URL('assets/', output), { recursive: true });
   for (const [from, name] of ['zh', 'en'].flatMap(lang => ['', '-light'].map(kind => [`open-market-${lang}${kind}.webp`, `open-market-${lang}${kind}.webp`]))) {
@@ -816,7 +854,9 @@ export async function writeSite(index, evidence, snapshot = {}, downloads = {}, 
   let added = {};
   try { added = JSON.parse(await readFile(new URL('added.json', output), 'utf8')); } catch { /* No record yet. */ }
   const plugins = index.plugins;
+  const readOrigin = edgeSuspended ? WORKER : ORIGIN;
   const site = {
+    readOrigin, statsUrl: `${readOrigin}api/stats.json`,
     plugins: plugins.length,
     usedCategories: [...new Set(plugins.map(plugin => plugin.metadata?.category).filter(Boolean))],
     verified: plugins.filter(plugin => plugin.metadata?.labels?.includes('verified')).length,
@@ -866,18 +906,24 @@ export async function writeSite(index, evidence, snapshot = {}, downloads = {}, 
     await writeFile(new URL(LANGUAGES[language].dir + 'stats/plugins.json', output), finish(JSON.stringify(names), language), 'utf8');
     for (const path of ['', 'stats/']) pageVersions[absolute(language, path)] = null;
     if (pluginLanguage(language) !== language) continue;
+    const directory = pluginDirectory(plugins, language, context('plugins/'));
+    await write(LANGUAGES[language].dir + 'plugins/', directory, output);
+    pageVersions[absolute(language, 'plugins/')] = createHash('sha256').update(directory).digest('hex').slice(0, 16);
     for (const [at, plugin] of plugins.entries()) {
       const pageContext = context(pluginPath(plugin.name));
       await write(LANGUAGES[language].dir + pluginPath(plugin.name), pluginPage(plugin, index, language, pageContext, relatedPlugins(plugins, at)), output);
       const info = describe(plugin, language, pageContext);
       const fingerprint = [info.title, info.packageName, info.description, info.version?.version, info.categoryId, info.sourceUrl, info.homepage, plugin.author, plugin.metadata?.keywords];
+      const heading = info.namedTitle ? info.title : info.packageName;
+      const pageTitle = pluginPageTitle(heading, language);
+      if (pageTitle !== pageContext.text.pluginTitle(heading)) fingerprint.push(pageTitle);
       if (info.documentation) fingerprint.push(info.documentation);
       const screenshots = shared.screenshots(plugin.name);
       if (screenshots.length) fingerprint.push(screenshots);
       pageVersions[absolute(language, pluginPath(plugin.name))] = createHash('sha256').update(JSON.stringify(fingerprint)).digest('hex').slice(0, 16);
     }
   }
-  await writeFile(new URL('sitemap.xml', output), sitemap(['', 'stats/', ...plugins.map(plugin => pluginPath(plugin.name))], evidence?.generatedAt), 'utf8');
+  await writeFile(new URL('sitemap.xml', output), sitemap(['', 'stats/', 'plugins/', ...plugins.map(plugin => pluginPath(plugin.name))]), 'utf8');
   await copyFile(new URL('favicon.ico', source), new URL('favicon.ico', output));
   await writeFile(new URL('_headers', output), HEADERS, 'utf8');
   await writeFile(new URL(`${INDEXNOW_KEY}.txt`, output), INDEXNOW_KEY, 'utf8');

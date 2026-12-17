@@ -419,6 +419,14 @@ h2 { margin: 0; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -.03em; lin
 .directory-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
 .directory-meta .stats { margin: 0; }
 .directory-meta .result-count { margin-left: auto; }
+.directory-link { font-size: 14px; font-weight: 700; }
+.plugin-directory { padding-block: 36px 72px; }
+.plugin-directory nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-block: 24px; font-weight: 700; }
+.plugin-directory section { scroll-margin-top: 90px; margin-top: 32px; border-top: 2px solid var(--ink); }
+.plugin-directory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 8px 24px; padding: 0; list-style: none; }
+.plugin-directory li a { display: block; padding-block: 6px; overflow-wrap: anywhere; font-weight: 700; text-decoration: none; }
+.plugin-directory li a:hover { text-decoration: underline; }
+.plugin-directory li small { display: block; color: var(--slate); font-weight: 500; }
 
 /* The directory sits on its own tinted, dotted surface, entered through a blue scalloped edge, so it reads apart from the white showcase. */
 .directory-zone { position: relative; margin-top: 28px; background-color: #eaf2ff; background-image: radial-gradient(rgba(20, 40, 75, .09) 1.2px, transparent 1.3px); background-size: 22px 22px; }
@@ -666,7 +674,6 @@ body.is-leaving { opacity: 0; }
 .stat-tile:nth-child(3) { background: var(--peach); }
 .stat-tile:nth-child(4) { background: #fff0b8; }
 .stat-label { display: flex; align-items: center; gap: 6px; color: var(--slate); font-size: 14px; font-weight: 800; }
-.stat-note { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--slate); border-radius: 50%; font-size: 11px; cursor: help; }
 .stat-tile strong { font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
 .chart-head h2 { margin: 0; }
@@ -1009,14 +1016,13 @@ body.is-leaving { opacity: 0; }
 
 /* Trend lines and their switches. */
 /* Trend colours: the site's blue and coral, plus violet and amber, apart in hue and readable on white. */
-.daily-chart, .series-toggles { --reads: #0e9aa7; --readers: #f0644f; --plugins: #8a5cf5; --stars: #e09b00; }
+.daily-chart, .series-toggles { --reads: #0e9aa7; --plugins: #8a5cf5; --stars: #e09b00; }
 .series-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
 .series-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 800; box-shadow: 2px 2px 0 var(--ink); transition: transform .15s, box-shadow .15s, opacity .2s; }
 .series-toggle:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 .series-toggle[aria-pressed="false"] { opacity: .5; box-shadow: none; }
 .series-dot { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; }
 [data-series="reads"] .series-dot { background: var(--reads); }
-[data-series="readers"] .series-dot { background: var(--readers); }
 [data-series="plugins"] .series-dot { background: var(--plugins); }
 [data-series="stars"] .series-dot { background: var(--stars); }
 .series-toggle[aria-pressed="false"] .series-dot { background: transparent; }
@@ -1031,7 +1037,6 @@ body.is-leaving { opacity: 0; }
 .daily-chart .series-point.is-today { fill: currentColor; }
 .daily-chart .cursor { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .daily-chart .series-reads { stroke: var(--reads); fill: var(--reads); color: var(--reads); }
-.daily-chart .series-readers { stroke: var(--readers); fill: var(--readers); color: var(--readers); }
 .daily-chart .series-plugins { stroke: var(--plugins); fill: var(--plugins); color: var(--plugins); }
 .daily-chart .series-stars { stroke: var(--stars); fill: var(--stars); color: var(--stars); }
 .daily-chart .series-point { fill: var(--paper); }
@@ -1041,7 +1046,6 @@ body.is-leaving { opacity: 0; }
 .daily-chart .series-line { fill: none; }
 .chart-tooltip span[class^="series-"] { font-weight: 800; }
 .chart-tooltip .series-reads { color: #0b7d88; }
-.chart-tooltip .series-readers { color: #cf4632; }
 .chart-tooltip .series-plugins { color: #6d3fe0; }
 .chart-tooltip .series-stars { color: #a86f00; }
 

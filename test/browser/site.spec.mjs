@@ -12,13 +12,16 @@ const SITE = {
   ko: { route: './ko/', lang: 'ko', brand: 'Open Plugin Market', selected: '선택', updated: /업데이트/, plugins: 'en' }
 };
 const rankingLabel = { en: 'Show top', zh: '显示前几名', tw: '顯示前幾名', ja: '表示件数', ko: '표시 개수' };
-const stubRankingStats = page => page.route('https://dshopen.org/api/stats.json', route => route.fulfill({ json: {
+// A quota-suspended build starts reads at the Worker. Other builds start at the gateway.
+const readEndpoint = path => url => ['https://dshopen.org', 'https://dshopen.polang.workers.dev'].includes(url.origin) && url.pathname === '/api/' + path;
+const stubRankingStats = page => page.route(readEndpoint('stats.json'), route => route.fulfill({ json: {
   schema: 1, today: { reads: 0, readers: 0 }, last30Days: { reads: 0, readers: 0, daily: [] }
 } }));
-// Likes, the project's star count and README badges come from dshopen.org and shields.io; tests never reach them.
+// Keep automatic statistics and badge requests inside the test.
 test.beforeEach(async ({ page }) => {
-  await page.route('https://dshopen.org/api/likes.json', route => route.fulfill({ json: { schema: 1, likes: {} } }));
-  await page.route('https://dshopen.org/api/stars', route => route.fulfill({ json: { stars: 1234 } }));
+  await stubRankingStats(page);
+  await page.route(readEndpoint('likes.json'), route => route.fulfill({ json: { schema: 1, likes: {} } }));
+  await page.route(readEndpoint('stars'), route => route.fulfill({ json: { stars: 1234 } }));
   await page.route('https://img.shields.io/**', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="90" height="20"/>' }));
 });
 
@@ -197,7 +200,7 @@ for (const language of Object.keys(SITE)) {
     const otherName = (await other.locator('[data-get]').getAttribute('data-get')).trim();
     await other.locator('.page-link').click();
     await expect(page).toHaveURL(new RegExp(`plugins/${escapeRegExp(otherName)}/$`));
-    await expect(page.locator('.detail-panel:not(:has(.install-steps)) .snippet code')).toContainText('img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2F');
+    await expect(page.locator('.detail-panel:not(:has(.install-steps)) .snippet code')).toContainText('img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2F');
     // The Open Market plugin is offered as an easier way to install and update.
     await expect(page.locator('.install-plugin code')).toHaveText('dsh plugin --profile desktop add dsh-open-market');
     expect(errors).toEqual([]);
@@ -217,27 +220,29 @@ for (const language of Object.keys(SITE)) {
   test(`${language}: usage stats page draws days and countries`, async ({ page }) => {
     const today = new Date().toISOString().slice(0, 10);
     const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-    await page.route('https://dshopen.org/api/stats.json', route => route.fulfill({ json: {
+    await page.route(readEndpoint('stats.json'), route => route.fulfill({ json: {
       schema: 1, total: 5000, today: { reads: 900, readers: 400 },
       last30Days: { reads: 3000, readers: 1300, daily: [{ day: yesterday, reads: 2100, readers: 900 }, { day: today, reads: 900, readers: 400 }] },
-      countries: { since: yesterday, today: [], last30Days: [{ country: 'CN', reads: 2000, readers: 900 }, { country: 'TW', reads: 600, readers: 250 }, { country: 'JP', reads: 300, readers: 100 }, { country: 'XX', reads: 100, readers: 50 }] }
+      countries: { since: yesterday, today: [], last30Days: [{ country: 'TW', reads: 600, readers: 900 }, { country: 'CN', reads: 2000, readers: 250 }, { country: 'JP', reads: 300, readers: 100 }, { country: 'XX', reads: 100, readers: 50 }] }
     } }));
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(route + 'stats/');
-    await expect(page.locator('[data-tile="todayReaders"] [data-value]')).toHaveText(/400/);
+    await expect(page.locator('[data-tile="todayReads"] [data-value]')).toHaveText('900');
+    await expect(page.locator('[data-tile="monthReads"] [data-value]')).toHaveText(/3[,.\s]?000/);
+    await expect(page.locator('[data-series="readers"], [data-tile="todayReaders"], [data-tile="monthReaders"]')).toHaveCount(0);
     await expect(page.locator('[data-tile="plugins"] [data-value]')).toHaveText(/\d/);
     // Loads show by default; each chip adds or removes a line, and the last line cannot be switched off.
     await expect(page.locator('[data-daily] .series-line')).toHaveCount(1);
     await expect(page.locator('[data-daily] .series-point.is-today')).toHaveCount(1);
-    await page.locator('[data-series="readers"]').click();
+    await page.locator('[data-series="plugins"]').click();
     await expect(page.locator('[data-daily] .series-line')).toHaveCount(2);
     await page.locator('[data-series="reads"]').click();
-    await page.locator('[data-series="readers"]').click();
+    await page.locator('[data-series="plugins"]').click();
     await expect(page.locator('[data-daily] .series-line')).toHaveCount(1);
     await expect(page.locator('[data-countries] li')).toHaveCount(4);
-    // 900 of 1,300 people: the largest share comes first.
-    await expect(page.locator('[data-countries] li').first().locator('strong')).toHaveText(/69[.,]2/);
+    // The API can return countries in reader order. Use the 2,000 of 3,000 loads instead.
+    await expect(page.locator('[data-countries] li').first().locator('strong')).toHaveText(/66[.,]7/);
     await expect(page.locator('[data-daily-table] tr')).toHaveCount(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
@@ -270,7 +275,7 @@ test('content and the index URL remain available without JavaScript', async ({ b
 });
 
 test('usage stats page shows the Cloudflare split as shares of loads', async ({ page }) => {
-  await page.route('https://dshopen.org/api/stats.json', route => route.fulfill({ json: {
+  await page.route(readEndpoint('stats.json'), route => route.fulfill({ json: {
     schema: 1, total: 100, today: { reads: 10, readers: 5 },
     last30Days: { reads: 100, readers: 50, daily: [{ day: new Date().toISOString().slice(0, 10), reads: 10, readers: 5 }] },
     countries: { source: 'cloudflare', metric: 'reads', since: null, today: [], last30Days: [{ country: 'CN', reads: 300 }, { country: 'MO', reads: 100 }] }
@@ -285,13 +290,12 @@ test('usage stats page shows the Cloudflare split as shares of loads', async ({ 
 
 for (const language of Object.keys(SITE)) {
   test(`${language}: likes ranking switches between top 10 and 50 without refetching`, async ({ page }) => {
-    await stubRankingStats(page);
     const names = Object.fromEntries(Array.from({ length: 55 }, (_, at) => [`demo-${at}`, [`Demo ${at}`, null, '../../plugins/demo/']]));
     const likes = Object.fromEntries(Object.keys(names).reverse().map(name => [name, 55 - Number(name.slice(5))]));
     Object.assign(names, { zero: ['Zero'], negative: ['Negative'], fractional: ['Fractional'] });
     Object.assign(likes, { zero: 0, negative: -1, fractional: 1.5, unlisted: 999 });
     const requests = { likes: 0, names: 0 };
-    await page.route('https://dshopen.org/api/likes.json', route => {
+    await page.route(readEndpoint('likes.json'), route => {
       requests.likes++;
       return route.fulfill({ json: { schema: 1, likes } });
     });
@@ -321,9 +325,8 @@ for (const language of Object.keys(SITE)) {
 
 for (const count of [0, 3]) {
   test(`likes ranking handles ${count} liked plugins`, async ({ page }) => {
-    await stubRankingStats(page);
     const names = Object.fromEntries(Array.from({ length: count }, (_, at) => [`demo-${at}`, [`Demo ${at}`, null, '../../plugins/demo/']]));
-    await page.route('https://dshopen.org/api/likes.json', route => route.fulfill({ json: { likes: Object.fromEntries(Object.keys(names).map(name => [name, 1])) } }));
+    await page.route(readEndpoint('likes.json'), route => route.fulfill({ json: { likes: Object.fromEntries(Object.keys(names).map(name => [name, 1])) } }));
     await page.route('**/stats/plugins.json', route => route.fulfill({ json: names }));
     await page.goto('./stats/');
     const section = page.locator('section[aria-labelledby="likes-title"]');
@@ -340,9 +343,7 @@ for (const count of [0, 3]) {
 }
 
 test('likes ranking failure keeps the selector hidden', async ({ page }) => {
-  await stubRankingStats(page);
-  // The site falls back to the Worker and then to the static copy, so all three fail here.
-  for (const url of ['https://dshopen.org/api/likes.json', 'https://dshopen.polang.workers.dev/api/likes.json', 'https://dshopen.org/likes.json']) {
+  for (const url of [readEndpoint('likes.json'), 'https://dshopen.org/likes.json']) {
     await page.route(url, route => route.fulfill({ status: 503, body: 'Unavailable' }));
   }
   await page.goto('./stats/');
@@ -355,16 +356,17 @@ test('statistics fall back to the static copy when the edge functions and the Wo
   const day = '2026-12-16';
   await page.clock.setFixedTime(new Date(`${day}T12:00:00Z`));
   const suspended = { status: 429, contentType: 'text/html', body: '<p>Edge function quota exceeded.</p>' };
-  await page.route('https://dshopen.org/api/stats.json', route => route.fulfill(suspended));
+  await page.route('https://dshopen.org/api/**', route => route.fulfill(suspended));
+  await page.route('**/stars.json', route => route.fulfill({ json: { history: [['2026-12-16', 321]] } }));
   // A blocked workers.dev hangs rather than failing; the Worker's few seconds run out and the copy answers.
   await page.route('https://dshopen.polang.workers.dev/**', () => {});
   await page.route('https://dshopen.org/stats.json', route => route.fulfill({ json: {
     total: 30, today: { day, reads: 3, readers: 2 },
     last30Days: { reads: 30, readers: 9, daily: [{ day, reads: 3, readers: 2 }] }, countries: { reads: [], readers: [] }
   } }));
-  await page.route('https://dshopen.org/api/likes.json', route => route.fulfill(suspended));
   await page.route('https://dshopen.org/likes.json', route => route.fulfill({ json: { schema: 1, likes: {} } }));
   await page.goto('./stats/');
   await expect(page.locator('[data-daily-table] tr')).toHaveCount(1, { timeout: 10_000 });
+  await expect(page.locator('.github-link [data-gh-stars]')).toHaveText('321');
   await expect(page.locator('.stats-page .is-error')).toHaveCount(0);
 });

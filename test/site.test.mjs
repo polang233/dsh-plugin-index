@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { COPY, HEADERS, LANGUAGES, renderStars, writeSite } from '../scripts/site.mjs';
+import { COPY, HEADERS, LANGUAGES, INITIAL_PLUGINS, edgeQuotaExceeded, pluginPageTitle, renderStars, writeSite } from '../scripts/site.mjs';
 
 const plugin = { repository: { url: 'https://github.com/owner/plugin' } };
 const snapshot = (stars, status = 'ok') => ({ repositories: { 'owner/plugin': { url: 'https://github.com/owner/plugin', stars, status, fetchedAt: '2026-10-18T05:26:39.262Z' } } });
@@ -95,6 +95,10 @@ test('site reports issues, offers ranking limits and cleans historical descripti
     const stats = await readFile(new URL(folder + 'stats/index.html', output), 'utf8');
     assert.ok(home.includes(`href="https://github.com/polang233/dsh-plugin-index/issues/new?template=bug.yml">${reports[language]}</a>`), language);
     assert.doesNotMatch(home, /template=plugin-remove\.yml|★\s*[\d,]+\s*[│|]/);
+    assert.match(home, /\{reads\}/);
+    assert.match(stats, /data-tile="todayReads"/);
+    assert.match(stats, /data-tile="monthReads"/);
+    assert.doesNotMatch(home + stats, /\{readers\}|todayReaders|monthReaders|data-series="readers"|metricReaders/);
     assert.match(stats, /<label[^>]*data-like-limit-field[^>]*><span>[^<]+<\/span><select data-like-limit aria-controls="like-ranking" disabled>/);
     assert.deepEqual([...stats.matchAll(/<option value="(\d+)"( selected)?>Top \d+<\/option>/g)].map(([, value, selected]) => [Number(value), !!selected]), [[10, true], [20, false], [30, false], [40, false], [50, false]]);
   }
@@ -216,5 +220,89 @@ test('page titles are sized per page and the 404 page has its own layout', async
 test('home page titles stay within the 70 characters search engines show', () => {
   for (const [language, copy] of Object.entries(COPY)) {
     assert.ok([...copy.title].length <= 70, `${language} title is ${[...copy.title].length} characters: ${copy.title}`);
+  }
+});
+
+test('the static directory reaches the last batch and publication checks catch missing crawl files', async t => {
+  const { checkCrawlFiles } = await import('../scripts/check-published.mjs');
+  const { INDEXNOW_KEY } = await import('../scripts/indexnow.mjs');
+  const dir = await mkdtemp(join(tmpdir(), 'directory-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = pathToFileURL(dir + '/');
+  const names = Array.from({ length: INITIAL_PLUGINS }, (_, i) => 'sample-' + i);
+  const last = '@example/sample-tool-with-a-long-package-name';
+  names.push(last);
+  const plugins = names.map(name => ({ name, versions: [{ version: '1.0.0', source: { type: 'npm' } }] }));
+  const read = path => readFile(new URL(path, output), 'utf8');
+  await writeSite({ format: 1, plugins }, { generatedAt: '2026-12-16T01:00:00Z' }, {}, {}, {}, { output });
+  const base = 'https://dshopen.org/';
+  const fetchFiles = async url => {
+    const path = url.pathname.slice(1);
+    return new Response(await read(path.endsWith('/') ? path + 'index.html' : path));
+  };
+  const pages = JSON.parse(await read('page-versions.json')).pages;
+  const sitemap = await read('sitemap.xml');
+  assert.doesNotMatch(sitemap, /<lastmod>/);
+  assert.equal(await checkCrawlFiles(base, names, fetchFiles), Object.keys(pages).length);
+  for (const prefix of ['', 'zh/', 'zh-tw/']) {
+    const home = await read(prefix + 'index.html');
+    assert.match(home, /class="directory-link" href="[^"]*plugins\/"/);
+    assert.ok(!home.includes(last));
+    const path = prefix + 'plugins/';
+    assert.ok(pages[base + path]);
+    assert.ok((await read(path + 'index.html')).includes(`href="${last}/"`));
+    const detail = await read(path + last + '/index.html');
+    assert.ok(detail.includes(`href="${base}${path}${last}/"`));
+    assert.ok(detail.includes('dshopen.polang.workers.dev%2Fbadge%2F'));
+    assert.ok(detail.match(/<title>(.*?)<\/title>/)[1].length <= 70);
+  }
+  assert.ok(pluginPageTitle(last, 'en').startsWith(last));
+  assert.equal(Array.from(pluginPageTitle('🚀'.repeat(72), 'en')).length, 70);
+  assert.equal(pluginPageTitle('Demo', 'en'), COPY.en.pluginTitle('Demo'));
+  for (const [path, body, error] of [
+    ['robots.txt', 'User-agent: *\nDisallow: /', /robots/],
+    [INDEXNOW_KEY + '.txt', 'wrong', /key file/],
+    ['sitemap.xml', sitemap.replace(base + 'plugins/' + last + '/', base), /Sitemap/],
+    ['plugins/', '<html>oops</html>', /directory/]
+  ]) {
+    await assert.rejects(checkCrawlFiles(base, names, url => url.pathname === '/' + path ? new Response(body) : fetchFiles(url)), error);
+  }
+});
+
+test('only the EdgeOne quota response disables automatic gateway reads', async () => {
+  const html = (status, body) => async url => {
+    assert.equal(url, 'https://dshopen.org/api/network-health');
+    return new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
+  };
+  const quota = '<p>Edge function quota exceeded.</p>';
+  assert.equal(await edgeQuotaExceeded(html(429, quota)), true);
+  assert.equal(await edgeQuotaExceeded(html(429, 'Too many requests')), false);
+  assert.equal(await edgeQuotaExceeded(html(503, quota)), false);
+  assert.equal(await edgeQuotaExceeded(async () => Response.json({ error: quota }, { status: 429 })), false);
+  assert.equal(await edgeQuotaExceeded(async () => { throw new Error('timeout'); }), false);
+  assert.equal(await edgeQuotaExceeded(async () => Response.json({ snapshot: true })), false);
+});
+
+test('quota suspension changes read endpoints for one build and preserves the signed vote route', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'site-quota-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = pathToFileURL(dir + '/');
+  const index = { format: 1, plugins: [{ name: 'demo', versions: [] }] };
+  for (const edgeSuspended of [true, false]) {
+    await writeSite(index, {}, {}, {}, {}, { output, edgeSuspended });
+    const base = edgeSuspended ? 'https://dshopen.polang.workers.dev' : 'https://dshopen.org';
+    for (const path of ['index.html', 'zh/stats/index.html', 'plugins/demo/index.html']) {
+      const html = await readFile(new URL(path, output), 'utf8');
+      const messages = JSON.parse(html.match(/<script id="site-messages" type="application\/json">(.*?)<\/script>/)[1]);
+      assert.equal(messages.starsApi, base + '/api/stars');
+      assert.equal(messages.likesUrl, base + '/api/likes.json');
+      assert.equal(messages.statsUrl, base + '/api/stats.json');
+      assert.equal(messages.likeApi, 'https://dshopen.org/api/like');
+      if (path.includes('stats/')) {
+        assert.ok(html.includes(`data-stats="${messages.statsUrl}"`));
+        assert.ok(html.includes(`href="${messages.statsUrl}"`));
+        assert.equal(JSON.parse(html.match(/<script id="stats-messages" type="application\/json">(.*?)<\/script>/)[1]).likesUrl, messages.likesUrl);
+      }
+    }
   }
 });

@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { collectGitHub, collectStarHistory, publishedSnapshot } from './github.mjs';
 import { collectDownloads } from './downloads.mjs';
 import { applyMarketDisplay } from './market-display.mjs';
-import { writeSite } from './site.mjs';
+import { edgeQuotaExceeded, writeSite } from './site.mjs';
 import { buildIndex, releasesOf } from './lib.mjs';
 import { collectEndorsements } from './endorsements.mjs';
 import { assertNotWithdrawn, readWithdrawn } from './withdrawn.mjs';
@@ -86,6 +86,8 @@ await writeFile(new URL('added.json', output), `${JSON.stringify(added, null, 2)
 // data/star-history.json seeds the history from before builds could read it.
 const stars = await collectStarHistory('polang233/dsh-plugin-index', { previous: await publishedSnapshot('stars.json') ?? await readJson(new URL('stars.json', output)) ?? await readJson(new URL('../data/star-history.json', import.meta.url)) });
 if (stars) await writeFile(new URL('stars.json', output), `${JSON.stringify(stars)}\n`);
-await writeSite(index, evidence, github, downloads, display);
+const edgeSuspended = await edgeQuotaExceeded();
+if (edgeSuspended) console.warn('EdgeOne function quota exhausted. This release will read statistics directly from the Worker.');
+await writeSite(index, evidence, github, downloads, display, { edgeSuspended });
 console.log(`Generated format-1 index: ${index.plugins.length} plugins; official validator ${evidence.validator.version}; ${built.evidence.failures.length} failing packages.`);
 console.log(`GitHub metadata: ${evidence.github.fetched} fetched, ${evidence.github.cached} cached, ${evidence.github.unavailable} unavailable.`);

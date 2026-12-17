@@ -7,6 +7,7 @@ import {LABELS} from './labels.mjs';
 import {checkRecommendationSnapshot} from './recommendation-state.mjs';
 import {REVIEW_SOURCE, maintainerReviewFor, validateMaintainerReviews} from './maintainer-reviews.mjs';
 import {stripStarPrefix} from './descriptions.mjs';
+import {INDEXNOW_KEY} from './indexnow.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -71,7 +72,37 @@ async function readUrl(url, fetchImpl, maxBytes = 8 * 1024 * 1024) {
     if (length > maxBytes) throw new Error('Response exceeds byte limit: ' + url);
     chunks.push(chunk);
   }
-  return {bytes: Buffer.concat(chunks), type: response.headers.get('content-type') ?? ''};
+  return {bytes: Buffer.concat(chunks), type: response.headers.get('content-type') ?? '', robots: response.headers.get('x-robots-tag') ?? ''};
+}
+
+// Check the public crawler entry points separately from DSH's JSON endpoint.
+export async function checkCrawlFiles(indexUrl, names, fetchImpl = fetch) {
+  const read = async path => (await readUrl(new URL(path, indexUrl), fetchImpl)).bytes.toString('utf8');
+  const robots = await read('robots.txt');
+  if (!/^User-agent: \*\s+Allow: \/\s+Sitemap: https:\/\/dshopen\.org\/sitemap\.xml\s*$/i.test(robots)) throw new Error('Unexpected robots.txt');
+  if ((await read(INDEXNOW_KEY + '.txt')).trim() !== INDEXNOW_KEY) throw new Error('IndexNow key file mismatch');
+  const xml = await read('sitemap.xml');
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  const expected = new Set();
+  for (const prefix of ['', 'zh/', 'zh-tw/', 'ja/', 'ko/']) {
+    const base = 'https://dshopen.org/' + prefix;
+    expected.add(base);
+    expected.add(base + 'stats/');
+    if (prefix === 'ja/' || prefix === 'ko/') continue;
+    expected.add(base + 'plugins/');
+    for (const name of names) expected.add(base + 'plugins/' + name + '/');
+    const directory = await readUrl(new URL(prefix + 'plugins/', indexUrl), fetchImpl);
+    const html = directory.bytes.toString('utf8');
+    const links = new Set([...html.matchAll(/<li><a href="([^"]+)\/">/g)].map(match => match[1]));
+    if (/noindex/i.test(directory.robots) || !html.includes('name="robots" content="index,follow"') ||
+        !html.includes(`rel="canonical" href="${base}plugins/"`) || names.some(name => !links.has(name))) {
+      throw new Error('Missing or incomplete plugin directory: ' + base);
+    }
+  }
+  if (!xml.trimEnd().endsWith('</urlset>') || locations.length !== expected.size || locations.some(url => !expected.delete(url))) {
+    throw new Error('Sitemap does not match the published catalog');
+  }
+  return locations.length;
 }
 
 /** Check the deployed catalog and every referenced author icon, without redirects. */
@@ -81,6 +112,7 @@ export async function checkPublished(indexUrl, {expectedNames, expectedTitle, ve
   const index = JSON.parse(raw.bytes);
   if (index.format !== 1 || !Array.isArray(index.plugins) || !index.plugins.length) throw new Error('Missing format-1 plugins');
   const names = index.plugins.map(plugin => plugin.name);
+  if (new URL(indexUrl).hostname === 'dshopen.org') await checkCrawlFiles(indexUrl, names, fetchImpl);
   if (new Set(names).size !== names.length) throw new Error('Published package names are duplicated');
   if (expectedNames && JSON.stringify([...names].sort()) !== JSON.stringify([...expectedNames].sort())) throw new Error('Published catalog differs from the source allowlist');
   if (expectedTitle && JSON.stringify(index.title) !== JSON.stringify(expectedTitle)) throw new Error('Published market title differs from this release');

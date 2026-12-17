@@ -70,9 +70,11 @@ const WORKER_ORIGIN = 'https://dshopen.polang.workers.dev';
 const api = async (url, init) => {
   const target = new URL(worker(url));
   const candidates = [target.href];
-  if (!apiOrigin && target.origin === 'https://dshopen.org' && target.pathname.startsWith('/api/')) {
-    candidates.push(WORKER_ORIGIN + target.pathname + target.search);
-    if (!init && target.pathname.endsWith('.json')) candidates.push(target.origin + target.pathname.slice(4));
+  // During a confirmed quota suspension the generated read URLs already point at the Worker.
+  const primary = 'https://dshopen.org';
+  if (!apiOrigin && [primary, WORKER_ORIGIN].includes(target.origin) && target.pathname.startsWith('/api/')) {
+    if (target.origin === primary) candidates.push(WORKER_ORIGIN + target.pathname + target.search);
+    if (!init && target.pathname.endsWith('.json')) candidates.push(primary + target.pathname.slice(4));
   }
   let failure = new Error('unavailable');
   for (const candidate of candidates) {
@@ -420,11 +422,11 @@ if (viewer && viewer.showModal) {
   }
 }
 
-// Today's readers of the index, from the Worker; the line keeps its height while loading and stays blank if the stats are unavailable.
+// Today's index loads; the line keeps its height while loading and stays blank if the stats are unavailable.
 const usage = document.querySelector('[data-usage]');
 if (usage) {
   api(text.statsUrl).then(response => response.ok ? response.json() : Promise.reject()).then(({ today }) => {
-    if (!Number.isSafeInteger(today?.readers) || today.readers < 1) return;
+    if (!Number.isSafeInteger(today?.reads) || today.reads < 1) return;
     const parts = text.usage.split(/(\{\w+\})/).map(part => {
       const key = part.match(/^\{(\w+)\}$/)?.[1];
       if (!key) return document.createTextNode(part);
@@ -701,7 +703,10 @@ for (const button of document.querySelectorAll('[data-copy-text]')) {
 // The project's live star count, for the GitHub link's hover and the footer.
 const starSlots = document.querySelectorAll('[data-gh-stars]');
 if (starSlots.length) {
-  api(text.starsApi).then(response => response.ok ? response.json() : Promise.reject()).then(({ stars }) => {
+  api(text.starsApi).then(response => response.ok ? response.json() : Promise.reject()).catch(async () => {
+    const history = await getJson(text.starsHistory ?? 'https://dshopen.org/stars.json');
+    return { stars: history.history?.at(-1)?.[1] };
+  }).then(({ stars }) => {
     if (!Number.isSafeInteger(stars)) return;
     starSlots.forEach(slot => { slot.textContent = numbers.format(stars); slot.closest('a')?.classList.add('has-stars'); });
   }).catch(() => {});
@@ -710,7 +715,7 @@ if (starSlots.length) {
 // Coming back from the page cache should never leave the page faded out.
 window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
 
-// Usage stats page: tiles, the trend lines (loads, people, catalog size and stars) and the country and region shares.
+// Usage stats page: tiles, the trend lines (loads, catalog size and stars) and the country and region shares.
 const statsRoot = document.querySelector('[data-stats]');
 if (statsRoot) {
   const words = JSON.parse(document.querySelector('#stats-messages').textContent);
@@ -718,7 +723,6 @@ if (statsRoot) {
   const percent = new Intl.NumberFormat(words.locale, { style: 'percent', maximumFractionDigits: 1 });
   const shortDay = new Intl.DateTimeFormat(words.locale, { month: 'numeric', day: 'numeric', timeZone: 'UTC' });
   const longDay = new Intl.DateTimeFormat(words.locale, { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short', timeZone: 'UTC' });
-  const dateOnly = new Intl.DateTimeFormat(words.locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   let regionNames;
   try { regionNames = new Intl.DisplayNames([words.locale], { type: 'region' }); } catch { /* Older browsers show the code. */ }
   const regionName = code => code === 'XX' ? words.unknownRegion : words.regionNames[code] ?? regionNames?.of(code) ?? code;
@@ -766,7 +770,7 @@ if (statsRoot) {
     for (let at = Date.parse(`${today}T00:00:00Z`); days.length < 30; at -= 86_400_000) {
       const day = new Date(at).toISOString().slice(0, 10);
       if (day < first) break;
-      days.unshift({ day, reads: known.get(day)?.reads ?? 0, readers: known.get(day)?.readers ?? 0, today: day === today });
+      days.unshift({ day, reads: known.get(day)?.reads ?? 0, today: day === today });
     }
     return days;
   };
@@ -795,7 +799,7 @@ if (statsRoot) {
     return { min: lower, max: lower + step * ticks, step, ticks };
   };
 
-  // Trends: loads, people, catalog size and GitHub stars over the same days, each switched on or off from its chip.
+  // Trends: loads, catalog size and GitHub stars over the same days, each switched on or off from its chip.
   // One line is drawn against its own axis; with several, each is scaled to its own range so their shapes compare,
   // and the axis keeps the first one's numbers.
   const chartBox = statsRoot.querySelector('[data-daily]');
@@ -803,7 +807,7 @@ if (statsRoot) {
   chartBox.append(tooltip);
   let days = [];
   let starHistory;
-  const SERIES = ['reads', 'readers', 'plugins', 'stars'];
+  const SERIES = ['reads', 'plugins', 'stars'];
   const active = new Set(['reads']);
   // The latest recorded value on or before a day, from [day, value] pairs in date order.
   const stepValue = (pairs, day) => { let value = 0; for (const [at, count] of pairs ?? []) { if (at > day) break; value = count; } return value; };
@@ -907,10 +911,10 @@ if (statsRoot) {
     }).observe(chartBox);
   }
 
-  // A donut of the UN regions: one slice per region with people, a 2px gap between slices and the total in the middle.
-  const drawRegions = (rows, total, key) => {
+  // A donut of the UN regions: one slice per region with loads, a 2px gap between slices and the total in the middle.
+  const drawRegions = (rows, total) => {
     const sums = new Map();
-    for (const row of rows) { const region = continentOf[row.country] ?? 'Unknown'; sums.set(region, (sums.get(region) ?? 0) + row[key]); }
+    for (const row of rows) { const region = continentOf[row.country] ?? 'Unknown'; sums.set(region, (sums.get(region) ?? 0) + row.reads); }
     const slices = REGION_ORDER.filter(region => sums.get(region)).map(region => ({ region, value: sums.get(region) }));
     const size = 220, center = size / 2, outer = 104, inner = 66;
     const root = svg('svg', { viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': slices.map(slice => `${words.regions[slice.region]} ${percent.format(slice.value / total)}`).join(', ') });
@@ -934,7 +938,7 @@ if (statsRoot) {
     const value = svg('text', { x: center, y: center + 2, 'text-anchor': 'middle', class: 'donut-value' });
     value.textContent = number.format(total);
     const label = svg('text', { x: center, y: center + 22, 'text-anchor': 'middle', class: 'donut-label' });
-    label.textContent = key === 'reads' ? words.metricReads : words.metricReaders;
+    label.textContent = words.metricReads;
     root.append(value, label);
     statsRoot.querySelector('[data-regions]').replaceChildren(root);
     statsRoot.querySelector('[data-region-legend]').replaceChildren(...slices.map(slice => {
@@ -949,33 +953,32 @@ if (statsRoot) {
 
   const drawCountries = countries => {
     const list = statsRoot.querySelector('[data-countries]');
-    // Cloudflare analytics report loads; the Worker's own D1 counts report people.
-    const key = countries?.metric === 'reads' ? 'reads' : 'readers';
-    const rows = (countries?.last30Days ?? []).filter(row => Number.isSafeInteger(row[key]) && row[key] > 0);
-    const total = rows.reduce((sum, row) => sum + row[key], 0);
+    // D1 also returns partial reader counts and may sort by them. Rank all sources by loads.
+    const rows = (countries?.last30Days ?? []).filter(row => Number.isSafeInteger(row.reads) && row.reads > 0)
+      .sort((a, b) => b.reads - a.reads);
+    const total = rows.reduce((sum, row) => sum + row.reads, 0);
     statsRoot.querySelector('[data-countries-empty]').hidden = total > 0;
     statsRoot.querySelector('[data-geo]').hidden = !total;
     if (!total) return;
-    drawRegions(rows, total, key);
+    drawRegions(rows, total);
     const note = statsRoot.querySelector('[data-countries-note]');
-    if (key === 'reads') note.textContent = words.countriesNoteLoads;
-    else if (countries.since) note.textContent = words.countriesNote.replace('{since}', dateOnly.format(new Date(`${countries.since}T00:00:00Z`)));
+    note.textContent = countries.source === 'cloudflare' ? words.countriesNoteLoads : words.countriesNote;
     // The eight largest by name, the rest folded into one row so the bars stay comparable.
     const shown = rows.slice(0, 8);
     const rest = rows.slice(8);
-    if (rest.length) shown.push({ country: '', [key]: rest.reduce((sum, row) => sum + row[key], 0), label: words.otherRegions.replace('{count}', rest.length) });
-    const largest = Math.max(...shown.map(row => row[key]));
+    if (rest.length) shown.push({ country: '', reads: rest.reduce((sum, row) => sum + row.reads, 0), label: words.otherRegions.replace('{count}', rest.length) });
+    const largest = Math.max(...shown.map(row => row.reads));
     list.replaceChildren(...shown.map(row => {
       const item = document.createElement('li');
       item.className = row.country ? '' : 'is-other';
-      const share = row[key] / total;
+      const share = row.reads / total;
       item.innerHTML = '<span class="country-name"></span><span class="country-track"><span class="country-fill"></span></span><span class="country-value"><strong></strong><small></small></span>';
       item.querySelector('.country-name').textContent = row.label ?? regionName(row.country);
       // A square-root scale: one dominant country no longer flattens the rest into slivers; the percentage stays exact.
-      item.querySelector('.country-fill').style.width = `${Math.max(3, Math.sqrt(row[key] / largest) * 100)}%`;
+      item.querySelector('.country-fill').style.width = `${Math.max(3, Math.sqrt(row.reads / largest) * 100)}%`;
       item.querySelector('strong').textContent = percent.format(share);
-      item.querySelector('small').textContent = number.format(row[key]);
-      item.title = `${item.querySelector('.country-name').textContent}: ${number.format(row[key])} · ${percent.format(share)}`;
+      item.querySelector('small').textContent = number.format(row.reads);
+      item.title = `${item.querySelector('.country-name').textContent}: ${number.format(row.reads)} · ${percent.format(share)}`;
       return item;
     }));
   };
@@ -985,11 +988,11 @@ if (statsRoot) {
     days = daysOf((data.last30Days?.daily ?? []).filter(row => /^\d{4}-\d{2}-\d{2}$/.test(row.day)));
     const yesterday = days.length > 1 ? days[days.length - 2] : undefined;
     const note = (key, value) => Number.isSafeInteger(value) ? words.tileNotes[key].replace('{value}', number.format(value)) : '';
-    tile('todayReaders', data.today?.readers, note('yesterday', yesterday?.readers));
-    tile('monthReaders', data.last30Days?.readers, days.length ? note('average', Math.round((data.last30Days?.readers ?? 0) / days.length)) : '');
+    tile('todayReads', data.today?.reads, note('yesterday', yesterday?.reads));
+    tile('monthReads', data.last30Days?.reads, days.length ? note('average', Math.round((data.last30Days?.reads ?? 0) / days.length)) : '');
     statsRoot.querySelector('[data-daily-table]').replaceChildren(...[...days].reverse().map(day => {
       const row = document.createElement('tr');
-      for (const value of [longDay.format(new Date(`${day.day}T00:00:00Z`)), number.format(day.readers), number.format(day.reads)]) {
+      for (const value of [longDay.format(new Date(`${day.day}T00:00:00Z`)), number.format(day.reads)]) {
         const cell = document.createElement('td');
         cell.textContent = value;
         row.append(cell);

@@ -4,7 +4,7 @@
 
 ## 使用统计
 
-**索引使用量**是 DSH 读取索引的总次数，每次在「发现」里打开或刷新这个市场都会读取一次（DSH 会缓存约 10 分钟）；**今日使用**是今天的次数。读取者按「IP + 浏览器标识」的加盐哈希按天去重，不保存 IP，明细见 [stats.json](https://dshopen.org/api/stats.json)。只统计 dshopen.org，旧的 github.io 地址无法统计。
+**索引使用量**是 DSH 读取索引的总次数，每次在「发现」里打开或刷新这个市场都会读取一次（DSH 会缓存约 10 分钟）；**今日使用**是今天的次数。读取者按「IP + 浏览器标识」的加盐哈希按天去重，不保存 IP，明细见 [stats.json](https://dshopen.polang.workers.dev/stats.json)。只统计 dshopen.org，旧的 github.io 地址无法统计。
 
 ## 目录结构
 
@@ -171,7 +171,9 @@ pnpm check:published https://dshopen.org/index.json
 
 ## 读取统计
 
-读取次数记在 D1 数据库 `dshopen-stats`，可从 `https://dshopen.org/api/stats.json` 查看。使用 `dshopen-check` 用户代理的请求不计入 Worker 自己的统计。README 徽章直接读取 Worker（`https://dshopen.polang.workers.dev/stats.json`）。每次发布 EdgeOne 时还会把 `stats.json` 和 `likes.json` 的副本作为静态文件放在站点根目录；边缘函数不可用时，网站先改读 Worker，再读这些副本。
+读取次数记在 D1 的 `dshopen-stats`。Worker 自己统计时跳过 `dshopen-check`。网站通常先通过 EdgeOne 读取统计、点赞数和项目 Star，再尝试 Cloudflare Worker。每次完整构建会检查一次 `/api/network-health`，只有收到明确说明边缘函数配额耗尽的 HTML 429，才会让该版本的自动读取直接走 Worker。配额恢复后的下一次正常构建会恢复原顺序。Worker 无法访问或超过 5 秒未响应时，页面可用发布时的 `stats.json`、`likes.json` 或 `stars.json`，数据可能滞后。点赞写入仍优先走签名网关。README 和详情页生成的徽章都直接读取 Worker。
+
+网站的首页、统计卡片、每日趋势和地区分布均显示加载次数。EdgeOne 的汇总数据无法用于去重，API 中保留的 `readers` 字段只覆盖 Worker 直接统计的请求，不能用来估算全站人数。
 
 EdgeOne 上的 `index.json` 是静态文件，因为每次读取都跑边缘函数会用完 Makers 免费版的 CPU 配额。这部分读取改从 EdgeOne 的请求分析里复制：`dshopen-read-counter` Worker 调用 `DescribeTopL7AnalysisData`，按国家查询 `dshopen.org` 上 `/index.json` 成功（200 或 304）的加载次数，每次查一个 UTC 小时。每 15 分钟查最近 2 小时，每轮构建查最近 24 小时（免费版只能查最近 24 小时）。小时数据存在 `edgeone_hours`，再通过单独的水位表 `edgeone_sync` 累加到 `reads` 和 `countries`。这些加载没有用户数，用户数只来自 Worker 自己收到的读取。
 
@@ -210,10 +212,26 @@ Worker 同时提供点赞接口，供 `dsh-open-market` 插件的「开放市场
 
 规则：每人每天对同一个插件只计一次，点赞和安装共用这一次；每人每天最多 100 次；按每天加盐的地址哈希去重，IPv6 按 /64 网段合并，不保存原始地址。自 2026-11-09 UTC 起，低于 50 赞不衰减；达到 50 后，每满 3 天减去当前赞数的 1%，向下取整且至少减 1，降到 50 以下就停止。有效新赞把赞数补回 50 时，从当天 UTC 日期重新计时。切换前的周期沿用每 3 天减 1，读取和有效点赞时按日期惰性结算。不在当前 `index.json` 里的包名一律拒绝。点赞表 `likes` 与每日去重表 `like_votes` 也在 `cloudflare/schema.sql` 里，部署前运行上面的 `d1 execute` 建表。插件中的点赞为匿名计数，始终开启。
 
+## 搜索引擎收录
 
 `sitemap.xml` 列出英文、简体和繁体的全部页面，以及日文、韩文的首页和统计页，并带 `hreflang` 对应关系（`zh-TW` 和 `zh-HK` 指向繁体页面）。在 Google Search Console 和 Bing Webmaster Tools 各提交一次 `https://dshopen.org/sitemap.xml`。
 
-Bing、Yandex 等搜索引擎还通过 IndexNow 获知更新：每次构建生成 `page-versions.json`（每个页面一个内容指纹）和根目录的密钥文件，EdgeOne 发布后 `scripts/indexnow.mjs` 只提交指纹变化的页面和每次都会变的首页、统计页。IndexNow 出错不影响发布。Google 不支持 IndexNow，靠 sitemap 抓取。
+英文、简体和繁体的 `plugins/` 分类目录在 HTML 中直接链接全部详情页，不依赖首页的加载按钮。站点地图省略没有可靠修改时间的 `lastmod`。主站发布检查会核对 robots.txt、IndexNow 验证文件、站点地图和三份静态目录。
+
+IndexNow 在 EdgeOne 发布检查通过后运行。Actions 缓存上一次 IndexNow 接受的 `page-versions.json`。每次提交内容指纹变化的页面，以及首页和统计页。提交失败不影响发布，下一次仍会尝试未提交的变化。缓存缺失时先用部署前的在线清单作基准，两者均不可用才全量提交。Google 不使用 IndexNow。
+
+### Search for Agents 试点准备
+
+保留 EdgeOne 主站和 DSH 的索引地址。先核对 Cloudflare 账户的 [AI Search 配额和计费](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)。建议用[内置存储](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/)做独立试点，只上传两份公开的 Markdown。用完整包名区分 `@aiwayds/dsh-cron` 和 `@maci0/dsh-cron`，每份写明版本、中英文名称、描述和两种语言的主站链接。无需同步整个网站。
+
+按[官方接入说明](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)将试点实例绑定到同一账户中由 Cloudflare 代理的子域名。设置 `PILOT_HOST` 后检查搜索入口和结果。`dsh-cron` 应能找到两者，`定时调度` 应命中 `@aiwayds/dsh-cron`，`/cron` 应命中 `@maci0/dsh-cron`。核对 Markdown 指向主站详情页。另行测试目标 Agent 能否从 EdgeOne 页面发现跨域入口，通过后再公布。回退时解除绑定，另行确认试点数据的保留或清理，解绑会保留索引。
+
+```sh
+curl -fsS "https://${PILOT_HOST:?}/" | grep 'agent:endpoint'
+curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=dsh-cron'
+curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=定时调度'
+curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=/cron'
+```
 
 部署后的检查请求带 `dshopen-check` 这个 user-agent，不计入统计。
 

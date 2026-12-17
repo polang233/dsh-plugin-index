@@ -4,7 +4,7 @@
 
 ## Usage stats
 
-*Index usage* counts every time DSH loads this market from dshopen.org, which happens when Discover opens or refreshes (DSH caches it for about ten minutes). *Usage today* is today's share. Readers are deduplicated per day with a salted hash of IP and user agent; IPs are never stored. Details live in [stats.json](https://dshopen.org/api/stats.json). Only dshopen.org is counted; the earlier github.io endpoint has no usage statistics.
+*Index usage* counts every time DSH loads this market from dshopen.org, which happens when Discover opens or refreshes (DSH caches it for about ten minutes). *Usage today* is today's share. Readers are deduplicated per day with a salted hash of IP and user agent; IPs are never stored. Details live in [stats.json](https://dshopen.polang.workers.dev/stats.json). Only dshopen.org is counted; the earlier github.io endpoint has no usage statistics.
 
 ## Directory structure
 
@@ -155,7 +155,9 @@ pnpm check:published https://dshopen.org/index.json
 
 ## Read statistics
 
-Reads are recorded in D1 (`dshopen-stats`) and reported at `https://dshopen.org/api/stats.json`. Requests with the `dshopen-check` user agent are excluded from the Worker's own counts. The README badges read the Worker directly (`https://dshopen.polang.workers.dev/stats.json`). Each EdgeOne release also publishes copies of `stats.json` and `likes.json` as static files at the site root; when the edge functions are unavailable the site falls back to the Worker and then to these copies.
+D1 records reads in `dshopen-stats`. The Worker excludes the `dshopen-check` user agent from its own counts. The site normally reads statistics, likes and GitHub stars through EdgeOne first, then the Cloudflare Worker. Each full build checks `/api/network-health` once. Only an HTML 429 explicitly reporting exhausted edge function quota starts automatic reads at the Worker for that release. The next healthy build restores the original order. If the Worker cannot respond within five seconds, the site can use the last published `stats.json`, `likes.json` or `stars.json`. These snapshots can lag behind live counts. Votes still use the signed gateway first. Both README badges and the snippets on plugin pages use the Worker directly.
+
+The home page, statistics tiles, daily chart and geographic breakdown use loads. EdgeOne aggregates lack the information needed to count distinct visitors. The API retains `readers` for compatibility, but it covers only requests counted directly by the Worker.
 
 EdgeOne serves `index.json` as a static file, because running an edge function for every read used up the Makers free plan's CPU quota. Its reads are copied from EdgeOne's request analytics instead: the `dshopen-read-counter` Worker asks `DescribeTopL7AnalysisData` for successful (200 or 304) loads of `/index.json` on `dshopen.org` by country, one UTC hour at a time, every quarter hour for the last two hours and on each build round for the last 24 (the free plan answers only for the last 24 hours). Hours are kept in `edgeone_hours` and added to `reads` and `countries` through their own watermark, `edgeone_sync`. These loads carry no people counts, so people come only from reads the Worker sees itself.
 
@@ -194,10 +196,26 @@ The Worker also serves likes for the Open Market tab of the `dsh-open-market` pl
 
 Each person likes a plugin at most once a day, and a like and an install share that once; each person has at most 100 a day. Voters are deduplicated with a daily salted address hash, with IPv6 addresses grouped by /64; raw addresses are not stored. Starting on 2026-11-09 UTC, totals below 50 do not decay. Every full three-day cycle deducts 1% of the current total, rounded down with a minimum deduction of one, and stops below 50. A counted vote bringing the total back to 50 starts a new cycle from that UTC day. Earlier cycles retain the previous one-like deduction; reads and counted votes settle the total lazily by date. Names missing from the current `index.json` are refused. The `likes` table and the daily `like_votes` table are in `cloudflare/schema.sql`; run the `d1 execute` above before deploying. Likes are anonymous counts and are always enabled in the plugin.
 
+## Search discovery
 
 `sitemap.xml` lists every English, Simplified and Traditional Chinese page, plus the Japanese and Korean home and stats pages, with `hreflang` alternates (`zh-TW` and `zh-HK` point to the Traditional pages). Submit `https://dshopen.org/sitemap.xml` once in Google Search Console and Bing Webmaster Tools.
 
-Bing, Yandex and other engines also hear about changes through IndexNow. Each build writes `page-versions.json` (one content fingerprint per page) and the key file at the site root; after the EdgeOne release, `scripts/indexnow.mjs` submits only pages whose fingerprint changed, plus the home and stats pages, which change every build. An IndexNow failure does not fail the release. Google does not support IndexNow and relies on the sitemap.
+Each English and Chinese `plugins/` directory links to every detail page in HTML without relying on the home page’s load button. The sitemap omits `lastmod` because build time does not track edits to individual pages. Publication checks on the primary domain cover robots.txt, the IndexNow key file, the sitemap and all three directories.
+
+After the EdgeOne checks, IndexNow receives changed pages plus home and stats pages. Actions caches `page-versions.json` only after IndexNow accepts the submission. A failed submission leaves the release intact and the outstanding changes eligible for the next run. On a cache miss, use the live manifest before deployment. Submit all pages only if neither baseline is available. Google does not use IndexNow.
+
+### Search for Agents pilot
+
+Keep the main site on EdgeOne and leave the DSH index URL unchanged. Check [AI Search limits and billing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/) first. Start an isolated [upload-only instance](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/) with two public Markdown files. Distinguish `@aiwayds/dsh-cron` and `@maci0/dsh-cron` by full package name. Include the version, names, descriptions and canonical links in English and Simplified Chinese. No site-wide crawl is needed.
+
+Use the [setup guide](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) to bind the instance to a Cloudflare-proxied subdomain in the same account. Set `PILOT_HOST` and check discovery and results. Expect both packages for `dsh-cron`, `@aiwayds/dsh-cron` for `定时调度`, and `@maci0/dsh-cron` for `/cron`. Verify that the Markdown links to the original detail pages. Test cross-origin discovery from an EdgeOne page with the intended agent before advertising the endpoint. Unlinking the pilot hostname leaves the index in storage, so review retention separately.
+
+```sh
+curl -fsS "https://${PILOT_HOST:?}/" | grep 'agent:endpoint'
+curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=dsh-cron'
+curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=定时调度'
+curl -fsSG "https://${PILOT_HOST:?}/.well-known/search" --data-urlencode 'q=/cron'
+```
 
 ## Images
 
