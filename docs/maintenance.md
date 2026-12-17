@@ -204,21 +204,19 @@ Each English and Chinese `plugins/` directory links to every detail page in HTML
 
 After the EdgeOne checks, IndexNow receives changed pages plus home and stats pages. Actions caches `page-versions.json` only after IndexNow accepts the submission. A failed submission leaves the release intact and the outstanding changes eligible for the next run. On a cache miss, use the live manifest before deployment. Submit all pages only if neither baseline is available. Google does not use IndexNow.
 
-### Search for Agents pilot
+### Search for Agents
 
-The [pilot](https://search.dshopen.org/) runs on the separate `dshopen-search` Worker. It queries the `dshopen-plugins` Cloudflare AI Search instance through a binding. The Worker serves a compatible GET endpoint and enforces a daily limit. Leave the zone-wide feature off to avoid a second entry point outside that limit. EdgeOne continues to serve the primary domain. Only the English and Simplified Chinese pages for `@aiwayds/dsh-cron` and `@maci0/dsh-cron` advertise the endpoint.
+The [search endpoint](https://search.dshopen.org/) runs on a separate `dshopen-search` Worker. EdgeOne continues to serve the main site. Pages in all languages advertise the endpoint through `agent:endpoint`. All clients share ten searches per UTC day. A request counts before retrieval, even on failure. The endpoint returns 429 at the limit. Leave other public search endpoints off to prevent unmetered access.
 
-Every six hours the service binding reads public structured data from the deployed plugin pages. Each package has one bilingual Markdown file in [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/). Sync uploads changed files only and removes a pilot document only when both language pages return 404. It never requests index.json or increments load statistics.
+A ten-minute clock checks whether the six-hour sync is due. The service binding fetches the published `index.json` with the `dshopen-check` user agent to exclude sync from load statistics. Each listed plugin gets one bilingual Markdown file. Only new, changed, missing or failed items need uploading. Rank and star changes do not affect content. Removal requires a matching upload record and remote ID. A suspiciously small catalog preserves the previous snapshot. Sync runs in batches. Cloudflare can finish indexing after it acknowledges an upload.
 
-The pilot allows ten searches across all visitors per UTC day. Each request counts before retrieval, including failed searches. The endpoint returns 429 after the limit. This cap covers only this Worker. Check [shared account allowances and pricing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/) before expanding. The three queries below count toward the limit.
+The [sync status](https://search.dshopen.org/status.json) shows `reservedUnits` for the current UTC calendar month. Each attempted upload reserves its UTF-8 byte count plus 64 units, with a 2,048-byte document limit and a monthly ceiling of 2 million units. Failed uploads also count. When the next upload would exceed the ceiling, uploads pause until another sync finds sufficient budget. Cloudflare [bills final tokenized chunks](https://developers.cloudflare.com/ai-search/platform/limits-pricing/) against shared account allowances. Preserve the existing `pilot` object name so deployments retain both counters. No query text goes into the counters.
 
-Deploy search changes separately from the repository root with `npx -y wrangler@4.173.1 deploy --config cloudflare/search.wrangler.jsonc`. Verify the instance, service and hostname bindings before deployment. The site workflow only publishes discovery tags. To roll back, remove those tags first, then disable the search route and schedule. Unbinding leaves the index in storage.
+The site workflow updates discovery tags and the source catalog. Deploy search separately from the repository root with `npx -y wrangler@4.173.1 deploy --config cloudflare/search.wrangler.jsonc`, preserving the `dshopen-plugins` instance and main service bindings. Only the second example consumes a query.
 
 ```sh
-curl -fsS "https://search.dshopen.org/" | grep 'agent:endpoint'
-curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=dsh-cron'
-curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=定时调度'
-curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=/cron'
+curl -fsS https://search.dshopen.org/status.json
+curl -fsSG https://search.dshopen.org/.well-known/search --data-urlencode 'q=dsh-cron'
 ```
 
 ## Images

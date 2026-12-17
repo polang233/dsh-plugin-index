@@ -220,24 +220,20 @@ Worker 同时提供点赞接口，供 `dsh-open-market` 插件的「开放市场
 
 IndexNow 在 EdgeOne 发布检查通过后运行。Actions 缓存上一次 IndexNow 接受的 `page-versions.json`。每次提交内容指纹变化的页面，以及首页和统计页。提交失败不影响发布，下一次仍会尝试未提交的变化。缓存缺失时先用部署前的在线清单作基准，两者均不可用才全量提交。Google 不使用 IndexNow。
 
-### Search for Agents 限量试点
+### Search for Agents
 
-[试点](https://search.dshopen.org/)运行在独立的 `dshopen-search` Worker 上，通过实例绑定调用 Cloudflare AI Search 的 `dshopen-plugins`，主域名仍由 EdgeOne 服务。Worker 提供兼容的 GET 检索入口并自行控制额度。保持原生区域开关关闭，避免额外开放绕过计数的入口。仅 `@aiwayds/dsh-cron` 和 `@maci0/dsh-cron` 的英文和简体详情页声明该地址。
+[搜索入口](https://search.dshopen.org/)由独立的 `dshopen-search` Worker 提供。主站仍由 EdgeOne 服务，各语言网页通过 `agent:endpoint` 声明检索地址。全站共用每天 10 次查询额度，按 UTC 日期重置。查询前先预扣一次，调用失败也计入，额度耗尽时返回 429。不要另开会绕过计数的公共接口。
 
-每 6 小时通过服务绑定读取线上详情页的公开结构化数据。每个包在[内置存储](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/)中对应一份双语 Markdown。只上传变化的文档。两种语言都返回 404 才移除相应的试点文档。同步不读取 index.json，也不计入网站统计。
+每 10 分钟唤醒协调器检查时间，正常情况下每 6 小时同步一次。通过服务绑定读取已发布的 `index.json`，使用 `dshopen-check` 避免计入加载次数。每个在架插件对应一份中英文 Markdown。仅上传新增、变化、缺失或索引出错的文件，忽略 Star 数和排序变化。只删除有匹配上传记录的下架文件。目录异常缩小时保留上次可用数据。同步按批次执行，上传回执与 Cloudflare 完成索引之间有延迟。
 
-全站共用每天 10 次检索的上限，按 UTC 换日。请求在调用 AI Search 前计数，失败也消耗限额。达到上限后返回 429。这个限制只覆盖试点入口，扩展前核对[账户共享额度和费用](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)。下方三个查询也会占用额度。
+[同步状态](https://search.dshopen.org/status.json)中的 `reservedUnits` 是本服务按 UTC 自然月计算的保守预算。每次上传按 UTF-8 字节数加 64 预扣，单份最长 2048 字节，每月最多 200 万预算单位。上传失败也不退还。达到上限后暂停上传，后续同步会重新检查预算。实际[计费](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)按解析分块后的 token 数计算，额度由整个账户共享。保留现有 `pilot` 对象名称，避免部署时重置计数。原始查询词不写入计数表。
 
-搜索 Worker 独立部署。修改 Worker 时，在仓库根目录运行 `npx -y wrangler@4.173.1 deploy --config cloudflare/search.wrangler.jsonc`。上线前确认绑定的实例、主站服务和子域名均属于此项目。网站发布流程只更新详情页上的发现标签。停用时先撤下标签，再停用 Worker 路由和定时任务。解绑不会自动删除索引。
+站点发布流程更新发现标签和数据源。单独部署搜索服务时，在仓库根目录运行 `npx -y wrangler@4.173.1 deploy --config cloudflare/search.wrangler.jsonc`，保留 `dshopen-plugins` 实例和主站服务绑定。可查看状态并用下面的命令检索。只有检索占用查询额度。
 
 ```sh
-curl -fsS "https://search.dshopen.org/" | grep 'agent:endpoint'
-curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=dsh-cron'
-curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=定时调度'
-curl -fsSG "https://search.dshopen.org/.well-known/search" --data-urlencode 'q=/cron'
+curl -fsS https://search.dshopen.org/status.json
+curl -fsSG https://search.dshopen.org/.well-known/search --data-urlencode 'q=dsh-cron'
 ```
-
-部署后的检查请求带 `dshopen-check` 这个 user-agent，不计入统计。
 
 ## 图片
 

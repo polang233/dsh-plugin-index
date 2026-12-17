@@ -1,4 +1,4 @@
-// Isolated pilot. No route on the production origin or the DSH catalog.
+// The clock only wakes the coordinator. It starts a sync at most once every six hours.
 {
   "name": "dshopen-search",
   "main": "search-worker.js",
@@ -11,5 +11,5 @@
   "services": [{ "binding": "SITE", "service": "dshopen" }],
   "durable_objects": { "bindings": [{ "name": "LIMIT", "class_name": "SearchBudget" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SearchBudget"] }],
-  "triggers": { "crons": ["37 1,7,13,19 * * *"] }
+  "triggers": { "crons": ["5,15,25,35,45,55 * * * *"] }
 }

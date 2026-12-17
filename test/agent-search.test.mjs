@@ -1,102 +1,169 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { handleSearch, PILOT, reserveQuery, syncDocuments } from '../cloudflare/search.js';
+import { handleSearch, reserveQuery } from '../cloudflare/search.js';
+import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, plan, searchDocument } from '../cloudflare/search-sync.js';
 
 const request = (path, method = 'GET') => new Request('https://search.dshopen.org' + path, { method });
 const route = '/.well-known/search';
-test('one shared allowance bounds AI Search calls and rolls over at UTC midnight', async t => {
+const plugin = (name, version = '1.0.0') => ({
+  name, title: { en: 'Timer', zh: '定时' }, description: { en: 'Schedule tasks.', zh: '安排任务。' }, versions: [{ version }]
+});
+const catalog = plugins => ({ format: 1, plugins });
+
+function database(t) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
-  const sql = { exec(query, ...args) { const rows = db.prepare(query).all(...args); return { toArray: () => rows }; } };
+  const sql = { exec(query, ...args) {
+    const rows = db.prepare(query).all(...args);
+    return { toArray: () => rows, one: () => { assert.equal(rows.length, 1); return rows[0]; } };
+  } };
+  initSync(sql);
+  return { sql, transactionSync(fn) {
+    db.exec('BEGIN');
+    try { fn(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+  } };
+}
+
+test('one shared allowance bounds calls across deployments and rolls over at UTC midnight', async t => {
+  const { sql } = database(t);
   let count = 0;
   const search = { async search({ messages }) {
     assert.equal(messages[0].content, '定时调度');
     count++;
-    return { chunks: [
-      { item: { key: 'aiwayds-dsh-cron.md' }, text: '# Agent Cron' },
-      { item: { key: 'other.md' }, text: 'unrelated document' }
-    ] };
+    return { chunks: [{ item: { key: 'dsh-timer.md' }, text: 'stale' }, { item: { key: 'other.md' } }] };
   } };
-  const serve = req => handleSearch(req, search, () => reserveQuery(sql, '2026-12-18'));
+  // Simulate the earlier Worker spending one query before a redeploy.
+  assert.ok(reserveQuery(sql, '2026-12-18'));
+  const budget = { reserve: () => reserveQuery(sql, '2026-12-18'), documents: keys => keys.includes('dsh-timer.md') ? ['# Timer'] : [] };
+  const serve = req => handleSearch(req, search, budget);
   assert.match(await (await serve(request('/'))).text(), /agent:endpoint/);
   assert.equal((await serve(request('/sync'))).status, 404);
   assert.equal((await serve(request(route, 'POST'))).status, 405);
   assert.equal((await serve(request(route))).status, 400);
   assert.equal((await serve(request(route + '?q=' + 'a'.repeat(161)))).status, 400);
-  const answers = await Promise.all(Array.from({ length: 11 }, () => serve(request(route + '?q=定时调度'))));
-  assert.equal(count, 10);
-  assert.equal(await answers[0].text(), '# Agent Cron');
+  const answers = await Promise.all(Array.from({ length: 10 }, () => serve(request(route + '?q=定时调度'))));
+  assert.equal(count, 9);
+  assert.equal(await answers[0].text(), '# Timer');
   assert.match(answers[0].headers.get('content-type'), /text\/markdown/);
-  assert.equal(answers[10].status, 429);
-  assert.ok(Number(answers[10].headers.get('retry-after')) > 0);
+  assert.equal(answers[9].status, 429);
+  assert.ok(Number(answers[9].headers.get('retry-after')) > 0);
   assert.ok(reserveQuery(sql, '2026-12-19'));
-  assert.equal((await handleSearch(request(route + '?q=demo'), search, () => { throw Error(); })).status, 503);
-  assert.equal(count, 10);
+  assert.equal((await handleSearch(request(route + '?q=test'), search, { reserve() { throw Error(); } })).status, 503);
+  assert.equal(count, 9);
 });
 
-test('the pilot uploads changed bilingual records and keeps data on a partial failure', async () => {
+function fixture(t) {
+  const storage = database(t);
+  const { sql } = storage;
   const docs = new Map();
   const writes = [];
   const items = {
-    list: async () => ({ result: [...docs.keys()].map(key => ({ id: key, key })) }),
+    list: async ({ page, per_page }) => ({
+      result: [...docs.keys()].slice((page-1)*per_page, page*per_page).map(key => ({ id: key, key, status: 'completed', source_id: 'builtin' })),
+      result_info: { page, per_page, total_count: docs.size }
+    }),
     get: id => ({ download: async () => new Response(docs.get(id)) }),
-    upload: async (key, text) => { writes.push(key); docs.set(key, text); },
+    upload: async (key, text) => { writes.push(key); docs.set(key, text); return { key, id: key }; },
     delete: async id => docs.delete(id)
   };
-  let version = '1.0.0', status = 200;
-  const site = { fetch: async url => {
-    const canonical = decodeURIComponent(url);
-    const name = canonical.split('/plugins/')[1].slice(0, -1);
-    assert.ok(PILOT.has(name));
-    const zh = canonical.includes('/zh/');
-    const first = name.startsWith('@aiwayds/');
-    if (first && status !== 200) return new Response(null, { status });
-    const data = { '@type': 'SoftwareApplication', name: 'Cron', alternateName: name,
-      description: zh ? '定时' : 'Schedule', softwareVersion: first ? version : '1.0.0', url: canonical };
-    return new Response(`<script type="application/ld+json">${JSON.stringify(data)}</script>`);
-  } };
-  await syncDocuments(site, items);
-  assert.equal(writes.length, 2);
-  assert.ok(docs.get('aiwayds-dsh-cron.md').includes('定时'));
-  assert.ok(docs.get('maci0-dsh-cron.md').includes('https://dshopen.org/zh/plugins/@maci0/dsh-cron/'));
-  await syncDocuments(site, items);
-  assert.equal(writes.length, 2);
-  version = '1.1.0';
-  await syncDocuments(site, items);
-  assert.deepEqual(writes.slice(2), ['aiwayds-dsh-cron.md']);
-  status = 503;
-  await assert.rejects(syncDocuments(site, items), /503/);
-  assert.equal(docs.size, 2);
-  status = 404;
-  await syncDocuments(site, items);
-  assert.deepEqual([...docs.keys()], ['maci0-dsh-cron.md']);
+  const prepare = async plugins => {
+    loadCatalog(storage, catalog(plugins));
+    let page = 1;
+    while (page) page = await inventory(sql, items, page);
+    storage.transactionSync(() => plan(sql));
+  };
+  const next = () => drain(sql, items, () => new Date('2026-12-18T01:00:00Z'));
+  return { storage, sql, docs, items, prepare, next, writes };
+}
+
+test('pagination, initial adoption, change detection and removals are independent of display order and stars', async t => {
+  const { docs, writes, prepare, next } = fixture(t);
+  const plugins = Array.from({length: 410}, (_, i) => plugin('p'+i));
+  const original = plugin('@aiwayds/dsh-cron');
+  docs.set('aiwayds-dsh-cron.md', searchDocument(original).body);
+  docs.set('unrelated.md', 'preserve');
+  await prepare([...plugins,original]);
+  await next();
+  assert.equal(writes.length, 15);
+  while (await next() === 'upload') {}
+  assert.equal(writes.length, 410);
+  plugins.reverse();
+  plugins[0].description.en = '★ 933 │ Schedule tasks.';
+  await prepare([...plugins,original]);
+  assert.equal(await next(), 'complete');
+  assert.equal(writes.length, 410);
+  plugins.pop();
+  docs.delete('dsh-p3.md');
+  await prepare([...plugins,plugin(original.name,'1.1.0')]);
+  assert.equal(await next(), 'complete');
+  assert.equal(docs.has('dsh-p0.md'), false);
+  assert.equal(docs.get('unrelated.md'), 'preserve');
+  assert.deepEqual(writes.slice(410).sort(), ['aiwayds-dsh-cron.md','dsh-p3.md']);
 });
 
-test('only pilot pages advertise the search endpoint and the real HTML round-trips', async t => {
+test('monthly charges survive retries, fail closed at the boundary, and roll over', async t => {
+  const { sql, prepare, items, next, writes } = fixture(t);
+  const p = plugin('@example/test');
+  const units = searchDocument(p).units;
+  await prepare([p]);
+  sql.exec("INSERT INTO ingestion VALUES ('2026-12', ?)", MONTHLY_LIMIT - units);
+  const upload = items.upload;
+  items.upload = async () => { throw new Error('timeout'); };
+  await assert.rejects(next(), /timeout/);
+  assert.equal(sql.exec('SELECT used FROM ingestion').one().used, MONTHLY_LIMIT);
+  items.upload = upload;
+  assert.equal(await next(), 'limited');
+  assert.equal(writes.length, 0);
+  assert.equal(await drain(sql, items, () => new Date('2027-01-01T00:00:00Z')), 'complete');
+  assert.equal(writes.length, 1);
+  assert.throws(() => charge(sql, '2027-01', -10));
+});
+
+test('a missing, partial or invalid catalog keeps the last good snapshot', async t => {
+  const storage = database(t);
+  const plugins = [plugin('@a/b'),plugin('a-b'),plugin('@a-b/c'),plugin('@a/b-c')];
+  loadCatalog(storage, catalog(plugins));
+  assert.throws(() => loadCatalog(storage, catalog([])));
+  assert.throws(() => loadCatalog(storage, catalog([plugins[0]])));
+  assert.throws(() => loadCatalog(storage, catalog([...plugins,plugins[0]])));
+  assert.throws(() => loadCatalog(storage, catalog([...plugins,plugin('../oops')])));
+  assert.equal(storage.sql.exec('SELECT count(*) AS n FROM catalog').one().n, 4);
+  assert.throws(() => searchDocument({ ...plugin('big'), description: { en: 'a', zh: '大'.repeat(1000) } }));
+});
+
+test('an interrupted acknowledgement and a retired package cannot cause an unbounded resync', async t => {
+  const { sql, docs, prepare, items, next } = fixture(t);
+  const plugins = [plugin('example')];
+  await prepare(plugins);
+  const upload = items.upload;
+  items.upload = async (...args) => { await upload(...args); throw Error('lost response'); };
+  await assert.rejects(next(), /lost response/);
+  const used = sql.exec('SELECT used FROM ingestion').one().used;
+  await prepare(plugins);
+  assert.equal(await next(), 'complete');
+  assert.equal(sql.exec('SELECT used FROM ingestion').one().used, used);
+  assert.equal(docs.size, 1);
+  await assert.rejects(inventory(sql, { list: async () => ({
+    result: [], result_info: { total_count: 7, page: 1, per_page: 50 }
+  }) }, 1), /Incomplete inventory/);
+});
+
+test('all site languages advertise search beyond the original pilot', async t => {
   const { mkdtemp, readFile, rm } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');
   const { pathToFileURL } = await import('node:url');
   const { join } = await import('node:path');
-  const { writeSite } = await import('../scripts/site.mjs');
+  const { writeSite, LANGUAGES } = await import('../scripts/site.mjs');
   const directory = await mkdtemp(join(tmpdir(), 'search-site-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const output = pathToFileURL(directory + '/');
-  const plugins = [...PILOT.keys(), 'outside'].map(name => ({
-    name, title: { en: 'Cron', zh: '定时' }, description: { en: 'Schedule tasks.', zh: '安排任务。' },
-    versions: [{ version: '1.0.0', source: { type: 'npm' } }]
-  }));
-  await writeSite({ format: 1, plugins }, {}, {}, {}, {}, { output });
-  const page = path => readFile(new URL(path + 'index.html', output), 'utf8');
-  const site = { fetch: async url => {
-    const html = await page(decodeURIComponent(new URL(url).pathname.slice(1)));
-    assert.ok(html.includes('name="agent:endpoint" content="https://search.dshopen.org/.well-known/search?q={query}"'));
-    return new Response(html);
-  } };
-  const indexed = new Map();
-  await syncDocuments(site, { list: async () => ({ result: [] }), upload: async (key, md) => indexed.set(key, md) });
-  assert.equal(indexed.size, 2);
-  for (const path of ['', 'plugins/', 'zh/plugins/outside/', 'zh-tw/plugins/@maci0/dsh-cron/']) {
-    assert.doesNotMatch(await page(path), /agent:endpoint/);
+  await writeSite(catalog([plugin('outside')]), {}, {}, {}, {}, { output });
+  for (const {dir, plugins} of Object.values(LANGUAGES)) {
+    for (const path of ['', 'stats/', ...(plugins ? [] : ['plugins/', 'plugins/outside/'])]) {
+      const html = await readFile(new URL(dir + path + 'index.html', output), 'utf8');
+      assert.ok(html.includes('name="agent:endpoint" content="https://search.dshopen.org/.well-known/search?q={query}"'), dir + path);
+      assert.doesNotMatch(html, /two-plugin DSH pilot/);
+    }
   }
 });
