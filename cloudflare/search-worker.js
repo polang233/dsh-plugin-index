@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { handleSearch, reserveQuery } from './search.js';
-import { MONTHLY_LIMIT, initSync, publishedCatalog, loadCatalog, inventory, plan, drain } from './search-sync.js';
+import { MONTHLY_LIMIT, initSync, publishedCatalog, loadCatalog, inventory, reconcile, drain } from './search-sync.js';
 
 const INTERVAL = 6 * 60 * 60 * 1000;
 
@@ -13,7 +13,9 @@ export class SearchBudget extends DurableObject {
     initSync(ctx.storage.sql);
     // Bootstrap once on upgrade. The clock takes over once a run has been recorded.
     ctx.blockConcurrencyWhile(async () => {
-      if (!await ctx.storage.get('sync')) await this.wake(Date.now());
+      const state = await ctx.storage.get('sync');
+      // Earlier deployments recorded completion at upload time, without an indexed count.
+      if (!state || (state.phase === 'complete' && state.indexed == null)) await this.start(Date.now());
     });
   }
 
@@ -34,16 +36,20 @@ export class SearchBudget extends DurableObject {
     const used = sql.exec('SELECT used FROM ingestion WHERE month=?', month).toArray()[0]?.used ?? 0;
     const today = new Date().toISOString().slice(0, 10);
     const queries = sql.exec('SELECT used FROM budget WHERE day=?', today).toArray()[0]?.used ?? 0;
-    return { phase: state?.phase ?? 'waiting', packages: state?.packages, remaining: state?.remaining, retries: state?.failures ?? 0,
+    return { phase: state?.phase ?? 'waiting', packages: state?.packages, indexed: state?.indexed, remaining: state?.remaining, retries: state?.failures ?? 0,
       today, queries, month, reservedUnits: used, monthlyLimit: MONTHLY_LIMIT,
       lastStarted: state?.started, lastCompleted: state?.completed };
   }
 
   async wake(scheduledTime) {
-    const storage = this.ctx.storage;
-    const state = await storage.get('sync');
+    const state = await this.ctx.storage.get('sync');
     if (state && scheduledTime - state.started < INTERVAL) return;
-    await storage.put('sync', { phase: 'source', started: scheduledTime, completed: state?.completed });
+    await this.start(scheduledTime, state?.completed);
+  }
+
+  async start(started, completed) {
+    const storage = this.ctx.storage;
+    await storage.put('sync', { phase: 'source', started, completed });
     await storage.setAlarm(Date.now());
   }
 
@@ -61,12 +67,17 @@ export class SearchBudget extends DurableObject {
       } else if (state.phase === 'inventory') {
         state.page = await inventory(storage.sql, items, state.page);
         if (!state.page) {
-          storage.transactionSync(() => plan(storage.sql));
-          state.phase = 'upload';
+          state.phase = reconcile(storage, state);
+          if (state.phase === 'complete') state.completed = Date.now();
         }
       } else if (state.phase === 'upload') {
-        state.phase = await drain(storage.sql, items);
-        if (state.phase === 'complete') state.completed = Date.now();
+        const result = await drain(storage.sql, items);
+        state.phase = result === 'complete' ? 'settling' : result;
+      } else if (state.phase === 'settling') {
+        storage.sql.exec('DELETE FROM inventory');
+        state.page = 1;
+        state.checks = (state.checks ?? 0) + 1;
+        state.phase = 'inventory';
       } else return;
       state.failures = 0;
     } catch (error) {
@@ -78,7 +89,9 @@ export class SearchBudget extends DurableObject {
       state.remaining = storage.sql.exec('SELECT count(*) AS n FROM work').one().n;
     }
     await storage.put('sync', state);
-    if (['source', 'inventory', 'upload'].includes(state.phase)) {
+    if (state.phase === 'settling') {
+      await storage.setAlarm(Date.now() + 4 * 60 * 1000);
+    } else if (['source', 'inventory', 'upload'].includes(state.phase)) {
       await storage.setAlarm(Date.now() + (state.failures ? 10000 * 2 ** state.failures : 4000));
     }
   }

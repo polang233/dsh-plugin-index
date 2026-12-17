@@ -77,7 +77,7 @@ export function loadCatalog(storage, index) {
 // mutations so uploads cannot shift the pagination cursor.
 export async function inventory(sql, items, page) {
   for (let i = 0; i < 8; i++, page++) {
-    const { result, result_info: info } = await items.list({ source: 'builtin', page, per_page: 50 });
+    const { result, result_info: info } = await items.list({ source: 'builtin', page, per_page: 50, sort_by: 'modified_at' });
     if (!Number.isSafeInteger(info?.total_count) || info.page !== page || !Array.isArray(result)) throw new Error('Invalid inventory');
     for (const item of result) {
       if (item.source_id !== 'builtin' || !item.key || !item.id) throw new Error('Unexpected item source');
@@ -145,4 +145,21 @@ export async function drain(sql, items, now = () => new Date()) {
     if (batch.some(r => r.value === 'limited')) return 'limited';
   }
   return rows.length === BATCH ? 'upload' : 'complete';
+}
+
+// Upload acknowledgements can precede indexing failures by several minutes.
+// Verify against Cloudflare and bound the number of additional passes per run.
+export function reconcile(storage, state) {
+  const { sql } = storage;
+  storage.transactionSync(() => {
+    sql.exec('DELETE FROM work');
+    plan(sql);
+  });
+  state.remaining = sql.exec('SELECT count(*) AS n FROM work').one().n;
+  state.indexed = sql.exec(`SELECT count(*) AS n FROM catalog c
+    JOIN uploaded u ON u.key=c.key AND u.body=c.body
+    JOIN inventory i ON i.key=c.key AND i.id=u.id AND i.status='completed'`).one().n;
+  if (!state.remaining && state.indexed === state.packages) return 'complete';
+  if ((state.checks ?? 0) >= 3) return 'failed';
+  return state.remaining ? 'upload' : 'settling';
 }

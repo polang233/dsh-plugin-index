@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { handleSearch, reserveQuery } from '../cloudflare/search.js';
-import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, plan, publishedCatalog, searchDocument } from '../cloudflare/search-sync.js';
+import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, plan, reconcile, publishedCatalog, searchDocument } from '../cloudflare/search-sync.js';
 
 const request = (path, method = 'GET') => new Request('https://search.dshopen.org' + path, { method });
 const route = '/.well-known/search';
@@ -175,4 +175,25 @@ test('the Worker reads only the service catalog and rejects redirects before par
     return new Response(null, { status: 302, headers: { location: 'https://example.com/' } });
   } };
   await assert.rejects(publishedCatalog(site), /HTTP 302/);
+});
+
+test('completion requires an indexed result and only failed records are retried', async t => {
+  const { storage, sql, items, writes, prepare, next } = fixture(t);
+  await prepare([plugin('a'), plugin('b')]);
+  const state = { packages: 2 };
+  assert.equal(await next(), 'complete');
+  await inventory(sql, items, 1);
+  sql.exec("UPDATE inventory SET status='running' WHERE key='dsh-a.md'");
+  assert.equal(reconcile(storage, state), 'settling');
+  assert.equal(state.indexed, 1);
+  sql.exec("UPDATE inventory SET status='error' WHERE key='dsh-a.md'");
+  assert.equal(reconcile(storage, state), 'upload');
+  assert.equal(state.remaining, 1);
+  assert.equal(await next(), 'complete');
+  assert.deepEqual(writes, ['dsh-a.md','dsh-b.md','dsh-a.md']);
+  state.checks = 3;
+  assert.equal(reconcile(storage, state), 'failed');
+  await inventory(sql, items, 1);
+  assert.equal(reconcile(storage, state), 'complete');
+  assert.equal(state.indexed, 2);
 });

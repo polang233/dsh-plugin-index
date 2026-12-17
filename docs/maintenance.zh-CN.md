@@ -224,7 +224,7 @@ IndexNow 在 EdgeOne 发布检查通过后运行。Actions 缓存上一次 Index
 
 [搜索入口](https://search.dshopen.org/)由独立的 `dshopen-search` Worker 提供。主站仍由 EdgeOne 服务，各语言网页通过 `agent:endpoint` 声明检索地址。全站共用每天 10 次查询额度，按 UTC 日期重置。查询前先预扣一次，调用失败也计入，额度耗尽时返回 429。不要另开会绕过计数的公共接口。
 
-每 10 分钟唤醒协调器检查时间，正常情况下每 6 小时同步一次。通过服务绑定读取已发布的 `index.json`，使用 `dshopen-check` 避免计入加载次数。每个在架插件对应一份中英文 Markdown。仅上传新增、变化、缺失或索引出错的文件，忽略 Star 数和排序变化。只删除有匹配上传记录的下架文件。目录异常缩小时保留上次可用数据。同步按批次执行，上传回执与 Cloudflare 完成索引之间有延迟。
+每 10 分钟唤醒协调器检查时间，正常情况下每 6 小时同步一次。通过服务绑定读取已发布的 `index.json`，使用 `dshopen-check` 避免计入加载次数。每个在架插件对应一份中英文 Markdown。仅上传新增、变化、缺失或索引出错的文件，忽略 Star 数和排序变化。只删除有匹配上传记录的下架文件。目录异常缩小时保留上次可用数据。同步按批次执行。上传后每隔约 4 分钟核对一次 Cloudflare 的处理结果，最多复核 3 轮。仅当全部文档已编入索引且没有待处理的变动时，状态才会变为 `complete`。
 
 [同步状态](https://search.dshopen.org/status.json)中的 `reservedUnits` 是本服务按 UTC 自然月计算的保守预算。每次上传按 UTF-8 字节数加 64 预扣，单份最长 2048 字节，每月最多 200 万预算单位。上传失败也不退还。达到上限后暂停上传，后续同步会重新检查预算。实际[计费](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)按解析分块后的 token 数计算，额度由整个账户共享。保留现有 `pilot` 对象名称，避免部署时重置计数。原始查询词不写入计数表。
 
