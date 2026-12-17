@@ -23330,6 +23330,32 @@
         "zh": "按会话选择 MCP 服务器、技能和人设，切换后下一轮生效。智能体可修改和删除共享预设，生成本地技能目录需支持符号链接。"
       },
       "category": "workflow"
+    },
+    {
+      "name": "@wuyuan/dsh-widget",
+      "version": "0.7.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/wuyuanjiang1/dsh-widget",
+        "commit": "f50af462b4f06ca98b83aa818b0c2dcb7c7a41f0",
+        "integrity": "sha512-EN+XjAeB2sxvTgcwXpQd7nLT7ofZqG3z+Nuz8WM9kHr0P2+R/r+NKrKie3rva0H5lSMjAIpEz0P61RzbqmiMfg==",
+        "publishedAt": "2026-12-17T08:56:56.000Z"
+      },
+      "repositoryReview": {
+        "url": "https://github.com/wuyuanjiang1/dsh-widget",
+        "version": "0.7.1",
+        "commit": "f50af462b4f06ca98b83aa818b0c2dcb7c7a41f0",
+        "integrity": "sha512-EN+XjAeB2sxvTgcwXpQd7nLT7ofZqG3z+Nuz8WM9kHr0P2+R/r+NKrKie3rva0H5lSMjAIpEz0P61RzbqmiMfg=="
+      },
+      "title": {
+        "en": "DSH Widget",
+        "zh": "DSH Widget 交互图表"
+      },
+      "description": {
+        "en": "Render interactive plots, mind maps, formulas and 3D scenes in chat. Model-generated programs run in a client-side sandbox. Automatic format corrections can use additional model tokens. Requires Node 20+. Tested on macOS.",
+        "zh": "在对话中展示交互曲线、思维导图、公式和三维场景。模型生成的程序在客户端沙箱运行，自动纠错可能增加模型调用费用。需 Node 20 以上，作者在 macOS 上验证。"
+      },
+      "category": "interface"
     }
   ]
 }

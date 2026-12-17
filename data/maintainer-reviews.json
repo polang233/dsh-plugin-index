@@ -14842,6 +14842,19 @@
       "reviewedAt": "2026-12-17T08:50:03.153Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@wuyuan/dsh-widget",
+      "version": "0.7.1",
+      "integrity": "sha512-EN+XjAeB2sxvTgcwXpQd7nLT7ofZqG3z+Nuz8WM9kHr0P2+R/r+NKrKie3rva0H5lSMjAIpEz0P61RzbqmiMfg==",
+      "repository": "https://github.com/wuyuanjiang1/dsh-widget",
+      "source": {
+        "type": "git",
+        "commit": "f50af462b4f06ca98b83aa818b0c2dcb7c7a41f0"
+      },
+      "reviewedAt": "2026-12-17T09:09:58.087Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }
