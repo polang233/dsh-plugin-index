@@ -14571,6 +14571,18 @@
       "reviewedAt": "2026-12-16T15:21:50.465Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@finogeeks2026/finshield-dsh",
+      "version": "0.12.7",
+      "integrity": "sha512-r35r9gjjjZ8HwjnC1LbhAjMYBc77mMCnv7+ukSeIX3+R1xpQFZTazOnNyg2dDYpFAHwTCNkeoZxFYrjDwwR8gQ==",
+      "repository": "https://github.com/finogeeks/finsafe",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-17T08:43:50.369Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

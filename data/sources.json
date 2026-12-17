@@ -328,6 +328,18 @@
       "category": "usage"
     },
     {
+      "name": "@finogeeks2026/finshield-dsh",
+      "title": {
+        "en": "FinShield",
+        "zh": "FinShield"
+      },
+      "description": {
+        "en": "Sandbox DSH Desktop agents and tools on Windows x64 or Apple silicon Macs. Requires Node 24.9+ and native components. Approve setup as administrator on Windows, reopen DSH and check the sandbox status. Native components are removed separately.",
+        "zh": "在 Windows x64 或 Apple 芯片 Mac 上用系统沙箱限制 DSH 桌面端智能体及其工具的访问。需 Node 24.9 以上和原生组件，Windows 安装需管理员授权。重启 DSH 后请确认沙箱状态，原生组件需单独卸载。"
+      },
+      "category": "tools"
+    },
+    {
       "name": "@furongjun1999/dsh-memory",
       "title": {
         "en": "Lingshu Memory",
