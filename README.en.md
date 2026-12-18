@@ -85,10 +85,10 @@ Choose **Create badges or a share card** on a portfolio. Include the installatio
 
 Your plugin page has a **README badges & sharing** section. Copy a live badge for likes or listing status. Version review, featured rank and trending badges appear when applicable. **Make a share card** saves a PNG with a QR code linking to your plugin page.
 
-For the likes badge below, replace `dsh-pet` with your package name (`%40scope/name` for a scoped one).
+For the likes badge below, replace `dsh-pet` with your package name. For a scoped package such as `@scope/name`, copy the Markdown from its plugin page to get the correct URL encoding.
 
 ```md
-[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
+[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
 ```
 
 [![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)

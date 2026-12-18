@@ -59,10 +59,10 @@ Open Market には、[dshopen.org](https://dshopen.org/ja/) のデザインに�
 
 [掲載リクエストを送ってください](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)。公開されたソースコード、インストールできる npm リリース、明記されたライセンスが必要です（メンテナーの承認があれば固定した Git コミットも使えます。[コントリビューションガイド](.github/CONTRIBUTING.md)を参照）。独自のロゴと十分な説明があるプラグインから優先して確認します。掲載を取り下げるには[削除をリクエスト](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)してください。
 
-掲載後は README にバッジを貼れます。いいね数が表示され、このサイトのプラグインページにリンクします。`dsh-pet` を自分のパッケージ名に置き換えてください（スコープ付きの場合は `%40scope/name`）。
+掲載後は README にバッジを貼れます。いいね数が表示され、このサイトのプラグインページにリンクします。`dsh-pet` を自分のパッケージ名に置き換えてください。`@scope/name` のようなスコープ付きパッケージは、プラグインの詳細ページから URL エンコード済みの Markdown をコピーしてください。
 
 ```md
-[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
+[![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
 ```
 
 [![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)
