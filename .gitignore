@@ -36,3 +36,5 @@ public/zh/authors/
 public/zh-tw/authors/
 public/companion/
 public/assets/author-card.js
+packages/dsh-plugin-finder-mcp/cli.mjs
+packages/dsh-plugin-finder-mcp/LICENSE

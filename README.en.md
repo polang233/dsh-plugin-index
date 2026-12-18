@@ -15,6 +15,8 @@
 
 [Website](https://dshopen.org/) &nbsp;|&nbsp; [Usage stats](https://dshopen.org/stats/) &nbsp;|&nbsp; [Submit a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [简体中文](README.md) &nbsp;|&nbsp; [日本語](README.ja.md)
 
+[![Install in Magpie](https://img.shields.io/badge/Magpie-DSH_Companion-215be0?style=for-the-badge)](https://usemagpie.ai/p/github/polang233/dsh-plugin-index)
+
 </div>
 
 A community **plugin market** and **plugin index** for DeepSeek Harness (DSH), listing hundreds of community plugins: tools, skills, memory, UI and workflows. Add it as an **index source** in the official Discover tab, install the plugin for a standalone Open Market page inside DSH, or search, filter and like plugins on [dshopen.org](https://dshopen.org/).
@@ -68,6 +70,10 @@ To use the finder as a standalone skill, install it from the same repository.
 ```sh
 npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
 ```
+
+Use this URL in a Streamable HTTP client. Queries go to dshopen.org. Keep sensitive information out of searches.
+
+`https://mcp.dshopen.org/mcp` · [Skill & MCP](https://dshopen.org/#agents)
 
 ## Labels and sorting
 

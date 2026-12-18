@@ -1114,3 +1114,15 @@ body.is-leaving { opacity: 0; }
 .works .package-name, .work-title { overflow-wrap: anywhere; }
 .work-title { font-size: 19px; font-weight: 800; }
 #author-tools { scroll-margin-top: 100px; }
+
+.agent-section { scroll-margin-top: 96px; padding: 24px 0 48px; }
+.agent-options { margin-top: 20px; display: grid; grid-template-columns: .85fr 1.18fr 1fr; gap: 22px; }
+.agent-options > div { min-width: 0; padding: 18px; background: var(--sky); border: 2px solid var(--ink); border-radius: 18px; box-shadow: var(--pop); }
+.agent-options > div:nth-child(2) { background: var(--lilac); }
+.agent-options > div:nth-child(3) { background: var(--peach); }
+.agent-options h3 { margin: 0; font-size: 19px; }
+.agent-options p { margin: 6px 0 14px; font-size: 14px; }
+.agent-options .snippet { background: white; border-radius: 10px; padding: 9px; margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+.agent-options code { overflow-wrap: anywhere; user-select: all; }
+.agent-options a { display: inline-block; font-weight: 800; font-size: 14px; }
+@media (max-width: 940px) { .agent-options { grid-template-columns: 1fr; } }

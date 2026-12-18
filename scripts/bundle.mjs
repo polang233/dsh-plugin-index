@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 // The browser and standalone MCP files ship without node_modules. Preserve
@@ -24,5 +24,8 @@ export async function bundle(entry, output, options) {
 
 if (import.meta.main) {
   await bundle('scripts/finder-mcp.mjs', new URL('../.local/dsh-plugin-finder-mcp.mjs', import.meta.url),
-    { platform: 'node', target: 'node24' });
+    { platform: 'node', target: 'node24', banner: { js: '#!/usr/bin/env node' } });
+  const pkg = new URL('../packages/dsh-plugin-finder-mcp/', import.meta.url);
+  await copyFile(new URL('../.local/dsh-plugin-finder-mcp.mjs', import.meta.url), new URL('cli.mjs', pkg));
+  await copyFile(new URL('../LICENSE', import.meta.url), new URL('LICENSE', pkg));
 }

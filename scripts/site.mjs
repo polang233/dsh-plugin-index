@@ -581,6 +581,26 @@ ${body}
 }
 
 /** The home page with the first INITIAL_PLUGINS rendered cards; `rest` names the file holding the others. */
+const agentCopy = {
+  en: ['Use with other AI assistants', 'Install in Magpie', 'Search DSH plugins and manage your desktop profile.', 'Install the skill', 'Search locally in Codex, Claude Code or OpenCode.', 'Connect a remote MCP client', 'Only send public search terms. Queries go to dshopen.org.', 'Copy', 'Local MCP setup'],
+  zh: ['在其他 AI 助手中使用', '在 Magpie 中安装', '查看今日推荐，管理本机 DSH 插件。', '安装 Skill', '在 Codex、Claude Code 或 OpenCode 中本地搜索。', '连接远程 MCP', '查询会发往 dshopen.org，请勿输入敏感信息。', '复制', '本地 MCP 配置'],
+  ja: ['他の AI アシスタントで使う', 'Magpie でインストール', '今日のおすすめと DSH のプラグイン管理。', 'スキルを追加', 'Codex、Claude Code、OpenCode でローカル検索。', 'リモート MCP に接続', '検索語は dshopen.org に送られます。機密情報は入力しないでください。', 'コピー', 'ローカル MCP 設定'],
+  ko: ['다른 AI 도우미에서 사용', 'Magpie에서 설치', '오늘의 추천을 보고 DSH 플러그인을 관리하세요.', '스킬 설치', 'Codex, Claude Code, OpenCode에서 로컬 검색을 지원합니다.', '원격 MCP 연결', '검색어는 dshopen.org로 전송됩니다. 민감한 정보를 입력하지 마세요.', '복사', '로컬 MCP 설정']
+};
+
+function agentSection(language) {
+  const [title, magpie, intro, skill, description, remote, privacy, copy, docs] = agentCopy[wording(language)];
+  const row = value => `<div class="snippet"><code>${value}</code><button type="button" class="copy-chip" data-copy-text="${value}" hidden>${ICONS.copy}<span>${copy}</span></button></div>`;
+  return `<section class="shell agent-section" id="agents" aria-labelledby="agents-title">
+    <h2 id="agents-title" class="section-title">${title}</h2>
+    <div class="agent-options">
+      <div><h3>DSH Companion</h3><p>${intro}</p><a class="card-action" href="https://usemagpie.ai/p/github/polang233/dsh-plugin-index">${magpie} ↗</a></div>
+      <div><h3>${skill}</h3><p>${description}</p>${row('npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder')}</div>
+      <div><h3>${remote}</h3><p>${privacy}</p>${row('https://mcp.dshopen.org/mcp')}<a href="${REPOSITORY}/blob/main/docs/companion.md#standalone-mcp-server">${docs} ↗</a></div>
+    </div>
+  </section>`;
+}
+
 function homePage(index, language, context, rows, rest) {
   const { text, site } = context;
   const data = LANGUAGES[language].data;
@@ -619,6 +639,7 @@ function homePage(index, language, context, rows, rest) {
       </div>
       </div>
     </section>
+    ${agentSection(language)}
     <section class="directory-surface" aria-labelledby="directory-title">
     <section class="showcase shell" aria-labelledby="showcase-title">
       <div class="showcase-copy" data-reveal><h2 class="section-title" id="showcase-title">${esc(text.showcase.title)}</h2><p>${esc(text.showcase.text)}</p><ul>${text.showcase.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul></div>

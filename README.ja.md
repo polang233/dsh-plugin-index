@@ -15,11 +15,19 @@
 
 [ウェブサイト](https://dshopen.org/ja/) &nbsp;|&nbsp; [利用統計](https://dshopen.org/ja/stats/) &nbsp;|&nbsp; [プラグインを掲載する](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [简体中文](README.md) &nbsp;|&nbsp; [English](README.en.md)
 
+[![Magpie でインストール](https://img.shields.io/badge/Magpie-DSH_Companion-215be0?style=for-the-badge)](https://usemagpie.ai/p/github/polang233/dsh-plugin-index)
+
 </div>
 
 DeepSeek Harness（DSH）のコミュニティ**プラグインマーケット**兼**プラグインインデックス**です。ツール、スキル、メモリ、UI、ワークフローなど数百のコミュニティプラグインを掲載しています。公式の Discover タブに**インデックスソース**として追加するか、プラグインを入れて DSH 内に専用の Open Market ページを開くか、[dshopen.org](https://dshopen.org/ja/) で検索・絞り込み・いいねができます。
 
 **スター数だけでは決めません。** 標準のおすすめは 6 時間ごとに入れ替わり、伸びが速く、活発に更新され、本当に役立つプラグインを先に表示します。検証、ダウンロード数、スターは補助的な指標です。定番のプラグインが一覧を独占しないので、新しいプロジェクトや初めての作者のプラグインにも最初の画面に載り、多くの人に届くチャンスがあります。
+
+## AI アシスタントと連携
+
+Streamable HTTP 対応のクライアントに以下の URL を入力してください。検索語は dshopen.org に送られます。機密情報を入力しないでください。
+
+`https://mcp.dshopen.org/mcp` · [Skill & MCP](https://dshopen.org/#agents)
 
 ## はじめかた
 

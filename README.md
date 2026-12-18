@@ -15,6 +15,8 @@
 
 [官网](https://dshopen.org/zh/) &nbsp;|&nbsp; [使用统计](https://dshopen.org/zh/stats/) &nbsp;|&nbsp; [提交插件](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [English](README.en.md) &nbsp;|&nbsp; [日本語](README.ja.md)
 
+[![在 Magpie 中安装](https://img.shields.io/badge/Magpie-DSH_Companion-215be0?style=for-the-badge)](https://usemagpie.ai/p/github/polang233/dsh-plugin-index)
+
 </div>
 
 DeepSeek Harness（DSH）的社区**插件市场**和**插件索引**，收录数百个 DSH 社区插件：工具、技能、记忆、界面、工作流应有尽有。可以作为官方「发现」的**索引源**添加，也可以安装插件，在 DSH 里获得独立的开放市场页面；还可以直接在 [dshopen.org](https://dshopen.org/zh/) 上搜索、筛选、点赞插件。
@@ -70,6 +72,10 @@ npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
 ```
 
 使用独立 MCP 服务时，在装好依赖的仓库根目录运行 `pnpm build:finder`，让 MCP 客户端用 Node.js 24 启动 `.local/dsh-plugin-finder-mcp.mjs`。
+
+远程 MCP 地址可直接填入支持 Streamable HTTP 的客户端。查询会发送到 dshopen.org，请勿输入敏感信息。
+
+`https://mcp.dshopen.org/mcp` · [Skill & MCP](https://dshopen.org/#agents)
 
 ## 推荐与标签
 

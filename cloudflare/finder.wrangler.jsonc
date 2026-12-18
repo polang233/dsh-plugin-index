@@ -1,0 +1,11 @@
+{
+  "name": "dshopen-mcp",
+  "main": "finder.js",
+  "account_id": "f3ec0933397fd17fe1e7d472f4c95927",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "mcp.dshopen.org", "custom_domain": true }],
+  "services": [{ "binding": "SITE", "service": "dshopen" }]
+}

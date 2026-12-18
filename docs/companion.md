@@ -127,3 +127,24 @@ endorsements, version mismatches and missing display data. Package checks
 and static security reviews have different [scopes](reviews/review-policy.md).
 An npm command targets the desktop profile and the exact version. For a Git
 source use the market index in DSH Discover to retain the pinned source.
+
+## Remote MCP
+
+Use `https://mcp.dshopen.org/mcp` with a Streamable HTTP client. Only the
+local skill and stdio server keep queries on your computer. The hosted
+service receives the keywords or package ID and searches the public
+catalog. Do not send credentials or private content. Neither interface
+can change your desktop profile.
+
+## Publishing
+
+Run `pnpm build:finder` from the repository root to prepare both the local
+file and the npm package under `packages/dsh-plugin-finder-mcp/`. Check
+the tarball before publishing. Use the npm package version in `server.json`
+and `scripts/finder-server.mjs`. Register with `mcp-publisher publish`
+after the npm package is public.
+
+Deploy the HTTP worker separately with
+`npx wrangler deploy --config cloudflare/finder.wrangler.jsonc --keep-vars`.
+It uses the existing dshopen service binding and stores only resolved public
+catalog data in memory. Check tools/list and tools/call after deployment.

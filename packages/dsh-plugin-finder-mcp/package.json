@@ -1,0 +1,19 @@
+{
+  "name": "dsh-plugin-finder-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.polang233/dsh-plugin-finder",
+  "description": "Search DeepSeek Harness plugins and check exact versions, DSH requirements and review scope.",
+  "license": "GPL-3.0-only",
+  "author": "polang233",
+  "type": "module",
+  "bin": { "dsh-plugin-finder-mcp": "cli.mjs" },
+  "files": ["cli.mjs", "LICENSE"],
+  "engines": { "node": ">=24" },
+  "keywords": ["mcp", "mcp-server", "deepseek-harness", "dsh", "plugins"],
+  "homepage": "https://dshopen.org/#agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polang233/dsh-plugin-index.git",
+    "directory": "packages/dsh-plugin-finder-mcp"
+  }
+}
