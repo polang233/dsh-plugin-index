@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DSH Companion</title>
+  <style nonce="__NONCE__">/*STYLE*/</style>
+</head>
+<body>
+  <main>
+    <header><button id="back">←</button><strong>DSH Companion</strong><span>desktop</span></header>
+    <h1 id="heading"></h1>
+    <p id="mode"></p>
+    <p id="message" role="status"></p>
+    <section id="workspace" hidden>
+      <div class="row"><button id="refresh"></button><button id="check"></button><button id="rescue"></button></div>
+      <p id="stats"></p>
+      <input type="search" id="filter">
+      <div id="rows"></div>
+      <h2 id="historyTitle"></h2><p id="restoreHint"></p>
+      <div id="snapshots"></div>
+    </section>
+    <section id="confirmation" hidden>
+      <h2 id="operation"></h2><p id="warning"></p><p id="subject"></p>
+      <label><input type="checkbox" id="quit"><span id="ack"></span></label>
+      <div class="row"><button id="cancel"></button><button id="confirm" disabled></button></div>
+    </section>
+  </main>
+  <script nonce="__NONCE__">/*APP*/</script>
+</body>
+</html>

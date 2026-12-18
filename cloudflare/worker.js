@@ -10,7 +10,8 @@ import { verifySignedRead } from '../shared/signed-read.js';
 import { verifySignedLike } from '../shared/signed-like.js';
 
 const COUNTED = new Set(['/index.json']);
-const PLUGIN_NAMES = new WeakMap();
+const PLUGINS = new WeakMap();
+const REVIEWS = new WeakMap();
 const BADGE_LOGO = new WeakMap();
 // Release-day boundary in UTC. Earlier cycles retain the old one-like deduction.
 const LIKE_DECAY_FROM_DAY = '2026-11-09';
@@ -105,24 +106,32 @@ function expandIpv6(ip) {
   return groups.map(group => group.replace(/^0+(?=.)/, ''));
 }
 
-async function pluginNames(request, env, now) {
-  let cached = PLUGIN_NAMES.get(env.ASSETS);
+async function cachedMetadata(request, env, now, cache, path, project) {
+  let cached = cache.get(env.ASSETS);
   if (!cached || cached.expires <= now) {
-    const names = (async () => {
-      const response = await env.ASSETS.fetch(new Request(new URL('/index.json', request.url)));
-      if (!response.ok) throw new Error('Index unavailable');
-      const index = await response.json();
-      return new Set(index.plugins.map(plugin => plugin.name));
+    const data = (async () => {
+      const response = await env.ASSETS.fetch(new Request(new URL(path, request.url)));
+      if (!response.ok) throw new Error('Metadata unavailable');
+      return project(await response.json());
     })();
-    cached = { names, expires: now + 5 * 60_000 };
-    PLUGIN_NAMES.set(env.ASSETS, cached);
+    cached = { data, expires: now + 5 * 60_000 };
+    cache.set(env.ASSETS, cached);
   }
   try {
-    return await cached.names;
+    return await cached.data;
   } catch (error) {
-    if (PLUGIN_NAMES.get(env.ASSETS) === cached) PLUGIN_NAMES.delete(env.ASSETS);
+    if (cache.get(env.ASSETS) === cached) cache.delete(env.ASSETS);
     throw error;
   }
+}
+
+function pluginCatalog(request, env, now) {
+  return cachedMetadata(request, env, now, PLUGINS, '/index.json', index =>
+    new Map(index.plugins.map((plugin, i) => [plugin.name, {
+      version: plugin.versions?.[0]?.version,
+      rank: i + 1,
+      trending: plugin.metadata?.labels?.includes('trending')
+    }])));
 }
 
 function likeJson(body, status = 200, headers = {}) {
@@ -194,11 +203,30 @@ async function badge(request, env, url) {
   }
   if (!validPluginName(name)) return notListed();
   try {
-    if (!(await pluginNames(request, env, now)).has(name)) return notListed();
+    const plugin = (await pluginCatalog(request, env, now)).get(name);
+    if (!plugin) return notListed();
+    const type = url.searchParams.get('type');
+    const listed = english ? 'listed' : '已收录';
+    if (type === 'listed') return reply(listed);
+    if (type === 'pick') return plugin.rank <= 10
+      ? reply((english ? 'featured #' : '本期推荐 #') + plugin.rank, '7c3aed') : reply(listed);
+    if (type === 'trending') return plugin.trending
+      ? reply(english ? 'trending' : '增长快', 'e85d32') : reply(listed);
+    if (type === 'review') {
+      const reviews = await cachedMetadata(request, env, now, REVIEWS, '/display.json', display =>
+        new Map(Object.entries(display.plugins).map(([id, item]) => [id, item.signals?.maintainerReview])));
+      const review = reviews.get(name);
+      if (!plugin.version || review?.version !== plugin.version || !['static-security', 'package'].includes(review.scope)) {
+        return reply(english ? 'no current review' : '当前版本未审查', 'lightgrey');
+      }
+      const scope = review.scope === 'static-security'
+        ? (english ? 'static review' : '静态审查') : (english ? 'package checked' : '发布包检查');
+      return reply(scope + ' · v' + plugin.version, '16835d');
+    }
     const rows = await env.DB.prepare('SELECT count, decayed_at FROM likes WHERE name = ?').bind(name).all();
     const row = rows.results[0];
     const count = row ? effectiveLikes(row, new Date(now).toISOString().slice(0, 10)) : 0;
-    return reply(`${english ? 'listed' : '已收录'} · ♥ ${badgeNumber(count, english)}`);
+    return reply(`${listed} · ♥ ${badgeNumber(count, english)}`);
   } catch {
     return reply(english ? 'unavailable' : '暂不可用', 'lightgrey', 300);
   }
@@ -274,7 +302,7 @@ async function like(request, env) {
     return likeJson({ error: 'unknown-plugin' }, 400);
   }
   const now = Date.now();
-  if (!(await pluginNames(request, env, now)).has(name)) return likeJson({ error: 'unknown-plugin' }, 400);
+  if (!(await pluginCatalog(request, env, now)).has(name)) return likeJson({ error: 'unknown-plugin' }, 400);
   if (body.source !== 'like' && body.source !== 'install') return likeJson({ error: 'invalid-source' }, 400);
   const day = new Date(now).toISOString().slice(0, 10);
   const hash = await voterHash(request, env, day);

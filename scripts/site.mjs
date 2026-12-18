@@ -1,5 +1,8 @@
+import { authorGroups, publisher } from './authors.mjs';
 import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { bundle } from './bundle.mjs';
+import { writeCompanion } from './companion-page.mjs';
 import { Converter } from 'opencc-js';
 import { githubRepository, safeWebUrl } from './github-repository.mjs';
 import { releaseAge } from './market-display.mjs';
@@ -41,7 +44,7 @@ export const LANGUAGES = {
 const HREFLANG = [['en', 'en'], ['zh-CN', 'zh'], ['zh-TW', 'tw'], ['zh-HK', 'tw'], ['ja', 'ja'], ['ko', 'ko'], ['x-default', 'en']];
 // The language whose plugin pages a language's cards open, and the languages a page exists in.
 const pluginLanguage = language => LANGUAGES[language].plugins ?? language;
-const isPluginPath = path => path.startsWith('plugins/');
+const isPluginPath = path => path.startsWith('plugins/') || path.startsWith('authors/');
 const languagesFor = path => Object.keys(LANGUAGES).filter(id => !isPluginPath(path) || pluginLanguage(id) === id);
 const hreflangFor = path => HREFLANG.filter(([, id]) => languagesFor(path).includes(id));
 // The language that words built at build time (dates, "updated 3 days ago", review notes) are written in; Traditional converts Simplified.
@@ -77,7 +80,7 @@ export const COPY = {
       ['Is this affiliated with DeepSeek?', 'No. Open Plugin Market is an independent community project. It uses the index format DSH\'s official plugin market reads, and DSH itself downloads and installs every plugin.'],
       ['How do I list my own plugin?', 'Open a request on GitHub with a public repository, an npm release and a license. Once listed, put the badge in your README: it shows your likes and links to your plugin\'s page here.']
     ],
-    badgeTitle: 'README badge', badgeText: 'Author of this plugin? Put this badge in your README. It shows likes and links here.', copyBadge: 'Copy Markdown',
+    badgeTitle: 'README badges & sharing', badgeText: 'Choose a live badge for your README or save a card with a QR code to this page.', copyBadge: 'Copy Markdown',
     skip: 'Skip to content', plugins: 'Plugins', docs: 'Docs', statsNav: 'Stats', language: 'Language', nav: 'Main navigation', home: 'Home',
     headline: 'Everything can be a plugin.<br><em>Find them here.</em>', headlineKicker: 'DSH plugin market · Open Plugin Market', logoAlt: 'Open Plugin Market whale maid logo',
     eyebrow: 'The open DSH plugin market · plugin index · daily picks', intro: 'A plugin index with daily picks for DeepSeek Harness. Since the October 15 update DSH reads plugin markets, so copying the address below into Discover is all it takes to browse and install hundreds of community plugins.',
@@ -141,7 +144,7 @@ export const COPY = {
       ['和 DeepSeek 官方是什么关系？', '开放插件市场是独立的社区项目，与 DeepSeek 官方无隶属关系。它使用 DSH 官方插件市场支持的索引格式，插件由 DSH 自己下载和安装。'],
       ['怎么把自己的插件提交到 DSH 插件市场？', '在 GitHub 上填写收录申请，提供公开源码、npm 包和许可证即可。收录后可以在 README 放上徽章，显示点赞数并链接到本站的插件页。']
     ],
-    badgeTitle: 'README 徽章', badgeText: '你是这个插件的作者？把徽章放进 README，显示点赞数，点击直达本页。', copyBadge: '复制 Markdown',
+    badgeTitle: 'README 徽章与分享', badgeText: '为 README 挑选动态徽章，或生成一张扫码直达本页的宣传卡。', copyBadge: '复制 Markdown',
     skip: '跳到正文', plugins: '插件目录', docs: '文档', statsNav: '统计', language: '语言', nav: '主导航', home: '首页',
     headline: '万物皆可插件，<br><em>插件来这里找。</em>', headlineKicker: 'DSH 插件市场 · 开放插件市场', logoAlt: '开放插件市场鲸鱼娘 Logo',
     eyebrow: 'DSH 开放插件市场 · 插件索引 · 每日插件推荐', intro: `DeepSeek Harness 的社区插件索引与每日推荐。10 月 15 日起 DSH 支持插件市场，复制下面的地址粘贴到「${ui('发现')}」，就能直接浏览、安装几百个社区插件。`,
@@ -566,7 +569,7 @@ ${body}
   <footer class="site-footer">
     <div class="footer-grid shell">
       <div class="footer-brand"><a class="footer-logo" href="${esc(home)}"><img src="${root}assets/mark-256.png" alt="${esc(text.logoAlt)}" width="48" height="48"><span>${esc(text.brand)}</span></a><p>${esc(text.footerTagline)}</p><div class="star-wrap"><a class="star-cta" href="${REPOSITORY}" aria-describedby="star-note"><span aria-hidden="true">⭐</span>${esc(text.starCta)}<b class="star-count" data-gh-stars></b></a><p class="star-note" id="star-note" role="tooltip">${esc(text.starNote)}</p></div></div>
-      <nav aria-labelledby="footer-browse"><h2 id="footer-browse">${esc(text.footerBrowse)}</h2><ul class="footer-links"><li><a href="${onHome ? '' : esc(home)}#plugins">${esc(text.plugins)}</a></li><li><a href="${esc(link(from, pluginLanguage(language), 'plugins/'))}">${esc(text.allPlugins)}</a></li><li><a href="${esc(link(from, language, 'stats/'))}">${esc(text.stats)}</a></li><li><a href="${root}index.json">${esc(text.raw)}</a></li><li><a href="${root}status.json">${esc(text.status)}</a></li></ul></nav>
+      <nav aria-labelledby="footer-browse"><h2 id="footer-browse">${esc(text.footerBrowse)}</h2><ul class="footer-links"><li><a href="${onHome ? '' : esc(home)}#plugins">${esc(text.plugins)}</a></li><li><a href="${esc(link(from, pluginLanguage(language), 'plugins/'))}">${esc(text.allPlugins)}</a></li><li><a href="${esc(link(from, language, 'stats/'))}">${esc(text.stats)}</a></li><li><a href="${esc(link(from, pluginLanguage(language), 'authors/'))}">${esc(authorCopy[LANGUAGES[language].data].directory)}</a></li><li><a href="${root}index.json">${esc(text.raw)}</a></li><li><a href="${root}status.json">${esc(text.status)}</a></li></ul></nav>
       <nav aria-labelledby="footer-join"><h2 id="footer-join">${esc(text.footerJoin)}</h2><ul class="footer-links"><li><a href="${esc(SUBMIT)}">${esc(text.submit)}</a></li><li><a href="${esc(REPORT)}">${esc(text.reportIssue)}</a></li><li><a href="${docsUrl}">${esc(text.readDocs)}</a></li><li><a href="${REPOSITORY}">GitHub</a></li></ul></nav>
     </div>
     <div class="footer-bottom shell"><p>${esc(text.independent)} ${esc(text.scope)}</p><p class="footer-meta"><span class="footer-languages">${Object.entries(LANGUAGES).map(([id, entry]) => id === language ? `<span lang="${entry.tag}">${entry.name}</span>` : `<a href="${esc(target(id))}" lang="${entry.tag}" hreflang="${entry.tag}">${entry.name}</a>`).join('')}</span></p></div>
@@ -640,6 +643,7 @@ function homePage(index, language, context, rows, rest) {
       </div>
       <aside class="contribute" aria-labelledby="contribute-title" data-reveal>
         <h2 id="contribute-title">${esc(text.contributeTitle)}</h2><p>${esc(text.contributeText)}</p>
+        <p><a href="${esc(link(context.from, pluginLanguage(language), 'authors/'))}">${esc(authorCopy[LANGUAGES[language].data].directory)} · ${esc(authorCopy[LANGUAGES[language].data].tools)}</a></p>
         <div class="contribute-links"><a class="submit-link" href="${esc(SUBMIT)}">${esc(text.submit)}</a><a href="${docsFor(language)}">${esc(text.readDocs)}</a></div>
       </aside>
     </section>
@@ -653,10 +657,63 @@ function homePage(index, language, context, rows, rest) {
 }
 
 // The shields.io badge the README section documents, for this plugin and the page's language.
-function readmeBadge(name, language, label) {
-  const endpoint = `${WORKER}badge/${name.replace('@', '%40')}.json${LANGUAGES[language].data === 'en' ? '?lang=en' : ''}`;
+function readmeBadge(name, language, label, type = 'likes') {
+  const params = new URLSearchParams();
+  if (language === 'en') params.set('lang', 'en');
+  if (type !== 'likes') params.set('type', type);
+  const endpoint = `${WORKER}badge/${name.replace('@', '%40')}.json${params.size ? '?' + params : ''}`;
   const image = `https://img.shields.io/endpoint?url=${encodeURIComponent(endpoint)}`;
   return { image, markdown: `[![${label}](${image})](${absolute(language, pluginPath(name))})` };
+}
+
+const sharing = {
+  en: {
+    badges: { likes: 'Likes', listed: 'Listed', review: 'Version review', pick: 'Featured', trending: 'Trending' },
+    create: 'Make a share card', save: 'Save PNG', copy: 'Copy image', copyFailed: 'Could not copy. Save the PNG instead.',
+    install: 'Include installation instructions', scan: 'Scan for setup and installation', failed: 'Could not create the image. Try again.'
+  },
+  zh: {
+    badges: { likes: '点赞数', listed: '已收录', review: '版本审查', pick: '本期推荐', trending: '增长快' },
+    create: '生成宣传卡', save: '保存 PNG', copy: '复制图片', copyFailed: '复制失败，请保存 PNG。',
+    install: '附带安装说明', scan: '扫码查看安装步骤', failed: '宣传卡生成失败，请重试。'
+  }
+};
+
+function authorTools(info, plugin, rank, language, text, display) {
+  const copy = sharing[wording(language)];
+  const review = display.plugins?.[plugin.name]?.signals?.maintainerReview;
+  const types = ['likes', 'listed'];
+  if (review && review.version === info.version?.version && ['package', 'static-security'].includes(review.scope)) types.push('review');
+  if (rank <= 10) types.push('pick');
+  if (plugin.metadata?.labels?.includes('trending')) types.push('trending');
+  const badges = types.map(type => ({ type, ...readmeBadge(info.packageName, language, text.brand, type) }));
+  const [badge] = badges;
+  const install = info.npmUrl && info.version?.version
+    ? '`dsh plugin --profile desktop add ' + info.packageName + '@' + info.version.version + '`'
+    : '[' + text.install + '](' + absolute(language, pluginPath(plugin.name)) + '#install-title)';
+  const card = {
+    name: info.packageName, brand: text.brand, scan: copy.scan, category: info.categoryTitle,
+    version: info.version?.version, pick: rank <= 10 ? copy.badges.pick + ' #' + rank : undefined,
+    url: absolute(language, pluginPath(plugin.name))
+  };
+  return `<h3 id="author-tools">${esc(text.badgeTitle)}</h3>
+          <p class="badge-note">${esc(text.badgeText)}</p>
+          <div class="author-tools" hidden>
+            <select data-badge-type aria-label="${esc(text.badgeTitle)}">${badges.map(item =>
+              `<option value="${item.type}" data-image="${esc(item.image)}">${esc(copy.badges[item.type])}</option>`).join('')}</select>
+            <button type="button" class="card-action" data-card="${esc(json(card))}">${esc(copy.create)}</button>
+            <label><input type="checkbox" data-include-install="${esc(install)}"> ${esc(copy.install)}</label>
+          </div>
+          <p class="badge-preview"><img src="${esc(badge.image)}" alt="${esc(text.brand)}" height="20" decoding="async"></p>
+          <div class="snippet snippet-line" data-badge-code title="${esc(badge.markdown)}"><code>${esc(badge.markdown)}</code><button type="button" class="copy-chip" data-copy-text="${esc(badge.markdown)}" hidden>${ICONS.copy}<span>${esc(text.copyBadge)}</span></button></div>
+          <p role="alert" data-card-error hidden>${esc(copy.failed)}</p>
+          <dialog class="share-card" aria-label="${esc(copy.create)}" closedby="any">
+            <form method="dialog"><button class="viewer-close" aria-label="${esc(text.close)}">×</button></form>
+            <img alt="${esc(info.title || info.packageName)}">
+            <button class="card-action" type="button" data-copy-card hidden>${esc(copy.copy)}</button>
+            <a class="card-action" download="${esc(info.packageName.replace('/', '-'))}.png">${esc(copy.save)}</a>
+            <p role="alert" hidden>${esc(copy.copyFailed)}</p>
+          </dialog>`;
 }
 
 // A regular HTML path to every detail page, independent of the interactive directory's lazy batches.
@@ -687,9 +744,65 @@ export function pluginPageTitle(heading, language) {
   return candidates.find(value => Array.from(value).length <= 70) ?? Array.from(heading).slice(0, 69).join('') + '…';
 }
 
-function pluginPage(plugin, index, language, context, related) {
+const authorCopy = {
+  en: { directory: 'Plugin authors', intro: 'Explore plugins by the GitHub or Gitee account that owns the source repository. An account may represent a team.',
+    likes: 'Current likes', share: 'Copy profile link', tools: 'Create badges or a share card', filter: 'Find an account or plugin',
+    plugins: 'Plugins', picks: 'Featured now', profile: 'Author page', source: 'Source account', note: 'Choose a plugin to copy its README badge and create a PNG with a QR code.' },
+  zh: { directory: '插件作者', intro: '按源码仓库所属的 GitHub 或 Gitee 账号查看作品。账号可能代表团队，实际署名见插件详情。',
+    likes: '当前点赞', share: '复制作品页链接', tools: '制作徽章和宣传卡', filter: '搜索账号或插件包名',
+    plugins: '收录插件', picks: '本期推荐', profile: '作者作品页', source: '源码账号', note: '选择一款插件，即可复制 README 徽章、附加安装说明，或生成带二维码的宣传卡。' }
+};
+
+function authorDirectory(groups, language, context) {
+  const { site, text, from } = context;
+  const copy = authorCopy[wording(language)];
+  const accounts = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const rows = accounts.map(owner => {
+    const keys = [owner.name, ...owner.entries.map(entry => entry.plugin.name)].join(' ').toLowerCase();
+    return `<li data-account="${esc(keys)}"><a class="related-card" href="${esc(link(from, language, owner.path))}"><span class="related-text"><strong>@${esc(owner.name)}</strong><small>${owner.platform} · ${esc(copy.plugins)} ${owner.entries.length}</small></span></a></li>`;
+  });
+  const body = `<div class="shell author-directory"><h1>${esc(copy.directory)}</h1><p>${esc(copy.intro)}</p>
+    <input type="search" data-author-search aria-label="${esc(copy.filter)}" placeholder="${esc(copy.filter)}" hidden>
+    <p data-author-empty hidden>${esc(text.noResults)}</p><ul class="related-list">${rows.join('')}</ul></div>`;
+  return layout({ language, path: 'authors/', title: copy.directory + ' · ' + text.brand, description: copy.intro, site, body });
+}
+
+function authorPage(owner, language, context) {
+  const { site, text, root, from } = context;
+  const copy = authorCopy[wording(language)];
+  const url = absolute(language, owner.path);
+  const entries = owner.entries.map(({ plugin, rank }) => ({ rank, item: describe(plugin, language, context) }));
+  const picks = entries.filter(row => row.rank <= 10).length;
+  const downloads = entries.filter(row => row.item.npm);
+  const total = downloads.reduce((n, row) => n + row.item.npm.downloads, 0);
+  const cards = entries.map(({ item, rank }) => {
+    const href = link(from, language, pluginPath(item.packageName));
+    return `<li class="detail-panel" data-work="${esc(item.packageName)}">
+      <div class="detail-head"><span class="plugin-avatar" aria-hidden="true">${avatar(item, root)}</span>
+        <div><a class="work-title" href="${esc(href)}">${esc(item.title || item.name)}</a><div class="package-name">${esc(item.packageName)}</div></div></div>
+      <p class="detail-lead">${esc(item.description)}</p>
+      <div class="plugin-tags">${rank <= 10 ? `<span class="publisher-badge">${esc(copy.picks)} #${rank}</span>` : ''}${item.badges}</div>
+      <div class="plugin-detail">${item.detail}</div>
+      <a class="card-action" href="${esc(href)}#author-tools">${esc(copy.tools)}</a></li>`;
+  });
+  const body = `<div class="detail shell portfolio">
+    <nav class="crumbs"><a href="${esc(link(from, language))}">${esc(text.home)}</a> / <a href="${esc(link(from, language, 'authors/'))}">${esc(copy.directory)}</a></nav>
+    <section class="detail-card"><div class="portfolio-head"><div><h1>@${esc(owner.name)}</h1>
+    <a href="${esc(owner.url)}" rel="noreferrer">${owner.platform} · ${esc(copy.source)} ↗</a></div>
+    <div><code class="visually-hidden">${esc(url)}</code><button class="card-action" data-copy-text="${esc(url)}" hidden><span>${esc(copy.share)}</span></button></div></div>
+    <ul class="stats"><li><strong>${entries.length}</strong> ${esc(copy.plugins)}</li>
+    <li hidden><strong data-owner-likes></strong> ${esc(copy.likes)}</li>
+    ${downloads.length === entries.length ? `<li><strong>${numberFormat(language).format(total)}</strong> ${esc(text.npmMonth)}</li>` : ''}
+    <li><strong>${picks}</strong> ${esc(copy.picks)}</li></ul></section>
+    <p>${esc(copy.note)}</p><ul class="works">${cards.join('')}</ul></div>`;
+  return layout({ language, path: owner.path, title: '@' + owner.name + ' · ' + copy.profile + ' · ' + text.brand,
+    description: '@' + owner.name + ' · ' + owner.platform + ' · ' + entries.map(x => x.item.packageName).join(', ').slice(0, 140), body, site });
+}
+
+function pluginPage(plugin, rank, language, context, related) {
   const { text, site, root, from } = context;
   const info = describe(plugin, language, context);
+  const owner = publisher(plugin);
   const links = pluginLinks(info, text, true);
   const screenshots = context.screenshots(plugin.name);
   const gallery = screenshots.map(({ url, alt }, at) => {
@@ -703,7 +816,6 @@ function pluginPage(plugin, index, language, context, related) {
   const categoryLink = info.categoryId ? `${home}#plugins` : undefined;
   const keywords = (plugin.metadata?.keywords ?? []).filter(word => typeof word === 'string' && word.length <= 40).slice(0, 12);
   const author = typeof plugin.author === 'string' ? plugin.author : plugin.author?.name;
-  const badge = readmeBadge(info.packageName, language, text.brand);
   const relatedItems = related.map(other => {
     const item = describe(other, language, context);
     return `<li><a class="related-card" href="${esc(link(from, language, pluginPath(other.name)))}"><span class="plugin-avatar" aria-hidden="true">${avatar(item, root)}</span><span class="related-text"><strong>${esc(item.namedTitle ? item.title : item.packageName)}</strong><span>${esc(item.description)}</span></span></a></li>`;
@@ -734,13 +846,10 @@ function pluginPage(plugin, index, language, context, related) {
           </section>` : ''}
         <section class="detail-panel" aria-labelledby="facts-title">
           <h2 id="facts-title">${esc(text.facts)}</h2>
-          <dl class="facts">${info.facts}${author ? `<dt>${esc(text.author)}</dt><dd>${esc(author)}</dd>` : ''}${info.categoryId ? `<dt>${esc(text.category)}</dt><dd><a href="${esc(categoryLink)}">${esc(info.categoryTitle)}</a></dd>` : ''}${info.npm ? `<dt>${esc(text.npmMonth)}</dt><dd>${esc(numberFormat(wording(language)).format(info.npm.downloads))}</dd>` : ''}</dl>
+          <dl class="facts">${info.facts}${owner ? `<dt>${esc(authorCopy[wording(language)].profile)}</dt><dd><a class="author-link" href="${esc(link(from, language, owner.path))}">@${esc(owner.name)} · ${owner.platform}</a></dd>` : ''}${author ? `<dt>${esc(text.author)}</dt><dd>${esc(author)}</dd>` : ''}${info.categoryId ? `<dt>${esc(text.category)}</dt><dd><a href="${esc(categoryLink)}">${esc(info.categoryTitle)}</a></dd>` : ''}${info.npm ? `<dt>${esc(text.npmMonth)}</dt><dd>${esc(numberFormat(wording(language)).format(info.npm.downloads))}</dd>` : ''}</dl>
           ${links ? `<p class="facts-links">${links}</p>` : ''}
           ${keywords.length ? `<h3>${esc(text.keywords)}</h3><ul class="keyword-list">${keywords.map(word => `<li>${esc(word)}</li>`).join('')}</ul>` : ''}
-          <h3>${esc(text.badgeTitle)}</h3>
-          <p class="badge-note">${esc(text.badgeText)}</p>
-          <p class="badge-preview"><img src="${esc(badge.image)}" alt="${esc(text.brand)}" height="20" decoding="async"></p>
-          <div class="snippet snippet-line" title="${esc(badge.markdown)}"><code>${esc(badge.markdown)}</code><button type="button" class="copy-chip" data-copy-text="${esc(badge.markdown)}" hidden>${ICONS.copy}<span>${esc(text.copyBadge)}</span></button></div>
+          ${authorTools(info, plugin, rank, language, text, context.display)}
         </section>
         <section class="detail-panel" aria-labelledby="install-title" data-get-scope>
           <h2 id="install-title">${esc(text.install)}</h2>
@@ -839,6 +948,8 @@ export async function edgeQuotaExceeded(fetchImpl = fetch) {
 export async function writeSite(index, evidence, snapshot = {}, downloads = {}, display = {}, {output = defaultOutput, edgeSuspended = false} = {}) {
   if (index?.format !== 1 || !Array.isArray(index.plugins)) throw new Error('writeSite expects a format-1 plugin index');
   await mkdir(new URL('assets/', output), { recursive: true });
+  await bundle('site/author-card.js', new URL('assets/author-card.js', output), { minify: true });
+  await writeCompanion(new URL('companion/', output), index, display);
   for (const [from, name] of ['zh', 'en'].flatMap(lang => ['', '-light'].map(kind => [`open-market-${lang}${kind}.webp`, `open-market-${lang}${kind}.webp`]))) {
     await copyFile(new URL(`../docs/images/${from}`, source), new URL(`assets/${name}`, output));
   }
@@ -876,6 +987,7 @@ export async function writeSite(index, evidence, snapshot = {}, downloads = {}, 
   for (const language of Object.keys(LANGUAGES)) await rm(new URL(LANGUAGES[language].dir + 'plugins/', output), { recursive: true, force: true });
   // What each page says, for IndexNow: after a release only pages whose fingerprint changed are submitted. Home and stats change every build (null).
   const pageVersions = {};
+  const groups = authorGroups(plugins);
   const shared = { categories: index.metadata?.categories ?? {}, snapshot, downloads, display, screenshots: websiteScreenshots(evidence, display), labels: index.metadata?.labels ?? {}, site, added };
   for (const language of Object.keys(LANGUAGES)) {
     const context = path => ({ ...shared, text: COPY[language], from: LANGUAGES[language].dir + path, root: '../'.repeat(depth(LANGUAGES[language].dir + path)) });
@@ -908,12 +1020,19 @@ export async function writeSite(index, evidence, snapshot = {}, downloads = {}, 
     await writeFile(new URL(LANGUAGES[language].dir + 'stats/plugins.json', output), finish(JSON.stringify(names), language), 'utf8');
     for (const path of ['', 'stats/']) pageVersions[absolute(language, path)] = null;
     if (pluginLanguage(language) !== language) continue;
+    await rm(new URL('authors/', dir), { recursive: true, force: true });
+    const writeAuthor = async (path, html) => {
+      await write(LANGUAGES[language].dir + path, html, output);
+      pageVersions[absolute(language, path)] = createHash('sha256').update(html).digest('hex').slice(0, 16);
+    };
+    await writeAuthor('authors/', authorDirectory(groups, language, context('authors/')));
+    for (const owner of groups.values()) await writeAuthor(owner.path, authorPage(owner, language, context(owner.path)));
     const directory = pluginDirectory(plugins, language, context('plugins/'));
     await write(LANGUAGES[language].dir + 'plugins/', directory, output);
     pageVersions[absolute(language, 'plugins/')] = createHash('sha256').update(directory).digest('hex').slice(0, 16);
     for (const [at, plugin] of plugins.entries()) {
       const pageContext = context(pluginPath(plugin.name));
-      await write(LANGUAGES[language].dir + pluginPath(plugin.name), pluginPage(plugin, index, language, pageContext, relatedPlugins(plugins, at)), output);
+      await write(LANGUAGES[language].dir + pluginPath(plugin.name), pluginPage(plugin, at + 1, language, pageContext, relatedPlugins(plugins, at)), output);
       const info = describe(plugin, language, pageContext);
       const fingerprint = [info.title, info.packageName, info.description, info.version?.version, info.categoryId, info.sourceUrl, info.homepage, plugin.author, plugin.metadata?.keywords];
       const heading = info.namedTitle ? info.title : info.packageName;
@@ -925,7 +1044,7 @@ export async function writeSite(index, evidence, snapshot = {}, downloads = {}, 
       pageVersions[absolute(language, pluginPath(plugin.name))] = createHash('sha256').update(JSON.stringify(fingerprint)).digest('hex').slice(0, 16);
     }
   }
-  await writeFile(new URL('sitemap.xml', output), sitemap(['', 'stats/', 'plugins/', ...plugins.map(plugin => pluginPath(plugin.name))]), 'utf8');
+  await writeFile(new URL('sitemap.xml', output), sitemap(['', 'stats/', 'plugins/', 'authors/', ...groups.keys(), ...plugins.map(plugin => pluginPath(plugin.name))]), 'utf8');
   await copyFile(new URL('favicon.ico', source), new URL('favicon.ico', output));
   await writeFile(new URL('_headers', output), HEADERS, 'utf8');
   await writeFile(new URL(`${INDEXNOW_KEY}.txt`, output), INDEXNOW_KEY, 'utf8');

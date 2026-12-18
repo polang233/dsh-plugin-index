@@ -1,3 +1,4 @@
+import {authorGroups} from './authors.mjs';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -76,12 +77,13 @@ async function readUrl(url, fetchImpl, maxBytes = 8 * 1024 * 1024) {
 }
 
 // Check the public crawler entry points separately from DSH's JSON endpoint.
-export async function checkCrawlFiles(indexUrl, names, fetchImpl = fetch) {
+export async function checkCrawlFiles(indexUrl, names, fetchImpl = fetch, plugins = []) {
   const read = async path => (await readUrl(new URL(path, indexUrl), fetchImpl)).bytes.toString('utf8');
   const robots = await read('robots.txt');
   if (!/^User-agent: \*\s+Allow: \/\s+Sitemap: https:\/\/dshopen\.org\/sitemap\.xml\s*$/i.test(robots)) throw new Error('Unexpected robots.txt');
   if ((await read(INDEXNOW_KEY + '.txt')).trim() !== INDEXNOW_KEY) throw new Error('IndexNow key file mismatch');
-  const xml = await read('sitemap.xml');
+  const xml = (await readUrl(new URL('sitemap.xml', indexUrl), fetchImpl, 24 * 1024 * 1024)).bytes.toString('utf8');
+  const authors = [...authorGroups(plugins).keys()];
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const expected = new Set();
   for (const prefix of ['', 'zh/', 'zh-tw/', 'ja/', 'ko/']) {
@@ -90,6 +92,8 @@ export async function checkCrawlFiles(indexUrl, names, fetchImpl = fetch) {
     expected.add(base + 'stats/');
     if (prefix === 'ja/' || prefix === 'ko/') continue;
     expected.add(base + 'plugins/');
+    expected.add(base + 'authors/');
+    for (const path of authors) expected.add(base + path);
     for (const name of names) expected.add(base + 'plugins/' + name + '/');
     const directory = await readUrl(new URL(prefix + 'plugins/', indexUrl), fetchImpl);
     const html = directory.bytes.toString('utf8');
@@ -112,7 +116,7 @@ export async function checkPublished(indexUrl, {expectedNames, expectedTitle, ve
   const index = JSON.parse(raw.bytes);
   if (index.format !== 1 || !Array.isArray(index.plugins) || !index.plugins.length) throw new Error('Missing format-1 plugins');
   const names = index.plugins.map(plugin => plugin.name);
-  if (new URL(indexUrl).hostname === 'dshopen.org') await checkCrawlFiles(indexUrl, names, fetchImpl);
+  if (new URL(indexUrl).hostname === 'dshopen.org') await checkCrawlFiles(indexUrl, names, fetchImpl, index.plugins);
   if (new Set(names).size !== names.length) throw new Error('Published package names are duplicated');
   if (expectedNames && JSON.stringify([...names].sort()) !== JSON.stringify([...expectedNames].sort())) throw new Error('Published catalog differs from the source allowlist');
   if (expectedTitle && JSON.stringify(index.title) !== JSON.stringify(expectedTitle)) throw new Error('Published market title differs from this release');

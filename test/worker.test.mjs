@@ -690,3 +690,34 @@ test('badge database errors return unavailable with HTTP 200 in both languages',
   await assertBadge(await readBadge(env), '暂不可用', { color: 'lightgrey', cacheSeconds: 300 });
   await assertBadge(await readBadge(env, 'dsh-pet.json?lang=en'), 'unavailable', { english: true, color: 'lightgrey', cacheSeconds: 300 });
 });
+
+test('author badges follow the current front page, growth label and release review without reading likes', async t => {
+  const { env } = likeEnvironment(t);
+  const plugins = Array.from({ length: 11 }, (_, i) => ({
+    name: 'p' + i, versions: [{ version: '2.0.0' }], metadata: { labels: i === 10 ? ['trending'] : ['verified'] }
+  }));
+  const review = (scope, version) => ({ signals: { maintainerReview: { scope, version } } });
+  const display = { plugins: { p0: review('package', '2.0.0'), p1: review('static-security', '2.0.0'), p2: review('static-security', '1.0.0') } };
+  const originalFetch = env.ASSETS.fetch;
+  env.ASSETS.fetch = async request => {
+    const path = new URL(request.url).pathname;
+    if (path === '/index.json') return Response.json({ plugins });
+    if (path === '/display.json') return Response.json(display);
+    return originalFetch(request);
+  };
+  delete env.DB;
+  await assertBadge(await readBadge(env, 'p0.json?type=listed'), '已收录');
+  await assertBadge(await readBadge(env, 'p9.json?type=pick'), '本期推荐 #10', { color: '7c3aed' });
+  await assertBadge(await readBadge(env, 'p10.json?type=pick'), '已收录');
+  await assertBadge(await readBadge(env, 'p10.json?type=trending'), '增长快', { color: 'e85d32' });
+  await assertBadge(await readBadge(env, 'p0.json?type=review'), '发布包检查 · v2.0.0', { color: '16835d' });
+  await assertBadge(await readBadge(env, 'p1.json?lang=en&type=review'), 'static review · v2.0.0', { color: '16835d', english: true });
+  for (const name of ['p2', 'p3']) {
+    await assertBadge(await readBadge(env, name + '.json?type=review'), '当前版本未审查', { color: 'lightgrey' });
+  }
+  plugins[0].versions[0].version = '3.0.0';
+  plugins.reverse();
+  t.mock.timers.tick(301_000);
+  await assertBadge(await readBadge(env, 'p0.json?type=review'), '当前版本未审查', { color: 'lightgrey' });
+  await assertBadge(await readBadge(env, 'p0.json?type=pick'), '已收录');
+});

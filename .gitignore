@@ -30,3 +30,9 @@ public/zh-tw/stats/plugins.json
 public/ja/stats/plugins.json
 public/ko/stats/plugins.json
 public/stars.json
+# Generated author portfolios and companion catalog.
+public/authors/
+public/zh/authors/
+public/zh-tw/authors/
+public/companion/
+public/assets/author-card.js

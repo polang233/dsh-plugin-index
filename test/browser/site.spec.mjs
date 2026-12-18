@@ -370,3 +370,52 @@ test('statistics fall back to the static copy when the edge functions and the Wo
   await expect(page.locator('.github-link [data-gh-stars]')).toHaveText('321');
   await expect(page.locator('.stats-page .is-error')).toHaveCount(0);
 });
+
+test('a portfolio vote refreshes both the plugin count and the account total', async ({ page }) => {
+  await page.route('https://dshopen.org/api/like', async route => {
+    const { name } = route.request().postDataJSON();
+    await route.fulfill({ json: { name, likes: 7, counted: true } });
+  });
+  await page.goto('./zh/authors/');
+  await page.locator('[data-account] a').first().click();
+  const total = page.locator('[data-owner-likes]');
+  await expect(total).toHaveText('0');
+  const button = page.locator('[data-work] [data-like]').first();
+  await button.click();
+  await expect(button.locator('[data-like-count]')).toHaveText('7');
+  await expect(total).toHaveText('7');
+  await page.locator('[data-work] .card-action').first().click();
+  await expect(page.locator('#author-tools')).toBeVisible();
+});
+
+test('author badge selection, share card, and PNG download work on a plugin page', async ({ page }) => {
+  await page.goto('./zh/');
+  await page.locator('[data-plugin] .plugin-link').first().click();
+  const name = await page.locator('.install-name .get-name').textContent();
+  await page.locator('[data-badge-type]').selectOption('listed');
+  const badge = await page.locator('.badge-preview img').getAttribute('src');
+  expect(new URL(new URL(badge).searchParams.get('url')).searchParams.get('type')).toBe('listed');
+  const snippet = page.locator('[data-badge-code]');
+  const markdown = await snippet.locator('code').textContent();
+  expect(markdown).toContain(badge);
+  expect(markdown).toContain('https://dshopen.org/zh/plugins/' + name + '/');
+  await expect(snippet.locator('button')).toHaveAttribute('data-copy-text', markdown);
+  await page.locator('[data-include-install]').check();
+  await expect(snippet.locator('code')).toHaveText(/dsh plugin --profile desktop add|#install-title/);
+  await page.locator('[data-include-install]').uncheck();
+  await expect(snippet.locator('code')).toHaveText(markdown);
+
+  await page.locator('[data-card]').click();
+  const dialog = page.locator('.share-card');
+  await expect(dialog).toBeVisible();
+  const size = await dialog.locator('img').evaluate(async image => {
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  });
+  expect(size).toEqual([1080, 1350]);
+  const download = page.waitForEvent('download');
+  await dialog.locator('a').click();
+  expect((await download).suggestedFilename()).toBe(name.replace('/', '-') + '.png');
+  await dialog.locator('.viewer-close').click();
+  await expect(dialog).toBeHidden();
+});

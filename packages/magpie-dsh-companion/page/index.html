@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DSH Companion</title>
+  <script src="_magpie/bridge.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="picks.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="brand" id="brand"></div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <button id="manager" hidden></button>
+        <a id="market" href="https://dshopen.org/companion/" referrerpolicy="no-referrer"></a>
+      </div>
+      <img src="whale.png" alt="" width="136" height="136">
+    </header>
+    <details class="guide">
+      <summary id="setup"></summary>
+      <p id="step"></p>
+      <div class="control"><input id="address" aria-label="DSH index URL" readonly value="https://dshopen.org/index.json"><button id="copy-index"></button></div>
+      <p id="live"></p>
+    </details>
+    <div class="section-head"><h2 id="section-title"></h2><span id="source-note"></span></div>
+    <div class="search">
+      <input type="search" id="query" maxlength="160" autocomplete="off">
+      <select id="category"></select>
+      <span id="count" role="status"></span>
+    </div>
+    <nav id="groups"></nav>
+    <section class="plan">
+      <div class="control"><strong id="selected"></strong><button id="add-group"></button><button id="clear"></button></div>
+      <div id="chosen"></div>
+      <div class="control"><button id="ask"></button><button id="commands"></button></div>
+      <div id="export" hidden>
+        <p id="notice"></p>
+        <textarea readonly rows="4" id="output" aria-labelledby="notice"></textarea>
+        <button id="copy-output"></button>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+    <div id="plugins"></div>
+    <p id="empty" hidden></p>
+    <button id="more" hidden></button>
+    <footer>DeepSeek Harness &nbsp; / &nbsp; dshopen.org</footer>
+  </main>
+  <template id="entry">
+    <article class="entry">
+      <details>
+        <summary><span class="stamp"><img alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><strong></strong><code></code><small></small></span></summary>
+        <p></p>
+        <div class="actions"></div>
+        <label><span></span><input readonly></label>
+      </details>
+      <button class="choose"></button>
+    </article>
+  </template>
+</body>
+</html>

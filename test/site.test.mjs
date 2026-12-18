@@ -306,3 +306,73 @@ test('quota suspension changes read endpoints for one build and preserves the si
     }
   }
 });
+
+test('author tools use scoped canonical links and expose earned badges only', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'author-tools-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = pathToFileURL(dir + '/');
+  const plugins = Array.from({ length: 11 }, (_, i) => ({
+    name: '@scope/p' + i, versions: [{ version: '0.1.0', source: { type: 'npm' } }],
+    metadata: { labels: i === 0 ? ['trending', 'verified'] : ['verified'] }
+  }));
+  const reviewed = version => ({ signals: { maintainerReview: { version, scope: 'package', reviewedAt: '2026-11-01' } } });
+  const display = { plugins: { '@scope/p0': reviewed('0.1.0'), '@scope/p10': reviewed('0.0.1') } };
+  await writeSite({ format: 1, plugins }, {}, {}, {}, display, { output });
+  const read = path => readFile(new URL(path, output), 'utf8');
+  const english = await read('plugins/@scope/p0/index.html');
+  assert.match(english, /data-image="https:\/\/img.shields.io\/endpoint\?url=.*%2540scope%2Fp0.json%3Flang%3Den%26type%3Dreview"/);
+  assert.match(english, /option value="trending"/);
+  assert.match(english, /option value="pick"/);
+  assert.match(english, /Featured #1/);
+  assert.match(english, /class="share-card"/);
+  assert.match(english, /data-copy-card/);
+  assert.match(english, /data-include-install="`dsh plugin --profile desktop add @scope\/p0@0.1.0`"/);
+  assert.equal((english.match(/data-badge-code/g) ?? []).length, 1);
+  const zh = await read('zh/plugins/@scope/p10/index.html');
+  assert.match(zh, /生成宣传卡/);
+  assert.match(zh, /option value="listed"/);
+  assert.doesNotMatch(zh, /option value="(?:trending|review|pick)"/);
+  const tw = await read('zh-tw/plugins/@scope/p0/index.html');
+  assert.match(tw, /https:\/\/dshopen.org\/zh-tw\/plugins\/@scope\/p0\//);
+  assert.match(tw, /儲存 PNG|保存 PNG/);
+  const bundle = await read('assets/author-card.js');
+  assert.match(bundle, /createCard/);
+  assert.doesNotMatch(bundle, /from ['"]uqr['"]/);
+  const companion = await read('companion/index.html');
+  assert.doesNotMatch(companion, /_magpie\/bridge/);
+  const { plugins: published } = JSON.parse((await read('companion/picks.js')).slice('const catalog = '.length, -2));
+  assert.equal(published[0].install, '@scope/p0@0.1.0');
+  assert.equal(published[0].review, 'package');
+  assert.equal(published[0].rank, 1);
+  assert.equal(published[10].review, undefined);
+  assert.equal(published[10].rank, undefined);
+});
+
+test('author portfolios group verified source accounts, preserve bylines and expose sharing tools', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'authors-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = pathToFileURL(dir + '/');
+  const plugins = ['https://github.com/Studio/a', 'https://github.com/studio/b.git', 'https://gitee.com/studio/c',
+    'https://github.com.invalid/studio/z'].map((url, i) => ({
+    name: 'example-' + i, author: 'Jane', repository: { url }, versions: [{ version: '1.2.0', source: { type: 'npm' } }]
+  }));
+  const downloads = { packages: Object.fromEntries(plugins.map(p => [p.name, { status: 'ok', downloads: 50 }])) };
+  await writeSite({ format: 1, plugins }, {}, {}, downloads, {}, { output });
+  const read = path => readFile(new URL(path, output), 'utf8');
+  const owner = await read('zh/authors/github/studio/index.html');
+  assert.match(owner, /<strong>100<\/strong>/);
+  assert.match(owner, /data-work="example-0"/);
+  assert.match(owner, /data-work="example-1"/);
+  assert.doesNotMatch(owner, /example-2|example-3/);
+  assert.match(owner, /data-copy-text="https:\/\/dshopen.org\/zh\/authors\/github\/studio\/"/);
+  assert.match(owner, /example-1\/#author-tools/);
+  assert.match(await read('authors/gitee/studio/index.html'), /data-work="example-2"/);
+  assert.match(await read('zh-tw/authors/index.html'), /data-author-search/);
+  const detail = await read('plugins/example-0/index.html');
+  assert.match(detail, /<dd>Jane<\/dd>/);
+  assert.match(detail, /authors\/github\/studio\//);
+  assert.doesNotMatch(await read('plugins/example-3/index.html'), /class="author-link"/);
+  const { checkCrawlFiles } = await import('../scripts/check-published.mjs');
+  await checkCrawlFiles('https://dshopen.org/', plugins.map(p=>p.name), async url => new Response(
+    await read(url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : ''))), plugins);
+});

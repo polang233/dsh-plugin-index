@@ -51,15 +51,41 @@ Open Market also ships an optional theme in the style of the [dshopen.org](https
 
 ![Open Plugin Market website catalog](docs/images/catalog-en.webp)
 
+## Find DSH plugins from another agent
+
+[DSH Companion for Magpie](packages/magpie-dsh-companion/) opens today’s recommendations and detects the local DSH profile automatically. [DSH Plugin Finder](skills/dsh-plugin-finder/) works as a standalone skill or a local MCP server. Ask for a DSH plugin that exports Zotero notes. The query stays local and the finder never installs plugins. See the [setup guide](docs/companion.md).
+
+Add the companion directly from this repository. Choose individual plugins or whole kits, then review the desktop commands or copy a prompt to check the selected packages. The companion retrieves the market index, likes and icons from dshopen.org. Installed plugins are filtered locally.
+
+```sh
+magpie plugin add github:polang233/dsh-plugin-index
+```
+
+**Local management** lets you enable, disable, update or uninstall third-party desktop bundles. If DSH fails at startup, disable all third-party bundles or restore a saved manifest and lockfile. Quit DSH before making changes. Open the manager from Magpie Desktop to connect automatically. See [local management](docs/companion.md#local-management).
+
+To use the finder as a standalone skill, install it from the same repository.
+
+```sh
+npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
+```
+
 ## Labels and sorting
 
 ✅ Verified · Reviewed by this market (see the [latest security review](docs/reviews/plugin-security-review-2026-10-27.md)) · 🔥 Rising · ⚡ Frequent updates (10+ releases in 30 days) · ◷ four update-age buckets · ↓ seven download tiers · ♥ likes from the website or the Open Market tab (once per person, plugin and day, including installs; totals below 50 do not decay; every three days, totals of at least 50 lose 1%, rounded down with a minimum deduction of one). *Default* rotates ten front-page plugins every six hours from a weekly pool of about 280 qualified entries, weighted by quality, and at least 40% of each week's pool was not in the last one. *⊙ Smart picks* rotates on the same schedule, with mostly random rotation and a small preference for recent updates and growth, and keeps three of its ten front-page places for plugins listed in the last ten days. *⚄ Random resources* reshuffles independently each day. The index rebuilds every six hours; rotation follows calendar days in UTC+8. See [metrics and exposure history](docs/market-display.md).
+
+## Author portfolios and sharing
+
+Search the [author directory](https://dshopen.org/authors/) by package or source account. Each GitHub or Gitee account has a shareable portfolio with its plugins, current likes, featured picks and 30-day npm downloads when all counts are available. A source account may represent a team.
+
+Choose **Create badges or a share card** on a portfolio. Include the installation instructions in the Markdown or copy the image directly. The 1080 × 1350 PNG links to installation instructions via a QR code.
 
 ## Submit a plugin
 
 [Open a request](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml): plugins need public source code, an installable npm release and a declared license (a pinned Git commit works with maintainer approval; see the [contributing guide](.github/CONTRIBUTING.md)). Plugins with their own logo and a complete description are reviewed first. To take one down, [request removal](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml).
 
-Once listed, put the badge in your README. It shows likes and links to your plugin's page here. Replace `dsh-pet` with your package name (`%40scope/name` for a scoped one):
+Your plugin page has a **README badges & sharing** section. Copy a live badge for likes or listing status. Version review, featured rank and trending badges appear when applicable. **Make a share card** saves a PNG with a QR code linking to your plugin page.
+
+For the likes badge below, replace `dsh-pet` with your package name (`%40scope/name` for a scoped one).
 
 ```md
 [![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json%3Flang%3Den)](https://dshopen.org/plugins/dsh-pet/)

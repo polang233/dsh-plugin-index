@@ -1,0 +1,4 @@
+interface:
+  display_name: "DSH Plugin Finder"
+  short_description: "Find DeepSeek Harness plugins and compare setup requirements"
+  default_prompt: "Use $dsh-plugin-finder to find DeepSeek Harness plugins for my workflow."

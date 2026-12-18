@@ -1,0 +1,35 @@
+:root { font: 15px/1.6 "Avenir Next", "PingFang SC", system-ui, sans-serif; color: #14284b; background: #fff9ee; --paper: white; --ink: #14284b; --muted:#495d80; --line: #d5dfed; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { margin:auto; width:min(94%, 790px); padding:24px 5px; }
+header,.row,article { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+header span { font: 14px ui-monospace, monospace; margin-left:auto; color:var(--muted); }
+h1 { margin:16px 0 0; font-size:28px; letter-spacing:-.03em; }
+h2 { margin:22px 0 6px; font-size:19px; }
+p { margin:8px 0 14px; color:var(--muted); overflow-wrap:anywhere; }
+#mode { border-left:5px solid #2f6bff; padding-left:10px; }
+button,input { font:inherit; background:var(--paper); color:var(--ink); padding:7px 12px; border:1.5px solid var(--line); border-radius:11px; }
+input:not([type=checkbox]) { width:100%; min-width:0; }
+
+button { font-weight:700; cursor:pointer; font-size:14px; }
+button:hover:not(:disabled),button:focus-visible { border-color:var(--ink); }
+:focus-visible { outline:3px solid #f38262; outline-offset:2px; }
+button:disabled { opacity:.5; cursor:default; }
+.primary,#confirm,#check { background:#2a60e2; color:white; border-color:#14284b; box-shadow:2px 2px #14284b; }
+#rescue,.remove { background:#ffe3d6; color:#8a291f; border-color:#aa5041; }
+#rescue { margin-left:auto; }
+#rows,#snapshots,#confirmation { background:var(--paper); border:2px solid var(--ink); border-radius:18px; margin:14px 0; padding:0 16px; box-shadow:3px 3px var(--ink); }
+#confirmation { padding:16px; }
+#confirmation h2 { margin:0; }
+article { padding:13px 0; }
+article + article { border-top:1px solid var(--line); }
+article div { flex:1 1 215px; min-width:0; overflow-wrap:anywhere; }
+article span { display:block; color:var(--muted); font-size:13px; }
+article strong { line-height:1.35; }
+article i { display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:50%; background:#a0abc1; }
+article i.on { background:#17a37d; }
+article i.bad { background:#e36342; }
+#subject { font-family:ui-monospace,monospace; white-space:pre-line; }
+#message:not(:empty) { padding:10px 12px; border-radius:12px; background:#ffecae; color:#14284b; }
+.row { margin-top:12px; }
+@media(prefers-color-scheme:dark) { :root { color-scheme:dark; color:#edf2ff; background:#172031; --ink:#edf2ff; --paper:#202c41; --muted:#b7c8e6; --line:#41526e; } }

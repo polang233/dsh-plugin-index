@@ -402,6 +402,18 @@ if (screenshotControls) {
   sync();
 }
 
+function backdropDismiss(dialog) {
+  if ('closedBy' in dialog) return;
+  let pressedOutside = false;
+  const outside = event => {
+    const rect = dialog.getBoundingClientRect();
+    return event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom);
+  };
+  dialog.addEventListener('pointerdown', event => { pressedOutside = outside(event); });
+  dialog.addEventListener('click', event => { if (pressedOutside && outside(event)) dialog.close(); });
+}
+
 // Installation and plugin screenshots share the same viewer.
 const viewer = document.querySelector('[data-viewer]');
 if (viewer && viewer.showModal) {
@@ -415,11 +427,7 @@ if (viewer && viewer.showModal) {
   }));
   // A click anywhere on a step card opens its screenshot too.
   document.querySelectorAll('[data-zoom-card]').forEach(card => card.addEventListener('click', () => open(card.querySelector('img'))));
-  if (!('closedBy' in viewer)) {
-    let pressedOutside = false;
-    viewer.addEventListener('pointerdown', event => { pressedOutside = event.target === viewer; });
-    viewer.addEventListener('click', event => { if (pressedOutside && event.target === viewer) viewer.close(); });
-  }
+  backdropDismiss(viewer);
 }
 
 // Today's index loads; the line keeps its height while loading and stays blank if the stats are unavailable.
@@ -542,7 +550,17 @@ function paintLike(button) {
   const row = button.closest('[data-plugin]');
   if (row) row.dataset.sortLikes = value;
 }
-function paintLikes() { document.querySelectorAll('[data-like]').forEach(paintLike); }
+function paintLikes(name) {
+  document.querySelectorAll('[data-like]').forEach(button => {
+    if (!name || button.dataset.like === name) paintLike(button);
+  });
+  const total = document.querySelector('[data-owner-likes]');
+  if (total && likes.loaded) {
+    const sum = [...document.querySelectorAll('[data-work]')].reduce((count, card) => count + (likes.counts[card.dataset.work] ?? 0), 0);
+    total.textContent = numbers.format(sum);
+    total.parentElement.hidden = false;
+  }
+}
 function setupLike(button) {
   paintLike(button);
   button.addEventListener('click', async event => {
@@ -555,7 +573,7 @@ function setupLike(button) {
     likes.liked.add(name);
     likes.counts[name] = (likes.counts[name] ?? 0) + 1;
     button.classList.remove('is-pop'); void button.offsetWidth; button.classList.add('is-pop');
-    document.querySelectorAll('[data-like]').forEach(other => { if (other.dataset.like === name) paintLike(other); });
+    paintLikes(name);
     try {
       const response = await api(text.likeApi, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, source: 'like' }) });
       const answer = await response.json().catch(() => ({}));
@@ -569,13 +587,14 @@ function setupLike(button) {
       button.dataset.note = error.note ?? text.likeFailed;
     }
     delete button.dataset.busy;
-    document.querySelectorAll('[data-like]').forEach(other => { if (other.dataset.like === name) paintLike(other); });
+    paintLikes(name);
   });
 }
 const likesFeed = document.querySelector('[data-like]') ? api(text.likesUrl).then(response => response.ok ? response.json() : Promise.reject()) : undefined;
 if (document.querySelector('[data-like]')) {
   likesFeed.then(data => {
-    if (data?.likes && typeof data.likes === 'object') likes.counts = { ...data.likes, ...Object.fromEntries(Object.entries(likes.counts).filter(([name]) => likes.liked.has(name))) };
+    likes.loaded = !!data?.likes && typeof data.likes === 'object';
+    if (likes.loaded) likes.counts = { ...data.likes, ...Object.fromEntries(Object.entries(likes.counts).filter(([name]) => likes.liked.has(name))) };
     paintLikes();
     if (sort === 'likes' && list) { order(); filter(true); }
   }).catch(() => {});
@@ -607,7 +626,7 @@ if (list) {
 }
 // Plugin pages carry the same like and copy buttons outside any card.
 document.querySelectorAll('[data-get-scope] [data-get]').forEach(setupGet);
-document.querySelectorAll('[data-get-scope] [data-like]').forEach(setupLike);
+document.querySelectorAll('[data-get-scope] [data-like], [data-work] [data-like]').forEach(setupLike);
 
 // A pill that slides under the hovered option and settles back on the chosen one, like the language switcher.
 function slider(group, items, chosen) {
@@ -680,6 +699,84 @@ if (panels) {
 }
 const shots = document.querySelector('[data-shots]');
 if (shots) tabs([...shots.querySelectorAll('[data-shot-tab]')], button => { shots.dataset.showing = button.dataset.shotTab; }, { auto: shots });
+
+const badgeType = document.querySelector('[data-badge-type]');
+if (badgeType) {
+  const preview = document.querySelector('.badge-preview img');
+  const snippet = document.querySelector('[data-badge-code]');
+  const original = snippet.title;
+  const initial = preview.getAttribute('src');
+  const install = document.querySelector('[data-include-install]');
+  const updateBadge = () => {
+    const image = badgeType.selectedOptions[0].dataset.image;
+    const markdown = original.replace(initial, image) + (install.checked ? '\n\n' + install.dataset.includeInstall : '');
+    preview.src = image;
+    snippet.title = markdown;
+    snippet.querySelector('code').textContent = markdown;
+    snippet.querySelector('button').dataset.copyText = markdown;
+    snippet.querySelector('button span').textContent = copyLabel;
+  };
+  const copyLabel = snippet.querySelector('button span').textContent;
+  badgeType.addEventListener('change', updateBadge);
+  install.addEventListener('change', updateBadge);
+  window.addEventListener('pageshow', updateBadge);
+  badgeType.parentElement.hidden = false;
+
+  const create = document.querySelector('[data-card]');
+  const dialog = document.querySelector('.share-card');
+  const error = document.querySelector('[data-card-error]');
+  const download = dialog.querySelector('a');
+  const image = dialog.querySelector('img');
+  const copyImage = dialog.querySelector('[data-copy-card]');
+  const copyIdle = copyImage.textContent;
+  const failed = dialog.querySelector('[role="alert"]');
+  let png;
+  backdropDismiss(dialog);
+  copyImage.hidden = !(navigator.clipboard?.write && window.ClipboardItem);
+  copyImage.addEventListener('click', async () => {
+    failed.hidden = true;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+      copyImage.textContent = text.copiedShort;
+    } catch {
+      failed.hidden = false;
+    }
+  });
+  dialog.addEventListener('close', () => {
+    png = null;
+    URL.revokeObjectURL(download.href);
+    download.removeAttribute('href');
+    image.removeAttribute('src');
+  });
+  create.addEventListener('click', async () => {
+    error.hidden = true;
+    create.disabled = true;
+    try {
+      const card = JSON.parse(create.dataset.card);
+      const [{ createCard }, feed] = await Promise.all([
+        import('./author-card.js'),
+        Promise.race([likesFeed?.catch(() => null), new Promise(resolve => setTimeout(resolve, 2500))])
+      ]);
+      const stars = document.querySelector('.detail-card [data-stars]')?.dataset.stars;
+      const count = likes.counts[card.name] ?? (feed?.likes ? 0 : undefined);
+      png = await createCard({
+        ...card,
+        title: document.querySelector('.detail-head h1').textContent,
+        description: document.querySelector('.detail-lead').textContent,
+        stars: stars && numbers.format(Number(stars)),
+        likes: Number.isSafeInteger(count) ? numbers.format(count) : undefined
+      });
+      failed.hidden = true;
+      copyImage.textContent = copyIdle;
+      image.src = download.href = URL.createObjectURL(png);
+      dialog.showModal();
+    } catch {
+      error.hidden = false;
+    } finally {
+      create.disabled = false;
+    }
+  });
+}
 
 // Small copy buttons: the plugin install command and README badges.
 for (const button of document.querySelectorAll('[data-copy-text]')) {
@@ -1043,4 +1140,19 @@ if (statsRoot) {
     statsRoot.querySelector('[data-like-limit-field]').hidden = false;
     limit.addEventListener('change', drawRanking);
   }).catch(() => ranking.closest('section')?.setAttribute('hidden', ''));
+}
+
+const authorSearch = document.querySelector('[data-author-search]');
+if (authorSearch) {
+  authorSearch.hidden = false;
+  const accounts = document.querySelectorAll('[data-account]');
+  authorSearch.addEventListener('input', () => {
+    const word = normalize(authorSearch.value).replace(/^@/, '');
+    let visible = 0;
+    for (const entry of accounts) {
+      entry.hidden = !entry.dataset.account.includes(word);
+      if (!entry.hidden) visible++;
+    }
+    document.querySelector('[data-author-empty]').hidden = visible !== 0;
+  });
 }

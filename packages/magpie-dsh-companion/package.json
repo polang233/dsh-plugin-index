@@ -1,0 +1,42 @@
+{
+  "name": "magpie-dsh-companion",
+  "version": "0.1.0",
+  "description": "Explore DeepSeek Harness starter kits and search Open Plugin Market from Magpie.",
+  "type": "module",
+  "main": "./index.js",
+  "license": "GPL-3.0-only",
+  "homepage": "https://dshopen.org/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/polang233/dsh-plugin-index.git",
+    "directory": "packages/magpie-dsh-companion"
+  },
+  "keywords": [
+    "magpie-plugin",
+    "magpie-page",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin-index"
+  ],
+  "magpie": {
+    "name": "DSH Companion · 大肥鱼助手",
+    "icon": "https://dshopen.org/assets/mark-256.png",
+    "summary": {
+      "en": "Manage DSH Desktop plugins, recover from a broken startup and check versions with Open Plugin Market. Automatically detects your desktop profile and opens today’s picks.",
+      "zh": "管理 DSH 桌面版插件，启停、更新、卸载和故障恢复。在开放插件市场选插件，让 Agent 核对版本。自动识别桌面配置，打开即看今日推荐。"
+    },
+    "page": {
+      "title": "DSH Companion",
+      "titles": {
+        "zh": "大肥鱼助手",
+        "zh-TW": "大肥魚助手"
+      },
+      "file": "page/index.html",
+      "icon": "page/whale.png",
+      "service": {
+        "port": 37481,
+        "option": "managerPort"
+      }
+    }
+  }
+}

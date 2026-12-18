@@ -51,6 +51,26 @@ dsh plugin --profile desktop add dsh-open-market
 
 ![开放插件市场网页插件目录](docs/images/catalog-zh.webp)
 
+## 在其他助手里找 DSH 插件
+
+用 [大肥鱼助手](packages/magpie-dsh-companion/) 在 Magpie 里查看今日推荐和本机插件，或用 [DSH Plugin Finder](skills/dsh-plugin-finder/) 和 [MCP 服务](docs/companion.md) 在其他 Agent 里查完整目录。试试「帮我找能导出 Zotero 笔记的 DSH 插件」。关键词在本机匹配，查询不会安装插件。
+
+Magpie 可直接从本仓库安装，按场景勾选插件、整理桌面版安装命令，或把清单交给 Agent 核对。助手自动读取桌面配置，从 dshopen.org 获取市场索引、点赞数和插件图标，在本机排除已安装的插件。网络不可用时可浏览离线精选。
+
+```sh
+magpie plugin add github:polang233/dsh-plugin-index
+```
+
+**本机插件管理** 支持启停、更新和卸载 DSH 桌面版第三方插件。若 DSH 无法启动，可以停用全部第三方插件或恢复操作前的清单与锁文件。操作前请完全退出 DSH。从 Magpie 直接打开即可，不用输入配对码。详见[本机管理与恢复说明](docs/companion.md#local-management)。
+
+在 Magpie 资源库为 Agent 启用工具后，用 `search_dsh_plugins` 按需求查找，或用 `get_dsh_plugin` 按包名精确核对。也可以单独安装 Skill。
+
+```sh
+npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
+```
+
+使用独立 MCP 服务时，在装好依赖的仓库根目录运行 `pnpm build:finder`，让 MCP 客户端用 Node.js 24 启动 `.local/dsh-plugin-finder-mcp.mjs`。
+
 ## 推荐与标签
 
 | 标签 | 含义 |
@@ -65,11 +85,17 @@ dsh plugin --profile desktop add dsh-open-market
 
 **默认排序**每周按权重选出约 280 个候选，每 6 小时轮换首页前十；本周展示过的往后排，下周的候选至少 40% 是上周没进过的。**⊙ 智能推荐**同样每 6 小时换一批，以随机轮换为主，少量参考最近更新和增长，并在首页前十留 3 个位置给近 10 天新收录的插件。**⚄ 随机资源**每天独立打乱。索引每 6 小时构建一次，轮换按 UTC+8 时间的自然日计算。算法与曝光记录见 [指标说明](docs/market-display.md)。
 
+## 作者作品页与分享
+
+[插件作者目录](https://dshopen.org/zh/authors/)支持搜索账号和包名。每个 GitHub 或 Gitee 源码账号都有自己的作品页，展示收录插件、当前点赞、本期推荐和数据完整时的近 30 天 npm 下载量。可以复制作品页链接，分享全部作品。
+
+在作品页点击「制作徽章和宣传卡」，选择点赞数、收录状态等动态徽章，勾选「附带安装说明」后复制 Markdown。有对应记录的插件还可选择版本审查、本期推荐和增长快。点击「生成宣传卡」可以直接复制图片或保存 1080 × 1350 的 PNG，扫码即可查看安装步骤。
+
 ## 提交插件
 
 [填写收录申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)：需要公开源码、可安装的 npm 版本和明确的许可证（经确认也可用固定 Git 提交，见[贡献指南](.github/CONTRIBUTING.md)），有自己的 Logo 和完善描述的优先审核。要下架请[填写下架申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)。
 
-收录后可以在你的 README 里放上徽章，显示点赞数，点击直达本站的插件页。把 `dsh-pet` 换成你的包名（scope 包写成 `%40scope/name`）：
+手动添加点赞徽章时，把 `dsh-pet` 换成你的包名（scope 包写成 `%40scope/name`）。
 
 ```md
 [![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-pet.json)](https://dshopen.org/zh/plugins/dsh-pet/)
