@@ -1,5 +1,19 @@
 # dsh-open-market 更新记录
 
+## 0.5.2
+
+### English
+
+- Restore task status, plugin management, updates, self-updates and favorite syncing on DSH 0.3 release candidates. Earlier hosts keep their existing authentication checks.
+- Show when the management service is unavailable and disable changes if the last known idle state can no longer be verified.
+- If Open Market cannot update itself on DSH 0.3, use DSH's built-in plugin manager to upgrade to 0.5.2.
+
+### 中文
+
+- 修复 DSH 0.3 候选版下无法读取任务状态、管理插件、更新插件和市场自身、同步收藏的问题。旧版 DSH 继续使用原有身份校验。
+- 管理服务不可用时单独提示。无法重新确认任务状态时，停止沿用上次的空闲状态并禁用修改。
+- 如果在 DSH 0.3 中无法通过开放市场自更新，请使用 DSH 原生插件管理器升级到 0.5.2。
+
 ## 0.5.1
 
 ### English

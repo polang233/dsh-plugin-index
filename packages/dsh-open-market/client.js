@@ -1052,7 +1052,7 @@ window.__ModuleLoader__.load({
         manageBusy: '有任务在运行，操作没有执行。更新可以选「空闲后更新」。',
         manageMonitor: 'DSH 无法确认任务是否空闲，修改操作暂不可用。',
         manageUpdating: '另一个管理操作正在执行，请稍后重试。', manageRestarted: 'Host 已重启，请重新确认后排队。',
-        manageUnavailable: '管理服务暂不可用，请稍后再试。', manageRunning: '有 {count} 个运行中的任务',
+        manageUnavailable: '管理服务暂不可用，请稍后再试。', manageOffline: '管理服务不可用', manageRunning: '有 {count} 个运行中的任务',
         manageReady: '任务空闲', manageMonitoring: '无法确认任务状态', manageReadonly: '由 DSH 管理，不能在这里修改',
         manageSelf: '开放市场自己请在官方插件页停用或卸载。', manageRestart: '已保存，重启 DSH 后生效',
         manageDone: '操作已完成', manageSource: '安装来源', manageRows: '组件', manageNoRows: '没有独立组件',
@@ -1099,7 +1099,7 @@ window.__ModuleLoader__.load({
         manageBusy: 'A task is running, so nothing changed. Updates can use Update when idle.',
         manageMonitor: "DSH can't tell whether tasks are idle, so changes are unavailable.",
         manageUpdating: 'Another management operation is running. Try again shortly.', manageRestarted: 'The Host restarted. Confirm the update before queuing it again.',
-        manageUnavailable: 'Plugin management is unavailable. Try again shortly.', manageRunning: '{count} tasks running',
+        manageUnavailable: 'Plugin management is unavailable. Try again shortly.', manageOffline: 'Management unavailable', manageRunning: '{count} tasks running',
         manageReady: 'Tasks idle', manageMonitoring: 'Task state unavailable', manageReadonly: 'Managed by DSH; it cannot be changed here',
         manageSelf: "Disable or uninstall Open Market itself from DSH's Plugins page.", manageRestart: 'Saved; restart DSH to apply',
         manageDone: 'Operation completed', manageSource: 'Installation source', manageRows: 'Components', manageNoRows: 'No separate components',
@@ -3163,7 +3163,7 @@ window.__ModuleLoader__.load({
             if (!bundles?.ok) throw Error(errorText(bundles?.error, t('manageUnavailable')));
             if (alive.current) setInventory({status: 'ready', bundles: bundles.value, plugins: plugins?.ok ? plugins.value : [], management});
           } catch (error) {
-            if (alive.current) setInventory(current => ({...current, status: current.bundles.length ? 'ready' : 'error', error: errorText(error, t('manageUnavailable'))}));
+            if (alive.current) setInventory(current => ({...current, management: null, status: current.bundles.length ? 'ready' : 'error', error: errorText(error, t('manageUnavailable'))}));
           } finally { reading = false; }
         };
         void read.current();
@@ -3352,12 +3352,15 @@ window.__ModuleLoader__.load({
         })));
       const summary = diagnostics?.available ? diagnostics.summary : null;
       const filtered = shown.length !== rows.length;
-      const status = note || inventory.error || (inventory.status === 'ready' && !available ? t('manageMonitor') : '');
+      const offline = !inventory.management?.ok;
+      const status = note || inventory.error || (inventory.status === 'ready' && !available ? t(offline ? 'manageUnavailable' : 'manageMonitor') : '');
+      const badge = inventory.status === 'loading' ? t('manageLoading') : offline ? t('manageOffline') : !available ? t('manageMonitoring')
+        : activity.busy ? t('manageRunning').replace('{count}', Math.max(activity.running, activity.activities)) : t('manageReady');
       return h(Dialog, {labelledBy: headingId, closeLabel: t('close'), onClose, restoreFocus, panelClass: 'opm-panel-management'},
         h('div', {className: 'opm-manage-head'}, h('h2', {id: headingId}, t('health')),
           h('span', {className: 'opm-manage-pill'}, filtered ? t('manageCount').replace('{shown}', shown.length).replace('{total}', rows.length) : t('manageTotal').replace('{total}', rows.length)),
           h('span', {className: 'opm-manage-pill ' + (!available || activity.busy ? 'opm-manage-pill-busy' : 'opm-manage-pill-ok'), role: 'status'},
-            !available ? t('manageMonitoring') : activity.busy ? t('manageRunning').replace('{count}', Math.max(activity.running, activity.activities)) : t('manageReady')),
+            badge),
           summary && summary.loadedCustom < summary.custom && h('span', {className: 'opm-manage-pill opm-manage-pill-warn'}, t('manageLoaded') + ' ' + summary.loadedCustom + ' / ' + summary.custom),
           summary?.errors > 0 && h('span', {className: 'opm-manage-pill opm-manage-pill-warn'}, t('manageErrorCount') + ' ' + summary.errors),
           summary?.risks > 0 && h('span', {className: 'opm-manage-pill opm-manage-pill-risk', title: t('manageRiskHelp')}, t('manageRiskCount') + ' ' + summary.risks)),

@@ -1,4 +1,5 @@
 import {runBundleUpdate} from './bundle-update.js';
+import {requestRejection} from './admission.js';
 
 export const SELF_PACKAGE = 'dsh-open-market';
 export const SELF_UPDATE_PATH = '/dsh-open-market/self-update';
@@ -26,19 +27,15 @@ export function runSelfUpdate(manager, input) {
 }
 
 export function createSelfUpdateHandler(manager, connection, {update = target => runSelfUpdate(manager, target)} = {}) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const send = (status, result) => {
       if (res.destroyed || res.writableEnded) return;
       res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       res.end(JSON.stringify(result));
     };
     if (req.method !== 'POST') return send(405, { ok: false, error: 'POST required' });
-    let rejection;
-    try {
-      if (typeof connection?.requestRejection !== 'function') throw new Error('Admission unavailable');
-      rejection = connection.requestRejection(req);
-    } catch { return send(503, { ok: false, error: 'Admission unavailable' }); }
-    if (rejection !== undefined) return send(rejection === 401 ? 401 : 403, { ok: false, error: 'Admission rejected' });
+    const rejection = requestRejection(connection, req, peer);
+    if (rejection) return send(rejection, { ok: false, error: rejection === 503 ? 'Admission unavailable' : 'Admission rejected' });
     if (req.headers['content-type']?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') return send(415, { ok: false, error: 'JSON required' });
     let target;
     try {

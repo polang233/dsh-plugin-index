@@ -15,28 +15,44 @@ function market(urls = []) {
   };
 }
 
-test('all registered management and update routes share task protection', async t => {
+test('registered routes accept the authenticated WebServer owner and preserve task protection', async t => {
   const routes = new Map(), disposers = [], listeners = new Set();
+  const owner = {principal: {kind: 'owner'}, signal: new AbortController().signal};
   const agent = {id: 'busy', status: 'running', runMaintenance: () => assert.fail('Cannot reserve a running Agent')};
   const bundles = ['demo', 'dsh-open-market'].map(name => ({name, installed: true, availability: 'profile', version: '1.0.0', source: name + '@^1.0.0', enabled: true, removable: true}));
   const manager = {listBundles: () => bundles, inspect: () => assert.fail('Unsafe inspection'), removeBundle: () => assert.fail('Unsafe removal'), installBundle: () => assert.fail('Unsafe installation')};
   const services = {agents: {list: () => [agent]}, workspaceRegistry: {list: () => []}};
   const root = {get: key => services[key], on: (_name, listener) => {listeners.add(listener); return () => listeners.delete(listener);}, waterfall: () => []};
-  const scope = {...root, root, pluginManager: manager, connection: {requestRejection: () => undefined},
+  const scope = {...root, [Symbol.for('cordis.root')]: root, get root() {throw Error('Cannot access root without inject');},
+    pluginManager: manager, connection: {admit: () => assert.fail('Already authenticated by WebServer')},
     effect(setup) {const dispose = setup(); if (dispose) disposers.push(dispose);},
     webServer: {register(route) {routes.set(route.path, route.handler); return () => routes.delete(route.path);}}};
   t.after(() => {disposers.reverse().forEach(dispose => dispose()); assert.equal(listeners.size, 0);});
-  apply({...root, inject(names, setup) {if (names.join(',') === 'webServer,connection,pluginManager') setup(scope);}});
+  apply({...root, inject(names, setup) {if (names.includes('connection')) setup(scope);}});
+  for (const handler of routes.values()) {
+    for (const [peer, expected] of [[undefined, 503], [null, 403], [{...owner, principal: {kind: 'guest'}}, 403],
+      [{principal: owner.principal}, 401], [{...owner, signal: AbortSignal.abort()}, 401]]) {
+      let status;
+      const req = {method: 'POST', peer: owner, headers: {'content-type': 'application/json'}};
+      await handler(req, {writeHead(code) {status = code;}, end() {}}, peer);
+      assert.equal(status, expected);
+    }
+  }
   async function request(path, body) {
     const req = Object.assign(Readable.from(body ? [JSON.stringify(body)] : []), {method: body ? 'POST' : 'GET', headers: {'content-type': 'application/json'}});
     let result;
-    await routes.get(path)(req, {writeHead: status => assert.equal(status, 200), end: value => {result = JSON.parse(value);}});
+    await routes.get(path)(req, {writeHead: status => assert.equal(status, 200), end: value => {result = JSON.parse(value);}}, owner);
     return result;
   }
   assert.equal((await request('/dsh-open-market/update', {name: 'demo', spec: 'demo@2.0.0'})).code, 'tasks-active');
   assert.equal((await request('/dsh-open-market/self-update', {spec: 'dsh-open-market@2.0.0'})).code, 'tasks-active');
   assert.equal((await request('/dsh-open-market/manage', {action: 'toggle', name: 'demo', enabled: false})).code, 'tasks-active');
-  assert.equal((await request('/dsh-open-market/manage')).jobs.length, 2);
+  const snapshot = await request('/dsh-open-market/manage');
+  assert.equal(snapshot.jobs.length, 2);
+  assert.equal(snapshot.activity.available, true);
+  assert.equal(snapshot.activity.busy, true);
+  agent.status = 'idle';
+  assert.equal((await request('/dsh-open-market/manage')).activity.busy, false);
 });
 
 function manager(enabled = false, availability = 'installation', application = 'applied') {

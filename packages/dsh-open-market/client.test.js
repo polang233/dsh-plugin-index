@@ -994,6 +994,34 @@ test('management details separate settings, protected changes and typed uninstal
   view.close(); assert.equal(eventListener, undefined);
 });
 
+test('management distinguishes service outages from missing activity and discards stale idle state', async t => {
+  const view = managementView(); t.after(() => view.close());
+  let poll, response = Response.json({ok: true, activity: {available: true, busy: false}});
+  const plugin = await client({react: view.react, windowOverrides: {setInterval(fn) {poll = fn; return 1;}, clearInterval() {}},
+    fetchImpl: async () => response});
+  const bundle = {name: 'demo', installed: true, enabled: true, removable: true};
+  const service = {listBundles: async () => ({ok: true, value: [bundle]})};
+  const props = {entries: [], t: key => key, resolve: value => value, manager: () => service, onClose() {}};
+  const render = () => view.render(plugin.internals.InstalledPanel, props);
+  const disabled = tree => nodes(tree).find(node => node.type === 'button' && nodeText(node) === 'disable').props.disabled;
+  render(); await tick();
+  assert.equal(disabled(render()), false);
+  response = new Response(null, {status: 503});
+  service.listBundles = async () => {throw Error('offline');};
+  poll(); await tick();
+  const stale = render();
+  assert.equal(disabled(stale), true);
+  assert.match(nodeText(stale), /manageOffline/);
+  service.listBundles = async () => ({ok: true, value: [bundle]});
+  poll(); await tick();
+  const fallback = nodeText(render());
+  assert.match(fallback, /manageUnavailable/);
+  assert.doesNotMatch(fallback, /manageMonitor/);
+  response = Response.json({ok: true, activity: {available: false, busy: true}});
+  poll(); await tick();
+  assert.match(nodeText(render()), /manageMonitoring/);
+});
+
 test('management keeps local details accessible while tasks run and offers idle updates independently', async t => {
   const view = managementView(); t.after(() => view.close()); const mutations = [];
   const plugin = await client({react: view.react, windowOverrides: {setInterval: () => 0, clearInterval() {}}, fetchImpl: async (_url, options) => {

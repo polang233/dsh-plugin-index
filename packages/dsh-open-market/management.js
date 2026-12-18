@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {bundleUpdateTarget, runBundleUpdate} from './bundle-update.js';
 import {createTaskGuard} from './task-guard.js';
 import {createDiagnostics} from './diagnostics.js';
+import {requestRejection} from './admission.js';
 
 export const MANAGEMENT_PATH = '/dsh-open-market/manage';
 const controllers = globalThis[Symbol.for('dsh-open-market.management')] ??= new WeakMap();
@@ -237,12 +238,11 @@ export function sharedManagement(options) {
 }
 
 export function createManagementHandler(controller, connection) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const send = (status, value) => { if (res.destroyed || res.writableEnded) return; res.writeHead(status, {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'}); res.end(JSON.stringify(value)); };
-    let rejection;
-    try { if (!connection?.requestRejection) throw Error(); rejection = connection.requestRejection(req); }
-    catch { return send(503, {ok: false, code: 'management-unavailable'}); }
-    if (rejection !== undefined) return send(rejection === 401 ? 401 : 403, {ok: false});
+    const rejection = requestRejection(connection, req, peer);
+    if (rejection === 503) return send(503, {ok: false, code: 'management-unavailable'});
+    if (rejection) return send(rejection, {ok: false});
     if (req.method === 'GET') {
       try { return send(200, {ok: true, ...await controller.snapshot()}); }
       catch { return send(503, {ok: false, code: 'management-unavailable'}); }

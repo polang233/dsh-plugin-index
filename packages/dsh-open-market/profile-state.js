@@ -1,6 +1,7 @@
 import {readFile, writeFile, rename, unlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {requestRejection} from './admission.js';
 
 export const PROFILE_STATE_PATH = '/dsh-open-market/state';
 const queues = new Map();
@@ -61,13 +62,11 @@ export async function saveProfileState(dir, patch, {initialize = false} = {}) {
 }
 
 export function createProfileStateHandler(dir, connection) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const send = (status, value) => { if (res.destroyed || res.writableEnded) return; res.writeHead(status, {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'}); res.end(JSON.stringify(value)); };
     if (req.method !== 'POST') return send(405, {ok: false});
-    let rejected;
-    try { if (!connection?.requestRejection) throw Error(); rejected = connection.requestRejection(req); }
-    catch { return send(503, {ok: false}); }
-    if (rejected !== undefined) return send(rejected === 401 ? 401 : 403, {ok: false});
+    const rejection = requestRejection(connection, req, peer);
+    if (rejection) return send(rejection, {ok: false});
     if (req.headers['content-type']?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') return send(415, {ok: false});
     let body;
     try {

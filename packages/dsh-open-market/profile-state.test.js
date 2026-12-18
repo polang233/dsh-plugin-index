@@ -33,7 +33,8 @@ test('invalid or corrupted profile data is preserved rather than reset', async (
 test('the preferences endpoint requires Host admission and rejects unbounded or invalid writes', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'opm-profile-'));
   let connection = {requestRejection: req => req.headers.cookie === 'session=test' ? undefined : 401};
-  const server = createServer((req, res) => createProfileStateHandler(dir, connection)(req, res));
+  let peer;
+  const server = createServer((req, res) => createProfileStateHandler(dir, connection)(req, res, peer));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise(resolve => {server.close(resolve); server.closeAllConnections();}));
   const url = 'http://127.0.0.1:' + server.address().port;
@@ -48,4 +49,11 @@ test('the preferences endpoint requires Host admission and rejects unbounded or 
   assert.equal((await response.json()).state.installCounted, true);
   connection = {};
   assert.equal((await post({patch: {}})).status, 503);
+  peer = {principal: {kind: 'owner'}, signal: new AbortController().signal};
+  const saved = await post({patch: {favorites}});
+  assert.equal(saved.status, 200);
+  assert.deepEqual((await saved.json()).state.favorites, favorites);
+  connection = {requestRejection: () => undefined};
+  peer.principal.kind = 'guest';
+  assert.equal((await post({patch: {}})).status, 403);
 });

@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {requestRejection} from './admission.js';
 
 export const BUNDLE_UPDATE_PATH = '/dsh-open-market/update';
 // Replacement reloads this module too; the lock must outlive both copies of the bundle.
@@ -148,13 +149,11 @@ export async function runBundleUpdate(manager, input, {expected} = {}) {
 }
 
 export function createBundleUpdateHandler(manager, connection, {update = target => runBundleUpdate(manager, target)} = {}) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const send = (status, value) => { if (res.destroyed || res.writableEnded) return; res.writeHead(status, {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'}); res.end(JSON.stringify(value)); };
     if (req.method !== 'POST') return send(405, {ok: false});
-    let rejection;
-    try { if (!connection?.requestRejection) throw Error(); rejection = connection.requestRejection(req); }
-    catch { return send(503, {ok: false}); }
-    if (rejection !== undefined) return send(rejection === 401 ? 401 : 403, {ok: false});
+    const rejection = requestRejection(connection, req, peer);
+    if (rejection) return send(rejection, {ok: false});
     if (req.headers['content-type']?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') return send(415, {ok: false});
     let target;
     try {

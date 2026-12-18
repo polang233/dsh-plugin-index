@@ -139,7 +139,8 @@ export function apply(ctx, config = {}) {
   const warn = what => error => logger?.warn?.('Could not %s: %s', what, error?.message ?? error);
 
   ctx.inject(['webServer', 'connection', 'pluginManager'], scope => {
-    const root = scope.root ?? scope;
+    // Newer Cordis exposes the root by symbol and rejects undeclared string properties.
+    const root = scope[Symbol.for('cordis.root')] ?? scope.root ?? scope;
     const controller = outsideReload(scope, () => sharedManagement({manager: scope.pluginManager, dir, profile,
       get: key => root.get(key), events: root}));
     void controller.ready.catch(warn('read the management queue'));
