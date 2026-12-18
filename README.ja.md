@@ -25,6 +25,8 @@ DeepSeek Harness（DSH）のコミュニティ**プラグインマーケット**
 
 ## AI アシスタントと連携
 
+ローカルで検索するには、Node.js 24 以降を用意し、stdio の起動コマンドに `npx -y dsh-plugin-finder-mcp` を指定してください。詳しくは [npm](https://www.npmjs.com/package/dsh-plugin-finder-mcp) と [skills.sh](https://www.skills.sh/polang233/dsh-plugin-index/dsh-plugin-finder) をご覧ください。
+
 Streamable HTTP 対応のクライアントに以下の URL を入力してください。検索語は dshopen.org に送られます。機密情報を入力しないでください。
 
 `https://mcp.dshopen.org/mcp` · [Skill & MCP](https://dshopen.org/#agents)

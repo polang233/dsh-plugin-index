@@ -71,7 +71,7 @@ magpie plugin add github:polang233/dsh-plugin-index
 npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
 ```
 
-使用独立 MCP 服务时，在装好依赖的仓库根目录运行 `pnpm build:finder`，让 MCP 客户端用 Node.js 24 启动 `.local/dsh-plugin-finder-mcp.mjs`。
+本地 [MCP 服务](https://www.npmjs.com/package/dsh-plugin-finder-mcp)需要 Node.js 24 或更高版本。在客户端选择 stdio，启动命令填 `npx -y dsh-plugin-finder-mcp`。也可以在 [skills.sh](https://www.skills.sh/polang233/dsh-plugin-index/dsh-plugin-finder) 查看 Skill 的安装说明。
 
 远程 MCP 地址可直接填入支持 Streamable HTTP 的客户端。查询会发送到 dshopen.org，请勿输入敏感信息。
 

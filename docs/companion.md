@@ -90,6 +90,24 @@ node skills/dsh-plugin-finder/scripts/find.mjs --name=dsh-zotero zh
 
 ## Standalone MCP server
 
+With Node.js 24 or later, configure your stdio client to launch the
+[npm package](https://www.npmjs.com/package/dsh-plugin-finder-mcp).
+The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.polang233%2Fdsh-plugin-finder/versions/latest)
+lists both the local package and the hosted endpoint.
+
+```json
+{
+  "mcpServers": {
+    "dsh-plugin-finder": {
+      "command": "npx",
+      "args": ["-y", "dsh-plugin-finder-mcp"]
+    }
+  }
+}
+```
+
+### Build from source
+
 With the repository dependencies installed, run `pnpm build:finder`. The
 resulting file is portable. Use its absolute path in your client's stdio
 configuration. Start Node directly so package-manager output stays off stdout.
@@ -115,7 +133,7 @@ across fields. Use `get_dsh_plugin` with an exact `name` and optional
 
 ## What leaves the machine
 
-The finder downloads `https://dshopen.org/index.json` and
+For local searches, the finder downloads `https://dshopen.org/index.json` and
 `https://dshopen.org/display.json` on demand and caches them in memory
 for five minutes. Keywords stay in the client and its agent session.
 The market receives ordinary file requests. No profile, credentials or

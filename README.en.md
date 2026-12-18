@@ -71,6 +71,8 @@ To use the finder as a standalone skill, install it from the same repository.
 npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
 ```
 
+For local search with Node.js 24+, set your stdio client to run `npx -y dsh-plugin-finder-mcp`. See [npm](https://www.npmjs.com/package/dsh-plugin-finder-mcp) and [skills.sh](https://www.skills.sh/polang233/dsh-plugin-index/dsh-plugin-finder) for installation details.
+
 Use this URL in a Streamable HTTP client. Queries go to dshopen.org. Keep sensitive information out of searches.
 
 `https://mcp.dshopen.org/mcp` · [Skill & MCP](https://dshopen.org/#agents)
