@@ -2715,6 +2715,18 @@
       "category": "interface"
     },
     {
+      "name": "dsh-plugin-bulkpublish",
+      "title": {
+        "en": "BulkPublish Connector",
+        "zh": "BulkPublish 社交发布"
+      },
+      "description": {
+        "en": "Connect BulkPublish over MCP to draft, schedule and publish social posts, upload media and read analytics across 15 social platforms. Requires a BulkPublish account and API key.",
+        "zh": "通过 MCP 连接 BulkPublish，在 15 个社交平台上起草、定时和发布帖子、上传媒体并查看数据分析。需要 BulkPublish 账号和 API 密钥。"
+      },
+      "category": "integrations"
+    },
+    {
       "name": "dsh-plugin-garmin-connect",
       "title": {
         "en": "dsh-plugin-garmin-connect",
