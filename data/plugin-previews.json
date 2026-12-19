@@ -1439,6 +1439,62 @@
           "alt": "记忆星图与人物备注"
         }
       ]
+    },
+    "dsh-helm": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Sai-suki/dsh-helm/214f04f05b12892ae2e41291018ec0ccda65841b/docs/screenshots/ios-home.png",
+          "alt": "掌舵首页"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Sai-suki/dsh-helm/214f04f05b12892ae2e41291018ec0ccda65841b/docs/screenshots/ios-theatre.png",
+          "alt": "掌舵剧场"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Sai-suki/dsh-helm/214f04f05b12892ae2e41291018ec0ccda65841b/docs/screenshots/ios-device-dark.png",
+          "alt": "深色设备页"
+        }
+      ]
+    },
+    "dsh-tamio": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/76290853-1d0d-4aab-ae4d-a36cbf8dc9af",
+          "alt": "Tamio 界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/bffc83e1-8bd4-44d8-bb2b-6c1bd74bf9bf",
+          "alt": "Tamio 操作面板"
+        }
+      ]
+    },
+    "dsh-tokenscope": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lili-luo/dsh-plugin-bundle/82a686354e65479808cde02a2c62281d5fa4de26/market/shots/tokenscope-catalog.jpg",
+          "alt": "TokenScope 用量概览"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lili-luo/dsh-plugin-bundle/82a686354e65479808cde02a2c62281d5fa4de26/market/shots/tokenscope-peak.jpg",
+          "alt": "TokenScope 用量峰值"
+        }
+      ]
+    },
+    "dsh-swarmbeat": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Rheasilvia/dsh-swarmbeat/v0.2.0/docs/images/releases/v0.2.0/stage-showcase.webp",
+          "alt": "实时舞台"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Rheasilvia/dsh-swarmbeat/v0.2.0/docs/images/releases/v0.2.0/stage-3d-hud.png",
+          "alt": "3D 模型"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Rheasilvia/dsh-swarmbeat/v0.2.0/docs/images/releases/v0.2.0/stage-csv-table.png",
+          "alt": "CSV 表格"
+        }
+      ]
     }
   }
 }

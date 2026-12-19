@@ -17746,10 +17746,10 @@
       },
       "category": "memory",
       "description": {
-        "en": "Resume work with project memory and seven-day workspace notes. Default auto-capture sends conversation excerpts to the configured model and can be switched off. Beta, requires Node 24.9+. Uses the same memory slot as dsh-fish-memory.",
-        "zh": "续接工作区时带回项目记忆和七天小记。默认自动提取会把对话片段发给配置的模型，可关闭。测试版，需 Node 24.9 或更新。与鱼圈记忆共用一个槽位。"
+        "en": "Resume work with project memory and seven-day workspace notes. Default auto-capture sends conversation excerpts to the configured model and can be switched off. Requires Node 24.9+. Uses the same memory slot as dsh-fish-memory.",
+        "zh": "续接工作区时带回项目记忆和七天小记。默认自动提取会把对话片段发给配置的模型，可关闭。需 Node 24.9 或更新。与鱼圈记忆共用一个槽位。"
       },
-      "version": "0.29.0-beta.2"
+      "version": "0.32.0"
     },
     {
       "name": "@dhr2333/dsh-ledger",
@@ -22104,17 +22104,9 @@
     },
     {
       "name": "dsh-whale-trail",
-      "version": "4.0.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/ShawnRen57/dsh-whale-trail",
-        "commit": "4a414df7576765d24d7bec8ab6b5b4bbbf93d350",
-        "integrity": "sha512-JLqOKg/HmeWckxoP5uhBxeC02g0s56EB0GcLBbV840zaQb1gQgUBkdDhRvfh2dot+1sDlLJujWQ2Dp0xpBKZvg==",
-        "publishedAt": "2026-12-17T14:04:36.000Z"
-      },
       "title": {
         "en": "Whale Trail",
-        "zh": "鲸迹"
+        "zh": "鲸迹 · Whale Trail"
       },
       "description": {
         "en": "Turn local DSH activity into a year-in-review passport, arrange a pixel aquarium and follow agent tasks. The optional macOS desktop companion requires a local build. Code is MIT licensed. Artwork has separate terms.",
@@ -22352,21 +22344,21 @@
     },
     {
       "name": "dsh-pi-ai-next",
-      "version": "0.3.3",
+      "version": "0.4.0",
       "source": {
         "type": "git",
         "url": "https://github.com/lengyuqu/dsh-pi-ai-next",
-        "commit": "2823029b32175be1fd314bced882332e10249b8e",
-        "integrity": "sha512-aycDtSh3BVzmd7P246vCrwQ1zoJ5iLzFTUwuM9grmJWfqD5OGfRfFrzEe/ghDAJUFST90HhnUJ47t/YnBvan7g==",
-        "publishedAt": "2026-12-14T13:35:56.000Z"
+        "commit": "4aaa33dbd253c01543e26f7fe13bdab221c6b6f8",
+        "integrity": "sha512-SsVfdXiIjNN+/lJNVTX61TaEqwjLGCpvgO1d11OD5j8TcanGj9KVs4clIVL17UQuWdWKZw6eOZ83zDIkQyZ0KA==",
+        "publishedAt": "2026-12-17T18:37:07.000Z"
       },
       "title": {
         "en": "pi-ai SDK Overlay",
         "zh": "pi-ai SDK 独立升级"
       },
       "description": {
-        "en": "Use a separate pi-ai 1.10.0 SDK with existing provider credentials. Can change model routing in the current profile. Requires DSH ^0.3.0-rc.1 and Node 24.22.3+.",
-        "zh": "独立加载 pi-ai 1.10.0，沿用供应商凭据，可改写当前配置档的模型路由。需 DSH ^0.3.0-rc.1 和 Node 24.22.3 以上。"
+        "en": "Use a separate pi-ai 1.10.0 SDK with existing provider credentials. Can change model routing in the current profile. Requires DSH >=0.3.0-rc.1 <0.4.0-0 and Node 24.22.3+.",
+        "zh": "独立加载 pi-ai 1.10.0，沿用供应商凭据，可改写当前配置档的模型路由。需 DSH >=0.3.0-rc.1 <0.4.0-0 和 Node 24.22.3 以上。"
       },
       "category": "providers"
     },
@@ -22722,22 +22714,22 @@
     },
     {
       "name": "@hermes-labs-ai/dsh-lintlang",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "source": {
         "type": "git",
         "url": "https://github.com/hermes-labs-ai/lintlang",
-        "commit": "0b229dfd51d7244134ee61186522f429ea1db97b",
-        "integrity": "sha512-d2Is94/0DoNNykgcNiSGF4bt1MWS77eAdrawfI9xpdfmCtYh03cWec8Ww70rXNtl713IdFsaKmNjsdvG4XEQ3w==",
-        "publishedAt": "2026-12-13T23:02:56.000Z",
-        "path": "integrations/deepseek-harness"
+        "path": "integrations/deepseek-harness",
+        "commit": "0f46f9a76c5a67a3a4741f44c8a6a7502435021f",
+        "integrity": "sha512-d9y0DbrBDBtiIHxh8zP6u38w6nkCfsVPAdGeKI/otCQwH0CVepnTxvabAPpXavKCAtLt0F0aW8cKVoaOrqA4+w==",
+        "publishedAt": "2026-12-17T00:41:04.000Z"
       },
       "title": {
         "en": "LintLang",
         "zh": "LintLang 本地检查"
       },
       "description": {
-        "en": "Check skills, agent instructions and tool definitions locally. Requires DSH 0.2.2-rc.5 and LintLang 0.10.0, installed locally or fetched with uvx.",
-        "zh": "在本机检查技能、智能体指令和工具定义。需 DSH 0.2.2-rc.5 和 LintLang 0.10.0，可预装或用 uvx 拉取。"
+        "en": "Check skills and agent instructions locally on DSH 0.2.2-rc.5 or 0.3.0-rc.2/rc.3. Requires Python 3.10+ and LintLang 0.10.0, installed locally or fetched with uvx.",
+        "zh": "在本机检查技能与智能体指令。支持 DSH 0.2.2-rc.5、0.3.0-rc.2 和 rc.3。需 Python 3.10+ 和 LintLang 0.10.0，可预装或用 uvx 拉取。"
       },
       "category": "skills"
     },
@@ -23161,21 +23153,13 @@
     },
     {
       "name": "@zhubai0528/dsh-client-ui-aqua-community-fix",
-      "version": "2.4.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/ZHUBAI0528/dsh-client-ui-aqua-community-fix",
-        "commit": "dc00ae5739d62c04b0aec3b364849b4e4c18a0fa",
-        "integrity": "sha512-LyTthVC2qQgjLCP/6o1o4iOvmpZCNy4IMm3cHl16nMrj7y6vZCa+M9k5sGjhmDPwxKGvdXeSyFUKhlCzdgv73Q==",
-        "publishedAt": "2026-12-17T06:45:08.000Z"
-      },
       "title": {
         "en": "Aqua Community Fix",
         "zh": "Aqua 玻璃主题社区维护版"
       },
       "description": {
-        "en": "Customize glass effects, fonts, colors, animations and wallpapers. Imports stay in browser storage. The theme fetches the star count from GitHub. Installed from a pinned Git commit.",
-        "zh": "自定义玻璃质感、字体、配色、动效和壁纸。导入的素材保存在本机浏览器中，主题会向 GitHub 查询星标数。使用固定 Git 提交安装。"
+        "en": "Customize glass effects, fonts, colors, animations and wallpapers. Imports stay in browser storage. The theme fetches the star count from GitHub.",
+        "zh": "自定义玻璃质感、字体、配色、动效和壁纸。导入的素材保存在本机浏览器中，主题会向 GitHub 查询星标数。"
       },
       "category": "appearance"
     },
@@ -23404,6 +23388,436 @@
         "zh": "用工程剧本规划、实现和独立验证开发任务，按需加载 UI 设计指导。验证角色可在宿主权限内使用终端和浏览器。需在 DSH 0.2.2-rc.5 或 0.3.0-rc.3 中选择「psatck编程模式」。"
       },
       "category": "development"
+    },
+    {
+      "name": "dsh-ssh-manager",
+      "version": "1.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/simonxluo/dsh-ssh-manager",
+        "commit": "b17dd1c1bef2e629f8fb1d5980c03f5ed0be9e4c",
+        "integrity": "sha512-JAFVHHuYsd0jvmKy7rP5LJgPZIZMUjx6JN8oSeV3sNM0BzJQHLaP9O81V98BtnK+MIiX8q+B9A6NRgLNeZKG8w==",
+        "publishedAt": "2026-11-23T08:27:05.000Z"
+      },
+      "title": {
+        "en": "SSH Manager",
+        "zh": "SSH 管理"
+      },
+      "description": {
+        "en": "Manage SSH keys and host profiles under $DSH_HOME/.ssh. Agents can list and search hosts.",
+        "zh": "在 $DSH_HOME/.ssh 下管理 SSH 密钥与主机配置，智能体可列出和搜索主机。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-myinfo",
+      "version": "0.14.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/simonxluo/dsh-myinfo",
+        "commit": "609dec679b71fe20649a45a43e45e7f34d71c822",
+        "integrity": "sha512-pPbB6xHs33Y7fbEQsovuFhK9kMA2gFtfn5od52O4fpvGo97GcRQ6EMNjS52F+qogk3v9vm/GQ2aBwkeRNJMjwQ==",
+        "publishedAt": "2026-12-17T16:27:00.000Z"
+      },
+      "title": {
+        "en": "Personal Info",
+        "zh": "个人信息"
+      },
+      "description": {
+        "en": "Manage personal records, contacts and assets locally. Optional quote refresh sends security symbols to market data services.",
+        "zh": "在本地管理个人档案、人际关系与资产台账，可通过对话编辑。刷新行情会向行情服务发送证券代码。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@simonxluo/dsh-office-plugin",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/simonxluo/dsh-office-plugin",
+        "commit": "998782089d689dac042b52f62bc913546502befa",
+        "integrity": "sha512-QBXUOtUUwa22Ex/Hnx75fOvUCyknbDnf/iJxN/YeuT7yV5NFkpEN52iBS9DeI8Tqd/l3arhvk8k9J8PoEercvA==",
+        "publishedAt": "2026-12-17T16:27:03.000Z"
+      },
+      "title": {
+        "en": "Office Tools",
+        "zh": "Office 工具包"
+      },
+      "description": {
+        "en": "Read and edit Word, Excel and CSV files without Office. Tools run with host file permissions and accept absolute paths.",
+        "zh": "无需安装 Office 即可读写 Word、Excel 和 CSV。工具使用宿主文件权限，可访问绝对路径。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-az8",
+      "version": "0.2.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/simonxluo/dsh-az8",
+        "commit": "b21f57be59a6ddfba4af1a03ffb44dfba0f18d86",
+        "integrity": "sha512-qKeddGtNgY1kcE7Wzx+5guJjtnlywYvE2GmhkYhSw0HvsjXY68K0oWvekUMXyqPtrsG8609cIuktbCp55YcD7w==",
+        "publishedAt": "2026-12-17T16:27:07.000Z"
+      },
+      "title": {
+        "en": "AZ8 Generation",
+        "zh": "AZ8 生成"
+      },
+      "description": {
+        "en": "Generate images and videos with a configured AZ8 CLI. Quotes up to 30 credits can be charged automatically by default.",
+        "zh": "通过已配置的 AZ8 CLI 生成图片与视频。默认报价不超过 30 积分时可自动扣费。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "@winlin926/dsh-carry",
+      "title": {
+        "en": "Remote Control (dsh-carry)",
+        "zh": "远程控制（dsh-carry）"
+      },
+      "description": {
+        "en": "Pair a phone by QR code for full access to DSH Web. Use a trusted gateway for remote access. Relay operators may see traffic.",
+        "zh": "扫码配对手机，远程操作完整的 DSH Web 界面。公网访问请使用可信网关，中继运营方可能看到传输内容。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-xiaoluo-room",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/simonxluo/xiaoluo-room",
+        "path": "plugin",
+        "commit": "fe75fa4aee34221957ec2e661269f16c1104b3e8",
+        "integrity": "sha512-I7eBTjpAMsxRlPG6LyawCF+9j/sesdAU1nPxYvfw7O9RYvDRCEui6Lc0GlZIqz369aBZ3wVkChMzmnyOse6xrA==",
+        "publishedAt": "2026-12-17T16:44:48.000Z"
+      },
+      "title": {
+        "en": "Xiaoluo’s room",
+        "zh": "小罗的房间"
+      },
+      "description": {
+        "en": "Exchange messages and replay history in a self-hosted WebSocket room. Connect manually with a token file or use optional SSH transport.",
+        "zh": "在自托管的 WebSocket 房间双向收发消息、回放历史。需手动连接，可用令牌文件或 SSH 兼容模式。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "@local/dsh-audio-input",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/CAOGGL/dsh-audio-input",
+        "commit": "eeff5e1b980e9c29474ada7cd9630f5b3c90f398",
+        "integrity": "sha512-8n8A0yHGskAYoqyOaUPKcyISm5BxKHTdpqesY/ccGG1pzMh3cuXHSc0HA3Tf6RuRjNq4tQYEOQyjzMO5U0uMww==",
+        "publishedAt": "2026-12-17T17:20:07.000Z"
+      },
+      "title": {
+        "en": "DSH Native Audio Input",
+        "zh": "原生听音"
+      },
+      "description": {
+        "en": "Send audio attachments to a Responses-compatible audio model and clear audio context. Requires ffmpeg and ffprobe on the host PATH.",
+        "zh": "将音频附件直接传给支持 Responses 音频输入的模型，可清理音频上下文。宿主 PATH 需包含 ffmpeg 和 ffprobe。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-composer-weather",
+      "title": {
+        "en": "Composer Weather",
+        "zh": "输入框天气"
+      },
+      "description": {
+        "en": "Show falling snow or rain just above the composer, with colors that follow the current theme.",
+        "zh": "在输入框上方显示细雪或细雨，随深浅主题切换配色。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-vesta-theme",
+      "title": {
+        "en": "DSH Vesta Theme",
+        "zh": "DSH Vesta 主题"
+      },
+      "description": {
+        "en": "A mobile layout for the DSH Web chat list and conversations. Requires Node.js 24.9+ and DSH 0.2.2-rc.5 through versions below 0.2.3.",
+        "zh": "为手机重排 DSH Web 会话列表和对话界面。需 Node.js 24.9+，声明支持 DSH >=0.2.2-rc.5 且低于 0.2.3。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-helm",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Sai-suki/dsh-helm",
+        "path": "plugins/dsh-helm",
+        "commit": "682f68cb752b482331f604e6d5715ec4f76c44a9",
+        "integrity": "sha512-nvnw0U70yLao3cZ4u4uAhTP8I7TvurLA3RYQqaxO13jnv3fhYy1HcNQB6tQyJeYLHOcbjz5NhjlmZDjNG8GAqQ==",
+        "publishedAt": "2026-12-18T12:05:48.000Z"
+      },
+      "title": {
+        "en": "Helm",
+        "zh": "掌舵"
+      },
+      "description": {
+        "en": "Pair the Helm iOS app through your own trusted relay to read sessions, create workspaces, run tasks and respond to prompts remotely.",
+        "zh": "通过自托管的可信中继配对掌舵 iOS 客户端，可远程查看会话、创建工作区、发起任务并回答提问。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-api-detect",
+      "title": {
+        "en": "API Detect",
+        "zh": "API 检测"
+      },
+      "description": {
+        "en": "Discover models, test provider latency and add verified models with confirmation on supported hosts. Live requests may incur charges.",
+        "zh": "发现模型、测试服务商延迟和排查故障。宿主支持时可确认添加已验证的模型，实测请求可能计费。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-tamio",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Albert-Li-Sz/dsh-tamio",
+        "commit": "d5c8639782476372401cb6a94c0af9d3f2082193",
+        "integrity": "sha512-Flw8KYETp/m/otpqe8Ed/0p9rNz4Z8yn2hzAZfO4FxrxmpjDPjU1WcWKoGzUgSc1gYf+jlNXFUoNLiA4Pp8ikQ==",
+        "publishedAt": "2026-12-17T15:31:35.000Z"
+      },
+      "title": {
+        "en": "Tamio",
+        "zh": "Tamio"
+      },
+      "description": {
+        "en": "Manage SSH hosts, keys, snippets and port forwarding from the sidebar. Requires macOS and Tamio with MCP enabled. Can register its MCP service.",
+        "zh": "在侧栏管理 SSH 主机、密钥、命令片段与端口转发。需 macOS 和已启用 MCP 的 Tamio，可注册其 MCP 服务。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-workspace-treeworks",
+      "title": {
+        "en": "TreeWorks",
+        "zh": "TreeWorks 树工坊"
+      },
+      "description": {
+        "en": "Group workspaces in a colored sidebar tree, reorder them by dragging and import or export the layout as JSON.",
+        "zh": "在侧栏按多级分类和颜色整理工作区，支持拖拽排序、筛选归档会话及导入导出 JSON。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "hybrid-vault",
+      "title": {
+        "en": "Hybrid Vault",
+        "zh": "Hybrid Vault"
+      },
+      "description": {
+        "en": "Store recognized pasted keys in a local encrypted vault and replace them with references. Check drafts before sending as detection can miss secrets.",
+        "zh": "将粘贴时识别出的密钥保存在本地加密库，用引用替换草稿中的密钥。识别可能遗漏，发送前请检查草稿。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-plugin-luck-choice",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/xindujt/dsh-plugin-luck-choice",
+        "commit": "209c4f9402452a0ca45f87c4fe71a9f39517763c",
+        "integrity": "sha512-CRrHMyOyc5D06o8Uom2a2i6UvK9GupO1h0r9wtO+inY11PjZl1yQpyorZzM3vNxYd/0ngHwASnt1a1xgQMCU2g==",
+        "publishedAt": "2026-12-18T08:49:11.000Z"
+      },
+      "title": {
+        "en": "Luck Choice",
+        "zh": "运气选择"
+      },
+      "description": {
+        "en": "Choose between following and reversing a preference with equal odds. Optional dream analysis sends your text to a model.",
+        "zh": "在顺从和反向选择之间等概率抽取。可选的梦境分析会把输入内容发送给模型。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-tokenscope",
+      "version": "1.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lili-luo/dsh-plugin-bundle",
+        "path": "dsh-tokenscope",
+        "commit": "4b7a57b91373c5d7b29807918a0ab72c6c7a3e09",
+        "integrity": "sha512-Qb4Ha0VlsoIsL8u6O3RRLkkUiF5sAQ9/zsRbikEisekzYf+Nf9D0uxlJcOXUIyvJInFzh1xj8ThVpsvilSm1og==",
+        "publishedAt": "2026-12-18T08:35:22.000Z"
+      },
+      "title": {
+        "en": "TokenScope",
+        "zh": "TokenScope 用量日历"
+      },
+      "description": {
+        "en": "Turn local session events into a usage calendar with model breakdowns and cost estimates based on custom rates.",
+        "zh": "从本地会话事件生成用量日历，按供应商和模型查看明细，可自定义单价估算美元费用。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-llm-antigravity-acp",
+      "version": "0.4.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lili-luo/dsh-plugin-bundle",
+        "path": "dsh-llm-antigravity-acp",
+        "commit": "038e3c4be2d8d726daf22498418cde421eab68de",
+        "integrity": "sha512-hogdqcLF5DqPCae30gxM+dIevgVVU+lrJqE66BN3x5SgRMF0JguOD6zvsxu6przJwYDl73I392zwL6Op+eoNmg==",
+        "publishedAt": "2026-12-18T12:28:20.000Z"
+      },
+      "title": {
+        "en": "Antigravity ACP",
+        "zh": "Antigravity ACP"
+      },
+      "description": {
+        "en": "Use Gemini and Claude via a signed-in Antigravity CLI. Bridge mode obfuscates prompts by default. The author reports account bans. Native mode delegates tools to the CLI.",
+        "zh": "通过已登录的 Antigravity CLI 使用 Gemini 和 Claude。桥接模式默认混淆提示词，作者报告有封号风险。原生模式由 CLI 执行工具。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-llm-dumate",
+      "version": "0.2.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lili-luo/dsh-plugin-bundle",
+        "path": "dsh-llm-dumate",
+        "commit": "038e3c4be2d8d726daf22498418cde421eab68de",
+        "integrity": "sha512-hogdqcLF5DqPCae30gxM+dIevgVVU+lrJqE66BN3x5SgRMF0JguOD6zvsxu6przJwYDl73I392zwL6Op+eoNmg==",
+        "publishedAt": "2026-12-18T12:28:20.000Z"
+      },
+      "title": {
+        "en": "Baidu DuMate",
+        "zh": "百度搭子"
+      },
+      "description": {
+        "en": "Sign in through a browser to use DuMate models, manage model visibility and check remaining credits. Requests use account credits.",
+        "zh": "通过浏览器登录百度搭子，在模型选择器中使用其模型，可调整可见性并查看积分。请求会消耗账户额度。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-mistral-pool",
+      "version": "0.5.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lili-luo/dsh-plugin-bundle",
+        "path": "dsh-mistral-pool",
+        "commit": "d6fc47453cfe03078b777490ce3c4384e6a08f24",
+        "integrity": "sha512-Ug9RvyGSQgm/BvSWCEl3xdKjeBrnRUsoWZ4br17iVnVvJz2drtF53TKiGy2w1cbSG0HLNA7+9dxfhwl0i5TS5Q==",
+        "publishedAt": "2026-12-17T04:11:28.000Z"
+      },
+      "title": {
+        "en": "Mistral Key Pool",
+        "zh": "Mistral 密钥池"
+      },
+      "description": {
+        "en": "Route requests across locally stored Mistral keys using the paid HTTP API or a local vibe-acp process. Supports per-key proxies.",
+        "zh": "管理本地保存的 Mistral 密钥并分配代理，可走计费的 HTTP API 或本机 vibe-acp 进程。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-totonai",
+      "title": {
+        "en": "ToTonAI",
+        "zh": "ToTonAI"
+      },
+      "description": {
+        "en": "Use multiple models through ToTonAI with a paid account. Requests go to ToTonAI and the plugin saves your password in a local JSON file for automatic login.",
+        "zh": "通过 ToTonAI 付费账户使用多种模型。请求经该平台转发，插件将账户密码保存到本地 JSON 文件以自动登录。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "@yuchengpersonal/dsh-workspace-folders",
+      "title": {
+        "en": "Workspace Folders",
+        "zh": "工作区多文件夹"
+      },
+      "description": {
+        "en": "Attach folders to a workspace and choose the working directory for new sessions. Added folders can become writable by the agent.",
+        "zh": "为工作区添加多个文件夹，指定新会话的主目录。附加目录可纳入智能体的可写范围。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-deepseek-cat-ledger",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/xunyueing/deepseek-cat-ledger",
+        "commit": "e7fcb6600162bc47f87f07cd059ad54dd18c9d79",
+        "integrity": "sha512-Gx364SSshCR88LTNZHMt4S5oeW9NNVqReQxlduJzQrnvKLzzN28Z20Srabz1iHkxhCmfYrWDQCfj/YnA3tmTvw==",
+        "publishedAt": "2026-12-18T14:21:41.000Z"
+      },
+      "title": {
+        "en": "Deepseek Cat Ledger",
+        "zh": "Deepseek小猫记账本"
+      },
+      "description": {
+        "en": "Track estimated spending and monthly budgets with a desktop cat. Automatic tracking uses DeepSeek account balance changes and requires the account and API remotes plugins.",
+        "zh": "用桌面小猫记录开销并提醒月预算。自动记账按 DeepSeek 余额变化估算，需启用账户和 API Remotes 插件。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-arknights-skins",
+      "title": {
+        "en": "RHINE OS",
+        "zh": "莱茵生命 RHINE OS"
+      },
+      "description": {
+        "en": "An unofficial Arknights theme with interactive lighting on the home screen and a file-style chat background. Supports reduced motion.",
+        "zh": "《明日方舟》非官方主题，首页光影跟随指针移动，对话采用档案式背景，支持减弱动效。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-freecad-plugin",
+      "title": {
+        "en": "FreeCAD Direct Plugin",
+        "zh": "FreeCAD 直连插件"
+      },
+      "description": {
+        "en": "Let the agent run Python in FreeCAD, edit models, export files and restore snapshots. Requires Python and a running FreeCAD instance with FreeCADMCP RPC enabled.",
+        "zh": "允许智能体在 FreeCAD 中执行 Python、修改模型、导出文件和恢复快照。需 Python 及已启动并开启 FreeCADMCP RPC 的 FreeCAD。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-music-box",
+      "title": {
+        "en": "Music Box",
+        "zh": "音乐盒"
+      },
+      "description": {
+        "en": "Import MP3 files into a library on the DSH host, edit track details and manage playlists from the sidebar.",
+        "zh": "将 MP3 导入 DSH 宿主机上的音乐库，在侧栏编辑歌曲信息、播放音乐和管理播放列表。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-swarmbeat",
+      "title": {
+        "en": "SwarmBeat",
+        "zh": "SwarmBeat 多智能体协作看板"
+      },
+      "category": "workflow",
+      "description": {
+        "en": "Start a team with /swarmit, preview files on a live stage and replay handoffs on a shared board. Each agent can incur model charges.",
+        "zh": "用 /swarmit 启动多智能体协作，在实时舞台预览文件，通过共享看板回放交接。各智能体调用模型时可能计费。"
+      }
     }
   ]
 }
