@@ -23818,6 +23818,30 @@
         "en": "Start a team with /swarmit, preview files on a live stage and replay handoffs on a shared board. Each agent can incur model charges.",
         "zh": "用 /swarmit 启动多智能体协作，在实时舞台预览文件，通过共享看板回放交接。各智能体调用模型时可能计费。"
       }
+    },
+    {
+      "name": "dsh-tinker",
+      "title": {
+        "en": "Tinker",
+        "zh": "Tinker 界面微调"
+      },
+      "description": {
+        "en": "Set workspace icons, show AI model logos, flag chats for later, customize the local display name and avatar, and hide the sidebar header. Settings stay in this browser or desktop profile.",
+        "zh": "为工作区设置图标，显示 AI 模型标志，给会话加旗标，自定义本机昵称和头像，并隐藏侧栏标题。设置只保存在当前浏览器或桌面配置中。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-undohaven",
+      "title": {
+        "en": "UndoHaven",
+        "zh": "UndoHaven 加密备份"
+      },
+      "description": {
+        "en": "Keep AES-256-GCM encrypted snapshots of the DSH home for rollback, pre-upgrade rescue and migration. Restore from the undohaven CLI after DSH quits. Free keeps copies on this machine; an off-machine copy is Pro.",
+        "zh": "为 DSH 家目录保存 AES-256-GCM 加密快照，用于回滚、升级前救援和迁移。恢复需在退出 DSH 后通过 undohaven 命令行执行。免费版将副本保存在本机，机外副本为专业版功能。"
+      },
+      "category": "development"
     }
   ]
 }
