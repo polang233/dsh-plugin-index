@@ -15349,6 +15349,241 @@
       "reviewedAt": "2026-12-19T06:22:41.562Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-rapidocr",
+      "version": "0.3.1",
+      "integrity": "sha512-Q57khxD39/4hhQ8BV7xSW+yJcr/AWEtT8UHINesJZxzLP6IBs3tNYj5QZFxpRrhlNF+I2/+/yZBoG80FViogpw==",
+      "repository": "https://github.com/Timqt/dsh-rapidocr",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.806Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-plugin-trim",
+      "version": "0.5.12",
+      "integrity": "sha512-wmNGQj7JYdHFbnD9pzEUxhtu9AIpOCexRPz42Gpj5uyYWlyeQ13BOMOPNKiZlTnpLfzpBFEfen7OS1mrlj3EOQ==",
+      "repository": "https://github.com/Starlit-Sky-code/dsh-plugin-trim",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.806Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-screenkit",
+      "version": "1.3.2",
+      "integrity": "sha512-Vc63s6k8LjhtSPrylZr8JYyOLBH46N3njDTB7Qq9dWnGXt9sliJquK9yPxJM8YSzF5B5kps+eIY+jHcyA55oGg==",
+      "repository": "https://github.com/MarcoHoo/dsh-screenkit",
+      "source": {
+        "type": "git",
+        "commit": "308545c405c72372966960cdabc952823b0f1312"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.806Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-tinker",
+      "version": "0.3.1",
+      "integrity": "sha512-jbgzSp/8romJ2XzKVXwrmBOuC4i5dSiwRIIgxJ3Ndw/GRq96KDGELYY46/1mCt28EsDWgDOZ/jrMX3i5gIIgRA==",
+      "repository": "https://github.com/mikeoborotov/dsh-tinker",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.807Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@cyrusxc5/better-ego-browser",
+      "version": "0.5.0",
+      "integrity": "sha512-WhoA7O6aiNcPrlrbeWOyvCTGdANLIK4+e9NIY/60b24K5Z/fwIs13j1+fyVhx/jwfge9+8EpeBY4aCmD37R5cw==",
+      "repository": "https://github.com/cyrus-xc/better-ego-browser",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.807Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-undohaven",
+      "version": "0.1.20",
+      "integrity": "sha512-zTZwjJNWa3nT3NtCV6w38gyQU1GEJeCKQBI3SY2MaL31Aiu4kH8ICf7lzymUuhr7JV9pVSBojuCsnSj3Lm+iog==",
+      "repository": "https://github.com/Antipas/undohaven",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.807Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-plugin-session-relocate",
+      "version": "0.1.5",
+      "integrity": "sha512-m7PIUxM9ruP0kuRJI3Z+VJE9fz8YJF2T1azh2w7QSt4rWUM4vJ8E+aZwGqQiNuJjuWsBBycycCNqHOqmWbwrtg==",
+      "repository": "https://github.com/Xin-AS/dsh-plugin-session-relocate",
+      "source": {
+        "type": "git",
+        "commit": "b494b22fd6ab105bc2315923d90d756a5aeb8b35"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.807Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "ds-waits",
+      "version": "0.1.1",
+      "integrity": "sha512-+aRC9ka6Mq/gBOnnf7WGiDseWkbN8B8YNxK/7nFPGjwZuVr4dVomPyn1Va9URPFmd81pGpi1RyfWJxOe/n3vSA==",
+      "repository": "https://github.com/m1tsake/ds-waits",
+      "source": {
+        "type": "git",
+        "commit": "bd7f04d5c049a659f9c243412b861c61b75f1a75"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.807Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-plugin-auto-update",
+      "version": "0.2.0",
+      "integrity": "sha512-spzfw9lMQK7AhbMsKeT0owcWlj9NAQCjnhP0oz8UzGs0qeY4vFUCcUfYAom7lQP3ITKkqMSOWOCMFI9+MFZE1A==",
+      "repository": "https://github.com/Xin-AS/dsh-plugin-auto-update",
+      "source": {
+        "type": "git",
+        "commit": "8e82683408f20a8f9c1c5f96bccb5d4f6ded5231"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.808Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-film-audit",
+      "version": "0.1.0",
+      "integrity": "sha512-jBMiOpgFqJlodEKLlx275G9q/9oiF1dJzzhZvJ2zS+wT4Qyoipfsn7D8H6yWuQuKoNe2kO6ZKvDHqyu0KwG1lA==",
+      "repository": "https://github.com/dc147521445-art/dsh-film-audit",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.808Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-health-workbench",
+      "version": "0.1.0",
+      "integrity": "sha512-0qgnn5hSYDnMWNSOhzZuI6LBDbP72fxGEjYpILNheM20w/kOOisZBFXmAJySEHibNnQOjtclLikZEdftkGC8XQ==",
+      "repository": "https://github.com/raink/dsh-health-workbench",
+      "source": {
+        "type": "git",
+        "commit": "07773062be968b45c94b3fc925a0bfe8801391d8"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.808Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-session-split",
+      "version": "0.3.87",
+      "integrity": "sha512-mpUiy/AcE5gxUDpKuleKPGV6Y9rvzZ4ZYI/6nzlFDOx5zKIrnWQ96AqPter6urniKOoQb/5EW1wqhpA5hEUbsw==",
+      "repository": "https://github.com/lfslang/dsh-session-split",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.808Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-codex-bridge",
+      "version": "1.1.0",
+      "integrity": "sha512-lcOxLC1FCKw7+2UB4hyzirV0insjD4IuoOg6Dv07IfyZsLVY0X8umA0mJzA/QEoKtrleueWqE95AO3auiOQBHg==",
+      "repository": "https://github.com/Ld-lab-sudu/dsh-codex-bridge",
+      "source": {
+        "type": "git",
+        "commit": "9e222d4a14c292a64c85659821361f3f10c5e6dc"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.808Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "@moyuer233/dsh-ui-enhance",
+      "version": "2.6.11",
+      "integrity": "sha512-jrnmA/VAGfqMiBgYwWTI7NKKw2ag3V16ipzb9eib4+Jn5LUECccQtnst8bjOLnSjDsWYx+iD4wbBD8mGuFna7Q==",
+      "repository": "https://github.com/moyuer233/dsh-ui-enhance",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.809Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-authenticator",
+      "version": "0.2.0",
+      "integrity": "sha512-V55VK8DC3lSLnd9ZiyuTBU84KpOQ/98p2G0aImEaHyeMEAlZAzUUImboI7IE4debRh85g/pE15NuzVht200cTg==",
+      "repository": "https://github.com/xiaoyangren6514/dsh-authenticator",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.809Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-plugin-miku-theme",
+      "version": "0.4.4",
+      "integrity": "sha512-KWBvpYjEEnTHwznvNzGLjvaHn755uNUxKkf2QJfMPuSs6d68EsKiWognuLberx8iWSK+rMFD8s/xDrxjgnn/kQ==",
+      "repository": "https://github.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.809Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-elysia-tts",
+      "version": "0.11.1",
+      "integrity": "sha512-du+NkhqFvBKCqkPQkLMhggYj6l7tzkAGEdeaM9AkJNA/Xmlwk+9yJI6vpRWd23ha4Max+G2gimQSioy8DXGUgw==",
+      "repository": "https://github.com/Zfuji/dsh-elysia-tts",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.810Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-markdown-editor-typora",
+      "version": "2.1.25",
+      "integrity": "sha512-4BnT9IhkT09w1fuz0A64cu32WDBU+aLf+JQaVZ/rX63brgcF9u2bg3+ziqb9mCjR1asRgIMflj6J711GO4S7oQ==",
+      "repository": "https://github.com/ltmroberthk915/markpilot",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.810Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-dev-toolbox",
+      "version": "1.0.0",
+      "integrity": "sha512-6DooL0DDsz/S87P5NuCSNO5Ayswzh+bosuC2f0wj2bXMa/pJVFKZrRQ68f2XwSJfb0qBwpf29eMBWxH5xAr1Kw==",
+      "repository": "https://github.com/iskyrainy/dsh-dev-toolbox",
+      "source": {
+        "type": "git",
+        "commit": "82cfa140b28bf2ea99a19af0479d883ed43d2d83"
+      },
+      "reviewedAt": "2026-12-21T16:43:07.810Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

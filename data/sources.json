@@ -12666,12 +12666,12 @@
     {
       "name": "dsh-codex-style-computer-use",
       "title": {
-        "en": "Desktop Computer Use",
-        "zh": "桌面电脑操控"
+        "en": "Computer Use Plus for DSH · Windows Community Preview",
+        "zh": "DSH 电脑操作增强版 · Windows 社区预览"
       },
       "description": {
-        "en": "Control Windows with screenshots, UI Automation targets and verified numbered marks, then verify the result; known steps can be batched in one tool call. Each screenshot keeps a local file, and a batch creates at most one image attachment. Standard mode asks approval for each action; in a danger-full-access session that cannot show an approval card, high-risk actions run under that grant and are logged to policy.jsonl, while other sandboxes and delegated subagent sessions refuse. Windows x64 and Node >=22; native helpers are bundled.",
-        "zh": "通过截图、UI Automation 控件和可校验的编号标记操控 Windows 并回读验证，可在一次工具调用中批量执行已知步骤。每张截图保留本地文件，每批最多生成一个图片附件。默认 standard 模式逐次审批；完全权限会话无法弹审批卡时，高危动作按该授权执行并记入 policy.jsonl，其它沙箱与被委派子会话一律拒绝。仅支持 Windows x64，需 Node >=22，随包提供原生组件。"
+        "en": "Follow the evolution of built-in DSH Computer Use with early access to community extensions. Select Chrome or VS Code with @ to check an order in read-only mode. In small Windows Forms (WinForms) dialogs, fill fields, select radio buttons and save in the background. Approve each step and take over when needed. If interrupted, check the receipt and confirm whether the save succeeded. Supports only DSH Desktop 0.3.0-rc.4 with enforced route authentication on Windows x64 and Node.js 22+. Older hosts may allow unauthorized debug changes.",
+        "zh": "跟进 DSH 官方电脑操作的演进，提前体验社区开发的新功能。用 @ 选中 Chrome 或 VS Code 窗口，让助手只读核对订单。处理小型 WinForms 表单时，可在后台填入数据、选择单选项并保存。每步单独批准，随时可以接手。遇到中断，先看操作回执，核对是否已保存再继续。仅支持强制路由认证的 DSH Desktop 0.3.0-rc.4，需 Windows x64 和 Node.js 22+。旧宿主可能允许未经授权的调试设置修改。"
       },
       "category": "tools"
     },
@@ -12682,8 +12682,8 @@
         "zh": "MarkPilot · Markdown × AI 工作台"
       },
       "description": {
-        "en": "Edit Markdown alongside files and DSH chat, with section-scoped edits, draft recovery and independent light or dark themes for the editor and report. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
-        "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
+        "en": "Edit Markdown alongside files and DSH chat. Zoom and pan offline Mermaid flowcharts with ELK layout. Includes section edits, draft recovery and light or dark themes. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
+        "zh": "在文件树和 DSH 对话旁编辑 Markdown。离线 Mermaid 流程图支持 ELK 布局、放大和平移。支持章节编辑、草稿恢复和明暗主题。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
       },
       "category": "interface"
     },
@@ -13611,23 +13611,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Read text from PNG and JPEG images locally with the ocr_image tool. OCR models and native runtime are bundled; currently Windows x64 only. Requires DSH >=0.2.2-rc.1 <0.3.0 and can use substantial memory.",
-        "zh": "用 ocr_image 工具在本机识别 PNG、JPEG 中的文字，随包提供模型与原生运行库。目前仅支持 Windows x64，需 DSH >=0.2.2-rc.1 <0.3.0，处理大图可能占用较多内存。"
-      },
-      "version": "0.1.1",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/Timqt/dsh-rapidocr",
-        "commit": "e3b604831569b2c746ce97744620a6fe7a20efb5",
-        "path": "packages/dsh-rapidocr",
-        "integrity": "sha512-dW/qCdEP9dvHyx9ODyixStc3GPUF860eWdlvOafcrDjCP1cw1W2cqrz5IYOPb3wMbjzE8VgS+I1+v4ogYDplNQ==",
-        "publishedAt": "2026-11-10T01:32:58Z"
-      },
-      "archiveReview": {
-        "version": "0.1.1",
-        "integrity": "sha512-dW/qCdEP9dvHyx9ODyixStc3GPUF860eWdlvOafcrDjCP1cw1W2cqrz5IYOPb3wMbjzE8VgS+I1+v4ogYDplNQ==",
-        "maxUnpackedBytes": 104857600,
-        "timeoutMs": 120000
+        "en": "Extract text from images locally using bundled models and native ONNX libraries. Windows x64 only. Requires Node 20+ and DSH >=0.3.0-rc.2 <0.4.0-0. Large images may use substantial memory.",
+        "zh": "用随包模型和原生 ONNX 运行库在本机识别图片文字。仅支持 Windows x64，需 Node 20+ 和 DSH >=0.3.0-rc.2 <0.4.0-0。大图可能占用较多内存。"
       }
     },
     {
@@ -13817,8 +13802,8 @@
       },
       "category": "appearance",
       "description": {
-        "en": "Three themes with shared skin management, light and dark appearances, mobile layouts and separate desktop/mobile startup videos. The package declares a DSH peer range of >=0.2.2-rc.1 <0.3.0-0. Code and artwork have separate license terms; see the package notices.",
-        "zh": "集成玫瑰女王、初音未来与丝柯克三款主题及统一管理，支持浅深色、手机布局和分别设置电脑、手机启动视频。包内声明 DSH 同行依赖范围 >=0.2.2-rc.1 <0.3.0-0；代码与素材许可不同，请查看包内声明。"
+        "en": "Switch between Rose Queen, Hatsune Miku and Skirk themes and set startup videos per device. Supports DSH 0.3.0 RC from rc.2. Code and media have separate terms. The Ronova cover shows a local build only. It is not included.",
+        "zh": "切换玫瑰女王、初音未来和丝柯克主题，分别设置电脑与手机启动视频。支持 DSH 0.3.0-rc.2 起的 0.3.0 RC 版本。代码与素材许可不同。首图若纳瓦仅为本地版预览，安装包不含此主题。"
       }
     },
     {
@@ -15378,8 +15363,8 @@
         "zh": "Ego 浏览器本机连接"
       },
       "description": {
-        "en": "Connect DSH to the official ego lite app on macOS and Windows to browse and automate with existing browser sign-ins. Requires the official Ego CLI.",
-        "zh": "在 macOS 和 Windows 上连接官方 ego lite 应用，使用现有浏览器登录状态浏览网页、填写表单和截图。 需安装官方 Ego CLI。"
+        "en": "Connect to the local ego lite app on macOS or Windows using the official Ego CLI. Agents can browse, fill forms and take screenshots using your signed-in browser.",
+        "zh": "通过官方 Ego CLI 连接 macOS 或 Windows 上的 ego lite。智能体可使用浏览器已有登录状态浏览网页、填写表单和截图。"
       },
       "category": "tools"
     },
@@ -23132,24 +23117,24 @@
       "category": "tools"
     },
     {
-      "name": "dsh-global-selection",
-      "version": "1.0.0",
+      "name": "dsh-screenkit",
+      "version": "1.3.2",
       "source": {
         "type": "git",
-        "url": "https://github.com/MarcoHoo/dsh-global-selection",
-        "commit": "8d79d7a214141bd34c6ac30e4e85ea00f297b2bd",
-        "integrity": "sha512-eZZa8kR7DJMtu4OGQNPxiPmZhEqhFTwWWxVG57zw3Aul9vtmQFnp/Y7eSXgGSChpQT9EBy2yZMOk2sGgE5WyQw==",
-        "publishedAt": "2026-12-17T01:19:47.000Z"
+        "url": "https://github.com/MarcoHoo/dsh-screenkit",
+        "commit": "308545c405c72372966960cdabc952823b0f1312",
+        "integrity": "sha512-Vc63s6k8LjhtSPrylZr8JYyOLBH46N3njDTB7Qq9dWnGXt9sliJquK9yPxJM8YSzF5B5kps+eIY+jHcyA55oGg==",
+        "publishedAt": "2026-12-21T13:56:11.000Z"
       },
+      "category": "tools",
       "title": {
-        "en": "Global Selection",
-        "zh": "全局划词"
+        "en": "Translate, Screenshot & Record",
+        "zh": "划词翻译与截图录屏"
       },
       "description": {
-        "en": "Select text in Windows apps to translate or copy it. Translation sends selected text to the configured model and keeps local history. Includes a native helper for Windows 10/11 x64 with .NET Framework 4.8.",
-        "zh": "在 Windows 应用中划词翻译或复制。翻译时选中文字会发给所选模型，原文和译文保存在本机。内含原生助手，需 Windows 10/11 x64 和 .NET Framework 4.8。"
-      },
-      "category": "tools"
+        "en": "Translate selections with a model and capture the screen on Windows 10/11 x64 with .NET Framework 4.8. MP4 records system audio by default. Disable Global Selection and migrate a backup first. MITNC-1.0 restrictions apply.",
+        "zh": "Windows 10/11 x64 划词翻译和截图录屏，需 .NET Framework 4.8。选中文字发给模型，MP4 默认录制系统声音。升级前先停用全局划词、备份并迁移数据。适用 MITNC-1.0 限制。"
+      }
     },
     {
       "name": "@zhubai0528/dsh-client-ui-aqua-community-fix",
@@ -23817,6 +23802,314 @@
       "description": {
         "en": "Start a team with /swarmit, preview files on a live stage and replay handoffs on a shared board. Each agent can incur model charges.",
         "zh": "用 /swarmit 启动多智能体协作，在实时舞台预览文件，通过共享看板回放交接。各智能体调用模型时可能计费。"
+      }
+    },
+    {
+      "name": "dsh-tinker",
+      "title": {
+        "en": "Tinker",
+        "zh": "Tinker 界面微调"
+      },
+      "description": {
+        "en": "Set workspace icons, show AI model logos, flag chats for later, customize the local display name and avatar, and hide the sidebar header. Settings stay in this browser or desktop profile.",
+        "zh": "为工作区设置图标，显示 AI 模型标志，给会话加旗标，自定义本机昵称和头像，并隐藏侧栏标题。设置只保存在当前浏览器或桌面配置中。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-undohaven",
+      "title": {
+        "en": "UndoHaven",
+        "zh": "UndoHaven 加密备份"
+      },
+      "description": {
+        "en": "Back up the DSH home with encrypted snapshots. Restore with the undohaven CLI after closing DSH. Off-machine copies require Pro. Requires Node 24.9+.",
+        "zh": "为 DSH 主目录创建加密快照。退出 DSH 后通过 undohaven 命令行恢复。机外副本需专业版，插件需 Node 24.9+。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-plugin-session-relocate",
+      "version": "0.1.5",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Xin-AS/dsh-plugin-session-relocate",
+        "commit": "b494b22fd6ab105bc2315923d90d756a5aeb8b35",
+        "integrity": "sha512-m7PIUxM9ruP0kuRJI3Z+VJE9fz8YJF2T1azh2w7QSt4rWUM4vJ8E+aZwGqQiNuJjuWsBBycycCNqHOqmWbwrtg==",
+        "publishedAt": "2026-12-19T11:50:20.000Z"
+      },
+      "category": "workflow",
+      "title": {
+        "en": "Session Relocate",
+        "zh": "会话迁移"
+      },
+      "description": {
+        "en": "Move a session and selected files between workspaces. Check the file list before confirming as items are selected by default.",
+        "zh": "在工作区之间迁移会话及选中的文件，保留历史消息。文件默认全选，确认前请核对移动清单。"
+      }
+    },
+    {
+      "name": "ds-waits",
+      "version": "0.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/m1tsake/ds-waits",
+        "commit": "bd7f04d5c049a659f9c243412b861c61b75f1a75",
+        "integrity": "sha512-+aRC9ka6Mq/gBOnnf7WGiDseWkbN8B8YNxK/7nFPGjwZuVr4dVomPyn1Va9URPFmd81pGpi1RyfWJxOe/n3vSA==",
+        "publishedAt": "2026-12-20T08:51:51.000Z"
+      },
+      "category": "workflow",
+      "title": {
+        "en": "DS Waits",
+        "zh": "DS Waits 接话助手"
+      },
+      "description": {
+        "en": "Leave a short window for follow-up messages before a reply starts. This lightweight build omits PAWS and can send text to DeepSeek for review, which may incur charges.",
+        "zh": "在回复开始前留出补发消息的时间。轻量版不含本地 PAWS，可将文本发给 DeepSeek 判断是否等待，可能产生费用。"
+      }
+    },
+    {
+      "name": "dsh-plugin-auto-update",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Xin-AS/dsh-plugin-auto-update",
+        "commit": "8e82683408f20a8f9c1c5f96bccb5d4f6ded5231",
+        "integrity": "sha512-spzfw9lMQK7AhbMsKeT0owcWlj9NAQCjnhP0oz8UzGs0qeY4vFUCcUfYAom7lQP3ITKkqMSOWOCMFI9+MFZE1A==",
+        "publishedAt": "2026-12-19T11:49:35.000Z"
+      },
+      "category": "tools",
+      "title": {
+        "en": "Daily Plugin Updates",
+        "zh": "插件每日自动更新"
+      },
+      "description": {
+        "en": "Check daily and install compatible stable updates for selected third-party plugins. No plugins are selected by default. Build scripts still need approval.",
+        "zh": "每日检查并自动安装指定第三方插件的兼容稳定版。默认不选中任何插件，依赖构建脚本仍需审批。"
+      }
+    },
+    {
+      "name": "dsh-film-audit",
+      "category": "tools",
+      "title": {
+        "en": "Film Audit",
+        "zh": "审片官"
+      },
+      "description": {
+        "en": "Check local video resolution, cuts, black borders and audio against a specification. Requires Node 20+, ffmpeg and ffprobe.",
+        "zh": "检查本地视频的分辨率、切镜、黑边和音轨并生成报告。需 Node 20+、ffmpeg 和 ffprobe。"
+      }
+    },
+    {
+      "name": "dsh-health-workbench",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/raink/dsh-health-workbench",
+        "commit": "07773062be968b45c94b3fc925a0bfe8801391d8",
+        "integrity": "sha512-0qgnn5hSYDnMWNSOhzZuI6LBDbP72fxGEjYpILNheM20w/kOOisZBFXmAJySEHibNnQOjtclLikZEdftkGC8XQ==",
+        "publishedAt": "2026-12-20T07:04:27.000Z"
+      },
+      "category": "tools",
+      "title": {
+        "en": "Health Workbench",
+        "zh": "健康工作台"
+      },
+      "description": {
+        "en": "Import Apple Health ZIP or XML exports for local trend charts. Using the embedded DSH chat can send aggregated health metrics to the selected model.",
+        "zh": "从 Apple 健康导出的 ZIP 或 XML 生成本地趋势图。使用内嵌 DSH 对话分析时，汇总健康指标可能发送给所选模型。"
+      }
+    },
+    {
+      "name": "dsh-session-split",
+      "category": "interface",
+      "title": {
+        "en": "DSH Split View",
+        "zh": "DSH 分屏插件"
+      },
+      "description": {
+        "en": "View up to six live session panes with a shared input box. Requires DSH >=0.2.2-rc.5 and below 0.3.0.",
+        "zh": "将最多六个会话并排分屏，共用输入框。需 DSH >=0.2.2-rc.5 且低于 0.3.0。"
+      }
+    },
+    {
+      "name": "dsh-codex-bridge",
+      "version": "1.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Ld-lab-sudu/dsh-codex-bridge",
+        "commit": "9e222d4a14c292a64c85659821361f3f10c5e6dc",
+        "integrity": "sha512-lcOxLC1FCKw7+2UB4hyzirV0insjD4IuoOg6Dv07IfyZsLVY0X8umA0mJzA/QEoKtrleueWqE95AO3auiOQBHg==",
+        "publishedAt": "2026-12-20T13:50:43.000Z"
+      },
+      "category": "integrations",
+      "title": {
+        "en": "Codex Bridge",
+        "zh": "Codex 任务桥接"
+      },
+      "description": {
+        "en": "Run tasks submitted by a local script in new DSH sessions and save replies to REPLY.md. Use only with trusted local tools that may start tasks automatically.",
+        "zh": "通过本机脚本提交任务后自动创建 DSH 工作区和会话，回复写入 REPLY.md。只应允许可信本地工具提交任务。"
+      }
+    },
+    {
+      "name": "@moyuer233/dsh-ui-enhance",
+      "category": "interface",
+      "title": {
+        "en": "DSH UI Enhance",
+        "zh": "DSH 界面增强"
+      },
+      "description": {
+        "en": "Group workspaces, organize chats in a tree and customize sidebar animations. Optional usage monitoring accesses the DeepSeek platform with account credentials.",
+        "zh": "分组工作区、整理树形会话并自定义侧栏动效。用量监控会使用账户凭据查询 DeepSeek 平台的余额和费用。"
+      }
+    },
+    {
+      "name": "dsh-authenticator",
+      "category": "tools",
+      "title": {
+        "en": "BlueSec Authenticator",
+        "zh": "蓝秒验证器"
+      },
+      "description": {
+        "en": "Generate TOTP codes from QR imports and keep encrypted entries in this browser profile. Back up the vault before clearing site data.",
+        "zh": "从二维码导入账户并生成 TOTP 验证码，记录加密保存在本机浏览器配置中。清理站点数据前请备份。"
+      }
+    },
+    {
+      "name": "dsh-elysia-tts",
+      "category": "tools",
+      "title": {
+        "en": "Elysia TTS",
+        "zh": "爱莉希雅朗读"
+      },
+      "description": {
+        "en": "Read completed replies aloud using GPT-SoVITS and ffplay. Install the local inference service, voice models and player separately.",
+        "zh": "通过本地 GPT-SoVITS 和 ffplay 朗读已完成的助手回复。需自行安装推理服务、音色模型和播放器。"
+      }
+    },
+    {
+      "name": "dsh-dev-toolbox",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/iskyrainy/dsh-dev-toolbox",
+        "commit": "82cfa140b28bf2ea99a19af0479d883ed43d2d83",
+        "integrity": "sha512-6DooL0DDsz/S87P5NuCSNO5Ayswzh+bosuC2f0wj2bXMa/pJVFKZrRQ68f2XwSJfb0qBwpf29eMBWxH5xAr1Kw==",
+        "publishedAt": "2026-12-21T15:41:36.000Z"
+      },
+      "category": "development",
+      "title": {
+        "en": "Developer Toolbox",
+        "zh": "开发工具箱"
+      },
+      "description": {
+        "en": "Format JSON, convert timestamps and preview Mermaid diagrams in a local DSH Web sidebar page.",
+        "zh": "在 DSH Web 侧栏打开本地工具页，格式化 JSON、转换时间戳和预览 Mermaid 图表。"
+      }
+    },
+    {
+      "name": "dsh-codemind",
+      "version": "0.1.12",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Sauomore/dsh-codemind",
+        "commit": "0a595071ccb8ff5a3bf9b964211a5ac7d4519785",
+        "path": "packages/dsh-codemind",
+        "integrity": "sha512-p6LbIFPVYuhfRR5d/oHpffMW1F9IcEToqIRJSSOGILFOkApFTDA5gl992bYgxGDZ8ItDJQksAodcYSmgdeQcxA==",
+        "publishedAt": "2026-12-21T02:45:21.000Z"
+      },
+      "category": "development",
+      "title": {
+        "en": "CodeMind",
+        "zh": "CodeMind 代码结构图"
+      },
+      "description": {
+        "en": "Explore five interactive code maps. Edits write project files. Pinned to the Git revision with session checks for interpretation and reset. Use trusted workspaces only.",
+        "zh": "用五种交互图查看代码结构，编辑会写入项目。固定使用补充了解读和重置会话校验的 Git 版本，仅用于可信工作区。"
+      }
+    },
+    {
+      "name": "dsh-webchat-bridge-plus",
+      "category": "integrations",
+      "title": {
+        "en": "WebChat Bridge Plus",
+        "zh": "WebChat Bridge Plus 网页聊天桥接"
+      },
+      "description": {
+        "en": "Import web chats into DSH. Desktop login persists across restarts, but the host cannot verify browser partition ownership. Avoid shared profiles.",
+        "zh": "将网页聊天记录导入 DSH 会话。桌面端跨重启保留登录，宿主无法独立核实浏览器分区归属，请勿共用配置。"
+      }
+    },
+    {
+      "name": "dsh-install-queue",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ruikom/dsh-install-queue",
+        "commit": "1415d44876eb7d588338c2bc418d1ce82165f947",
+        "integrity": "sha512-brDG9dYCz7tNTF/YbASDhg8K2RKWOkrJ3hP2ulxKq/uCfWV1tJB1wFGQxz2QmZp2jEB+QMJaiXgfeC3YHwnQhQ==",
+        "publishedAt": "2026-12-19T10:23:41.000Z"
+      },
+      "category": "tools",
+      "title": {
+        "en": "DSH Install Queue",
+        "zh": "DSH 安装队列"
+      },
+      "description": {
+        "en": "Queue background installs and retry failed jobs. Older hosts may allow installation and build approval without a verified session. Use a host with mandatory authentication.",
+        "zh": "后台排队安装插件，可重试失败任务。旧宿主可能允许未经身份验证的安装和构建审批，仅在强制认证的宿主上使用。"
+      }
+    },
+    {
+      "name": "@pu-han/recallnest",
+      "category": "memory",
+      "title": {
+        "en": "RecallNest",
+        "zh": "拾忆 · RecallNest"
+      },
+      "description": {
+        "en": "Recall local memories into model context. Semantic search can download models and runtimes. Older hosts may allow unauthorized memory management and service installation.",
+        "zh": "自动将本地记忆带入模型上下文。语义检索可下载模型和运行库，旧宿主可能允许未授权的记忆管理和服务安装。"
+      }
+    },
+    {
+      "name": "dsh-shell-switch",
+      "category": "tools",
+      "title": {
+        "en": "DSH Shell Switch",
+        "zh": "DSH Shell 切换"
+      },
+      "description": {
+        "en": "Choose the shell used by the bash tool. Windows installs Niubash automatically by default. Older hosts may allow unauthorized installation or switching.",
+        "zh": "切换 bash 工具使用的 Shell。Windows 默认自动安装 Niubash，旧宿主可能允许未经授权的安装与切换。"
+      }
+    },
+    {
+      "name": "dsh-pet-fish",
+      "version": "0.5.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/China-sanxiu/dsh-pet-fish",
+        "commit": "69375a96056a75029e804b7a59dd0f635cfa86eb",
+        "integrity": "sha512-jBlpN2KR4ezwTEx8q0Qib4fctAgtMShq0Pl8COxCgvE04WszYBzCOd1EGy11HUWX1h1G1WWcHo47jq1NaX1HQg==",
+        "publishedAt": "2026-12-21T09:14:05.000Z"
+      },
+      "archiveReview": {
+        "maxDownloadBytes": 83886080,
+        "maxUnpackedBytes": 104857600,
+        "timeoutMs": 90000,
+        "version": "0.5.0",
+        "integrity": "sha512-jBlpN2KR4ezwTEx8q0Qib4fctAgtMShq0Pl8COxCgvE04WszYBzCOd1EGy11HUWX1h1G1WWcHo47jq1NaX1HQg=="
+      },
+      "category": "appearance",
+      "title": {
+        "en": "DSH Pet Fish",
+        "zh": "大肥鱼桌宠"
+      },
+      "description": {
+        "en": "Unofficial DSH Pet fork with voice and memory. Anyone with access to the service may read or delete chat history without signing in. Isolate it and avoid sensitive chats. Artwork is noncommercial.",
+        "zh": "带语音和记忆的非官方 DSH Pet 分支。能访问服务的人可能无需登录即可读取或删除聊天记录。仅限隔离环境，勿输入敏感内容。素材禁止商用。"
       }
     }
   ]

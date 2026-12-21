@@ -64,16 +64,20 @@
     "dsh-plugin-miku-theme": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/ca35dfcc83a86032f3537de807c679b514106cf7/preview/skirk/dark.webp",
-          "alt": "Skirk dark theme"
+          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/e0fcbf1f06b256a76cefcf7fbe2d905590d179ec/preview/ronova/cover.webp",
+          "alt": "若纳瓦 · 赤月环庭（本地版预览）"
         },
         {
-          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/ca35dfcc83a86032f3537de807c679b514106cf7/preview/rose-light.webp",
-          "alt": "Rose Queen light theme"
+          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/e0fcbf1f06b256a76cefcf7fbe2d905590d179ec/preview/skirk/dark.webp",
+          "alt": "丝柯克桌面主题"
         },
         {
-          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/ca35dfcc83a86032f3537de807c679b514106cf7/preview/light.webp",
-          "alt": "Hatsune Miku light theme"
+          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/e0fcbf1f06b256a76cefcf7fbe2d905590d179ec/preview/rose-light.webp",
+          "alt": "玫瑰女王浅色主题"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cjjchina3088191870-sudo/dsh-plugin-miku-theme/e0fcbf1f06b256a76cefcf7fbe2d905590d179ec/preview/light.webp",
+          "alt": "初音未来浅色主题"
         }
       ]
     },
@@ -1493,6 +1497,118 @@
         {
           "url": "https://raw.githubusercontent.com/Rheasilvia/dsh-swarmbeat/v0.2.0/docs/images/releases/v0.2.0/stage-csv-table.png",
           "alt": "CSV 表格"
+        }
+      ]
+    },
+    "dsh-rapidocr": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Timqt/dsh-rapidocr/master/docs/images/ocr_image_demo.png",
+          "alt": "输入图片（红框为检测框）与 ocr_image 返回的文本"
+        }
+      ]
+    },
+    "dsh-plugin-trim": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/ui-preview.png",
+          "alt": "体验优化控制台"
+        }
+      ]
+    },
+    "dsh-tinker": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mikeoborotov/dsh-tinker/v0.3.1/docs/images/workspace-icons.png",
+          "alt": "Workspace appearance with a color palette, icon grid and live preview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mikeoborotov/dsh-tinker/v0.3.1/docs/images/model-picker.png",
+          "alt": "Model picker showing the logos for six models"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mikeoborotov/dsh-tinker/v0.3.1/docs/images/chat-flag.png",
+          "alt": "Before and after choosing Flag for later on a chat in the sidebar"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mikeoborotov/dsh-tinker/v0.3.1/docs/images/settings-features.png",
+          "alt": "Tinker settings with six independent feature switches"
+        }
+      ]
+    },
+    "dsh-health-workbench": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/raink/dsh-health-workbench/main/docs/screenshots/overview.png",
+          "alt": "健康工作台 30 天概览与 AI 建议"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/raink/dsh-health-workbench/main/docs/screenshots/insights.png",
+          "alt": "关注变化与活动趋势"
+        }
+      ]
+    },
+    "dsh-elysia-tts": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Zfuji/dsh-elysia-tts/main/docs/panel.png",
+          "alt": "爱莉希雅朗读控制台与右键菜单"
+        }
+      ]
+    },
+    "dsh-pet-fish": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/China-sanxiu/dsh-pet-fish/main/docs/screenshots/01-valuedesk.png",
+          "alt": "大肥鱼值守台：12 个组件实时监控（脱敏模式）"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/China-sanxiu/dsh-pet-fish/main/docs/screenshots/02-pet.png",
+          "alt": "大肥鱼桌宠（桌面模式）"
+        }
+      ]
+    },
+    "dsh-shell-switch": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/tianxingdao/dsh-shell-switch/main/docs/screenshots/shell-picker.png",
+          "alt": "设置 → Shell 选择器：选择本机 Shell"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/tianxingdao/dsh-shell-switch/main/docs/screenshots/embedded-update.png",
+          "alt": "内置 Niubash：在线检查更新、升级、回退和移除"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/tianxingdao/dsh-shell-switch/main/docs/screenshots/official-panel-detail-right.png",
+          "alt": "官方会话面板里的后台任务"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/tianxingdao/dsh-shell-switch/main/docs/screenshots/bg-jobs-panel.png",
+          "alt": "后台任务侧栏（可选，需要 dsh-better-sidebar）"
+        }
+      ]
+    },
+    "@pu-han/recallnest": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/pu-han/recallnest/main/preview/memory-records.png",
+          "alt": "记忆列表"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/pu-han/recallnest/main/preview/memory-tree.png",
+          "alt": "知识树"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/pu-han/recallnest/main/preview/memory-settings.png",
+          "alt": "设置"
+        }
+      ]
+    },
+    "dsh-codex-style-computer-use": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ltmroberthk915/dsh-computer-use/HEAD/docs/images/01-codex-style.png",
+          "alt": "Computer Use Plus 操作界面"
         }
       ]
     }
