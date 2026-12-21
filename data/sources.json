@@ -12682,8 +12682,8 @@
         "zh": "MarkPilot · Markdown × AI 工作台"
       },
       "description": {
-        "en": "Edit Markdown alongside files and DSH chat, with section-scoped edits, draft recovery and independent light or dark themes for the editor and report. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
-        "zh": "在文件树和 DSH 对话旁编辑 Markdown，支持章节限定编辑、草稿恢复，书页与研报可分别设置明暗。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
+        "en": "Edit Markdown alongside files and DSH chat. Zoom and pan offline Mermaid flowcharts with ELK layout. Includes section edits, draft recovery and light or dark themes. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
+        "zh": "在文件树和 DSH 对话旁编辑 Markdown。离线 Mermaid 流程图支持 ELK 布局、放大和平移。支持章节编辑、草稿恢复和明暗主题。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
       },
       "category": "interface"
     },
