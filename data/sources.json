@@ -19377,8 +19377,8 @@
         "zh": "DSH 侧边栏更新器"
       },
       "description": {
-        "en": "Check plugin versions, dependencies, and extension health from the DSH sidebar. Update installed plugins or the updater itself, hold a single version, roll back to an earlier release, repair extensions, and move settings with a sync code or snapshot. Management requires Host Connection admission.",
-        "zh": "在 DSH 侧栏检查插件版本、依赖与扩展健康，更新已安装插件或更新器自身；支持单版本暂缓、历史版本回滚、扩展修复、同步码与配置快照。管理操作需宿主 Connection 准入。"
+        "en": "Check plugin versions, dependencies, and extension health from the DSH sidebar. Update installed plugins or the updater itself, save checksummed local restore points before changes, recover automatically when an update fails, hold or roll back versions, repair extensions, and move settings with a sync code or snapshot. Management requires Host Connection admission.",
+        "zh": "在 DSH 侧栏检查插件版本、依赖完整性与扩展健康，更新已安装插件或更新器自身；变更前可保存带哈希校验的本地恢复点，更新失败先尝试自动还原，并支持版本暂缓、历史回滚、扩展修复、同步码与配置快照。管理操作需宿主 Connection 准入。"
       },
       "category": "workflow"
     },
