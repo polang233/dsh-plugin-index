@@ -321,6 +321,8 @@ test('author tools use scoped canonical links and expose earned badges only', as
   const read = path => readFile(new URL(path, output), 'utf8');
   const english = await read('plugins/@scope/p0/index.html');
   assert.match(english, /data-image="https:\/\/img.shields.io\/endpoint\?url=.*%2540scope%2Fp0.json%3Flang%3Den%26type%3Dreview"/);
+  assert.match(english, /data-badge-style/);
+  assert.match(english, /option value="for-the-badge"/);
   assert.match(english, /option value="trending"/);
   assert.match(english, /option value="pick"/);
   assert.match(english, /Featured #1/);
@@ -361,6 +363,10 @@ test('author portfolios group verified source accounts, preserve bylines and exp
   const read = path => readFile(new URL(path, output), 'utf8');
   const owner = await read('zh/authors/github/studio/index.html');
   assert.match(owner, /<strong>100<\/strong>/);
+  assert.match(owner, /github.com\/Studio.png\?size=192/);
+  assert.equal(owner.match(/data-work-badge/g).length, 2);
+  assert.match(owner, /data-copy-text="\[!\[开放插件市场\].*?example-0.json.*?https:\/\/dshopen.org\/zh\/plugins\/example-0\//);
+  assert.doesNotMatch(owner, /仓库 Star/);
   assert.match(owner, /data-work="example-0"/);
   assert.match(owner, /data-work="example-1"/);
   assert.doesNotMatch(owner, /example-2|example-3/);
@@ -375,4 +381,19 @@ test('author portfolios group verified source accounts, preserve bylines and exp
   const { checkCrawlFiles } = await import('../scripts/check-published.mjs');
   await checkCrawlFiles('https://dshopen.org/', plugins.map(p=>p.name), async url => new Response(
     await read(url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : ''))), plugins);
+});
+
+test('a shared repository contributes stars once and the newest plugin leads the release link', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'portfolio-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = pathToFileURL(dir + '/');
+  const plugins = ['first', 'latest'].map((name, i) => ({
+    name, repository: { url: 'https://github.com/studio/tools' },
+    versions: [{ version: '1.0.0', publishTimestamp: 1750000000 + i * 86400, source: { type: 'npm' } }]
+  }));
+  const snapshot = { repositories: { 'studio/tools': { stars: 42, status: 'ok', fetchedAt: '2026-03-10' } } };
+  await writeSite({ format: 1, plugins }, {}, snapshot, {}, {}, { output });
+  const html = await readFile(new URL('authors/github/studio/index.html', output), 'utf8');
+  assert.match(html, /<strong>42<\/strong> Repository stars/);
+  assert.match(html, /class="last-release">[^<]+<a href="[^"]*plugins\/latest\/"/);
 });

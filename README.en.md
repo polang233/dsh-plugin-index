@@ -13,7 +13,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-open-market?label=npm&color=0891b2&logo=npm)](https://www.npmjs.com/package/dsh-open-market)
 [![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-open-market.json%3Flang%3Den&color=db2777)](https://dshopen.org/plugins/dsh-open-market/)
 
-[Website](https://dshopen.org/) &nbsp;|&nbsp; [Usage stats](https://dshopen.org/stats/) &nbsp;|&nbsp; [Submit a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [简体中文](README.md) &nbsp;|&nbsp; [日本語](README.ja.md)
+[Website](https://dshopen.org/) · [Usage stats](https://dshopen.org/stats/) · [Submit a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) · [简体中文](README.md) · [日本語](README.ja.md)
 
 [![Install in Magpie](https://img.shields.io/badge/Magpie-DSH_Companion-215be0?style=for-the-badge)](https://usemagpie.ai/p/github/polang233/dsh-plugin-index)
 

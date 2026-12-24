@@ -22,8 +22,8 @@
     "name": "DSH Companion · 大肥鱼助手",
     "icon": "https://dshopen.org/assets/mark-256.png",
     "summary": {
-      "en": "Manage DSH Desktop plugins, recover from a broken startup and check versions with Open Plugin Market. Automatically detects your desktop profile and opens today’s picks.",
-      "zh": "管理 DSH 桌面版插件，启停、更新、卸载和故障恢复。在开放插件市场选插件，让 Agent 核对版本。自动识别桌面配置，打开即看今日推荐。"
+      "en": "Discover and manage DSH plugins. Fetches fresh picks, stats and updates online. No usage tracking or profile uploads.",
+      "zh": "发现和管理 DSH 插件。联网获取最新推荐、统计和更新信息，不采集使用行为，不上传本机配置。"
     },
     "page": {
       "title": "DSH Companion",

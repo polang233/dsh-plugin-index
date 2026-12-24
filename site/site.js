@@ -700,6 +700,23 @@ if (panels) {
 const shots = document.querySelector('[data-shots]');
 if (shots) tabs([...shots.querySelectorAll('[data-shot-tab]')], button => { shots.dataset.showing = button.dataset.shotTab; }, { auto: shots });
 
+for (const avatar of document.querySelectorAll('.owner-avatar img')) {
+  avatar.addEventListener('error', () => avatar.remove());
+  if (avatar.complete && !avatar.naturalWidth) avatar.remove();
+}
+
+for (const picker of document.querySelectorAll('[data-work-badge]')) {
+  const container = picker.closest('.work-badge');
+  const update = () => {
+    container.querySelector('img').src = picker.selectedOptions[0].dataset.image;
+    container.querySelector('code').textContent = picker.value;
+    container.querySelector('button').dataset.copyText = picker.value;
+  };
+  picker.hidden = false;
+  picker.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+}
+
 const badgeType = document.querySelector('[data-badge-type]');
 if (badgeType) {
   const preview = document.querySelector('.badge-preview img');
@@ -707,8 +724,10 @@ if (badgeType) {
   const original = snippet.title;
   const initial = preview.getAttribute('src');
   const install = document.querySelector('[data-include-install]');
+  const style = document.querySelector('[data-badge-style]');
   const updateBadge = () => {
-    const image = badgeType.selectedOptions[0].dataset.image;
+    const image = badgeType.selectedOptions[0].dataset.image + (style.value ? '&style=' + style.value : '');
+    preview.height = style.value === 'for-the-badge' ? 28 : 20;
     const markdown = original.replace(initial, image) + (install.checked ? '\n\n' + install.dataset.includeInstall : '');
     preview.src = image;
     snippet.title = markdown;
@@ -718,6 +737,7 @@ if (badgeType) {
   };
   const copyLabel = snippet.querySelector('button span').textContent;
   badgeType.addEventListener('change', updateBadge);
+  style.addEventListener('change', updateBadge);
   install.addEventListener('change', updateBadge);
   window.addEventListener('pageshow', updateBadge);
   badgeType.parentElement.hidden = false;

@@ -1,8 +1,23 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { randomBytes, createHash } from 'node:crypto';
 import { readFile, writeFile, rename, lstat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createManager, privateDirectory } from './manager.js';
 import { dailyFeed } from './daily.js';
+
+// The embedded page cannot reliably open popups. Only launch known project
+// links on an authenticated request, never a destination taken from the catalog.
+const projectLinks = new Set([
+  'https://github.com/polang233/dsh-plugin-index',
+  'https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml',
+  'https://dshopen.org/', 'https://dshopen.org/zh/'
+]);
+async function openProject(url) {
+  const [program, ...args] = process.platform === 'win32' ? ['rundll32.exe', 'url.dll,FileProtocolHandler']
+    : process.platform === 'darwin' ? ['/usr/bin/open'] : ['xdg-open'];
+  await promisify(execFile)(program, [...args, url], { shell: false, windowsHide: true, timeout: 10000 });
+}
 
 const codes = new Set(['cli','no-cli','busy','unsafe-file','network','profile','invalid','verify','incompatible','stale','no-repair']);
 const key = () => randomBytes(24).toString('hex');
@@ -11,7 +26,7 @@ const key = () => randomBytes(24).toString('hex');
 // A private launch route grants access to the local page. The API key itself
 // never appears in the URL, in a referrer or in the unauthenticated HTML.
 export const launchId = secret => createHash('sha256').update(secret).digest('hex');
-export function handler(manage, port, pages, secret, feed = dailyFeed(), routeId = launchId(secret)) {
+export function handler(manage, port, pages, secret, feed = dailyFeed(), routeId = launchId(secret), plans, open = openProject) {
   const origin = 'http://127.0.0.1:' + port;
   const headers = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' };
   return async request => {
@@ -48,13 +63,27 @@ export function handler(manage, port, pages, secret, feed = dailyFeed(), routeId
         request.headers.get('content-type') !== 'application/json') return reply({error:'locked'}, 403);
     try {
       const action = await request.json();
+      if (action.action === 'openProject') {
+        if (!projectLinks.has(action.url)) return reply({error:'invalid'}, 400);
+        await open(action.url);
+        return reply({ok:true});
+      }
+      if (action.action === 'plan' && plans) {
+        if (action.names !== undefined) {
+          if (!Array.isArray(action.names) || action.names.length > 20 || action.names.some(name =>
+            typeof name !== 'string' || name.length > 214 || !/^(?:@[a-z0-9._~-]+\/)?[a-z0-9][a-z0-9._~-]*$/.test(name))) return reply({error:'invalid'}, 400);
+          await plans.save([...new Set(action.names)]);
+          return reply({ok:true});
+        }
+        return reply(await plans.read().catch(() => []));
+      }
       if (['summary', 'today'].includes(action.action)) {
         const profile = await manage({action:'list'}).catch(() => null);
         const rows = profile?.rows ?? [];
         const status = profile && !profile.broken ? { runtime: profile.runtime, installed: rows.length,
           enabled: rows.filter(row => row.enabled).length } : null;
         if (action.action === 'summary') return reply(status);
-        const market = await feed(new Set(rows.map(row => row.name))).catch(() => null);
+        const market = await feed(new Set(rows.map(row => row.name)), profile?.runtime).catch(() => null);
         return reply({ status, market });
       }
       return reply(await manage(action));
@@ -72,12 +101,13 @@ async function templates() {
     readFile(new URL('./page/whale.png', import.meta.url), 'base64')
   ]);
   const manager = html.replace('/*STYLE*/', () => styles).replace('/*APP*/', () => script);
-  const home = page.replace('<script src="_magpie/bridge.js"></script>', '')
+  const panel = html.slice(html.indexOf('<p id="mode"'), html.indexOf('</main>'));
+  const home = page.replace('<!--MANAGEMENT-->', () => panel).replace('<script src="_magpie/bridge.js"></script>', '')
     .replace('<link rel="stylesheet" href="style.css">', () => '<style nonce="__NONCE__">' + css + '</style>')
     .replace('<script src="picks.js" defer></script>', '')
     .replace('<script src="page.js" defer></script>', '')
     .replace('src="whale.png"', 'src="data:image/png;base64,' + logo + '"')
-    .replace('</body>', () => '<script nonce="__NONCE__">window.localCompanion = true;\n' + offline + '\n' + app + '</script></body>');
+    .replace('</body>', () => '<script nonce="__NONCE__">window.localCompanion = true;\n' + offline + '\nwindow.mountManager = (connection, onState) => {\n' + script + '\n};\n' + app + '</script></body>');
   return { manager, home };
 }
 
@@ -93,8 +123,8 @@ export async function listen(serve, options, wait = ms => new Promise(resolve =>
   }
 }
 
-function marketStorage(dir) {
-  const path = new URL('market.json', dir);
+function marketStorage(dir, file = 'market.json') {
+  const path = new URL(file, dir);
   return {
     async read() { return JSON.parse(await readFile(path, 'utf8')); },
     async save(data) {
@@ -126,8 +156,10 @@ export async function startManager(port) {
   const launch = new URL('launch-' + port + '.js', dir);
   const previous = await recentLaunch(launch);
   const routeId = previous ?? launchId(secret);
-  const server = await listen(options => Bun.serve(options), { hostname: '127.0.0.1', port, maxRequestBodySize: 4096, idleTimeout: 0,
-    fetch: handler(createManager(), port, await templates(), secret, dailyFeed(fetch, marketStorage(dir)), routeId) });
+  const privateDir = new URL('./.local/', import.meta.url);
+  await privateDirectory(fileURLToPath(privateDir));
+  const server = await listen(options => Bun.serve(options), { hostname: '127.0.0.1', port, maxRequestBodySize: 8192, idleTimeout: 0,
+    fetch: handler(createManager(), port, await templates(), secret, dailyFeed(fetch, marketStorage(dir)), routeId, marketStorage(privateDir, 'setup.json')) });
   try {
     // Magpie serves only files in the page folder to its sandbox. Keep the
     // launch file private and outside the build, one per host port. Never include this directory in distributed packages.

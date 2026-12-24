@@ -372,18 +372,27 @@ test('statistics fall back to the static copy when the edge functions and the Wo
 });
 
 test('a portfolio vote refreshes both the plugin count and the account total', async ({ page }) => {
+  await page.route('https://github.com/*.png?size=192', route => route.abort());
   await page.route('https://dshopen.org/api/like', async route => {
     const { name } = route.request().postDataJSON();
     await route.fulfill({ json: { name, likes: 7, counted: true } });
   });
   await page.goto('./zh/authors/');
   await page.locator('[data-account] a').first().click();
+  const avatar = page.locator('.owner-avatar');
+  await expect(avatar.locator('img')).toHaveCount(0);
+  await expect(avatar).toHaveText((await page.locator('.owner-name h1').innerText()).slice(1, 2).toUpperCase());
   const total = page.locator('[data-owner-likes]');
   await expect(total).toHaveText('0');
   const button = page.locator('[data-work] [data-like]').first();
   await button.click();
   await expect(button.locator('[data-like-count]')).toHaveText('7');
   await expect(total).toHaveText('7');
+  const work = page.locator('[data-work]').first();
+  await work.locator('[data-work-badge]').selectOption({ index: 1 });
+  const image = await work.locator('.work-badge img').getAttribute('src');
+  expect(decodeURIComponent(image)).toContain('type=listed');
+  expect(await work.locator('.work-badge button').getAttribute('data-copy-text')).toContain(image);
   await page.locator('[data-work] .card-action').first().click();
   await expect(page.locator('#author-tools')).toBeVisible();
 });
@@ -400,6 +409,12 @@ test('author badge selection, share card, and PNG download work on a plugin page
   expect(markdown).toContain(badge);
   expect(markdown).toContain('https://dshopen.org/zh/plugins/' + name + '/');
   await expect(snippet.locator('button')).toHaveAttribute('data-copy-text', markdown);
+  await page.locator('[data-badge-style]').selectOption('flat-square');
+  await expect(snippet.locator('code')).toHaveText(/&style=flat-square/);
+  await page.locator('[data-badge-style]').selectOption('for-the-badge');
+  await expect(page.locator('.badge-preview img')).toHaveAttribute('height', '28');
+  await expect(snippet.locator('button')).toHaveAttribute('data-copy-text', /&style=for-the-badge/);
+  await page.locator('[data-badge-style]').selectOption({ index: 0 });
   await page.locator('[data-include-install]').check();
   await expect(snippet.locator('code')).toHaveText(/dsh plugin --profile desktop add|#install-title/);
   await page.locator('[data-include-install]').uncheck();

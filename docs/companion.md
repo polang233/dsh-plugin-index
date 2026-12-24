@@ -17,17 +17,22 @@ The repository root has a native page and uses semver to match DSH version requi
 Select its tools for your agent in Magpie’s Library. Tool names may carry
 a package prefix. Only install one copy of the plugin.
 
-Magpie Desktop opens today’s nine picks. They use the same daily shuffle,
+Magpie Desktop opens with nine picks. Load more to see up to 30 each day.
+The first nine use the same daily shuffle,
 likes and recommendation scores as the DSH market, excluding installed
-plugins and other markets. The companion retrieves the public index, likes
-and icons from dshopen.org. Local plugin names stay on this computer.
+plugins and other markets. The companion retrieves public listings, icons,
+likes, first listing dates and display metadata from dshopen.org. Cards show
+GitHub stars, 30-day npm downloads and market likes when available.
+The companion sends no usage telemetry. Search terms, setup lists and
+desktop settings stay local. Public file requests still reach the market
+and count toward aggregate traffic statistics.
 Search and category filters switch to the full catalog. Four starter kits
 remain available offline. The kit builder only displays commands. Review
-them before running them. Copy the list before leaving the page.
+them before running them. Save the setup locally or export its package names.
 
 ## Local management
 
-Open **Manage local plugins** in Magpie Desktop. The local service listens
+Open **Installed** or **Recovery** in Magpie Desktop. The local service listens
 on IPv4 loopback at port 37481. Change the plugin option `managerPort` if
 needed. The Magpie page connects automatically using a private launch route for the embedded frame. Magpie can reuse this route
 during host restarts for 30 minutes. The API key changes at every restart. The API key stays out of the URL. Do not share the frame URL or copy

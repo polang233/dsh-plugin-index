@@ -1,6 +1,7 @@
-const nonce = document.currentScript.nonce;
+const embedded = typeof connection !== 'undefined';
+const nonce = document.currentScript?.nonce;
 const preview = nonce === 'preview';
-const access = document.documentElement.dataset.session;
+const access = embedded ? connection.access : document.documentElement.dataset.session;
 const lang = access ? document.documentElement.lang : location.hash.slice(1);
 delete document.documentElement.dataset.session;
 const zh = (lang || navigator.language).startsWith('zh');
@@ -32,10 +33,18 @@ const errors = {
 for (const [id, label] of Object.entries(labels)) if (el(id)) el(id).textContent = label;
 el('filter').placeholder = t('Filter by package', '按包名筛选');
 for (const id of ['filter']) el(id).setAttribute('aria-label', el(id).placeholder);
-el('back').setAttribute('aria-label', t('Back', '返回'));
-el('back').onclick = () => preview ? history.back() : location.replace(new URL('home', location.href).href);
+if (!embedded) {
+  el('back').setAttribute('aria-label', t('Back', '返回'));
+  el('back').onclick = () => preview ? history.back() : location.replace(new URL('home', location.href).href);
 
-let state, pending, busy;
+}
+let state, pending, busy, recovery = false, selection = 0;
+const filters = [
+  [t('All','全部'), () => true],
+  [t('Updates','可更新'), row => row.update],
+  [t('Disabled','已停用'), row => !row.enabled],
+  [t('Issues','需检查'), row => row.broken || !row.compatible]
+];
 const show = message => { el('message').textContent = message; };
 function button(label, click, disabled = false) {
   const node = document.createElement('button');
@@ -68,16 +77,39 @@ const date = id => {
 };
 function render() {
   el('workspace').hidden = false;
+  if (embedded) {
+    for (const id of ['rows', 'filter', 'states', 'check']) el(id).hidden = recovery;
+    for (const id of ['health', 'rescue', 'snapshots', 'historyTitle', 'restoreHint']) el(id).hidden = !recovery;
+    el('states').replaceChildren(...filters.map(([label, accepts], i) => {
+      const choice = button(label + ' · ' + state.rows.filter(accepts).length, () => { selection = i; render(); });
+      choice.setAttribute('aria-pressed', String(selection === i));
+      return choice;
+    }));
+    const health = el('health');
+    health.replaceChildren();
+    const issues = state.rows.filter(filters[3][1]);
+    const lines = [
+      state.broken ? t('Damaged profile', '桌面清单损坏') : t('Readable profile','桌面清单可读取'),
+      state.cli ? (state.runtime ? 'DSH ' + state.runtime : t('Unknown runtime','无法识别 DSH 版本')) : errors['no-cli'],
+      ...issues.map(row => row.name + ' · ' + (row.broken ? t('Missing or invalid', '文件缺失或异常') : errors.incompatible))
+    ];
+    if (!issues.length && !state.broken) lines.push(t('No plugin issues detected', '未发现插件文件或兼容性异常'));
+    for (const line of lines) {
+      const message = document.createElement('p');
+      message.textContent = line;
+      health.append(message);
+    }
+  }
   const active = state.rows.filter(row => row.enabled).length;
   el('stats').textContent = state.broken ? t('Profile damaged. Select a recovery snapshot.', '清单损坏，请选择恢复快照。') :
     [state.runtime && 'DSH ' + state.runtime, state.rows.length + t(' plugins', ' 个插件'), active + t(' enabled', ' 个启用'),
-      state.rows.filter(row => row.update).length + t(' updates found', ' 个已发现的更新'), !state.cli && errors['no-cli']].filter(Boolean).join(' · ');
+      (!embedded || connection.checked) && state.rows.filter(row => row.update).length + t(' updates found', ' 个已发现的更新'), !state.cli && errors['no-cli']].filter(Boolean).join(' · ');
   el('rescue').disabled = !active;
   el('check').disabled = state.broken;
   const rows = el('rows');
   rows.replaceChildren();
   for (const row of state.rows) {
-    if (!row.name.includes(el('filter').value.trim().toLowerCase())) continue;
+    if (!filters[selection][1](row) || !row.name.includes(el('filter').value.trim().toLowerCase())) continue;
     const item = document.createElement('article');
     const info = document.createElement('div');
     const dot = document.createElement('i');
@@ -89,6 +121,18 @@ function render() {
       row.broken ? t('Missing or invalid', '缺失或异常') : !row.compatible ? errors.incompatible : '',
       !row.registry && t('Custom source', '自定义来源')].filter(Boolean).join(' · ');
     info.append(dot, name, meta);
+    const plugin = embedded && connection.market.get(row.name);
+    if (plugin?.icon) {
+      const logo = document.createElement('img');
+      logo.src = plugin.icon;
+      logo.alt = '';
+      logo.onerror = () => logo.remove();
+      item.append(logo);
+    }
+    if (plugin?.title?.[lang] && plugin.title[lang] !== row.name) {
+      name.textContent = plugin.title[lang];
+      meta.textContent = row.name + ' · ' + meta.textContent;
+    }
     item.append(info);
     const toggle = row.enabled ? 'disable' : 'enable';
     item.append(button(labels[toggle], () => ask(toggle, row), !row.enabled && !row.compatible));
@@ -125,6 +169,7 @@ async function request(input) {
     if (data.error) throw Error(data.error);
     show('');
     state = data;
+    if (embedded) onState(state, input);
     render();
     if (input.confirm) show(preview ? t('Demo updated.', '演示状态已更新。') : t('Done. Restart DSH to apply.', '操作完成，请重新启动 DSH。'));
     if (input.action === 'check') show(t('Checked indexed npm releases.', '已核对市场中的 npm 版本。'));
@@ -146,5 +191,19 @@ el('confirm').onclick = () => {
   request(pending);
   pending = null;
 };
-if (preview || access) request({ action: 'list' });
+if (embedded) {
+  connection.open = (diagnose, name = '') => {
+    pending = null;
+    el('confirmation').hidden = true;
+    recovery = diagnose;
+    el('filter').value = name;
+    selection = 0;
+    if (state) render();
+    else if (!busy) request({ action: 'list' });
+  };
+  connection.sync = data => {
+    if (!busy && !pending && data) { state = data; render(); }
+  };
+  connection.check = () => { if (!pending) return request({ action: 'check' }); };
+} else if (preview || access) request({ action: 'list' });
 else show(errors.locked);

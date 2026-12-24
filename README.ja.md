@@ -13,7 +13,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-open-market?label=npm&color=0891b2&logo=npm)](https://www.npmjs.com/package/dsh-open-market)
 [![Open Plugin Market](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.polang.workers.dev%2Fbadge%2Fdsh-open-market.json%3Flang%3Den&color=db2777)](https://dshopen.org/plugins/dsh-open-market/)
 
-[ウェブサイト](https://dshopen.org/ja/) &nbsp;|&nbsp; [利用統計](https://dshopen.org/ja/stats/) &nbsp;|&nbsp; [プラグインを掲載する](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) &nbsp;|&nbsp; [简体中文](README.md) &nbsp;|&nbsp; [English](README.en.md)
+[ウェブサイト](https://dshopen.org/ja/) · [利用統計](https://dshopen.org/ja/stats/) · [プラグインを掲載する](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) · [简体中文](README.md) · [English](README.en.md)
 
 [![Magpie でインストール](https://img.shields.io/badge/Magpie-DSH_Companion-215be0?style=for-the-badge)](https://usemagpie.ai/p/github/polang233/dsh-plugin-index)
 

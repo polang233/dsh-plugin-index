@@ -1,9 +1,12 @@
 # DSH Companion for Magpie
 
 Open today’s picks with plugin logos and see the local DeepSeek Harness version and installed count.
+Load more to browse up to 30 daily picks. Compare GitHub stars, 30-day npm
+downloads and market likes when available. The companion fetches public
+catalog data, icons and updates without tracking usage or uploading your profile.
 Add individual plugins or a whole kit to a setup list. Review desktop
 install commands, or copy a prompt asking an agent to check each package.
-The page never runs the commands. Copy the list before leaving the page.
+The page never runs the commands. Save the list locally or export the package names.
 Search covers the full catalog. Four starter kits remain available offline.
 
 ## Installation
@@ -19,7 +22,7 @@ the shared finder source.
 
 ## Local recovery
 
-Use **Manage local plugins** in Magpie Desktop. The installed page connects automatically. Quit DSH Desktop before changing
+Use **Installed** or **Recovery** in Magpie Desktop. The installed page connects automatically. Quit DSH Desktop before changing
 any plugin. The local service binds to 127.0.0.1 on port 37481. To change
 it set the plugin option `managerPort`. It can manage, update and remove
 desktop bundles. If startup fails, disable third-party bundles or restore

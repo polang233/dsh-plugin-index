@@ -164,3 +164,23 @@ test('manager retries when Magpie briefly overlaps plugin hosts', async () => {
   assert.equal(attempts,3);
   await assert.rejects(listen(()=>{throw Error('different');},{}),/different/);
 });
+
+test('only authenticated, exact project links reach the system browser', async () => {
+  const host = '127.0.0.1:37481';
+  const opened = [];
+  const route = handler(null,37481,{},'session',undefined,undefined,undefined,url => opened.push(url));
+  const open = (url, key = 'session') => route(new Request('http://' + host + '/api', {
+    method: 'POST', headers:{host,origin:'null','content-type':'application/json','x-companion':key},
+    body:JSON.stringify({ action:'openProject', url })
+  }));
+  const github = 'https://github.com/polang233/dsh-plugin-index';
+  assert.equal((await open(github, '')).status,403);
+  for (const url of ['file:///tmp',github+'?other', 'https://dshopen.org.invalid/', github+'/../other']) {
+    assert.equal((await open(url)).status,400);
+  }
+  for (const url of [github, 'https://dshopen.org/zh/', github+'/issues/new?template=plugin-add.yml']) {
+    assert.equal((await open(url)).status,200);
+  }
+  assert.equal(opened.length,3);
+  assert.equal(opened[0],github);
+});

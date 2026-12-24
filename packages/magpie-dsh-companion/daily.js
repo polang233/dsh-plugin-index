@@ -1,3 +1,4 @@
+import { satisfies } from 'semver';
 // Mirror the standalone DSH client. The parity test guards the daily order.
 function localDay() {
   const date = new Date();
@@ -23,7 +24,8 @@ export function featuredPool(entries, likes, day) {
     const j = Math.floor(random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return pool.slice(0, 9);
+  // Keep the DSH first nine intact and expose the rest of the same shuffle for paging.
+  return pool;
 }
 
 // Plugins whose main purpose is to browse, install or manage other DSH plugins, this one included. Inside a market
@@ -43,18 +45,27 @@ const origin = 'https://dshopen.org/';
 const id = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
 const version = /^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/;
 const icon = /^icons\/[a-f0-9]{64}\.(?:svg|png|jpg|webp)$/;
+const count = value => Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 const localize = value => typeof value === 'string' ? { en: value, zh: value } : value ?? {};
 
-export function catalogFor(index, likes, installed, day = localDay()) {
+export function catalogFor(index, likes, installed, day = localDay(), extras = {}) {
   const items = index.plugins.filter(p => typeof p.name === 'string' && id.test(p.name) && p.versions?.length)
     .map(p => ({ ...p, installation: { status: installed.has(p.name) ? 'installed' : 'not-installed' } }));
   const daily = featuredPool(items, likes, day).map(p => p.name);
   const plugins = items.map(p => {
     const v = p.versions[0];
+    const review = extras.reviews?.[p.name];
     return {
       name: p.name, title: localize(p.title), category: p.metadata?.category,
       description: Object.fromEntries(Object.entries(localize(p.description)).map(([lang, value]) =>
         [lang, String(value).replace(/^★\s*[\d,.\s]+(?:│\s*|$)/, '')])),
+      stars: count(p.metadata?.sortKeys?.['github-stars']),
+      downloads: count(extras.downloads?.[p.name]),
+      likes: count(likes[p.name]) ?? (extras.likesAvailable === false ? undefined : 0),
+      added: Date.parse(extras.added?.[p.name]) || 0,
+      ...(review?.version === v.version && ['static-security', 'package'].includes(review?.scope) ? { review: review.scope } : {}),
+      ...(extras.runtime && typeof v.engines?.dsh === 'string' && v.engines.dsh.trim()
+        ? { fits: satisfies(extras.runtime, v.engines.dsh, { includePrerelease: true }) } : {}),
       dsh: v.engines?.dsh, version: v.version,
       ...(icon.test(p.icon) ? { icon: origin + p.icon } : {}),
       ...(v.source?.type === 'npm' && version.test(v.version) ? { install: p.name + '@' + v.version } : {})
@@ -72,30 +83,45 @@ export function dailyFeed(request = fetch, storage) {
     return response.json();
   }
   async function load() {
-    const [index, likes] = await Promise.all([
+    const [index, likes, display, added] = await Promise.all([
       fetchJson('index.json').catch(() => fetchJson('index.json', 'https://dshopen.polang.workers.dev/')),
-      fetchJson('likes.json').catch(() => null)
+      fetchJson('likes.json').catch(() => null),
+      fetchJson('display.json').catch(() => null),
+      fetchJson('added.json').catch(() => null)
     ]);
     if (index.format !== 1 || !index.plugins?.length) throw Error('network');
     // Persist only public inputs. Recompute selections with the current
     // profile on every request, including after a restart or date change.
-    cached = { index, likes: likes?.likes ?? cached?.likes ?? {}, fetched: Date.now(),
-      until: Date.now() + (likes?.likes ? 600000 : 60000) };
+    const reviews = Object.fromEntries(Object.entries(display?.plugins ?? {}).flatMap(([name, item]) => {
+      const review = item?.signals?.maintainerReview;
+      return review ? [[name, { version: review.version, scope: review.scope }]] : [];
+    }));
+    const downloads = Object.fromEntries(Object.entries(display?.plugins ?? {}).flatMap(([name, item]) => {
+      const value = count(item?.signals?.downloads);
+      return value === undefined ? [] : [[name, value]];
+    }));
+    cached = { index, reviews, downloads: display?.plugins ? downloads : (cached?.downloads ?? {}),
+      added: added?.packages ?? {}, likes: likes?.likes ?? cached?.likes ?? {},
+      likesAvailable: !!likes?.likes || !!cached?.likesAvailable, fetched: Date.now(),
+      until: Date.now() + (likes?.likes && display?.plugins ? 600000 : 60000) };
     if (storage) await storage.save(cached).catch(() => {});
   }
-  return async installed => {
+  return async (installed, runtime) => {
     if (!restored && storage) {
       restored = true;
       const old = await storage.read().catch(() => null);
       if (old?.index?.format === 1 && old.index.plugins?.length && old.likes &&
           old.fetched <= Date.now() && old.until <= old.fetched + 600000) cached = old;
     }
-    if (!cached || Date.now() > cached.until) {
+    if (!cached || !cached.downloads || Date.now() > cached.until) {
       pending ??= load().finally(() => { pending = null; });
       if (!cached || Date.now() - cached.fetched > 86400000) await pending;
+      else if (!cached.downloads) await pending.catch(() => {});
       else pending.catch(() => {});
     }
-    const result = catalogFor(cached.index, cached.likes, installed);
+    const result = catalogFor(cached.index, cached.likes, installed, localDay(), {
+      reviews: cached.reviews, added: cached.added, downloads: cached.downloads, likesAvailable: cached.likesAvailable, runtime
+    });
     if (Date.now() > cached.until) result.cached = true;
     return result;
   };

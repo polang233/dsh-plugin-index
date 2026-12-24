@@ -368,12 +368,17 @@ const depth = path => path.split('/').filter(Boolean).length;
 const link = (from, language, path = '') => '../'.repeat(depth(from)) + LANGUAGES[language].dir + path || './';
 const absolute = (language, path = '') => ORIGIN + LANGUAGES[language].dir + path;
 
+function hasStars(repo) {
+  return repo && ['ok', 'stale'].includes(repo.status) && Number.isSafeInteger(repo.stars)
+    && repo.stars >= 0 && Number.isFinite(Date.parse(repo.fetchedAt));
+}
+
 export function renderStars(plugin, snapshot, language) {
   const repository = githubRepository(plugin.repository?.url);
   if (!repository) return '';
   const repo = snapshot?.repositories?.[repository.key];
   const text = COPY[language] ?? COPY.en;
-  const measured = repo && ['ok', 'stale'].includes(repo.status) && Number.isSafeInteger(repo.stars) && repo.stars >= 0 && Number.isFinite(Date.parse(repo.fetchedAt));
+  const measured = hasStars(repo);
   if (!measured) return `<span class="stars-unavailable" data-stars-unavailable>${text.starsUnavailable}</span>`;
   const count = numberFormat(language).format(repo.stars);
   const date = new Date(repo.fetchedAt).toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC');
@@ -700,18 +705,23 @@ const sharing = {
   }
 };
 
-function authorTools(info, plugin, rank, language, text, display) {
-  const copy = sharing[wording(language)];
+function earnedBadges(info, plugin, rank, language, text, display) {
   const review = display.plugins?.[plugin.name]?.signals?.maintainerReview;
   const types = ['likes', 'listed'];
   if (review && review.version === info.version?.version && ['package', 'static-security'].includes(review.scope)) types.push('review');
   if (rank <= 10) types.push('pick');
   if (plugin.metadata?.labels?.includes('trending')) types.push('trending');
-  const badges = types.map(type => ({ type, ...readmeBadge(info.packageName, language, text.brand, type) }));
+  return types.map(type => ({ type, ...readmeBadge(info.packageName, language, text.brand, type) }));
+}
+
+function authorTools(info, plugin, rank, language, text, display) {
+  const copy = sharing[wording(language)];
+  const badges = earnedBadges(info, plugin, rank, language, text, display);
   const [badge] = badges;
   const install = info.npmUrl && info.version?.version
     ? '`dsh plugin --profile desktop add ' + info.packageName + '@' + info.version.version + '`'
     : '[' + text.install + '](' + absolute(language, pluginPath(plugin.name)) + '#install-title)';
+  const styles = authorCopy[wording(language)];
   const card = {
     name: info.packageName, brand: text.brand, scan: copy.scan, category: info.categoryTitle,
     version: info.version?.version, pick: rank <= 10 ? copy.badges.pick + ' #' + rank : undefined,
@@ -722,6 +732,9 @@ function authorTools(info, plugin, rank, language, text, display) {
           <div class="author-tools" hidden>
             <select data-badge-type aria-label="${esc(text.badgeTitle)}">${badges.map(item =>
               `<option value="${item.type}" data-image="${esc(item.image)}">${esc(copy.badges[item.type])}</option>`).join('')}</select>
+            <select data-badge-style aria-label="${esc(styles.style)}">
+              <option value="">${esc(styles.flat)}</option><option value="flat-square">${esc(styles.compact)}</option><option value="for-the-badge">${esc(styles.large)}</option>
+            </select>
             <button type="button" class="card-action" data-card="${esc(json(card))}">${esc(copy.create)}</button>
             <label><input type="checkbox" data-include-install="${esc(install)}"> ${esc(copy.install)}</label>
           </div>
@@ -767,11 +780,13 @@ export function pluginPageTitle(heading, language) {
 
 const authorCopy = {
   en: { directory: 'Plugin authors', intro: 'Explore plugins by the GitHub or Gitee account that owns the source repository. An account may represent a team.',
-    likes: 'Current likes', share: 'Copy profile link', tools: 'Create badges or a share card', filter: 'Find an account or plugin',
-    plugins: 'Plugins', picks: 'Featured now', profile: 'Author page', source: 'Source account', note: 'Choose a plugin to copy its README badge and create a PNG with a QR code.' },
+    latest: 'Latest release', works: 'Published plugins', stars: 'Repository stars', style: 'Badge style', compact: 'Compact', flat: 'Classic', large: 'Large',
+    likes: 'Current likes', share: 'Copy profile link', tools: 'Customize badge or create a share card', filter: 'Find an account or plugin',
+    plugins: 'Plugins', picks: 'Featured now', profile: 'Author page', source: 'Source account', note: 'Copy a live badge into your README. Click the badge there to open the plugin page.' },
   zh: { directory: '插件作者', intro: '按源码仓库所属的 GitHub 或 Gitee 账号查看作品。账号可能代表团队，实际署名见插件详情。',
-    likes: '当前点赞', share: '复制作品页链接', tools: '制作徽章和宣传卡', filter: '搜索账号或插件包名',
-    plugins: '收录插件', picks: '本期推荐', profile: '作者作品页', source: '源码账号', note: '选择一款插件，即可复制 README 徽章、附加安装说明，或生成带二维码的宣传卡。' }
+    latest: '最近更新', works: '全部作品', stars: '仓库 Star', style: '徽章样式', compact: '方角', flat: '经典', large: '大号',
+    likes: '当前点赞', share: '复制作品页链接', tools: '自定义徽章与宣传卡', filter: '搜索账号或插件包名',
+    plugins: '收录插件', picks: '本期推荐', profile: '作者作品页', source: '源码账号', note: '复制动态徽章到 README，读者点击徽章即可打开对应的插件详情页。' }
 };
 
 function authorDirectory(groups, language, context) {
@@ -792,29 +807,48 @@ function authorPage(owner, language, context) {
   const { site, text, root, from } = context;
   const copy = authorCopy[wording(language)];
   const url = absolute(language, owner.path);
-  const entries = owner.entries.map(({ plugin, rank }) => ({ rank, item: describe(plugin, language, context) }));
+  const entries = owner.entries.map(({ plugin, rank }) => ({ plugin, rank, item: describe(plugin, language, context) }));
   const picks = entries.filter(row => row.rank <= 10).length;
   const downloads = entries.filter(row => row.item.npm);
   const total = downloads.reduce((n, row) => n + row.item.npm.downloads, 0);
-  const cards = entries.map(({ item, rank }) => {
+  const repos = new Set(entries.map(({ item }) => githubRepository(item.sourceUrl)?.key));
+  const metrics = [...repos].map(key => key && context.snapshot?.repositories?.[key]);
+  const stars = metrics.every(hasStars) ? metrics.reduce((sum, repo) => sum + repo.stars, 0) : null;
+  const categories = [...new Set(entries.map(({ item }) => item.categoryTitle))].slice(0, 4);
+  const latest = entries.reduce((best, row) => (row.item.version?.publishTimestamp ?? 0) > (best?.item.version?.publishTimestamp ?? 0) ? row : best, null);
+  const cards = entries.map(({ plugin, item, rank }) => {
+    const badges = earnedBadges(item, plugin, rank, language, text, context.display);
+    const badge = badges[0];
     const href = link(from, language, pluginPath(item.packageName));
     return `<li class="detail-panel" data-work="${esc(item.packageName)}">
       <div class="detail-head"><span class="plugin-avatar" aria-hidden="true">${avatar(item, root)}</span>
         <div><a class="work-title" href="${esc(href)}">${esc(item.title || item.name)}</a><div class="package-name">${esc(item.packageName)}</div></div></div>
+      <div class="work-meta">${esc(item.categoryTitle)}${item.version ? ' · v' + esc(item.version.version) : ''}</div>
       <p class="detail-lead">${esc(item.description)}</p>
       <div class="plugin-tags">${rank <= 10 ? `<span class="publisher-badge">${esc(copy.picks)} #${rank}</span>` : ''}${item.badges}</div>
       <div class="plugin-detail">${item.detail}</div>
+      <div class="work-badge">
+        <div><strong>README</strong><select hidden aria-label="${esc(text.badgeTitle)} · ${esc(item.packageName)}" data-work-badge>${badges.map(b =>
+          `<option data-image="${esc(b.image)}" value="${esc(b.markdown)}">${esc(sharing[wording(language)].badges[b.type])}</option>`).join('')}</select></div>
+        <img loading="lazy" referrerpolicy="no-referrer" alt="${esc(text.brand)}" height="20" src="${esc(badge.image)}">
+        <div><code class="visually-hidden">${esc(badge.markdown)}</code><button type="button" hidden data-copy-text="${esc(badge.markdown)}"><span>${esc(text.copyBadge)}</span></button></div>
+      </div>
       <a class="card-action" href="${esc(href)}#author-tools">${esc(copy.tools)}</a></li>`;
   });
   const body = `<div class="detail shell portfolio">
     <nav class="crumbs"><a href="${esc(link(from, language))}">${esc(text.home)}</a> / <a href="${esc(link(from, language, 'authors/'))}">${esc(copy.directory)}</a></nav>
-    <section class="detail-card"><div class="portfolio-head"><div><h1>@${esc(owner.name)}</h1>
-    <a href="${esc(owner.url)}" rel="noreferrer">${owner.platform} · ${esc(copy.source)} ↗</a></div>
+    <section class="profile-sheet"><div class="portfolio-head">
+    <div class="owner-avatar" aria-hidden="true">${esc(owner.name[0].toUpperCase())}${owner.platform === 'GitHub' ? `<img referrerpolicy="no-referrer" src="https://github.com/${esc(owner.name)}.png?size=192" alt="" width="96" height="96">` : ''}</div>
+    <div class="owner-name"><h1>@${esc(owner.name)}</h1>
+    <a href="${esc(owner.url)}" rel="noreferrer">${owner.platform} ↗</a> · ${esc(categories.join(' / '))}</div>
     <div><code class="visually-hidden">${esc(url)}</code><button class="card-action" data-copy-text="${esc(url)}" hidden><span>${esc(copy.share)}</span></button></div></div>
     <ul class="stats"><li><strong>${entries.length}</strong> ${esc(copy.plugins)}</li>
     <li hidden><strong data-owner-likes></strong> ${esc(copy.likes)}</li>
     ${downloads.length === entries.length ? `<li><strong>${numberFormat(language).format(total)}</strong> ${esc(text.npmMonth)}</li>` : ''}
-    <li><strong>${picks}</strong> ${esc(copy.picks)}</li></ul></section>
+    ${stars !== null ? `<li><strong>${numberFormat(language).format(stars)}</strong> ${esc(copy.stars)}</li>` : ''}
+    ${picks ? `<li><strong>${picks}</strong> ${esc(copy.picks)}</li>` : ''}</ul>
+    ${latest ? `<div class="last-release">${esc(copy.latest)} · ${esc(dateLabel(latest.item.version.publishTimestamp * 1000, wording(language)))} <a href="${esc(link(from, language, pluginPath(latest.item.packageName)))}">${esc(latest.item.title)} v${esc(latest.item.version.version)} ↗</a></div>` : ''}</section>
+    <h2>${esc(copy.works)}</h2>
     <p>${esc(copy.note)}</p><ul class="works">${cards.join('')}</ul></div>`;
   return layout({ language, path: owner.path, title: '@' + owner.name + ' · ' + copy.profile + ' · ' + text.brand,
     description: '@' + owner.name + ' · ' + owner.platform + ' · ' + entries.map(x => x.item.packageName).join(', ').slice(0, 140), body, site });

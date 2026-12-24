@@ -21,6 +21,9 @@
       </div>
       <img src="whale.png" alt="" width="136" height="136">
     </header>
+    <nav id="tabs" hidden></nav>
+    <section id="management" hidden><!--MANAGEMENT--></section>
+    <section id="browse">
     <details class="guide">
       <summary id="setup"></summary>
       <p id="step"></p>
@@ -34,7 +37,12 @@
       <span id="count" role="status"></span>
     </div>
     <nav id="groups"></nav>
+    <div id="filters" hidden><select id="scope"></select><button id="reset"></button></div>
     <section class="plan">
+      <div id="transfer" hidden>
+        <button id="save"></button><button id="share"></button><button id="import"></button>
+        <div id="paste" hidden><textarea rows="3" id="names"></textarea><button id="apply"></button></div>
+      </div>
       <div class="control"><strong id="selected"></strong><button id="add-group"></button><button id="clear"></button></div>
       <div id="chosen"></div>
       <div class="control"><button id="ask"></button><button id="commands"></button></div>
@@ -48,12 +56,22 @@
     <div id="plugins"></div>
     <p id="empty" hidden></p>
     <button id="more" hidden></button>
-    <footer>DeepSeek Harness &nbsp; / &nbsp; dshopen.org</footer>
+    </section>
+    <button id="dock" hidden></button>
+    <footer>
+      <div class="links">
+        <a id="project" href="https://github.com/polang233/dsh-plugin-index" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></svg><span>GitHub</span></a>
+        <a id="website" href="https://dshopen.org/" target="_blank" rel="noopener noreferrer">dshopen.org</a>
+        <a id="submit" href="https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <input id="link-fallback" aria-label="URL" readonly hidden>
+      <p id="privacy"></p>
+    </footer>
   </main>
   <template id="entry">
     <article class="entry">
       <details>
-        <summary><span class="stamp"><img alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><strong></strong><code></code><small></small></span></summary>
+        <summary><span class="stamp"><img alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><strong></strong><span class="summary"></span><code></code><small></small></span></summary>
         <p></p>
         <div class="actions"></div>
         <label><span></span><input readonly></label>
