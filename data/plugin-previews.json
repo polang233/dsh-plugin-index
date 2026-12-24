@@ -280,12 +280,20 @@
     "dsh-panel-updater": {
       "screenshots": [
         {
-          "url": "https://github.com/user-attachments/assets/4f5d9e7d-2301-4ef5-b084-092466116dfa",
-          "alt": "插件来源与更新面板"
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0a5f2c6398cfa264add36b9ee94e095c19666914/docs/previews/v1.1.8-self-update-offer.png",
+          "alt": "发现更新：更新器自身显示 1.1.7 → 1.1.8，展开即可更新并重载"
         },
         {
-          "url": "https://github.com/user-attachments/assets/e1f1c802-0505-43d2-bcf7-03b3833ead95",
-          "alt": "选择并导入同步项"
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0a5f2c6398cfa264add36b9ee94e095c19666914/docs/previews/v1.1.8-self-update-updated.png",
+          "alt": "更新完成：新版本已由 DSH 热重载，页脚版本同步为 1.1.8"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0a5f2c6398cfa264add36b9ee94e095c19666914/docs/previews/v1.1.8-self-update-ignored.png",
+          "alt": "单版本暂缓：忽略 1.1.8 后仍保留随时恢复的入口"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0a5f2c6398cfa264add36b9ee94e095c19666914/docs/previews/v1.1.8-self-update-failed.png",
+          "alt": "失败保护：安装或激活失败时显示原因，旧进程继续兜底"
         }
       ]
     },

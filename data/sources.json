@@ -19377,8 +19377,8 @@
         "zh": "DSH 侧边栏更新器"
       },
       "description": {
-        "en": "Inspect plugins, update installed packages in the background, and move selected plugin configuration between DSH profiles. Automatic updates are enabled by default and can be turned off. Management requires Host Connection admission.",
-        "zh": "在 DSH 侧栏检查插件、后台更新已安装的包，并在配置间迁移选中的插件设置。默认开启自动更新，可在设置关闭。管理操作需宿主 Connection 准入。"
+        "en": "Check plugin versions, dependencies, and extension health from the DSH sidebar. Update installed plugins or the updater itself, hold a single version, roll back to an earlier release, repair extensions, and move settings with a sync code or snapshot. Management requires Host Connection admission.",
+        "zh": "在 DSH 侧栏检查插件版本、依赖与扩展健康，更新已安装插件或更新器自身；支持单版本暂缓、历史版本回滚、扩展修复、同步码与配置快照。管理操作需宿主 Connection 准入。"
       },
       "category": "workflow"
     },
