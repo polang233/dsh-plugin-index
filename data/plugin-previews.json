@@ -1611,6 +1611,122 @@
           "alt": "Computer Use Plus 操作界面"
         }
       ]
+    },
+    "@iskyrainy/dsh-dev-toolbox": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/7e4082c0-8ddd-4915-8075-7df685992922",
+          "alt": "@iskyrainy/dsh-dev-toolbox 界面 1"
+        }
+      ]
+    },
+    "octer-ads-dsh": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/octer-ai/octer-ads-dsh/24e45ca3fa9acf7a78fc662ff15dd3009a29f5b9/docs/screenshots/harness-sidebar.png",
+          "alt": "侧栏投放看板"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/octer-ai/octer-ads-dsh/24e45ca3fa9acf7a78fc662ff15dd3009a29f5b9/docs/screenshots/google-ads-report.png",
+          "alt": "Google Ads 模拟投放报表"
+        }
+      ]
+    },
+    "dsh-quality-loop": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Monet-87/dsh-quality-loop/v0.14.1/docs/refund-check.png",
+          "alt": "Offline SQL replay"
+        }
+      ]
+    },
+    "dsh-better-github": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/SamuelChung2010/dsh-better-github/v0.3.0/docs/screenshots/issue-picker.png",
+          "alt": "导入 Issue"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/SamuelChung2010/dsh-better-github/v0.3.0/docs/screenshots/dark-diff.png",
+          "alt": "PR 文件差异"
+        }
+      ]
+    },
+    "dsh-plastic-memory": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/KKL08/dsh-plastic-memory/main/assets/screenshots/chat-card-quiet-open.png",
+          "alt": "回复下方的记忆卡片"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KKL08/dsh-plastic-memory/main/assets/screenshots/sidebar-memory.png",
+          "alt": "右侧栏的记忆页签"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KKL08/dsh-plastic-memory/main/assets/screenshots/memory-page.png",
+          "alt": "记忆页的待处理视图"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KKL08/dsh-plastic-memory/main/assets/screenshots/dreams.png",
+          "alt": "记忆页的记忆梦境视图"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KKL08/dsh-plastic-memory/main/assets/screenshots/settings-scenes.png",
+          "alt": "设置页的场景和记忆类型"
+        }
+      ]
+    },
+    "dsh-classroom-assistant": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/classroom-assistant-dsh/dsh-classroom-assistant/1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a/docs/screenshots/01-review-1440x1000.png",
+          "alt": "复习工作区：左侧按日期课堂、复习版和导图"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/classroom-assistant-dsh/dsh-classroom-assistant/1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a/docs/screenshots/03-recall-mode.png",
+          "alt": "自测回忆模式"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/classroom-assistant-dsh/dsh-classroom-assistant/1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a/docs/screenshots/05-layout-map.png",
+          "alt": "导图铺满布局"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/classroom-assistant-dsh/dsh-classroom-assistant/1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a/docs/screenshots/08-knowledge-search.png",
+          "alt": "跨课堂知识库仅本机"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/classroom-assistant-dsh/dsh-classroom-assistant/1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a/docs/screenshots/10-export-modal.png",
+          "alt": "导出打印复习版"
+        }
+      ]
+    },
+    "dsh-air-glass-theme": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-air-glass-theme/main/docs/screens/home-air.png",
+          "alt": "Air Glass light + Air + Original"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-air-glass-theme/main/docs/screens/home-frost.png",
+          "alt": "Air Glass light + Frost + Original"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-air-glass-theme/main/docs/screens/home-solid.png",
+          "alt": "Air Glass light + Solid + Original"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-air-glass-theme/main/docs/screens/home-dark-blue.png",
+          "alt": "Air Glass dark + Air + Mist Blue"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-air-glass-theme/main/docs/screens/home-dark-pine.png",
+          "alt": "Air Glass dark + Air + Pine"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/A1311981684/dsh-air-glass-theme/main/docs/screens/settings-light.png",
+          "alt": "Air Glass settings row"
+        }
+      ]
     }
   }
 }

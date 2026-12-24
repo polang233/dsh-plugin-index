@@ -16236,17 +16236,17 @@
         "zh": "项目书架"
       },
       "description": {
-        "en": "Show workspaces as books and conversations as chapters, with searchable covers and a switch back to the original workspace view. Cover preferences are stored in the browser.",
-        "zh": "将工作区显示为书本、会话显示为章节，支持搜索、编辑封面并切回原版工作区。封面偏好保存在浏览器中。"
+        "en": "Show workspaces as books and sessions as chapters. Hide and restore projects or sort covers. Requires DSH ^0.3.0-rc.2.",
+        "zh": "将工作区和会话显示为书架和章节，可隐藏、恢复项目及排列封面。需 DSH ^0.3.0-rc.2。"
       },
       "category": "workflow",
-      "version": "1.1.4",
+      "version": "2.2.0",
       "source": {
         "type": "git",
         "url": "https://github.com/zhishengplus/dsh-project-bookshelf",
-        "commit": "c0761571a8aa3e3fd8c628598ffb36697bda4748",
-        "integrity": "sha512-RfnC2mvhYBNkQnLu2BUA/B7dzSnyI1xdKAoBtfIM1W6KCqrmD9k4ABpLI9CXuO90h+joCItNlKqjmplN4jLSKQ==",
-        "publishedAt": "2026-11-14T20:38:01Z"
+        "commit": "0b7a48821d09a7926c4f87c7572b3189a7c7660e",
+        "integrity": "sha512-N6FiYwdOrUWdc0mnQKKWR47AVFHgwgAWkXFiDOP8+kpdoCDZs/VY20Lne1eBEnTKxCLUFeTlUjdkXddPrJRnAw==",
+        "publishedAt": "2026-12-14T17:18:04.000Z"
       }
     },
     {
@@ -16953,12 +16953,12 @@
     {
       "name": "dsh-document-reader",
       "title": {
-        "en": "dsh-document-reader",
-        "zh": "dsh-document-reader"
+        "en": "Notes Reader",
+        "zh": "笔记阅读器"
       },
       "description": {
-        "en": "Read local PDF, DOCX, EPUB, HTML, Markdown, images and Office files in a DSH panel, with search, text edits and document context/tools. Requires Host Connection; Bing/Google translation sends selected text externally, while model translation uses configured models and may incur charges. Office conversion may require external tools.",
-        "zh": "在 DSH 面板阅读本地 PDF、DOCX、EPUB、HTML、Markdown、图片和 Office 文件，提供搜索、文本编辑与文档上下文及工具。需宿主 Connection；必应或 Google 翻译会外发选中文字，模型翻译使用配置的模型并可能收费，Office 转换可能需要外部程序。"
+        "en": "Read documents, edit Markdown, search notes and restore earlier revisions. Translation sends selections to the chosen service. Office conversion may require external tools.",
+        "zh": "阅读 PDF、Word、EPUB 等文档，编辑 Markdown，检索笔记、汇总待办并确认恢复历史版本。翻译会向所选服务发送选段，Office 转换可能需要外部程序。"
       },
       "category": "knowledge"
     },
@@ -22519,14 +22519,6 @@
     },
     {
       "name": "dsh-yache-pet",
-      "version": "0.1.7",
-      "archiveReview": {
-        "version": "0.1.7",
-        "integrity": "sha512-honHno8f78yjWSVIz54TncRt2IFMI1YRS+JKIVCV81kLlklg1zTAxYTu4Q3W3hMnpP2l1KdP2txQW9Yf4zNDxg==",
-        "maxDownloadBytes": 167772160,
-        "maxUnpackedBytes": 188743680,
-        "timeoutMs": 90000
-      },
       "title": {
         "en": "Yache",
         "zh": "雅澈·本地语音桌宠"
@@ -22535,7 +22527,15 @@
         "en": "A Windows Desktop pet with voice wake-up, local transcription, voice cloning and glass effects. Voice features use the microphone and require Python 3.10+ and model downloads. CPU playback is supported.",
         "zh": "Windows 桌面端桌宠，支持语音唤醒、本地转写、音色克隆与毛玻璃外观。语音功能会使用麦克风，需 Python 3.10+ 并下载模型，可用 CPU 合成语音。"
       },
-      "category": "appearance"
+      "category": "appearance",
+      "version": "0.2.1",
+      "archiveReview": {
+        "version": "0.2.1",
+        "integrity": "sha512-EiYsU8XhjDjXFooNZ3kD5vkfvcDQA6Xqlf4CwRtRGEzB4H3qoKJRyhLvEV4X5fJGNtaxMIl/6HP/fjvaf8wf6Q==",
+        "maxDownloadBytes": 167772160,
+        "maxUnpackedBytes": 188743680,
+        "timeoutMs": 90000
+      }
     },
     {
       "name": "dsh-goalprior",
@@ -22776,13 +22776,13 @@
     },
     {
       "name": "dsh-plugin-luna-tts",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "type": "git",
         "url": "https://github.com/chenwei1560-sudo/dsh-plugin-luna-tts",
-        "commit": "4a224a451ebc76f0a7d62b028a780f6ac5a8262b",
-        "integrity": "sha512-7RnowGMcizZws0MZYNgkKRCarYRCAn1uUxLhwtYwtDxnuxJ2WCUtyXUTqJ8Meg0gHSwzOYv9kPmzGvMAKqpw2g==",
-        "publishedAt": "2026-12-14T10:50:37.000Z"
+        "commit": "25aab40a964d95af269f32c7cf0d1646bb8b838b",
+        "integrity": "sha512-STKnY/cnpB4OA6XdJI3BHPwVMeXLb7V61NN6R/MTRti2oFFBDmI0dlQFWuQUjAAfX+PqTZEdX0tABK5MlNIrpQ==",
+        "publishedAt": "2026-12-23T10:24:48.000Z"
       },
       "title": {
         "en": "Luna-TTS",
@@ -23086,14 +23086,6 @@
     },
     {
       "name": "dsh-theme-nier",
-      "version": "1.1.8",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/tinb/dsh-theme-nier",
-        "commit": "e220dbfcfc3052156a8994591efeffe4c611c378",
-        "integrity": "sha512-/KPICSPx8loWFBiHpV1oLBq/lfNXAjhX5UgefzmePKbVzpZXM7B8C4VQJIE9quLc0ynbc3EhYonK+vmYoXMDNA==",
-        "publishedAt": "2026-12-17T01:10:32.000Z"
-      },
       "title": {
         "en": "NieR:Automata Theme",
         "zh": "尼尔：机械纪元主题"
@@ -23118,14 +23110,6 @@
     },
     {
       "name": "dsh-screenkit",
-      "version": "1.3.2",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/MarcoHoo/dsh-screenkit",
-        "commit": "308545c405c72372966960cdabc952823b0f1312",
-        "integrity": "sha512-Vc63s6k8LjhtSPrylZr8JYyOLBH46N3njDTB7Qq9dWnGXt9sliJquK9yPxJM8YSzF5B5kps+eIY+jHcyA55oGg==",
-        "publishedAt": "2026-12-21T13:56:11.000Z"
-      },
       "category": "tools",
       "title": {
         "en": "Translate, Screenshot & Record",
@@ -23468,22 +23452,22 @@
     },
     {
       "name": "dsh-xiaoluo-room",
-      "version": "0.1.0",
+      "version": "2.10.3",
       "source": {
         "type": "git",
         "url": "https://github.com/simonxluo/xiaoluo-room",
         "path": "plugin",
-        "commit": "fe75fa4aee34221957ec2e661269f16c1104b3e8",
-        "integrity": "sha512-I7eBTjpAMsxRlPG6LyawCF+9j/sesdAU1nPxYvfw7O9RYvDRCEui6Lc0GlZIqz369aBZ3wVkChMzmnyOse6xrA==",
-        "publishedAt": "2026-12-17T16:44:48.000Z"
+        "commit": "2e0d3bc2bf193644f6a33fe7a268391420c52e39",
+        "integrity": "sha512-AKOWECK4ylgHlc7sRI1a7WYefKeGWYQ8bAINbWu8+3XbaDX7ioxLzkNjndTt9WGmxN5E8mo0bAjtBmCSmh/Cow==",
+        "publishedAt": "2026-12-22T13:43:36.000Z"
       },
       "title": {
         "en": "Xiaoluo’s room",
         "zh": "小罗的房间"
       },
       "description": {
-        "en": "Exchange messages and replay history in a self-hosted WebSocket room. Connect manually with a token file or use optional SSH transport.",
-        "zh": "在自托管的 WebSocket 房间双向收发消息、回放历史。需手动连接，可用令牌文件或 SSH 兼容模式。"
+        "en": "Run meetings in a self-hosted room. Only meetings are enabled by default. Optional SSH and Feishu integrations require separate setup.",
+        "zh": "在自托管房间组织会议，默认仅启用会议功能。SSH 和飞书接入需另行配置。"
       },
       "category": "integrations"
     },
@@ -23787,8 +23771,8 @@
         "zh": "音乐盒"
       },
       "description": {
-        "en": "Import MP3 files into a library on the DSH host, edit track details and manage playlists from the sidebar.",
-        "zh": "将 MP3 导入 DSH 宿主机上的音乐库，在侧栏编辑歌曲信息、播放音乐和管理播放列表。"
+        "en": "Manage MP3, FLAC, WAV, OGG, Opus and M4A tracks and playlists. The music_box tool can edit the host library and control sidebar playback.",
+        "zh": "在侧栏管理歌单并播放 MP3、FLAC、WAV、OGG、Opus、M4A。music_box 工具可直接修改宿主曲库和控制播放。"
       },
       "category": "interface"
     },
@@ -23902,14 +23886,6 @@
     },
     {
       "name": "dsh-health-workbench",
-      "version": "0.1.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/raink/dsh-health-workbench",
-        "commit": "07773062be968b45c94b3fc925a0bfe8801391d8",
-        "integrity": "sha512-0qgnn5hSYDnMWNSOhzZuI6LBDbP72fxGEjYpILNheM20w/kOOisZBFXmAJySEHibNnQOjtclLikZEdftkGC8XQ==",
-        "publishedAt": "2026-12-20T07:04:27.000Z"
-      },
       "category": "tools",
       "title": {
         "en": "Health Workbench",
@@ -23928,8 +23904,8 @@
         "zh": "DSH 分屏插件"
       },
       "description": {
-        "en": "View up to six live session panes with a shared input box. Requires DSH >=0.2.2-rc.5 and below 0.3.0.",
-        "zh": "将最多六个会话并排分屏，共用输入框。需 DSH >=0.2.2-rc.5 且低于 0.3.0。"
+        "en": "Use up to 36 live panes in a 6 by 6 grid with a shared composer, history navigation and focus mode. Requires DSH >=0.2.2-rc.5 and below 0.3.0.",
+        "zh": "最多 6 列 × 6 行共 36 个实时会话窗格，共用输入框，支持历史进退、关闭窗格和聚焦模式。需 DSH >=0.2.2-rc.5 且低于 0.3.0。"
       }
     },
     {
@@ -23989,44 +23965,27 @@
       }
     },
     {
-      "name": "dsh-dev-toolbox",
-      "version": "1.0.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/iskyrainy/dsh-dev-toolbox",
-        "commit": "82cfa140b28bf2ea99a19af0479d883ed43d2d83",
-        "integrity": "sha512-6DooL0DDsz/S87P5NuCSNO5Ayswzh+bosuC2f0wj2bXMa/pJVFKZrRQ68f2XwSJfb0qBwpf29eMBWxH5xAr1Kw==",
-        "publishedAt": "2026-12-21T15:41:36.000Z"
-      },
-      "category": "development",
+      "name": "@iskyrainy/dsh-dev-toolbox",
       "title": {
         "en": "Developer Toolbox",
         "zh": "开发工具箱"
       },
+      "category": "development",
       "description": {
-        "en": "Format JSON, convert timestamps and preview Mermaid diagrams in a local DSH Web sidebar page.",
-        "zh": "在 DSH Web 侧栏打开本地工具页，格式化 JSON、转换时间戳和预览 Mermaid 图表。"
+        "en": "Format JSON, convert timestamps and UUID byte formats and preview Mermaid diagrams in the DSH Web sidebar.",
+        "zh": "在 DSH Web 侧栏格式化 JSON、转换时间戳和 UUID 二进制格式，预览 Mermaid 图表。"
       }
     },
     {
       "name": "dsh-codemind",
-      "version": "0.1.12",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/Sauomore/dsh-codemind",
-        "commit": "0a595071ccb8ff5a3bf9b964211a5ac7d4519785",
-        "path": "packages/dsh-codemind",
-        "integrity": "sha512-p6LbIFPVYuhfRR5d/oHpffMW1F9IcEToqIRJSSOGILFOkApFTDA5gl992bYgxGDZ8ItDJQksAodcYSmgdeQcxA==",
-        "publishedAt": "2026-12-21T02:45:21.000Z"
-      },
       "category": "development",
       "title": {
         "en": "CodeMind",
         "zh": "CodeMind 代码结构图"
       },
       "description": {
-        "en": "Explore five interactive code maps. Edits write project files. Pinned to the Git revision with session checks for interpretation and reset. Use trusted workspaces only.",
-        "zh": "用五种交互图查看代码结构，编辑会写入项目。固定使用补充了解读和重置会话校验的 Git 版本，仅用于可信工作区。"
+        "en": "Explore five interactive code maps. Annotations write to the project. Use trusted workspaces only.",
+        "zh": "用五种交互图查看代码结构，标注会写入项目。仅用于可信工作区。"
       }
     },
     {
@@ -24110,6 +24069,374 @@
       "description": {
         "en": "Unofficial DSH Pet fork with voice and memory. Anyone with access to the service may read or delete chat history without signing in. Isolate it and avoid sensitive chats. Artwork is noncommercial.",
         "zh": "带语音和记忆的非官方 DSH Pet 分支。能访问服务的人可能无需登录即可读取或删除聊天记录。仅限隔离环境，勿输入敏感内容。素材禁止商用。"
+      }
+    },
+    {
+      "name": "dsh-xiaoman-cover",
+      "title": {
+        "en": "Xiaoman Cover",
+        "zh": "小满的歌"
+      },
+      "category": "tools",
+      "description": {
+        "en": "Create AI covers from local or online audio on Windows. Downloads models and runs local helpers. Noncommercial use only.",
+        "zh": "在 Windows 本地处理音频或网络视频并生成 AI 翻唱，需下载模型并运行本机辅助程序。仅限非商业使用。"
+      }
+    },
+    {
+      "name": "dsh-xiaoman-cover-qq",
+      "title": {
+        "en": "Xiaoman Cover for QQ",
+        "zh": "小满的歌 QQ 点歌"
+      },
+      "category": "integrations",
+      "description": {
+        "en": "Send group requests to Xiaoman Cover and return the audio via OneBot 11. Requires approved access. Group and requester identifiers accompany tasks.",
+        "zh": "通过 OneBot 11 接收群点歌并回传音频，需小满的歌批准接入。任务会携带群和点歌人信息。"
+      }
+    },
+    {
+      "name": "dsh-prompt-vault-plugin",
+      "title": {
+        "en": "Prompt Vault",
+        "zh": "提示词模板库"
+      },
+      "category": "workflow",
+      "description": {
+        "en": "Search local templates and insert them into drafts. Optional cleanup sends selected text to the current model.",
+        "zh": "检索本地提示词模板并插入草稿。主动整理时会将选中文本发送给当前模型。"
+      }
+    },
+    {
+      "name": "octer-ads-dsh",
+      "version": "0.3.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/octer-ai/octer-ads-dsh",
+        "commit": "24e45ca3fa9acf7a78fc662ff15dd3009a29f5b9",
+        "integrity": "sha512-HfjWvYyBjyiCs3+zvvnxgNEp0A08FT7xLymP2Epwc6eY0MhgAtencYZFYaxtWoD98UeWuYsOmG+cqPm7O783jQ==",
+        "publishedAt": "2026-12-02T03:40:44.000Z"
+      },
+      "title": {
+        "en": "OCTER Ads",
+        "zh": "OCTER Ads 投放报表"
+      },
+      "category": "integrations",
+      "description": {
+        "en": "View campaign spend, clicks and conversions across ad platforms. Requires OCTER Ads account authorization.",
+        "zh": "按账号和日期对比多个广告平台的花费、点击与转化，需授权 OCTER Ads 访问账号。"
+      }
+    },
+    {
+      "name": "dsh-delete-history",
+      "title": {
+        "en": "Delete History",
+        "zh": "会话历史清理"
+      },
+      "category": "tools",
+      "description": {
+        "en": "Permanently delete selected local sessions, subagent logs and unreferenced attachments after confirmation. Back up first.",
+        "zh": "确认后永久删除选中的本地会话、子代理日志与不再引用的附件。无法恢复，请先备份。"
+      }
+    },
+    {
+      "name": "dsh-quality-loop",
+      "version": "0.14.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Monet-87/dsh-quality-loop",
+        "commit": "61974731c6722f7ab532ca3036a4ce429cd2d0a8",
+        "integrity": "sha512-19rOuoVoKnQIjmWfSxz/K3aOuu+072zPOJe+MAwjEUImEq9YoF/M31TMLKSwqq2bbsmcSK3xjrHX1/JFnq80ig==",
+        "publishedAt": "2026-12-22T07:19:17.000Z"
+      },
+      "title": {
+        "en": "Silbao AI Quality Assistant",
+        "zh": "Silbao AI 质量助手"
+      },
+      "category": "development",
+      "description": {
+        "en": "Replay SQL queries and JavaScript modules against samples, inspect failures and retry a focused revision. Use trusted code only.",
+        "zh": "用样例复验 SQL 查询与 JavaScript 模块，定位失败步骤并局部修订。仅使用可信代码。"
+      }
+    },
+    {
+      "name": "dsh-better-github",
+      "title": {
+        "en": "Better GitHub",
+        "zh": "GitHub 工作台"
+      },
+      "category": "integrations",
+      "description": {
+        "en": "Reference issues in drafts and manage issues, reviews, CI and releases. Uses local Git and GitHub CLI credentials for repository operations.",
+        "zh": "在草稿中引用 Issue，管理议题、评审、CI 和发行版。仓库操作使用本机 Git 和 GitHub CLI 授权。"
+      }
+    },
+    {
+      "name": "dsh-world-life",
+      "title": {
+        "en": "Little House World",
+        "zh": "小屋世界"
+      },
+      "category": "interface",
+      "description": {
+        "en": "Explore five towns in a sidebar life simulator. Chat tools can fish, trade and farm in your save.",
+        "zh": "在侧栏探索五座城镇，可通过对话工具钓鱼、摆摊、种田并更新存档。"
+      }
+    },
+    {
+      "name": "dsh-continue-cost",
+      "title": {
+        "en": "Conversation Cost",
+        "zh": "续聊差价"
+      },
+      "category": "usage",
+      "description": {
+        "en": "Show conversation turns and estimated costs of continuing versus starting fresh. Price and holiday lookups use external services.",
+        "zh": "显示对话轮数和续聊相比新开的预估差价，联网查询定价及节假日信息。"
+      }
+    },
+    {
+      "name": "dsh-skill-slim",
+      "title": {
+        "en": "Skill Slim",
+        "zh": "轻装 · 技能"
+      },
+      "category": "tools",
+      "description": {
+        "en": "Compare skill catalog and full-text sizes and put selected skills to sleep without restarting DSH.",
+        "zh": "比较技能常驻目录与完整正文的体积，可在不重启 DSH 的情况下休眠所选技能。"
+      }
+    },
+    {
+      "name": "@dr-co/dshcli",
+      "title": {
+        "en": "dshcli",
+        "zh": "dshcli 命令行"
+      },
+      "category": "development",
+      "description": {
+        "en": "Control sessions and invoke tools through a local Unix socket. Local clients can read chat history and attachments. Use a trusted account and Node 22+.",
+        "zh": "通过本机 Unix 套接字管理会话并调用工具。客户端可读取聊天记录与附件，仅限可信账号，需 Node 22+。"
+      }
+    },
+    {
+      "name": "dsh-plastic-memory",
+      "title": {
+        "en": "Plastic Memory",
+        "zh": "可塑性记忆"
+      },
+      "category": "memory",
+      "description": {
+        "en": "Extract long-term memories from conversations and search saved entries and original chat text. Requires Node 24.9+.",
+        "zh": "自动从对话提炼长期记忆，可检索记忆条目与历史对话原文。需 Node 24.9+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-pod",
+      "title": {
+        "en": "Pod",
+        "zh": "Pod 专家团队"
+      },
+      "category": "workflow",
+      "description": {
+        "en": "Organize local expert agents into teams with individual roles and instructions. Model calls may incur charges. Requires Node 24+.",
+        "zh": "按角色和指令管理本地专家智能体与团队。模型调用可能计费，需 Node 24+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-memory",
+      "title": {
+        "en": "DSH Memory",
+        "zh": "跨会话记忆"
+      },
+      "category": "memory",
+      "description": {
+        "en": "Manage long-term memories and include selected context in future sessions. Requires Node 24+.",
+        "zh": "管理跨会话长期记忆，将相关信息带入后续模型上下文。需 Node 24+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-search",
+      "title": {
+        "en": "DSH Search",
+        "zh": "网络搜索"
+      },
+      "category": "integrations",
+      "description": {
+        "en": "Provide web search and page retrieval through external providers. Some require API keys. Requires Node 24+.",
+        "zh": "通过外部服务搜索网页和读取页面，部分服务需 API 密钥。需 Node 24+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-translator",
+      "title": {
+        "en": "DSH Translator",
+        "zh": "侧栏翻译"
+      },
+      "category": "tools",
+      "description": {
+        "en": "Translate between languages from a sidebar page using a configured model. Text leaves the device with remote models. Requires Node 24+.",
+        "zh": "在侧栏选择语言并调用模型翻译。使用远程模型时文本会外发，需 Node 24+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-prompt-enhancer",
+      "title": {
+        "en": "Prompt Enhancer",
+        "zh": "提示词润色"
+      },
+      "category": "workflow",
+      "description": {
+        "en": "Rewrite drafts with a model before sending. Optionally include up to ten recent messages. Requires Node 24+.",
+        "zh": "发送前用模型润色草稿，可选带入最近十条聊天文本。需 Node 24+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-muse-code",
+      "title": {
+        "en": "Muse Code",
+        "zh": "Muse Code 接入"
+      },
+      "category": "providers",
+      "description": {
+        "en": "Connect a Meta Muse Code subscription with device-code sign-in. Requires Node 24+.",
+        "zh": "通过设备码登录接入 Meta Muse Code 订阅，需 Node 24+。"
+      }
+    },
+    {
+      "name": "@thestreamcode/dsh-abyssal-whale",
+      "title": {
+        "en": "Abyssal Whale",
+        "zh": "深海鲸主题"
+      },
+      "category": "appearance",
+      "description": {
+        "en": "A pixel-art whale theme that follows the light or dark appearance setting, with true black backgrounds in dark mode.",
+        "zh": "跟随浅深色设置切换的像素鲸鱼主题，深色模式使用纯黑背景。"
+      }
+    },
+    {
+      "name": "dsh-classroom-assistant",
+      "version": "0.9.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/classroom-assistant-dsh/dsh-classroom-assistant",
+        "commit": "1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a",
+        "integrity": "sha512-86bba0AZMpXkLeUj3IDNCsAdZbqDPEUvlSZug6mUOQ+WHkuyqAURvFnQv/QBcKyWBkWyh6HwiGZKMYyJ9Za/Kw==",
+        "publishedAt": "2026-12-23T03:25:10.000Z"
+      },
+      "title": {
+        "en": "Classroom Assistant",
+        "zh": "课堂助教"
+      },
+      "category": "knowledge",
+      "description": {
+        "en": "Transcribe lectures and build review notes and mind maps. Uses DSH speech and model services. Tested on Windows x64 Desktop. Obtain recording consent.",
+        "zh": "实时转写课堂并生成复习笔记与导图。使用 DSH 语音和模型服务，作者在 Windows x64 桌面端验证。录音前请取得同意。"
+      }
+    },
+    {
+      "name": "dsh-air-glass-theme",
+      "title": {
+        "en": "Air Glass",
+        "zh": "空气玻璃"
+      },
+      "category": "appearance",
+      "description": {
+        "en": "Mix glass styles, colors and backgrounds in the DSH web interface.",
+        "zh": "在 DSH 网页界面自由搭配玻璃风格、配色与背景。"
+      }
+    },
+    {
+      "name": "@nanji-huaji/dsh-autodl-manager",
+      "version": "1.5.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Nanji-Huaji/dsh-autodl-manager",
+        "commit": "0dbf4324668326dd0c3e6ab1f0c8853ed9047f7e",
+        "integrity": "sha512-HEPz3FebvDdM2x+AnD45UosI7vrHdIHTwV0e5Sap20E2HxO/tq8/4eGtaR5tfWUlmfSG0+a8oZwjRvZstl4tsg==",
+        "publishedAt": "2026-12-23T08:44:39.000Z"
+      },
+      "title": {
+        "en": "AutoDL Manager",
+        "zh": "AutoDL 实例管理"
+      },
+      "category": "integrations",
+      "description": {
+        "en": "Manage AutoDL Pro instances with session grants. Creation can incur charges beyond the estimate. Stopped instances still incur storage fees.",
+        "zh": "按会话授权管理 AutoDL Pro 实例。创建可能产生费用，预算估算不封顶，关机后磁盘仍计费。"
+      }
+    },
+    {
+      "name": "dsh-viaim-connector",
+      "title": {
+        "en": "viaim Connector",
+        "zh": "viaim 连接器"
+      },
+      "category": "integrations",
+      "description": {
+        "en": "Use read-only OAuth access to retrieve viaim recording transcripts and summaries for the current conversation.",
+        "zh": "通过 OAuth 只读授权查询 viaim 录音、转写和摘要，按需带入当前对话。"
+      }
+    },
+    {
+      "name": "dsh-sidebar-focus-top",
+      "title": {
+        "en": "Sidebar Focus Top",
+        "zh": "未读会话置顶"
+      },
+      "category": "interface",
+      "description": {
+        "en": "Move sessions with new replies to the top of the sidebar and restore their order after reading. Requires Node 24+.",
+        "zh": "将有新回复的会话置顶到侧栏，读完自动归位。需 Node 24+。"
+      }
+    },
+    {
+      "name": "dsh-memkernel",
+      "title": {
+        "en": "MemKernel",
+        "zh": "MemKernel 项目记忆"
+      },
+      "category": "memory",
+      "description": {
+        "en": "Keep separate long-term memory for each project. Requires a local MemKernel service.",
+        "zh": "按项目保存与召回长期记忆，需另行运行本机 MemKernel 服务。"
+      }
+    },
+    {
+      "name": "@liuxing7954/dsh-plugin-genui",
+      "title": {
+        "en": "GenUI",
+        "zh": "对话生成式界面"
+      },
+      "category": "interface",
+      "description": {
+        "en": "Display interactive charts, forms, maps and diagrams in conversations. Map views may request tiles from AMap.",
+        "zh": "在对话中展示交互图表、表单、地图与流程图。地图可能向高德请求底图。"
+      }
+    },
+    {
+      "name": "dsh-attention-light",
+      "title": {
+        "en": "Attention Light",
+        "zh": "页面呼吸灯"
+      },
+      "category": "interface",
+      "description": {
+        "en": "Track pending approvals, questions and unread agent updates in a compact task indicator.",
+        "zh": "用页面呼吸灯汇总待审批、待回答、计划审阅及未读智能体进展，可展开查看任务。"
+      }
+    },
+    {
+      "name": "dsh-reference-lens",
+      "title": {
+        "en": "Reference Lens",
+        "zh": "引用面板"
+      },
+      "category": "interface",
+      "description": {
+        "en": "Count referenced and edited files by conversation turn and jump to the matching chat step.",
+        "zh": "在右侧栏按对话轮次和思考步骤统计引用、编辑与命令涉及的文件，点击定位到原文。"
       }
     }
   ]
