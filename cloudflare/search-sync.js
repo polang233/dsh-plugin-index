@@ -11,6 +11,12 @@ const pilotKeys = new Map([
   ['@maci0/dsh-cron', 'maci0-dsh-cron.md']
 ]);
 
+// The Worker renders the latest catalog version after retrieval. Only ignore
+// the generated package header, including in legacy files and lost responses.
+function indexText(body) {
+  return body.replace(/^(#[^\n]*\n\nDeepSeek Harness \(DSH\) · `[^`\n]+`) · v[^\n]+\n\n/, '$1\n\n');
+}
+
 // Preserve both existing keys. The separator cannot appear in a package name.
 export function searchDocument(plugin) {
   const { name, title, description, versions } = plugin;
@@ -25,16 +31,23 @@ export function searchDocument(plugin) {
     `[English plugin page](https://dshopen.org/plugins/${name}/) · [简体中文详情](https://dshopen.org/zh/plugins/${name}/)`, ''].join('\n');
   const bytes = encoder.encode(body).length;
   if (key.length > 128 || bytes > MAX_BYTES) throw new Error(`Search document exceeds limits: ${name}`);
-  return { key, body, units: bytes + 64 };
+  return { key, body, units: encoder.encode(indexText(body)).length + 64 };
 }
 
 export function initSync(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS budget (day TEXT PRIMARY KEY, used INTEGER NOT NULL)');
   sql.exec('CREATE TABLE IF NOT EXISTS ingestion (month TEXT PRIMARY KEY, used INTEGER NOT NULL)');
+  sql.exec(`CREATE TABLE IF NOT EXISTS upload_counts (
+    month TEXT, reason TEXT, attempts INTEGER, units INTEGER, PRIMARY KEY (month, reason)
+  ) WITHOUT ROWID`);
   sql.exec('CREATE TABLE IF NOT EXISTS catalog (key TEXT PRIMARY KEY, body TEXT, units INTEGER) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS uploaded (key TEXT PRIMARY KEY, id TEXT, body TEXT) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS inventory (key TEXT PRIMARY KEY, id TEXT, status TEXT) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS work (key TEXT PRIMARY KEY, action TEXT, id TEXT) WITHOUT ROWID');
+}
+
+export function monthlyUploads(sql, month) {
+  return sql.exec('SELECT reason, attempts, units FROM upload_counts WHERE month=? ORDER BY reason', month).toArray();
 }
 
 export function charge(sql, month, units) {
@@ -59,11 +72,21 @@ export function loadCatalog(storage, index) {
   const sql = storage.sql;
   const oldCount = sql.exec('SELECT count(*) AS n FROM catalog').one().n;
   if (index.plugins.length < oldCount * 0.9) throw new Error('Unexpected catalog shrinkage');
+  let versionOnly = 0;
   storage.transactionSync(() => {
     sql.exec('DELETE FROM catalog');
     for (const plugin of index.plugins) {
       const { key, body, units } = searchDocument(plugin);
       sql.exec('INSERT INTO catalog VALUES (?, ?, ?)', key, body, units);
+    }
+    // uploaded.body tracks the last catalog text known to have equivalent
+    // indexed content. Preserve the ID so missing or failed files still heal.
+    const changed = sql.exec(`SELECT c.key, c.body, u.body AS previous
+      FROM catalog c JOIN uploaded u ON c.key=u.key WHERE c.body!=u.body`).toArray();
+    for (const { key, body, previous } of changed) {
+      if (indexText(previous) !== indexText(body)) continue;
+      sql.exec('UPDATE uploaded SET body=? WHERE key=?', body, key);
+      versionOnly++;
     }
     // A damaged snapshot must not cause a mass deletion, even after a rename.
     const removed = sql.exec('SELECT count(*) AS n FROM uploaded WHERE key NOT IN (SELECT key FROM catalog)').one().n;
@@ -71,6 +94,7 @@ export function loadCatalog(storage, index) {
     sql.exec('DELETE FROM inventory');
     sql.exec('DELETE FROM work');
   });
+  return versionOnly;
 }
 
 // Read a bounded number of pages per alarm. Finish the inventory before any
@@ -110,6 +134,7 @@ async function apply(sql, items, row, now) {
     await items.delete(id);
     sql.exec('DELETE FROM uploaded WHERE key=?', key);
   } else {
+    const text = indexText(body);
     let remoteId = id;
     let same = false;
     if (action === 'recover') {
@@ -120,12 +145,17 @@ async function apply(sql, items, row, now) {
     if (action === 'compare' || (action === 'recover' && remoteId)) {
       // Adopt unchanged pilot files, or recover an upload interrupted before the local acknowledgement.
       const stored = await items.get(remoteId).download();
-      same = await new Response(stored.body).text() === body;
+      same = indexText(await new Response(stored.body).text()) === text;
     }
     if (!same) {
-      if (!charge(sql, now().toISOString().slice(0, 7), units)) return 'limited';
+      const month = now().toISOString().slice(0, 7);
+      if (!charge(sql, month, units)) return 'limited';
+      const reason = action === 'recover' ? 'retry' : row.status === 'error' ? 'indexError'
+        : id ? 'changed' : row.previousId ? 'missing' : 'new';
+      sql.exec(`INSERT INTO upload_counts VALUES (?, ?, 1, ?)
+        ON CONFLICT(month, reason) DO UPDATE SET attempts=attempts+1, units=units+excluded.units`, month, reason, units);
       sql.exec("UPDATE work SET action='recover' WHERE key=?", key);
-      const uploaded = await items.upload(key, body);
+      const uploaded = await items.upload(key, text);
       if (uploaded.key !== key || !uploaded.id) throw new Error('Unacknowledged upload');
       remoteId = uploaded.id;
     }
@@ -136,7 +166,8 @@ async function apply(sql, items, row, now) {
 }
 
 export async function drain(sql, items, now = () => new Date()) {
-  const rows = sql.exec(`SELECT w.*, c.body, c.units FROM work w LEFT JOIN catalog c ON c.key=w.key
+  const rows = sql.exec(`SELECT w.*, c.body, c.units, i.status, u.id AS previousId FROM work w
+    LEFT JOIN catalog c ON c.key=w.key LEFT JOIN inventory i ON i.key=w.key LEFT JOIN uploaded u ON u.key=w.key
     ORDER BY w.action='remove' DESC, w.action='compare' DESC, w.key LIMIT ?`, BATCH).toArray();
   for (let i = 0; i < rows.length; i += 4) {
     const batch = await Promise.allSettled(rows.slice(i, i + 4).map(row => apply(sql, items, row, now)));

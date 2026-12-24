@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { handleSearch, reserveQuery } from './search.js';
-import { MONTHLY_LIMIT, initSync, publishedCatalog, loadCatalog, inventory, reconcile, drain } from './search-sync.js';
+import { MONTHLY_LIMIT, initSync, publishedCatalog, loadCatalog, inventory, reconcile, drain, monthlyUploads } from './search-sync.js';
 
 const INTERVAL = 6 * 60 * 60 * 1000;
 
@@ -36,8 +36,11 @@ export class SearchBudget extends DurableObject {
     const used = sql.exec('SELECT used FROM ingestion WHERE month=?', month).toArray()[0]?.used ?? 0;
     const today = new Date().toISOString().slice(0, 10);
     const queries = sql.exec('SELECT used FROM budget WHERE day=?', today).toArray()[0]?.used ?? 0;
+    const uploads = monthlyUploads(sql, month);
     return { phase: state?.phase ?? 'waiting', packages: state?.packages, indexed: state?.indexed, remaining: state?.remaining, retries: state?.failures ?? 0,
       today, queries, month, reservedUnits: used, monthlyLimit: MONTHLY_LIMIT,
+      versionOnly: state?.versionOnly, uploads,
+      unclassifiedUnits: used - uploads.reduce((sum, row) => sum + row.units, 0),
       lastStarted: state?.started, lastCompleted: state?.completed };
   }
 
@@ -60,7 +63,7 @@ export class SearchBudget extends DurableObject {
     try {
       if (state.phase === 'source') {
         const index = await publishedCatalog(this.env.SITE);
-        loadCatalog(storage, index);
+        state.versionOnly = loadCatalog(storage, index);
         state.packages = index.plugins.length;
         state.page = 1;
         state.phase = 'inventory';

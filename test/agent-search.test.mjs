@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { handleSearch, reserveQuery } from '../cloudflare/search.js';
-import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, plan, reconcile, publishedCatalog, searchDocument } from '../cloudflare/search-sync.js';
+import { charge, drain, initSync, inventory, loadCatalog, MONTHLY_LIMIT, monthlyUploads, plan, reconcile, publishedCatalog, searchDocument } from '../cloudflare/search-sync.js';
 
 const request = (path, method = 'GET') => new Request('https://search.dshopen.org' + path, { method });
 const route = '/.well-known/search';
@@ -68,10 +68,11 @@ function fixture(t) {
     delete: async id => docs.delete(id)
   };
   const prepare = async plugins => {
-    loadCatalog(storage, catalog(plugins));
+    const versionOnly = loadCatalog(storage, catalog(plugins));
     let page = 1;
     while (page) page = await inventory(sql, items, page);
     storage.transactionSync(() => plan(sql));
+    return versionOnly;
   };
   const next = () => drain(sql, items, () => new Date('2026-12-18T01:00:00Z'));
   return { storage, sql, docs, items, prepare, next, writes };
@@ -99,7 +100,40 @@ test('pagination, initial adoption, change detection and removals are independen
   assert.equal(await next(), 'complete');
   assert.equal(docs.has('dsh-p0.md'), false);
   assert.equal(docs.get('unrelated.md'), 'preserve');
-  assert.deepEqual(writes.slice(410).sort(), ['aiwayds-dsh-cron.md','dsh-p3.md']);
+  assert.deepEqual(writes.slice(410), ['dsh-p3.md']);
+});
+
+test('legacy files survive version churn without spending budget and results show the latest version', async t => {
+  const { storage, sql, docs, writes, prepare, items, next } = fixture(t);
+  const { key, body } = searchDocument(plugin('timer'));
+  docs.set(key, body);
+  sql.exec('INSERT INTO uploaded VALUES (?, ?, ?)', key, key, body);
+  const latest = plugin('timer', '2.0.0-rc.1+build.5');
+  assert.equal(await prepare([latest]), 1);
+  assert.equal(reconcile(storage, { packages: 1 }), 'complete');
+  assert.match(sql.exec('SELECT body FROM catalog').one().body, /v2\.0\.0-rc\.1\+build\.5/);
+  assert.equal(docs.get(key), body);
+  sql.exec('DELETE FROM uploaded');
+  await prepare([latest]);
+  assert.equal(await next(), 'complete');
+  assert.equal(sql.exec('SELECT count(*) AS n FROM ingestion').one().n, 0);
+  assert.deepEqual(writes, []);
+  latest.description.en = 'Schedule tasks for v2.0.0.';
+  await prepare([latest]);
+  assert.equal(await next(), 'complete');
+  assert.deepEqual(writes, [key]);
+  assert.doesNotMatch(docs.get(key), /rc\.1/);
+  assert.match(docs.get(key), /for v2\.0\.0/);
+  latest.versions[0].version = '2.1.0';
+  await prepare([latest]);
+  assert.equal(reconcile(storage, { packages: 1 }), 'complete');
+  docs.delete(key);
+  await prepare([latest]);
+  assert.equal(await next(), 'complete');
+  assert.deepEqual(writes, [key, key]);
+  assert.deepEqual(monthlyUploads(sql, '2026-12').map(r => [r.reason, r.attempts]), [['changed', 1], ['missing', 1]]);
+  await inventory(sql, items, 1);
+  assert.equal(reconcile(storage, { packages: 1 }), 'complete');
 });
 
 test('monthly charges survive retries, fail closed at the boundary, and roll over', async t => {
@@ -117,6 +151,8 @@ test('monthly charges survive retries, fail closed at the boundary, and roll ove
   assert.equal(writes.length, 0);
   assert.equal(await drain(sql, items, () => new Date('2027-01-01T00:00:00Z')), 'complete');
   assert.equal(writes.length, 1);
+  assert.equal(monthlyUploads(sql, '2026-12')[0].attempts, 1);
+  assert.equal(monthlyUploads(sql, '2027-01')[0].reason, 'retry');
   assert.throws(() => charge(sql, '2027-01', -10));
 });
 
@@ -191,6 +227,9 @@ test('completion requires an indexed result and only failed records are retried'
   assert.equal(state.remaining, 1);
   assert.equal(await next(), 'complete');
   assert.deepEqual(writes, ['dsh-a.md','dsh-b.md','dsh-a.md']);
+  const counts = monthlyUploads(sql, '2026-12');
+  assert.deepEqual(counts.map(r => [r.reason, r.attempts]), [['indexError', 1], ['new', 2]]);
+  assert.equal(counts.reduce((n, r) => n + r.units, 0), sql.exec('SELECT used FROM ingestion').one().used);
   state.checks = 3;
   assert.equal(reconcile(storage, state), 'failed');
   await inventory(sql, items, 1);
