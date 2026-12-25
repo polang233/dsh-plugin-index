@@ -1,5 +1,15 @@
 # dsh-open-market 更新记录
 
+## 0.5.3
+
+### English
+
+- Accept DSH 0.3 and 0.4 in `engines.dsh` (the 0.5.2 changes already supported 0.3).
+
+### 中文
+
+- `engines.dsh` 接受 DSH 0.3 与 0.4（0.5.2 的改动已支持 0.3）。
+
 ## 0.5.2
 
 ### English
