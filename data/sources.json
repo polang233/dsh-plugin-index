@@ -9071,8 +9071,8 @@
         "zh": "System One"
       },
       "description": {
-        "en": "Connect decision providers through one interface: Jev via TypeSafe, Clef via Cloudflare, Drex via Nace, Decider via meraGPT, self-hosted Laya and custom providers. Return structured classifications, scores, selections and image locations; supported media depend on the provider and model.",
-        "zh": "统一接入 TypeSafe 的 Jev、Cloudflare 的 Clef、Nace 的 Drex、meraGPT 的 Decider、自建 Laya 与自定义提供方，返回分类、评分、筛选及图片定位等结构化结果；媒体支持取决于提供方和模型。"
+        "en": "Use local or hosted decision models through one interface to classify, select (including multi-select), score, locate evidence in text, images or video, and extract typed fields from source text. Supported inputs and inference locations depend on the operation and selected model.",
+        "zh": "通过统一接口接入本地或托管决策模型，进行分类、选择（含多选）、评分、文本／图片／视频证据定位，以及从源文本提取类型化字段；支持的输入与推理部署方式取决于具体操作和模型。"
       },
       "category": "tools"
     },
@@ -12709,15 +12709,7 @@
         "en": "Before git commit, git push or gh repo sync runs through DSH, scan the content that would be committed or uploaded for keys, private keys, credentials, absolute paths and personal data. Suspicious content requires one-time approval, with global, project and session allow lists and a settings page behind DSH host authentication. Manual terminals outside DSH are not covered.",
         "zh": "在 DSH 执行 git commit、git push 或 gh repo sync 前，只读检查将要提交或上传的密钥、私钥、凭据、绝对路径和个人信息。发现内容时请求一次性授权，支持全局、项目和会话三级放行名单，设置页使用 DSH 宿主认证。不覆盖 DSH 之外的人工终端操作。"
       },
-      "category": "development",
-      "version": "0.4.1",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/lizhijie429/dsh-push-privacy-guard",
-        "commit": "9db7fc22c7f7951cb757765268f34d7a749f1413",
-        "integrity": "sha512-sXQAcC5TecEg2xPRc6AQcY3PgGFeSs/lPApMBftXSks3BXnz3mBmpOtHTXhv/ycXo5vFErv4M8sNHarAu9ugeQ==",
-        "publishedAt": "2026-11-10T07:56:03Z"
-      }
+      "category": "development"
     },
     {
       "name": "dsh-plugin-companion-memory",
@@ -19889,8 +19881,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Add a Q&A agent preset with web search, page retrieval and read-only file tools. Searches use the provider configured in DSH.",
-        "zh": "增加可选的问答模式，提供网页搜索、网页抓取和只读文件工具。检索使用 DSH 已配置的供应商。"
+        "en": "Add a Q&A agent preset with web search, page retrieval and read-only file tools, plus one approximate location line per session. The location comes from your configured value or from a public-IP lookup at ipip.net, ip-api.com or ipinfo.io; set config.location to skip the network.",
+        "zh": "增加可选的问答模式，提供网页搜索、网页抓取和只读文件工具，并在每个会话注入一行大致地区。地区取自配置值，或通过 ipip.net、ip-api.com、ipinfo.io 查询公网 IP；填写 config.location 可跳过联网。"
       }
     },
     {
@@ -24046,20 +24038,20 @@
     },
     {
       "name": "dsh-pet-fish",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": {
         "type": "git",
         "url": "https://github.com/China-sanxiu/dsh-pet-fish",
-        "commit": "69375a96056a75029e804b7a59dd0f635cfa86eb",
-        "integrity": "sha512-jBlpN2KR4ezwTEx8q0Qib4fctAgtMShq0Pl8COxCgvE04WszYBzCOd1EGy11HUWX1h1G1WWcHo47jq1NaX1HQg==",
-        "publishedAt": "2026-12-21T09:14:05.000Z"
+        "commit": "bcffb1c736cb4cafe02e5d64be4e9c174c2b1110",
+        "integrity": "sha512-4eqdOlcjBv4FWdGaVFE/El/obIZeoYTs0ny8UNzGNr7md1VDjFLeDwqqGSqF69Yykr134We4aY4GKMhTVHGYpw==",
+        "publishedAt": "2026-12-24T11:06:26.000Z"
       },
       "archiveReview": {
         "maxDownloadBytes": 83886080,
         "maxUnpackedBytes": 104857600,
         "timeoutMs": 90000,
-        "version": "0.5.0",
-        "integrity": "sha512-jBlpN2KR4ezwTEx8q0Qib4fctAgtMShq0Pl8COxCgvE04WszYBzCOd1EGy11HUWX1h1G1WWcHo47jq1NaX1HQg=="
+        "version": "0.5.1",
+        "integrity": "sha512-4eqdOlcjBv4FWdGaVFE/El/obIZeoYTs0ny8UNzGNr7md1VDjFLeDwqqGSqF69Yykr134We4aY4GKMhTVHGYpw=="
       },
       "category": "appearance",
       "title": {
@@ -24067,8 +24059,8 @@
         "zh": "大肥鱼桌宠"
       },
       "description": {
-        "en": "Unofficial DSH Pet fork with voice and memory. Anyone with access to the service may read or delete chat history without signing in. Isolate it and avoid sensitive chats. Artwork is noncommercial.",
-        "zh": "带语音和记忆的非官方 DSH Pet 分支。能访问服务的人可能无需登录即可读取或删除聊天记录。仅限隔离环境，勿输入敏感内容。素材禁止商用。"
+        "en": "Unofficial DSH Pet fork with voice and memory. Chat history, memory and attachments require a DSH login; only loopback state, config and broadcast stay anonymous, and chat and voice need a local token. Artwork is noncommercial.",
+        "zh": "带语音和记忆的非官方 DSH Pet 分支。聊天记录、记忆与附件需要 DSH 登录；仅本机回环的状态、配置和广播保持匿名，聊天与语音需本机令牌。素材为非商业授权。"
       }
     },
     {
@@ -24438,6 +24430,512 @@
         "en": "Count referenced and edited files by conversation turn and jump to the matching chat step.",
         "zh": "在右侧栏按对话轮次和思考步骤统计引用、编辑与命令涉及的文件，点击定位到原文。"
       }
+    },
+    {
+      "name": "dsh-zhipu-coding-plan-mcp",
+      "title": {
+        "en": "Zhipu Coding Plan MCP",
+        "zh": "智谱 Coding Plan MCP"
+      },
+      "description": {
+        "en": "Bring Zhipu GLM Coding Plan web search, page reading, zread, vision MCP tools and quota lookup into DSH, with an API key setting, per-tool switches and a remaining-quota panel. Requires your own Zhipu API key; requests go to open.bigmodel.cn.",
+        "zh": "把智谱 GLM Coding Plan 的联网搜索、网页读取、zread、视觉理解 MCP 与额度查询接入 DSH，提供 API Key 设置、逐工具开关和剩余额度面板。需自备智谱 API Key，请求发往 open.bigmodel.cn。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "@local/dsh-search-cli",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mrdear/agent-toolkit",
+        "commit": "f51d4a34cb28f1e98a9de0c9f7c7bc9b75b8b763",
+        "path": "plugins/deepseek/dsh-search-cli",
+        "integrity": "sha512-S5KvjsxQcJe0AvzQfawsEOI2ezH/BHTiu2WJTHbOYxmtU2Woqzl15sQqmqa3jTH2ZdRcwrYH1UuuGcoeIvQk9Q==",
+        "publishedAt": "2026-12-25T13:30:50.000Z"
+      },
+      "title": {
+        "en": "Search CLI",
+        "zh": "联网搜索与网页抓取"
+      },
+      "description": {
+        "en": "Search the web and extract a page as Markdown, with automatic or per-call engine selection. Installing brings the platform command-line tools from @lynq-cli/search-cli; some engines need your own API key.",
+        "zh": "先搜索网页，再把指定链接的正文提取为 Markdown，可自动或按次指定引擎。安装会带上 @lynq-cli/search-cli 的平台命令行工具；部分引擎需自备 API Key。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@local/dsh-jd-price-v2",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mrdear/agent-toolkit",
+        "commit": "f51d4a34cb28f1e98a9de0c9f7c7bc9b75b8b763",
+        "path": "plugins/deepseek/dsh-jd-price",
+        "integrity": "sha512-S5KvjsxQcJe0AvzQfawsEOI2ezH/BHTiu2WJTHbOYxmtU2Woqzl15sQqmqa3jTH2ZdRcwrYH1UuuGcoeIvQk9Q==",
+        "publishedAt": "2026-12-25T13:30:50.000Z"
+      },
+      "title": {
+        "en": "JD / Taobao / Tmall Price History",
+        "zh": "京东淘宝天猫历史比价"
+      },
+      "description": {
+        "en": "Look up the historical lowest price and 90-day trend for a JD, Taobao or Tmall item link. Requires your own manmanbuy web login cookie, used only against tool.manmanbuy.com; results are cached locally for 30 minutes.",
+        "zh": "把京东、淘宝或天猫商品链接发给 DSH 即可查历史最低价和近 90 天走势。需在设置中填写自己的慢慢买网页登录 Cookie，仅用于 tool.manmanbuy.com；结果在本机缓存 30 分钟。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-observed",
+      "title": {
+        "en": "DSH Observed",
+        "zh": "DSH 沙箱观测证据"
+      },
+      "description": {
+        "en": "Look up public sandbox runtime evidence (Observed / Not observed / Not covered) for a plugin version, with one reproducible command. Facts only, never a safety verdict; the runtime tools only build links and make no network requests.",
+        "zh": "按插件版本查询公开的沙箱运行时证据（Observed / Not observed / Not covered），并给出一条可复现命令。只给事实，不给安全结论；运行时工具只拼地址，不发起网络请求。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "coderef-dsh",
+      "version": "6.6.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/keaizuizui/Coderef-Dsh",
+        "commit": "f516cdbc040c583cb1fc7170e425d7c428e64a76",
+        "integrity": "sha512-sJGM7ungsGfe4Qw1zUfPS8B/H/QWnGScXUhfayOSTCi74WydaKglkIKVKh7KKtQL80K/L6+gJR/96msM5Hvt9w==",
+        "publishedAt": "2026-12-25T10:50:30.000Z"
+      },
+      "title": {
+        "en": "CodeRef",
+        "zh": "CodeRef 代码治理"
+      },
+      "description": {
+        "en": "Always-on code governance: deterministic static audits, change guards and intent guardrails that run after each turn, with a sidebar health report. Uses the custom LicenseRef-CodeRef-DSH licence (free for internal use, no resale or embedding in competing products), not an OSI licence. Requires Node 24 and Python 3.10+.",
+        "zh": "常驻代码治理：回合结束自动跑纯静态确定性审计、变更守卫与意图护栏，并在侧栏给出工程体检报告。使用自定义 LicenseRef-CodeRef-DSH 许可（企业内部自用免费，禁止转卖或嵌入竞品），非 OSI 标准协议。需 Node 24 与 Python 3.10+。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-memory-folio",
+      "title": {
+        "en": "Memory Folio",
+        "zh": "Memory Folio 自动记忆"
+      },
+      "description": {
+        "en": "Cross-session memory with a Markdown index and per-fact files, isolated per workspace by default and optionally shared with other agents. Background model extraction is on by default, may cost model usage and writes local memory files; it can be turned off.",
+        "zh": "用 Markdown 索引和独立事实文件提供跨会话记忆，默认按工作区隔离，也可与其他 Agent 共用。后台模型抽取默认开启，可能产生模型费用并改写本地记忆文件，可关闭。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-system-files",
+      "title": {
+        "en": "System Files",
+        "zh": "系统文件管理"
+      },
+      "description": {
+        "en": "Full file manager in the left sidebar: browse, preview, edit, create, upload, rename, delete and download files or folders. It reaches every path the Harness process user can access and is limited to the authenticated owner.",
+        "zh": "左侧栏的完整文件管理器：浏览、预览、编辑、新建、上传、重命名、删除和下载文件或文件夹。可访问宿主进程用户能到达的任意路径，仅限已登录的宿主用户使用。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-system-terminal",
+      "title": {
+        "en": "System Terminal",
+        "zh": "系统终端"
+      },
+      "description": {
+        "en": "A real PTY terminal in the left sidebar that survives reloads and runs full-screen programs. It opens a shell with the Harness process user privileges (including sudo or docker where configured), is limited to the authenticated owner and never runs commands from model output.",
+        "zh": "左侧栏的真实 PTY 终端，刷新后仍保持会话，可运行全屏程序。以宿主进程用户权限打开 shell（含已配置的 sudo 或 docker），仅限已登录的宿主用户使用，不会执行模型输出的命令。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@dc165015/dsh-group-chat",
+      "title": {
+        "en": "Group Chat",
+        "zh": "跨会话群聊"
+      },
+      "description": {
+        "en": "Put several sessions and the human in one room with @aliases, #roles, speaking rules, priorities, receipts, relays and a web panel. Model-side management actions require the user to use the panel or /group commands.",
+        "zh": "把多个会话和人类放进同一个群，支持 @别名、#角色、群发言规范、优先级、回执、一对一传话与网页面板。模型侧的管理操作需要用户通过面板或 /group 命令执行。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-task-mascot",
+      "title": {
+        "en": "Task Mascot",
+        "zh": "大肥鱼任务桌宠"
+      },
+      "description": {
+        "en": "A mascot that follows live session events and switches animation for each tool call, with step cards, a collection panel, todo list and per-turn cost estimate. Code is MIT; the animations and cards are CC BY-NC-SA 4.0 (noncommercial).",
+        "zh": "跟随会话事件的桌宠：每次工具调用切换对应动作，并有步骤卡片、图鉴面板、待办清单和本轮花费估算。代码为 MIT，动画与图鉴卡片为 CC BY-NC-SA 4.0（非商业）。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-cup-relay-handoff",
+      "version": "0.10.0-beta.13",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/TheThirdCup/cup-relay",
+        "commit": "a98f1f4d3267484f22c09f5d552f7a1a1d989fad",
+        "integrity": "sha512-zrM0V2IpbpmzZS3C61l7ySTTTG2XHeWr5SNgpJX87iA/IfpjGL56cYt1HbkIn9FG0nCQqteJvZfM1wlKgCzCjg==",
+        "publishedAt": "2026-12-24T03:38:58.000Z"
+      },
+      "title": {
+        "en": "Cup Relay",
+        "zh": "续杯交接"
+      },
+      "description": {
+        "en": "On explicit request, encrypt a short handoff note locally and write it to a GitHub private repository you choose, so another device can continue. Requires your own GitHub credentials; it does not share whole sessions, workspaces or long-term memory.",
+        "zh": "用户明确要求时，把简短交接在本机加密后写入自选的 GitHub 私有仓库，供另一台设备继续。需自备 GitHub 凭据；不共享整个会话、工作区或长期记忆。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-omnia",
+      "version": "0.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Twofruitsgrape/dsh-omnia",
+        "commit": "b2a687785469be35b5217c4fe78dd1f6d67f1555",
+        "integrity": "sha512-5d+5nu7YEE7qeqNgEncRM9/DX57U6E6rah+gBzFh51o3f1CKZAK7hp3BJHlc34/cIrPHC+6d2oaBGeIzfdQE0Q==",
+        "publishedAt": "2026-12-25T01:02:59.000Z"
+      },
+      "title": {
+        "en": "Omnia",
+        "zh": "Omnia 多智能体协同"
+      },
+      "description": {
+        "en": "Coordinate 21 local coding agents (Claude Code, Codex, OpenCode, Pi and custom ACP/CLI) with team planning, native session pools, git worktree isolation, context handoff and a local token heatmap. Installing or updating agents is a user action in the panel and also changes the system-wide CLI.",
+        "zh": "协同 Claude Code、Codex、OpenCode、Pi 等 21 个本地 AI Coding Agent，支持团队分工、原生会话池、Git 工作树隔离、上下文交接和本机 Token 用量热力图。安装或更新 Agent 由用户在面板触发，同时会改动系统全局 CLI。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "@sinogate/dsh-plugin-shenkongdu",
+      "title": {
+        "en": "Shenkongdu Provider",
+        "zh": "深空渡模型提供商"
+      },
+      "description": {
+        "en": "Add the Shenkongdu provider for Chinese LLMs, plus tools to list models, generate images and compare models. Requires your own Shenkongdu API key; it also checks npm for new versions.",
+        "zh": "为 DSH 增加深空渡国产模型提供商，并提供列出模型、生图和对比模型的工具。需自备深空渡 API Key；会向 npm 查询新版本。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-singing-studio",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/XiaoZheBrother/dsh-singing-studio",
+        "commit": "89ac82277bc8f70053051c48cce2cb3c08c1f47a",
+        "integrity": "sha512-Bjnlx+OON45mLz4QzhtGSvGPtGZEfcPr4P4ShyskSOvC+mpRp5LwdmattWhBFL5VAIGeGuxsn4RVuxAIezMc+g==",
+        "publishedAt": "2026-12-24T16:33:03.000Z"
+      },
+      "title": {
+        "en": "Singing Studio",
+        "zh": "AI 试唱工作台"
+      },
+      "description": {
+        "en": "Run segmented trial vocals with a local RVC model and produce a full song with the chosen parameters, with progress queries and resume. Requires your own local RVC environment, licensed voice models and song material.",
+        "zh": "用本地 RVC 模型分段试唱，并按选定参数制作整首歌曲，支持查询进度和断点续跑。需自备本地 RVC 环境、授权音色和歌曲素材。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-reaction-studio",
+      "version": "0.1.0-alpha.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/XiaoZheBrother/dsh-reaction-studio",
+        "commit": "e9cba70dec1424fe18c6a32b2f410d8b09111e36",
+        "integrity": "sha512-At4THe9uGMiPanwR1VDIYzb5xo4HfdRLcJYAm8e+Q9mVdVAVAFoa8qcDSJU8S7BZ0MzeFu5FwOfBV6G4N5ShdQ==",
+        "publishedAt": "2026-12-14T01:58:53.000Z"
+      },
+      "title": {
+        "en": "Reaction Studio",
+        "zh": "陪看视频工作台"
+      },
+      "description": {
+        "en": "Let the agent decide when to speak or pause while following a story, and render an offline reaction video with voice, subtitles and Live2D. Requires a local media environment plus your own video and character assets.",
+        "zh": "让智能体跟随剧情自主决定开口或暂停，并离线合成带配音、字幕和 Live2D 的陪看视频。需本地媒体处理环境，并自备视频及角色素材。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-game-agent",
+      "version": "0.1.0-alpha.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/XiaoZheBrother/dsh-game-agent",
+        "commit": "b684bc457b0473ab212c3bd9a338ef0e562004bd",
+        "integrity": "sha512-s7M+fCAjfNdZKReur+ALpi73dvCipT8r+aCOWQ9K2+3PPvmywWtrznWoV4xH+gumUAtR/ZYpXpC292SORO8Ovg==",
+        "publishedAt": "2026-12-23T05:12:38.000Z"
+      },
+      "title": {
+        "en": "Game Agent",
+        "zh": "游戏智能体"
+      },
+      "description": {
+        "en": "Let several agents cooperate in a web game through an adapter, respond to audience commands and review the results. Requires a compatible web game interface, your own game assets and the dsh-live-studio package.",
+        "zh": "通过网页游戏适配器让多个智能体协作操作、响应观众指令并复盘结果。需兼容的网页游戏接口、自备游戏资源，并依赖 dsh-live-studio 包。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-live-studio",
+      "version": "0.2.0-alpha.6",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/XiaoZheBrother/dsh-live-studio",
+        "commit": "099dafa61c7985b6f464d9174dfd125b323ffe34",
+        "integrity": "sha512-kz0zLuih9VlkDf3qqbMZ3iLYDCOtG2O3DtLnV3aGq1PSnVtMYUgCBVT7UvZsD0RVWEbq3je2e4knM5KeCYNdjA==",
+        "publishedAt": "2026-12-23T05:12:38.000Z"
+      },
+      "title": {
+        "en": "Live Studio",
+        "zh": "直播弹幕工作台"
+      },
+      "description": {
+        "en": "Reply to Bilibili live comments with voice on a Live2D stage and view model usage and gifts. Requires Live2D models you have the right to use and your own Bilibili login.",
+        "zh": "在 Live2D 舞台上用语音回复 B 站直播弹幕，并查看模型消耗和收到的礼物。需自备有使用权的 Live2D 模型和 B 站登录。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-agent-growth",
+      "version": "0.3.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/XiaoZheBrother/dsh-agent-growth",
+        "commit": "0e5365410d90a5c98199a5a7aef56d69c32e8707",
+        "integrity": "sha512-/LoLuw302LPV/wffxEMs/h92vdStc5BkxyI47cikcvna84MYD+gFrkGmWZyMZI/kpOqH53k5vaj//luyUJXJGg==",
+        "publishedAt": "2026-12-14T01:58:53.000Z"
+      },
+      "title": {
+        "en": "Agent Growth",
+        "zh": "智能体成长"
+      },
+      "description": {
+        "en": "Let the agent keep following its own interests, review its work and trace where preferences and experience came from, separating user feedback from the agent own preferences.",
+        "zh": "让智能体持续关注自己感兴趣的事、复盘作品并回查偏好和经验的来源，区分用户反馈与智能体自己的偏好。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "@dr-co/dsh-assistants",
+      "title": {
+        "en": "DSH Assistants",
+        "zh": "DSH 助手与虚拟用户"
+      },
+      "description": {
+        "en": "Bind assistants, virtual users and pair memory to sessions by transport, bot, group, chat, thread or sender rules, with an admin page for personas, models and memory. The admin page and API are limited to the host owner.",
+        "zh": "按渠道、机器人、群、会话、话题或发送人规则，为会话绑定助手、虚拟用户和成对记忆，并提供人格、模型与记忆的管理页。管理页与接口仅限宿主用户访问。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-kmt-connect",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tony92921/dsh-kmt-connect",
+        "commit": "c5abb60810858bceae408bced635c5bd8f21a50e",
+        "integrity": "sha512-nfvWb4Ivsi/n+U6Nxz8f/Ge7/nu0M2sqOOS1w0pRNMcuC3nZxKVCd5QOZ1tiSOEC29eVaK6ma5l5MZq05+1ODw==",
+        "publishedAt": "2026-12-25T06:49:24.000Z"
+      },
+      "title": {
+        "en": "KMT Connect",
+        "zh": "快米兔账户"
+      },
+      "description": {
+        "en": "Show the KuaiMiTu balance bar, API key and model management, today request count and 30-day token usage. Requires your own account; login recovery opens a dedicated browser profile with a local debugging port.",
+        "zh": "在输入框下方显示快米兔余额条、API Key 与模型管理、今日请求统计和近 30 天用量。需自备账号；登录恢复会启动独立浏览器 profile 并开放本地调试端口。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-plugin-runtime-gate",
+      "title": {
+        "en": "Runtime Gate",
+        "zh": "运行时验证闸门"
+      },
+      "description": {
+        "en": "Install and run a packed plugin in an isolated headless profile with a local mock LLM, then output hash-bound receipts and a compatibility matrix. It can also be used as a CLI or GitHub Action; automatic verification is off by default.",
+        "zh": "在隔离 headless profile 中真实安装并运行打包产物，用本地 Mock LLM 检查后输出哈希绑定收据与兼容性矩阵；也可作为 CLI 或 GitHub Action 使用。自动验证默认关闭。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "@lizhijie429/dsh-task-notifier",
+      "title": {
+        "en": "Task Notifier",
+        "zh": "任务通知"
+      },
+      "description": {
+        "en": "Send desktop notifications for task completion, failure, blocking, pending approvals and questions, and optionally send a continue prompt after model retries are exhausted. Approvals are only announced, never answered; auto-continue can be turned off.",
+        "zh": "在任务完成、失败、阻塞、待审批与提问时发送桌面通知，并可在模型重试耗尽后自动发送「继续」。审批只提醒不代答；自动继续可在设置中关闭。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "@local/dsh-opendesign-usage",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/WanderingEarth1/dsh-opendesign-usage",
+        "commit": "c1369c1a4c0a746fcdd53ef5f75dc484e071104c",
+        "integrity": "sha512-JYfwCQjOHc+WG/JBv01OVA8H8tgJt8a/XehbTEDHhqz5BWw28ZRMsJBKUEYcQbEyZOjiOgfo/l+gluKz2QsVDg==",
+        "publishedAt": "2026-12-24T07:50:23.000Z"
+      },
+      "title": {
+        "en": "OpenDesign Usage",
+        "zh": "OpenDesign 用量"
+      },
+      "description": {
+        "en": "Show OpenDesign Coding Plan 5-hour and 7-day quota, wallet balance, local usage and cost estimates, and choose which OpenDesign models appear in the DSH model picker. Credentials are stored by the host; quota and model catalogue come from open-design.ai. Unofficial community project.",
+        "zh": "显示 OpenDesign Coding Plan 的 5 小时 / 7 天额度、钱包余额、本机用量与费用估算，并可选择哪些 OpenDesign 模型出现在 DSH 模型选择器。凭据由宿主保存，额度与模型目录来自 open-design.ai。非官方社区项目。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-workspace-pastel-colors",
+      "version": "1.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/alexeybratilov-hub/dsh-workspace-colors",
+        "commit": "4ef2a9a04bd3cefc6335fc3a01530082ebe7585f",
+        "integrity": "sha512-Gzr7Xa3OVpV71i0eBBepNQDyAvn0o5tL0vBDSilegHqH5iJ/5pSZqFYJ45k2qWac8QzQk50KcrIftfdS1P1GJQ==",
+        "publishedAt": "2026-12-24T07:35:04.000Z"
+      },
+      "title": {
+        "en": "Workspace Colors",
+        "zh": "工作区配色"
+      },
+      "description": {
+        "en": "Tint each workspace and its sessions with one of eight named pastel colors, with adaptive or exact fill styles, editable localized names and automatic neighbour conflict handling.",
+        "zh": "用八种命名粉彩颜色为每个工作区及其会话着色，支持自适应或精确填充、可编辑的本地化名称和相邻冲突自动调整。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-plugin-christmas-tree",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/atencheung1986/dsh-plugin-christmas-tree",
+        "commit": "716313a4b857b5df50d9a93d60a59ed75e03dd6b",
+        "integrity": "sha512-52eUXlAIzHdVU3V/HGemnufYMR9anbfPnNXDYIQWSRQpWKKfxchcd2eiwShKacWPhwadwE8dbs5uGD4N2EjZWg==",
+        "publishedAt": "2026-12-24T07:03:19.000Z"
+      },
+      "title": {
+        "en": "AI Engineer Christmas Tree",
+        "zh": "AI 工程师圣诞树"
+      },
+      "description": {
+        "en": "A feathered snow-night fir tree ambient overlay in the bottom-right corner of the conversation view, with pause, resume and replay controls. Pure front-end canvas; the host entry is a no-op with no network or file access.",
+        "zh": "对话视图右下角的雪夜冷杉圣诞氛围叠加层，支持暂停、继续与重播。纯前端 Canvas，Host 端为空操作，不联网、不读写文件。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-vice-timeline",
+      "version": "1.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/a-big-fish/dsh-vice-timeline",
+        "commit": "abf4e15e18c3c169a0127b18305b30d0f1e9a506",
+        "integrity": "sha512-QFh4l9BpuXyU1JaCkfkKoXnPcP+Ir4smhfvziayRd9dgNjW1IqmTwUtJJvLJIzEUK2QhK4lCWeD+riAq56Pybw==",
+        "publishedAt": "2026-12-24T06:01:58.000Z"
+      },
+      "title": {
+        "en": "Vice Timeline",
+        "zh": "Vice 时间线"
+      },
+      "description": {
+        "en": "Add a cross-workspace recent conversation timeline beside the native sidebar, with today and all conversations, an unread inbox that keeps unread sessions and secondary-confirmation pinning to today. Browser-only; the host entry is a no-op and never changes session logs.",
+        "zh": "在原生工作区侧栏旁增加跨工作区的最近对话时间线，提供今日与所有对话、始终保留未读会话的收件箱，以及带二次确认的加入或移出今日对话。纯浏览器端，Host 端为空操作，不改会话日志。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-rtp",
+      "title": {
+        "en": "RTP Random Teleport",
+        "zh": "RTP 随机传送"
+      },
+      "description": {
+        "en": "Generate random X/Z coordinates within Minecraft Java 1.7.2 to 26.4 world borders, with presets, named history, smart coordinate paste and /tp command copy. State stays in browser localStorage; no network requests.",
+        "zh": "按 Minecraft Java 1.7.2 至 26.4 的世界边境生成随机 X/Z 坐标，支持预设、命名历史、智能坐标粘贴与 /tp 指令复制。状态仅存浏览器 localStorage，不发起网络请求。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-saturn-ctf",
+      "title": {
+        "en": "Saturn CTF",
+        "zh": "Saturn CTF 派发"
+      },
+      "description": {
+        "en": "Dispatch CTF and penetration-testing requests to a local Saturn runtime (ctf@1, Docker sandbox), show progress in a sidebar terminal and report results back to the session. Requires the Saturn CLI, ctf@1 mode and Docker; it runs in full permission mode by default.",
+        "zh": "把 CTF 与渗透测试请求派发给本机 Saturn 运行时（ctf@1，Docker 沙箱），在侧栏终端显示进度并把结果回报到会话。需 Saturn CLI、ctf@1 模式与 Docker；默认以 full 权限模式运行。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-jointpilot-pool",
+      "title": {
+        "en": "JointPilot Pool",
+        "zh": "JointPilot 令牌池"
+      },
+      "description": {
+        "en": "Aggregate JointPilot (New API) access tokens so DSH can call models with them in batch, with automatic switching, balance display, current-token selection and Kimi K3 official parameters. Requires your own JointPilot tokens; the panel routes run on the host owner channel.",
+        "zh": "聚合 JointPilot（New API）访问令牌，让 DSH 批量用令牌调用模型，支持自动切换、余额显示、点选当前令牌与 Kimi K3 官方参数配置。需自备 JointPilot 令牌；面板接口走宿主用户专属通道。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-local-ocr-plus",
+      "title": {
+        "en": "Local OCR Plus",
+        "zh": "本地 OCR 增强"
+      },
+      "description": {
+        "en": "Offline text recognition with Windows.Media.Ocr: read local image files through the local_ocr tool and OCR images pasted in chat before injecting the text into the model context. Images outside the session workspace need user approval; no cloud or multimodal calls.",
+        "zh": "基于 Windows.Media.Ocr 的离线文字识别：用 local_ocr 工具读取本地图片，并在聊天框粘贴图片时自动 OCR 后把文本注入模型上下文。工作区外的图片需先获用户授权；不调用云端或多模态接口。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-landscape-adaptation",
+      "title": {
+        "en": "Landscape Adaptation",
+        "zh": "横屏适配技能"
+      },
+      "description": {
+        "en": "A knowledge skill for making mobile app, PWA and WebView shells usable in landscape: pick one of three architectures, then apply shell, layout, overlay, animation and verification steps with copy-ready templates and a pixel probe script. No tools and no file access outside the project.",
+        "zh": "把手机 App、PWA 与 WebView 套壳项目改造成横屏可用的知识型技能：先判定三种互斥架构，再按外壳、布局、覆盖层、动画与验证五步落地，附可复制模板与像素探针验收脚本。不含工具调用，不读写项目外的文件。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "wildcrane-dsh",
+      "title": {
+        "en": "WildCrane Studio",
+        "zh": "WildCrane 工作室"
+      },
+      "description": {
+        "en": "Build a personal AI studio from about 50 lines of STUDIO.md, with scoped skills, visual intermediate previews and review across desktop and phone. It pins WildCrane Runner 0.6.179 with a SHA-512 check and downloads it from the official npm registry only after explicit confirmation.",
+        "zh": "用约 50 行 STUDIO.md 搭出个人 AI 工作室，含专属 Skill、可视化中间 Preview 与跨设备审阅。固定 WildCrane Runner 0.6.179 并校验 SHA-512，仅在用户明确确认后从官方 npm 源下载。"
+      },
+      "category": "workflow"
     }
   ]
 }

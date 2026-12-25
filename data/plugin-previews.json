@@ -1727,6 +1727,186 @@
           "alt": "Air Glass settings row"
         }
       ]
+    },
+    "dsh-zhipu-coding-plan-mcp": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/huangluyu/dsh-zhipu-coding-plan-mcp/main/docs/screenshots/overview.png",
+          "alt": "智谱 Coding Plan MCP 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/huangluyu/dsh-zhipu-coding-plan-mcp/main/docs/screenshots/quota.png",
+          "alt": "智谱 Coding Plan MCP 界面 2"
+        }
+      ]
+    },
+    "@local/dsh-search-cli": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mrdear/agent-toolkit/f51d4a34cb28f1e98a9de0c9f7c7bc9b75b8b763/plugins/deepseek/dsh-search-cli/screenshots/search-fetch.png",
+          "alt": "联网搜索与网页抓取 界面 1"
+        }
+      ]
+    },
+    "@local/dsh-jd-price-v2": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mrdear/agent-toolkit/f51d4a34cb28f1e98a9de0c9f7c7bc9b75b8b763/plugins/deepseek/dsh-jd-price/screenshots/price-compare.png",
+          "alt": "京东淘宝天猫历史比价 界面 1"
+        }
+      ]
+    },
+    "dsh-system-files": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/rohit-bahuguna/dsh-toolkit/main/site/assets/screenshots/files.png",
+          "alt": "系统文件管理 界面 1"
+        }
+      ]
+    },
+    "dsh-system-terminal": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/rohit-bahuguna/dsh-toolkit/main/site/assets/screenshots/terminal.png",
+          "alt": "系统终端 界面 1"
+        }
+      ]
+    },
+    "dsh-task-mascot": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/sherconan/dsh-task-mascot/edc250998c83c5335212b4697c535dde4f7d684c/docs/store/01-live-reading.png",
+          "alt": "大肥鱼任务桌宠 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sherconan/dsh-task-mascot/edc250998c83c5335212b4697c535dde4f7d684c/docs/store/03-unlock-toast.png",
+          "alt": "大肥鱼任务桌宠 界面 2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sherconan/dsh-task-mascot/edc250998c83c5335212b4697c535dde4f7d684c/docs/store/04-allclear-wrapup.png",
+          "alt": "大肥鱼任务桌宠 界面 3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sherconan/dsh-task-mascot/edc250998c83c5335212b4697c535dde4f7d684c/docs/store/05-dex-panel.png",
+          "alt": "大肥鱼任务桌宠 界面 4"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sherconan/dsh-task-mascot/edc250998c83c5335212b4697c535dde4f7d684c/docs/store/06-settings-preview.png",
+          "alt": "大肥鱼任务桌宠 界面 5"
+        }
+      ]
+    },
+    "dsh-omnia": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Twofruitsgrape/dsh-omnia/main/assets/screenshots/overview.png",
+          "alt": "Omnia 多智能体协同 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Twofruitsgrape/dsh-omnia/main/assets/screenshots/team-picker.png",
+          "alt": "Omnia 多智能体协同 界面 2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Twofruitsgrape/dsh-omnia/main/assets/screenshots/agents.png",
+          "alt": "Omnia 多智能体协同 界面 3"
+        }
+      ]
+    },
+    "@local/dsh-opendesign-usage": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/WanderingEarth1/dsh-opendesign-usage/c1369c1a4c0a746fcdd53ef5f75dc484e071104c/docs/screenshots/sidebar-card.png",
+          "alt": "OpenDesign 用量 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/WanderingEarth1/dsh-opendesign-usage/c1369c1a4c0a746fcdd53ef5f75dc484e071104c/docs/screenshots/settings-overview.png",
+          "alt": "OpenDesign 用量 界面 2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/WanderingEarth1/dsh-opendesign-usage/c1369c1a4c0a746fcdd53ef5f75dc484e071104c/docs/screenshots/main-panel.png",
+          "alt": "OpenDesign 用量 界面 3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/WanderingEarth1/dsh-opendesign-usage/c1369c1a4c0a746fcdd53ef5f75dc484e071104c/docs/screenshots/model-visibility.png",
+          "alt": "OpenDesign 用量 界面 4"
+        }
+      ]
+    },
+    "dsh-plugin-christmas-tree": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/atencheung1986/dsh-plugin-christmas-tree/716313a4b857b5df50d9a93d60a59ed75e03dd6b/docs/preview.png",
+          "alt": "AI 工程师圣诞树 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/atencheung1986/dsh-plugin-christmas-tree/716313a4b857b5df50d9a93d60a59ed75e03dd6b/docs/preview-light.png",
+          "alt": "AI 工程师圣诞树 界面 2"
+        }
+      ]
+    },
+    "dsh-vice-timeline": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/a-big-fish/dsh-vice-timeline/main/assets/screenshot-1.png",
+          "alt": "Vice 时间线 界面 1"
+        }
+      ]
+    },
+    "dsh-rtp": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/huhu-awa/dsh-rtp/main/assets/screenshots/01-settings-presets.png",
+          "alt": "RTP 随机传送 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/huhu-awa/dsh-rtp/main/assets/screenshots/02-history-coordinates.png",
+          "alt": "RTP 随机传送 界面 2"
+        }
+      ]
+    },
+    "dsh-jointpilot-pool": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/d5859866-37ba-4268-9c3d-8f12b0de2403",
+          "alt": "JointPilot 令牌池 界面 1"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/b7dd0175-d1b5-4392-a577-a83304832b95",
+          "alt": "JointPilot 令牌池 界面 2"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/48cf03a1-341b-4189-a2e6-a50560a8be1f",
+          "alt": "JointPilot 令牌池 界面 3"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/8416f098-12b5-4334-9628-7d23f696843d",
+          "alt": "JointPilot 令牌池 界面 4"
+        }
+      ]
+    },
+    "dsh-landscape-adaptation": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/564ad39a-659e-4c4d-a364-cacf731fb913",
+          "alt": "横屏适配技能 界面 1"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/642ed69d-ed34-4f0e-aa98-ee14db9a38f8",
+          "alt": "横屏适配技能 界面 2"
+        }
+      ]
+    },
+    "wildcrane-dsh": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/wildcrane-ai/wildcrane/main/brand/readme/studio-md.png",
+          "alt": "WildCrane 工作室 界面 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wildcrane-ai/wildcrane/main/brand/readme/preview-chat.png",
+          "alt": "WildCrane 工作室 界面 2"
+        }
+      ]
     }
   }
 }
