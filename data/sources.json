@@ -24203,8 +24203,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Compare skill catalog and full-text sizes and put selected skills to sleep without restarting DSH.",
-        "zh": "比较技能常驻目录与完整正文的体积，可在不重启 DSH 的情况下休眠所选技能。"
+        "en": "Compare per-turn skill catalog and on-demand body sizes, diagnose overlap, truncation and name shadowing, inspect on-demand 30-day trigger metadata and AGENTS.md/CLAUDE.md rule references, lock protected skills, and put selected local skills to sleep without restarting DSH (with snapshot undo).",
+        "zh": "拆解技能每轮常驻目录与按需正文双体积，诊断描述重合、截断与同名遮蔽；支持按需查看近 30 天结构化触发记录（不检查、不回传聊天正文）与官方规则引用、本地保护锁，以及免重启常驻休眠与快照撤销。"
       }
     },
     {
