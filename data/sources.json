@@ -9455,7 +9455,7 @@
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Edit multilingual writing with narrative-anchoring lint, chunked long-form boards, and Frosted Glass Studio UI. Requires Python 3.10+.",
+        "en": "Edit multilingual writing with narrative-anchoring lint, chunked long-form boards, and Frosted Glass Studio UI. Compatible with DSH 0.3; requires Python 3.10+.",
         "zh": "多语言去 AI 润色、叙事衔接锚点诊断、长篇分块协作与透明毛玻璃 Studio 工作台，兼容 DSH 0.3。需要 Python 3.10+。"
       },
       "category": "skills"

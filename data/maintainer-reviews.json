@@ -16522,6 +16522,43 @@
       "reviewedAt": "2026-12-25T15:55:10.808Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-skill-slim",
+      "version": "0.3.1",
+      "integrity": "sha512-S16g4sI7V2YbZ6zlMs2VxuLDoj8zz0F32vYYqNZTYKs3qN4sE0gsjOEexjI7bASMlL+5EQvB93cv7sQ58jKIfQ==",
+      "repository": "https://github.com/fanyingnie2163663/dsh-skill-slim",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-26T13:16:27.190Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-panel-updater",
+      "version": "1.2.1",
+      "integrity": "sha512-w5Yi4kgtY/uW6xpTqd9OwDLnnQNtP9s3LUgU+pL/UWR4aB4wyPW+YOHUyVHnKZCpE+XeNUMgya7F52YS+OtxCQ==",
+      "repository": "https://github.com/setoya/dsh-panel-updater",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-26T13:16:27.190Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-advanced-human-writing",
+      "version": "0.6.0",
+      "integrity": "sha512-AoyxVK4dBK7PJmqSRrfUKc5hP8ilo4EDunJyNeM0JKUYEJ+Nlwsk6oQD2EDsucTB8z5OsXIlpllIrghlAow8RQ==",
+      "repository": "https://github.com/whh110112/human-writing-skills",
+      "source": {
+        "type": "git",
+        "commit": "bccdf9238971a16b6bca86897dadf315a619fb7f"
+      },
+      "reviewedAt": "2026-12-26T13:16:27.190Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }
