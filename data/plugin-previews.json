@@ -1915,6 +1915,34 @@
           "alt": "WildCrane 工作室 界面 2"
         }
       ]
+    },
+    "dsh-skill-slim": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-skill-slim/ad0a542e801d3b1576583112de5cedd3836b31a8/assets/readme/01-overview-light.png",
+          "alt": "总览工作台（浅色）：常驻目录与按需正文双体积、触发统计与技能清单"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-skill-slim/ad0a542e801d3b1576583112de5cedd3836b31a8/assets/readme/01-overview-dark.png",
+          "alt": "总览工作台（深色）：自动跟随系统配色与一键休眠减负"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-skill-slim/ad0a542e801d3b1576583112de5cedd3836b31a8/assets/readme/02-diagnostics-overlap.png",
+          "alt": "深度体检：触发描述重合、截断丢触发词与同名遮蔽链"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-skill-slim/ad0a542e801d3b1576583112de5cedd3836b31a8/assets/readme/03-drawer-trigger-rules.png",
+          "alt": "详情抽屉：近 30 天结构化触发记录、官方规则引用与保护锁"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-skill-slim/ad0a542e801d3b1576583112de5cedd3836b31a8/assets/readme/04-merged-family.png",
+          "alt": "双插件合体：与轻装插件版共享侧栏入口与切换器"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-skill-slim/ad0a542e801d3b1576583112de5cedd3836b31a8/assets/readme/05-sleep-undo.png",
+          "alt": "免重启常驻休眠确认与写前快照一键撤销"
+        }
+      ]
     }
   }
 }
