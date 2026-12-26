@@ -1943,6 +1943,90 @@
           "alt": "免重启常驻休眠确认与写前快照一键撤销"
         }
       ]
+    },
+    "dsh-bio-library": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/94786eee-0e19-4510-9bf8-4dfe83f772d2",
+          "alt": "Bio Library 论文界面"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/c01ee0ff-1ef3-4766-9a87-bc6d7103ca7c",
+          "alt": "Bio Library 论文工作台"
+        }
+      ]
+    },
+    "dsh-width-tiers": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/4cf35e95-4600-4e6e-af9c-159e5a03d587",
+          "alt": "对话宽度档位选择"
+        }
+      ]
+    },
+    "draft-canvas-dsh": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/chenzhao1221/draft-canvas-dsh/c1f5ea68d8af948df549bff863d3424ed997b937/docs/screenshots/dsh-web.png",
+          "alt": "DSH 网页右侧栏中的草稿画布"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/chenzhao1221/draft-canvas-dsh/c1f5ea68d8af948df549bff863d3424ed997b937/docs/screenshots/dsh-web-edit.png",
+          "alt": "在右侧栏编辑草稿与发回改动"
+        }
+      ]
+    },
+    "dsh-music-plus": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/xxyloker/DSH-music-plus/main/docs/screenshots/player-full.png",
+          "alt": "均衡器和播放列表"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/xxyloker/DSH-music-plus/main/docs/screenshots/player-main.png",
+          "alt": "音乐播放器主窗口"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/xxyloker/DSH-music-plus/main/docs/screenshots/player-minimized.png",
+          "alt": "最小化播放器"
+        }
+      ]
+    },
+    "@wuyuan/dsh-widget": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/selection.png",
+          "alt": "选中读数并追问"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/plot-compare.png",
+          "alt": "双曲线对比读数"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/binary-search.png",
+          "alt": "二分查找演示"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/scene-section.png",
+          "alt": "三维截面演示"
+        }
+      ]
+    },
+    "dsh-task-eta": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Esa-M-JZ/dsh-task-eta/16e1bf046bf2bcab69238febee248f0b2f2b0bed/docs/start.png",
+          "alt": "任务开始时预估用时"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Esa-M-JZ/dsh-task-eta/main/docs/fired.png",
+          "alt": "回看提醒到点"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Esa-M-JZ/dsh-task-eta/16e1bf046bf2bcab69238febee248f0b2f2b0bed/docs/done.png",
+          "alt": "任务完成后的耗时结算"
+        }
+      ]
     }
   }
 }

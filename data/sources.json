@@ -20453,24 +20453,24 @@
       }
     },
     {
-      "name": "@draft-canvas/host-dsh",
-      "category": "interface",
+      "name": "draft-canvas-dsh",
+      "version": "0.1.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/chenzhao1221/draft-canvas-dsh",
+        "commit": "c1f5ea68d8af948df549bff863d3424ed997b937",
+        "integrity": "sha512-4MPRrXJ2FGqevneiSlyakLDeemBKGSwdrlIQ7jcR18UG6abaZ4+K9XFf1g9M0G8HyWqytc22hpY5A2W06ymSpg==",
+        "publishedAt": "2026-12-25T18:53:20.000Z"
+      },
       "title": {
         "en": "Draft Canvas",
         "zh": "Draft Canvas 草稿画布"
       },
       "description": {
-        "en": "Edit and compare AI drafts in the DSH session sidebar. Windows Desktop, verified by the author on DSH 0.2.2-rc.3.",
-        "zh": "在 DSH 会话侧栏修改 AI 草稿、比较版本，并主动把改稿发回会话。作者验证环境为 Windows 桌面版 DSH 0.2.2-rc.3。"
+        "en": "Edit assistant drafts in the session sidebar, annotate selections and review changes hunk by hunk. Unsent working copies are stored in the browser. Requires Node 20 or newer.",
+        "zh": "在会话侧栏编辑助手草稿、划词批注并逐段比较修改。未发送的工作副本保存在浏览器。需 Node 20 或以上。"
       },
-      "version": "0.1.1",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/chenzhao1221/draft-canvas-kiro-crew",
-        "commit": "00aa67ebde57524a5a9a555a4f4bca6b7c88b85f",
-        "integrity": "sha512-K7EElscD4mXcXjgU38mIHuSAVtgtw8Q0dMeFrTaIKHC5VicX+2YBBhiJmFfTi53hDoh1THbFZfJNd6NBR4iI0w==",
-        "publishedAt": "2026-11-28T19:29:03Z"
-      }
+      "category": "interface"
     },
     {
       "name": "dsh-plugin-feishu-prompt-library",
@@ -23303,8 +23303,8 @@
         "zh": "DSH Widget 交互图表"
       },
       "description": {
-        "en": "Explore interactive plots, algorithms, mind maps, formulas and 3D scenes in chat. Add readings to a follow-up draft. Generated programs run in a client-side sandbox. Automatic fixes and retries may cost extra tokens. Requires Node 20+. Tested on macOS.",
-        "zh": "在对话里操作曲线、算法演示、思维导图和三维场景，查看公式，带着读数起草追问。模型生成的程序在客户端沙箱运行。自动纠错或补图可能增加模型调用费用。需 Node 20 以上，已在 macOS 验证。"
+        "en": "Explore interactive plots, algorithm demos, mind maps, formulas and 3D scenes. Add readings to a follow-up draft. Generated programs run in a client-side sandbox. Automatic fixes may use extra model calls. Requires Node 20+. Uses the custom MITNC-1.0 license, which excludes Anthropic and related parties as defined in the license.",
+        "zh": "在对话里操作曲线、算法演示、思维导图和三维场景，查看公式，并把读数加入追问草稿。生成式程序在客户端沙箱运行，自动纠错可能增加模型调用。需 Node 20 以上。采用自定义 MITNC-1.0 许可，排除许可所定义的 Anthropic 及关联方。"
       },
       "category": "interface"
     },
@@ -24493,21 +24493,21 @@
     },
     {
       "name": "coderef-dsh",
-      "version": "6.6.3",
+      "version": "6.6.9",
       "source": {
         "type": "git",
         "url": "https://github.com/keaizuizui/Coderef-Dsh",
-        "commit": "f516cdbc040c583cb1fc7170e425d7c428e64a76",
-        "integrity": "sha512-sJGM7ungsGfe4Qw1zUfPS8B/H/QWnGScXUhfayOSTCi74WydaKglkIKVKh7KKtQL80K/L6+gJR/96msM5Hvt9w==",
-        "publishedAt": "2026-12-25T10:50:30.000Z"
+        "commit": "90428e818d6df2c30128ff71ee47c61a0c5c98b1",
+        "integrity": "sha512-iFJzDSE+hgvelSexx8FQ0sMVcKeX7D1Oy1qycjV+0EYruHLY2FZ5Qt4jmIbK+S+LteZlSj38NaU77Ew6hX1oig==",
+        "publishedAt": "2026-12-26T12:42:29.000Z"
       },
       "title": {
         "en": "CodeRef",
         "zh": "CodeRef 代码治理"
       },
       "description": {
-        "en": "Always-on code governance: deterministic static audits, change guards and intent guardrails that run after each turn, with a sidebar health report. Uses the custom LicenseRef-CodeRef-DSH licence (free for internal use, no resale or embedding in competing products), not an OSI licence. Requires Node 24 and Python 3.10+.",
-        "zh": "常驻代码治理：回合结束自动跑纯静态确定性审计、变更守卫与意图护栏，并在侧栏给出工程体检报告。使用自定义 LicenseRef-CodeRef-DSH 许可（企业内部自用免费，禁止转卖或嵌入竞品），非 OSI 标准协议。需 Node 24 与 Python 3.10+。"
+        "en": "Always-on code governance: deterministic static audits, change guards and intent guardrails that run after each turn, with a sidebar health report. Uses the custom LicenseRef-CodeRef-DSH licence (free for internal use, no resale or embedding in competing products), not an OSI licence. Requires Node 24 and Python 3.10+. Supports DSH 0.2.3+, 0.3 prereleases onward within the 0.3 series, and 0.4.0-alpha.1.",
+        "zh": "常驻代码治理：回合结束自动跑纯静态确定性审计、变更守卫与意图护栏，并在侧栏给出工程体检报告。使用自定义 LicenseRef-CodeRef-DSH 许可（企业内部自用免费，禁止转卖或嵌入竞品），非 OSI 标准协议。需 Node 24 与 Python 3.10+。 支持 0.2.3 起的 DSH 0.2 系列、0.3 系列和 0.4.0-alpha.1。"
       },
       "category": "development"
     },
@@ -24624,15 +24624,7 @@
       "category": "providers"
     },
     {
-      "name": "dsh-singing-studio",
-      "version": "0.2.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/XiaoZheBrother/dsh-singing-studio",
-        "commit": "89ac82277bc8f70053051c48cce2cb3c08c1f47a",
-        "integrity": "sha512-Bjnlx+OON45mLz4QzhtGSvGPtGZEfcPr4P4ShyskSOvC+mpRp5LwdmattWhBFL5VAIGeGuxsn4RVuxAIezMc+g==",
-        "publishedAt": "2026-12-24T16:33:03.000Z"
-      },
+      "name": "@xiaozhebrother/dsh-singing-studio",
       "title": {
         "en": "Singing Studio",
         "zh": "AI 试唱工作台"
@@ -24644,55 +24636,31 @@
       "category": "tools"
     },
     {
-      "name": "dsh-reaction-studio",
-      "version": "0.1.0-alpha.6",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/XiaoZheBrother/dsh-reaction-studio",
-        "commit": "e9cba70dec1424fe18c6a32b2f410d8b09111e36",
-        "integrity": "sha512-At4THe9uGMiPanwR1VDIYzb5xo4HfdRLcJYAm8e+Q9mVdVAVAFoa8qcDSJU8S7BZ0MzeFu5FwOfBV6G4N5ShdQ==",
-        "publishedAt": "2026-12-14T01:58:53.000Z"
-      },
+      "name": "@xiaozhebrother/dsh-reaction-studio",
       "title": {
         "en": "Reaction Studio",
         "zh": "陪看视频工作台"
       },
       "description": {
-        "en": "Let the agent decide when to speak or pause while following a story, and render an offline reaction video with voice, subtitles and Live2D. Requires a local media environment plus your own video and character assets.",
-        "zh": "让智能体跟随剧情自主决定开口或暂停，并离线合成带配音、字幕和 Live2D 的陪看视频。需本地媒体处理环境，并自备视频及角色素材。"
+        "en": "Let the agent decide when to speak or pause while following a story, and render an offline reaction video with voice, subtitles and Live2D. Requires a local media environment plus your own video and character assets. Requires @xiaozhebrother/dsh-live-studio in the same profile.",
+        "zh": "让智能体跟随剧情自主决定开口或暂停，并离线合成带配音、字幕和 Live2D 的陪看视频。需本地媒体处理环境，并自备视频及角色素材。 需在同一 profile 安装 @xiaozhebrother/dsh-live-studio。"
       },
       "category": "tools"
     },
     {
-      "name": "dsh-game-agent",
-      "version": "0.1.0-alpha.6",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/XiaoZheBrother/dsh-game-agent",
-        "commit": "b684bc457b0473ab212c3bd9a338ef0e562004bd",
-        "integrity": "sha512-s7M+fCAjfNdZKReur+ALpi73dvCipT8r+aCOWQ9K2+3PPvmywWtrznWoV4xH+gumUAtR/ZYpXpC292SORO8Ovg==",
-        "publishedAt": "2026-12-23T05:12:38.000Z"
-      },
+      "name": "@xiaozhebrother/dsh-game-agent",
       "title": {
         "en": "Game Agent",
         "zh": "游戏智能体"
       },
       "description": {
-        "en": "Let several agents cooperate in a web game through an adapter, respond to audience commands and review the results. Requires a compatible web game interface, your own game assets and the dsh-live-studio package.",
-        "zh": "通过网页游戏适配器让多个智能体协作操作、响应观众指令并复盘结果。需兼容的网页游戏接口、自备游戏资源，并依赖 dsh-live-studio 包。"
+        "en": "Let several agents cooperate in a web game through an adapter, respond to audience commands and review the results. Requires a compatible web game interface, your own game assets. Requires @xiaozhebrother/dsh-live-studio in the same profile.",
+        "zh": "通过网页游戏适配器让多个智能体协作操作、响应观众指令并复盘结果。需兼容的网页游戏接口、自备游戏资源。 需在同一 profile 安装 @xiaozhebrother/dsh-live-studio。"
       },
       "category": "tools"
     },
     {
-      "name": "dsh-live-studio",
-      "version": "0.2.0-alpha.6",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/XiaoZheBrother/dsh-live-studio",
-        "commit": "099dafa61c7985b6f464d9174dfd125b323ffe34",
-        "integrity": "sha512-kz0zLuih9VlkDf3qqbMZ3iLYDCOtG2O3DtLnV3aGq1PSnVtMYUgCBVT7UvZsD0RVWEbq3je2e4knM5KeCYNdjA==",
-        "publishedAt": "2026-12-23T05:12:38.000Z"
-      },
+      "name": "@xiaozhebrother/dsh-live-studio",
       "title": {
         "en": "Live Studio",
         "zh": "直播弹幕工作台"
@@ -24704,15 +24672,7 @@
       "category": "tools"
     },
     {
-      "name": "dsh-agent-growth",
-      "version": "0.3.1",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/XiaoZheBrother/dsh-agent-growth",
-        "commit": "0e5365410d90a5c98199a5a7aef56d69c32e8707",
-        "integrity": "sha512-/LoLuw302LPV/wffxEMs/h92vdStc5BkxyI47cikcvna84MYD+gFrkGmWZyMZI/kpOqH53k5vaj//luyUJXJGg==",
-        "publishedAt": "2026-12-14T01:58:53.000Z"
-      },
+      "name": "@xiaozhebrother/dsh-agent-growth",
       "title": {
         "en": "Agent Growth",
         "zh": "智能体成长"
@@ -24928,6 +24888,156 @@
       "description": {
         "en": "Build a personal AI studio from about 50 lines of STUDIO.md, with scoped skills, visual intermediate previews and review across desktop and phone. It pins WildCrane Runner 0.6.179 with a SHA-512 check and downloads it from the official npm registry only after explicit confirmation.",
         "zh": "用约 50 行 STUDIO.md 搭出个人 AI 工作室，含专属 Skill、可视化中间 Preview 与跨设备审阅。固定 WildCrane Runner 0.6.179 并校验 SHA-512，仅在用户明确确认后从官方 npm 源下载。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-bio-library",
+      "title": {
+        "en": "Bio Library",
+        "zh": "Bio Library 论文文献库"
+      },
+      "description": {
+        "en": "Organize, annotate and read papers in DSH. The slim package downloads the Windows Python/ONNX runtime and optional embedding model from Settings on demand.",
+        "zh": "在 DSH 中整理、标注和精读论文。Windows Python/ONNX 运行时和可选的向量模型在设置中按需下载。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "@xiaozhebrother/dsh-bilibili-dafeiyu",
+      "title": {
+        "en": "Bilibili Dafeiyu",
+        "zh": "B 站大肥鱼"
+      },
+      "description": {
+        "en": "Connect DSH to Bilibili browsing, video and creator workflows. Configure the workbench and sign in from an authenticated DSH session. The workbench requires the host request-authorization API. Tested by the author on DSH 0.2.1-rc.5 on Windows.",
+        "zh": "在 DSH 中浏览 B 站视频并使用创作工作台。请在已登录的 DSH 内配置并扫码，工作台依赖宿主请求鉴权接口。作者在 Windows 的 DSH 0.2.1-rc.5 上验证。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-width-tiers",
+      "title": {
+        "en": "Width Tiers",
+        "zh": "对话宽度档位"
+      },
+      "description": {
+        "en": "Switch among standard, medium, wide, extra-wide and full-width chat layouts. Set an exact custom width or reuse a width set by dragging.",
+        "zh": "在标准、中等、宽、超宽和全宽之间切换，也可精确输入自定义宽度或沿用拖拽设置。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-region-screenshot",
+      "title": {
+        "en": "Region Screenshot",
+        "zh": "区域截图"
+      },
+      "description": {
+        "en": "Select a screen region from the composer menu and add it as a PNG attachment. Includes an option to hide the DSH window during capture. Windows desktop only.",
+        "zh": "从输入框菜单框选屏幕区域并添加 PNG 附件，可在截图时临时隐藏 DSH 窗口。仅支持 Windows 桌面版。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-music-plus",
+      "title": {
+        "en": "DSH Music Plus",
+        "zh": "DSH Music Plus"
+      },
+      "description": {
+        "en": "Play local music with playlists and a ten-band equalizer in the DSH sidebar. The host can scan configured music directories. WMA and raw AAC transcoding needs ffmpeg.",
+        "zh": "在 DSH 侧栏播放本地音乐，支持播放列表和十段均衡器。宿主可扫描已配置的音乐目录；WMA 和裸 AAC 转码需要 ffmpeg。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-voice-duplex",
+      "title": {
+        "en": "Voice Duplex",
+        "zh": "Voice Duplex 语音对话"
+      },
+      "description": {
+        "en": "Use microphone silence detection to send speech automatically and interrupt replies by speaking. Requires the official DeepSeek read-aloud and voice-input plugins plus a DeepSeek account or API key. Speech uses DeepSeek cloud services.",
+        "zh": "开启后通过麦克风静音检测自动发送语音识别结果，也可插话打断朗读。需官方语音朗读、语音输入插件及 DeepSeek 账号或 API Key，语音由 DeepSeek 云端处理。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-ypm-reply",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/JackAtlas00/dsh-ypm-reply",
+        "commit": "3dc1b69cdb0e380fa4bf1b81dbe98f92c3a1d2c7",
+        "integrity": "sha512-Rv/GYURv6w9zve40pXRoVa/9zUaW/9lwyTkJmMm2zWgo16dPc/ytOFnMQfJlS1j+DNKETTzmYlaChKT5ijsPRQ==",
+        "publishedAt": "2026-12-26T07:47:31.000Z"
+      },
+      "title": {
+        "en": "YPM Reply",
+        "zh": "哈克回函"
+      },
+      "description": {
+        "en": "Draft tactful Chinese replies to difficult workplace requests, with a ready-to-send version and alternative tones. Uses the current DSH model. Clipboard access is optional and requested by the user.",
+        "zh": "为职场派活起草得体的中文回函，提供可发送稿和不同语气的备选。使用 DSH 当前模型，按用户明确指令才读取剪贴板。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "dsh-media-mentions",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/JeffNNXX/dsh-media-mentions",
+        "commit": "e2e00dd4f216f9a17015438dc165cd6a82b6f02e",
+        "integrity": "sha512-oUu1L5CtpoVt1nFbUWT2WGTIjhpm0bqd6CyrEtzW+e1B+SPQU7TnIfm8WpcVOACN5f0sLd1c5Ty6Hm1cQXQwsA==",
+        "publishedAt": "2026-12-26T10:58:34.000Z"
+      },
+      "repositoryReview": {
+        "url": "https://github.com/JeffNNXX/dsh-media-mentions",
+        "version": "0.1.0",
+        "commit": "e2e00dd4f216f9a17015438dc165cd6a82b6f02e",
+        "integrity": "sha512-oUu1L5CtpoVt1nFbUWT2WGTIjhpm0bqd6CyrEtzW+e1B+SPQU7TnIfm8WpcVOACN5f0sLd1c5Ty6Hm1cQXQwsA=="
+      },
+      "title": {
+        "en": "Media Mentions",
+        "zh": "原生媒体引用"
+      },
+      "description": {
+        "en": "Stage workspace audio and images selected with @ as native attachments in supported Codex sessions. Each attachment can remain a path reference. Outside-workspace files require confirmation; sent media goes to the selected model provider.",
+        "zh": "在受支持的 Codex 会话中，把用 @ 选中的工作区音频和图片加入原生附件，也可逐项改为仅路径。工作区外文件需确认，发送的媒体会交给当前模型服务商。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-system-code",
+      "title": {
+        "en": "DSH Code",
+        "zh": "DSH Code 工作区编辑器"
+      },
+      "description": {
+        "en": "Open a workspace editor in DSH with Monaco, search and replace, Git changes, terminal reuse and file previews. Git network actions use your configured remotes and credentials. Supports DSH releases from 0.2.2-rc.5 up to, but excluding, 0.3.0.",
+        "zh": "在 DSH 内打开 Monaco 工作区编辑器，支持搜索替换、Git 变更、复用终端和文件预览。Git 联网操作使用已配置的远端和凭据。支持 DSH 0.2.2-rc.5 起的 0.2 系列版本。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-task-eta",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Esa-M-JZ/dsh-task-eta",
+        "commit": "16e1bf046bf2bcab69238febee248f0b2f2b0bed",
+        "integrity": "sha512-AyrX+/GX6U9n8MAsn9iXMXmE8KEjid6ARADitav3MuLi62AzSVy6MPrSp1g5YKXjswTlgvn2GtFWL1Us0LjSIg==",
+        "publishedAt": "2026-12-26T13:31:09.000Z"
+      },
+      "title": {
+        "en": "Task ETA",
+        "zh": "任务预计与提醒"
+      },
+      "description": {
+        "en": "Estimate turn duration from recent runs, show progress and set a check-back reminder. Requires dsh-work-status. Desktop notifications depend on browser permission, and the host chime uses Windows system sounds.",
+        "zh": "根据近期执行记录估算任务用时，显示进度并可设置回看提醒。需搭配 dsh-work-status。桌面通知取决于浏览器授权，宿主响铃使用 Windows 系统提示音。"
       },
       "category": "workflow"
     }
