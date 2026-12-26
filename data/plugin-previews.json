@@ -280,12 +280,20 @@
     "dsh-panel-updater": {
       "screenshots": [
         {
-          "url": "https://github.com/user-attachments/assets/4f5d9e7d-2301-4ef5-b084-092466116dfa",
-          "alt": "插件来源与更新面板"
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0942112875b4c1af82c9485835774a521ec1d679/docs/previews/v1.2.0-restore-points.png",
+          "alt": "界面示意：恢复点列表显示版本、文件数、配置声明与哈希校验状态，可还原、再次还原或删除"
         },
         {
-          "url": "https://github.com/user-attachments/assets/e1f1c802-0505-43d2-bcf7-03b3833ead95",
-          "alt": "选择并导入同步项"
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0942112875b4c1af82c9485835774a521ec1d679/docs/previews/v1.2.0-batch-progress.png",
+          "alt": "界面示意：批量升级逐项显示进度，可停止后续并保留已完成项目的恢复点"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0942112875b4c1af82c9485835774a521ec1d679/docs/previews/v1.1.8-self-update-offer.png",
+          "alt": "界面示意：npm 安装的更新器在详情中提供更新并重载，也可暂缓单个版本"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/setoya/dsh-panel-updater/0942112875b4c1af82c9485835774a521ec1d679/docs/previews/v1.1.8-self-update-updated.png",
+          "alt": "界面示意：自更新完成并载入新版本后，状态与页脚显示实际运行版本"
         }
       ]
     },
