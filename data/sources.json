@@ -9442,21 +9442,21 @@
     },
     {
       "name": "dsh-advanced-human-writing",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "source": {
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
-        "commit": "bccdf9238971a16b6bca86897dadf315a619fb7f",
-        "integrity": "sha512-AoyxVK4dBK7PJmqSRrfUKc5hP8ilo4EDunJyNeM0JKUYEJ+Nlwsk6oQD2EDsucTB8z5OsXIlpllIrghlAow8RQ==",
-        "publishedAt": "2026-12-16T11:47:48Z"
+        "commit": "3a869bda7fd7683aff7d407999d2c323786a442c",
+        "integrity": "sha512-Nh/izEqvxlsPQ1bNvc1LSPX9RwxSh9W88fJpmwcX4SD4CisDVAiYylxKjhZTemYiF78oVMfw6ATc5ZjM2Cwr5w==",
+        "publishedAt": "2026-12-27T12:39:50Z"
       },
       "title": {
         "en": "Advanced Human Writing",
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Edit multilingual writing with narrative-anchoring lint, chunked long-form boards, and Frosted Glass Studio UI. Compatible with DSH 0.3; requires Python 3.10+.",
-        "zh": "多语言去 AI 润色、叙事衔接锚点诊断、长篇分块协作与透明毛玻璃 Studio 工作台，兼容 DSH 0.3。需要 Python 3.10+。"
+        "en": "Edit multilingual writing with narrative-anchoring lint, chunked long-form boards, and an 8-language Frosted Glass Studio UI. Compatible with DSH 0.3/0.4; requires Python 3.10+.",
+        "zh": "多语言去 AI 润色、叙事衔接锚点诊断、长篇分块协作与 8 语透明毛玻璃 Studio 工作台，兼容 DSH 0.3/0.4。需要 Python 3.10+。"
       },
       "category": "skills"
     },
