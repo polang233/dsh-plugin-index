@@ -25040,6 +25040,109 @@
         "zh": "根据近期执行记录估算任务用时，显示进度并可设置回看提醒。需搭配 dsh-work-status。桌面通知取决于浏览器授权，宿主响铃使用 Windows 系统提示音。"
       },
       "category": "workflow"
+    },
+    {
+      "name": "dsh-omp-search",
+      "title": {
+        "en": "DSH OMP Search",
+        "zh": "DSH OMP 多源搜索"
+      },
+      "description": {
+        "en": "Search public web pages across seven sources, with automatic fallback, per-engine cooldowns, domain filters and source tracking. Public queries are sent to external search services, and paid sources need separate configuration. Requires Node >=22.22 and DSH ^0.3.0-rc.4.",
+        "zh": "在七个来源中搜索公开网页，支持自动回退、逐引擎冷却、域名过滤和结果来源追踪。公开查询会发往外部搜索服务，付费源需单独配置。需要 Node >=22.22，DSH ^0.3.0-rc.4。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-deepseek-import",
+      "title": {
+        "en": "DeepSeek Chat Import",
+        "zh": "DeepSeek 对话导入"
+      },
+      "description": {
+        "en": "Import selected DeepSeek web chats as resumable DeepSeek Harness sessions, from chats captured by the companion Edge extension or from an official deepseek_data v3 ZIP. Keeps edit branches and captured attachments, and adds session move, delete and doctor commands. The Edge extension is installed separately. Supports DSH >=0.2.2-rc.3 <0.4.0-0 and Node >=22.",
+        "zh": "把选定的 DeepSeek 网页对话导入为可继续的 DeepSeek Harness 会话，来源可以是配套 Edge 扩展抓取的对话，或官方 deepseek_data v3 ZIP。保留编辑分支和已抓取的附件，并提供会话迁移、删除和体检命令。Edge 扩展需另行安装。支持 DSH >=0.2.2-rc.3 <0.4.0-0，Node >=22。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-dclilt",
+      "title": {
+        "en": "DClilt",
+        "zh": "DClilt"
+      },
+      "description": {
+        "en": "Let an agent write, edit and sing songs from a local song library, including imported MIDI scores. DeepSeek Harness is one supported host. A public-domain Twinkle Twinkle Little Star example is included. Requires Node >=22.19 and DSH >=0.2.0-rc.2 <0.4.0-0.",
+        "zh": "让助手根据本地曲库写歌、改歌和演唱，也可以导入 MIDI 乐谱。DeepSeek Harness 是支持的宿主之一。内置公有领域示例曲《小星星》。需要 Node >=22.19，DSH >=0.2.0-rc.2 <0.4.0-0。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@local/ai-roadmap",
+      "version": "0.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Flinco666/visible-git",
+        "commit": "f9cc5d8f02b7be940a0d3b07fb5b80a990b5a0ec",
+        "integrity": "sha512-h2Mehw9inANyobTyNFy61UhaBQPTxcUUgLr5evAWForxLnW2yDr2MXSR8YjSQHYUvXfWm4yCAZG5JHkklnoliw==",
+        "publishedAt": "2026-12-26T03:53:03.000Z"
+      },
+      "title": {
+        "en": "Visible Git",
+        "zh": "Visible Git"
+      },
+      "description": {
+        "en": "Split a request into dependent Git branches, develop them in separate worktrees, and track progress on a roadmap. Branch agents report results and audits to the main conversation for review and merge. Alpha release; package version 0.3.0.",
+        "zh": "把需求拆成有依赖关系的 Git 分支，在独立 worktree 中并行开发，并在路线图上追踪进度。分支 Agent 把阶段成果和审计结果汇报到主对话，供验收与合并。当前为 Alpha，包版本 0.3.0。"
+      },
+      "category": "development",
+      "repositoryReview": {
+        "version": "0.3.0",
+        "integrity": "sha512-h2Mehw9inANyobTyNFy61UhaBQPTxcUUgLr5evAWForxLnW2yDr2MXSR8YjSQHYUvXfWm4yCAZG5JHkklnoliw==",
+        "commit": "f9cc5d8f02b7be940a0d3b07fb5b80a990b5a0ec",
+        "url": "https://github.com/Flinco666/visible-git"
+      }
+    },
+    {
+      "name": "@tokenrhythm/dsh-jev-router",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/TokenRhythm/jev-router",
+        "commit": "d1f6753ff1656f16659d13acdf37651f874e6831",
+        "path": "adapters/dsh",
+        "integrity": "sha512-jrt7K9N8l2v3RQeBgPDCUlyxTDUEhu4QIdAoPhAUMaxtek2sSBzNaDB24aKzs5aqiQxHvz6qLt6xPibnyRjVig==",
+        "publishedAt": "2026-12-26T15:25:18.000Z"
+      },
+      "title": {
+        "en": "JEV Router",
+        "zh": "JEV Router"
+      },
+      "description": {
+        "en": "Add a selectable JEV Auto model that, after explicit opt-in, sends a clipped current task to TokenRhythm billed JEV API and dispatches to a configured model from an existing provider. Requires a user-owned API key. Tested with DSH 0.3.0-rc.4.",
+        "zh": "提供可选的 JEV Auto 模型。明确启用后，会把截取的当前任务发送到基元律动的计费 JEV API，再交给现有供应商中已配置的模型。需要自备 API 密钥。已在 DSH 0.3.0-rc.4 测试。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-interactive-toast",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Hungry-M/dsh-interactive-toast",
+        "commit": "0bd9af16362fb0d84a13edf2635938883871b7e7",
+        "integrity": "sha512-mrgJlS8rQy4ZFf3eZDxJwVkldYAqKBFDRB16lGZXQ8Ltuslaye4KIQ7pqeHVIP/jrUBrhHO/8lEsMy51Gf0RCQ==",
+        "publishedAt": "2026-12-26T15:09:14.000Z"
+      },
+      "title": {
+        "en": "DSH Interactive Toast",
+        "zh": "DSH Interactive Toast"
+      },
+      "description": {
+        "en": "Show interactive Windows notifications for DeepSeek Harness, so you can reply in the original session, handle a short approval, or open a question reminder. Targets Windows 10/11 x64 and DSH Desktop 0.3.0-rc.3 and rc.4. The first start compiles a local helper with .NET Framework. Notification previews can appear on the lock screen.",
+        "zh": "为 DeepSeek Harness 显示可交互的 Windows 通知，可在原会话中回复、处理简短授权，或打开提问提醒。面向 Windows 10/11 x64，以及 DSH Desktop 0.3.0-rc.3 和 rc.4。首次启动会用本机 .NET Framework 编译辅助程序。通知预览可能出现在锁屏上。"
+      },
+      "category": "integrations"
     }
   ]
 }
