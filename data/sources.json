@@ -25040,6 +25040,18 @@
         "zh": "根据近期执行记录估算任务用时，显示进度并可设置回看提醒。需搭配 dsh-work-status。桌面通知取决于浏览器授权，宿主响铃使用 Windows 系统提示音。"
       },
       "category": "workflow"
+    },
+    {
+      "name": "dsh-pixel-atlas",
+      "title": {
+        "en": "Pixel Atlas",
+        "zh": "像素星图"
+      },
+      "description": {
+        "en": "Search for pixel art in English or Chinese from the sidebar. Pick a sample set or send your query to pixelatlas.org in a new tab to find similar sprites and export PNGs.",
+        "zh": "在侧栏用中文或英文找像素素材。点选示例或提交搜索词后，新标签页会打开像素星图官网，可找相似素材、换画风和导出 PNG。"
+      },
+      "category": "tools"
     }
   ]
 }

@@ -16781,6 +16781,18 @@
       "reviewedAt": "2026-12-26T14:27:20.049Z",
       "scope": "static-security",
       "record": "docs/reviews/review-policy.md"
+    },
+    {
+      "name": "dsh-pixel-atlas",
+      "version": "0.1.0",
+      "integrity": "sha512-WjPfEc47BXUUt0OaPMgF55bMDBvbLcha00nTQVRbURNVrUeUk1ZHasFnYn+V5Oh0e0yl+2kWQLFhTeoAh/0YSg==",
+      "repository": "https://github.com/polang233/pixel-atlas",
+      "source": {
+        "type": "npm"
+      },
+      "reviewedAt": "2026-12-28T13:10:08.422Z",
+      "scope": "static-security",
+      "record": "docs/reviews/review-policy.md"
     }
   ]
 }

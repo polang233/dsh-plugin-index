@@ -2027,6 +2027,14 @@
           "alt": "任务完成后的耗时结算"
         }
       ]
+    },
+    "dsh-pixel-atlas": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/polang233/pixel-atlas/3069d65db4a007c3f709c407845a1f573729d58c/docs/screenshots/dsh-panel.png",
+          "alt": "像素星图在 DSH 侧栏中的双语搜索和四组像素素材预览"
+        }
+      ]
     }
   }
 }
