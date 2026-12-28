@@ -4,11 +4,17 @@
 
 ### English
 
-- Accept DSH 0.3 and 0.4 in `engines.dsh` (the 0.5.2 changes already supported 0.3).
+- Open Market now declares support for DSH 0.3 and 0.4. If the tab disappeared after upgrading DSH, update Open Market through the built-in plugin manager and restart.
+- Search by author or GitHub account. When no byline is available, cards show the repository account.
+- Each repository gets one spot on the star leaderboard. All plugins remain available in search and the full catalog.
+- Git plugin details link to the README at the listed commit, including packages in subdirectories.
 
 ### 中文
 
-- `engines.dsh` 接受 DSH 0.3 与 0.4（0.5.2 的改动已支持 0.3）。
+- 兼容声明已覆盖 DSH 0.3 和 0.4。升级 DSH 后找不到开放市场时，请通过内置插件管理器更新开放市场并重启。
+- 支持按作者名或 GitHub 账号搜索。没有署名时，卡片会显示仓库账号。
+- 星数榜每个仓库只占一席，搜索和完整目录仍保留所有插件。
+- Git 插件详情可直接打开收录版本的 README，支持仓库子目录。
 
 ## 0.5.2
 

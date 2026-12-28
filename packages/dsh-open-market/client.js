@@ -290,7 +290,7 @@ window.__ModuleLoader__.load({
       try {
         const url = new URL(repositoryOf(entry));
         const match = /^\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url.pathname);
-        return url.protocol === 'https:' && url.hostname === 'github.com' && !url.username && !url.password && match ? match[1] + '/' + match[2] : null;
+        return url.protocol === 'https:' && url.host === 'github.com' && !url.username && !url.password && match ? match[1] + '/' + match[2] : null;
       } catch { return null; }
     }
     async function detailText(response, limit) {
@@ -1153,9 +1153,9 @@ window.__ModuleLoader__.load({
       today: '今日推荐', recommended: '智能推荐', popular: '最受欢迎', trending: '增长最快',
       newest: '最新发布', health: '插件管理',
       todayHint: '每天更新，按点赞和推荐加权', recommendedHint: '近期活跃，也留位置给新收录的插件', popularHint: '按近期点赞',
-      rankings: '排行榜', rankingsHint: '点赞和星数，各看前几名', rankingsRange: '第 {start}–{end} 名', rankingsMore: '展开前 {count} 名', rankingsLess: '收起', starred: '星数最多', starredHint: 'GitHub star 总数',
+      rankings: '排行榜', rankingsHint: '点赞和星数，各看前几名', rankingsRange: '第 {start}–{end} 名', rankingsMore: '展开前 {count} 名', rankingsLess: '收起', starred: '星数最多', starredHint: '每个 GitHub 仓库只列一个插件',
       trendingHint: '近 7 天下载增长', newestHint: '按发布时间', stars: 'GitHub star {count}',
-      close: '关闭', homepage: '主页', sourceCode: '源码', marketPage: '在开放插件市场网站查看',
+      close: '关闭', homepage: '主页', sourceCode: '源码', readme: '此版本说明', marketPage: '在开放插件市场网站查看',
       copy: '复制', copied: '已复制', installCommand: '安装命令', likeCount: '点赞 {count}',
       otherVersions: '其他版本', versionsLoading: '正在读取版本…', versionsFailed: '版本列表读取失败',
       versionsHelp: '其他 npm 版本未经过本站审查；兼容范围由作者声明，安装时由 DSH 检查。',
@@ -1229,9 +1229,9 @@ window.__ModuleLoader__.load({
       today: 'Today’s picks', recommended: 'Recommended', popular: 'Most popular', trending: 'Fastest growing',
       newest: 'Newly published', health: 'Manage plugins',
       todayHint: 'Daily, weighted by likes and recommendations', recommendedHint: 'Active plugins, with room for new listings', popularHint: 'By recent likes',
-      rankings: 'Leaderboards', rankingsHint: 'The leaders by likes and stars', rankingsRange: 'Ranks {start}–{end}', rankingsMore: 'Show top {count}', rankingsLess: 'Show fewer', starred: 'Most stars', starredHint: 'Total GitHub stars',
+      rankings: 'Leaderboards', rankingsHint: 'The leaders by likes and stars', rankingsRange: 'Ranks {start}–{end}', rankingsMore: 'Show top {count}', rankingsLess: 'Show fewer', starred: 'Most stars', starredHint: 'One plugin per GitHub repository',
       trendingHint: '7-day download growth', newestHint: 'By publication date', stars: '{count} GitHub stars',
-      close: 'Close', homepage: 'Homepage', sourceCode: 'Source code', marketPage: 'View on Open Plugin Market',
+      close: 'Close', homepage: 'Homepage', sourceCode: 'Source code', readme: 'Version README', marketPage: 'View on Open Plugin Market',
       copy: 'Copy', copied: 'Copied', installCommand: 'Install command', likeCount: '{count} likes',
       otherVersions: 'Other versions', versionsLoading: 'Loading versions…', versionsFailed: 'Could not load versions',
       versionsHelp: 'Other npm versions have not been reviewed here. Compatibility ranges are publisher declarations; DSH checks the package when installing.',
@@ -2011,7 +2011,28 @@ window.__ModuleLoader__.load({
     }
 
     function repositoryOf(entry) {
-      return (entry.repository?.url || '').replace(/^git\+/, '').replace(/\.git(?=[?#]|$)/, '');
+      const source = entry.versions?.[0]?.source;
+      const url = entry.repository?.url || (source?.type === 'git' && source.url);
+      return typeof url === 'string' ? url.replace(/^git\+/, '').replace(/\.git(?=[?#]|$)/, '') : '';
+    }
+
+    // A repository account may be a team. Keep it searchable without replacing a declared byline.
+    function accountOf(entry) {
+      const repo = githubRepository(entry);
+      return repo ? '@' + repo.split('/')[0] : '';
+    }
+
+    function byline(entry) {
+      return entry.author || accountOf(entry);
+    }
+
+    function gitReadmeUrl(entry, version = defaultVersionOf(entry) ?? entry.versions?.[0]) {
+      const source = version?.source;
+      if (source?.type !== 'git' || !/^[0-9a-f]{40}$/i.test(source.commit)) return null;
+      const repo = githubRepository({repository: {url: source.url}});
+      if (!repo) return null;
+      const path = projectDirectory(entry, source).split('/').filter(Boolean).map(encodeURIComponent);
+      return ['https://github.com', repo, 'tree', source.commit, ...path].join('/') + '#readme';
     }
 
     function externalUrl(value) {
@@ -2266,6 +2287,7 @@ window.__ModuleLoader__.load({
     function PluginCard(props) {
       const { entry, t, resolve, metadata, featured } = props;
       const title = titleOf(entry, resolve);
+      const author = byline(entry);
       const accent = useAccent(iconSource(entry));
       const actions = h('div', { className: 'opm-card-action' },
         props.likesEnabled ? h(LikeButton, props) : null,
@@ -2287,7 +2309,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'opm-card-heading' },
           h(PluginIcon, { entry, title, large: featured }),
           h('div', { className: 'opm-card-copy' }, h('h3', { className: 'opm-title', title }, title),
-            entry.author ? h('p', { className: 'opm-author', title: entry.author }, entry.author) : null)),
+            author ? h('p', { className: 'opm-author', title: author }, author) : null)),
         h('p', { className: 'opm-description' }, descriptionOf(entry, resolve, t)),
         // Narrow cards give tags their own line, since beside the buttons they wrapped; featured cards fit both.
         featured ? h('div', { className: 'opm-card-footer' }, h(Tags, { entry, metadata, resolve, t }), actions)
@@ -2481,12 +2503,14 @@ window.__ModuleLoader__.load({
       async function copy() {
         try { await navigator.clipboard.writeText(command); setCopied(true); } catch { /* Clipboard access is optional. */ }
       }
+      const author = byline(entry);
       const links = [['homepage', externalUrl(entry.homepage)], ['sourceCode', externalUrl(repositoryOf(entry))],
+        ['readme', gitReadmeUrl(entry)],
         ['marketPage', marketPageOf(entry, t)]];
       return h(Dialog, { labelledBy: headingId, closeLabel: t('close'), onClose, restoreFocus },
           h('div', { className: 'opm-panel-heading', style: { '--opm-hue': hueOf(entry.name) } }, h(PluginIcon, { entry, title, large: true }),
             h('div', { className: 'opm-card-copy' }, h('h2', { id: headingId }, title),
-              entry.author && h('p', { className: 'opm-author' }, entry.author),
+              author && h('p', { className: 'opm-author' }, author),
               h('p', { className: 'opm-version' }, [version, published].filter(Boolean).join(' · ')))),
           h(Tags, { entry, metadata, resolve, t }),
           h('p', { className: 'opm-description opm-panel-description' }, descriptionOf(entry, resolve, t)),
@@ -2877,6 +2901,19 @@ window.__ModuleLoader__.load({
     const BOARD_LIMIT = 20;
     const BOARD_ROTATE_MS = 10000;
     const BOARD_HINTS = { popular: 'popularHint', starred: 'starredHint' };
+    function starLeaders(entries) {
+      const seen = new Set();
+      const leaders = [];
+      // For equal star counts sortCatalog uses the recommendation score, then package name.
+      for (const entry of sortCatalog(entries.filter(item => sortValue(item, 'github-stars') > 0), 'stars')) {
+        const repo = githubRepository(entry)?.toLowerCase();
+        if (repo && seen.has(repo)) continue;
+        if (repo) seen.add(repo);
+        leaders.push(entry);
+        if (leaders.length === BOARD_LIMIT) break;
+      }
+      return leaders;
+    }
     const compactNumber = (value, locale) => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(value);
     // What each board shows beside a plugin: its likes or its stars.
     function boardValue(id, entry, { counts, t }) {
@@ -2939,6 +2976,7 @@ window.__ModuleLoader__.load({
           start: current.start + 1 },
           current.entries.map((entry, at) => {
             const title = titleOf(entry, resolve);
+            const author = byline(entry);
             const value = boardValue(id, entry, { counts, metadata, resolve, t });
             const rank = current.start + at + 1;
             return h('li', { key: entry.name },
@@ -2947,7 +2985,7 @@ window.__ModuleLoader__.load({
                 onClick: event => onOpen(entry, event.currentTarget) },
                 h('span', { className: 'opm-rank', 'data-rank': rank, 'aria-hidden': true }, rank),
                 h(PluginIcon, { entry, title }),
-                h('span', { className: 'opm-board-copy' }, h('strong', { title }, title), entry.author ? h('small', null, entry.author) : null),
+                h('span', { className: 'opm-board-copy' }, h('strong', { title }, title), author ? h('small', null, author) : null),
                 value ? h('span', { className: 'opm-board-value' }, value) : null));
           }));
       }
@@ -3264,6 +3302,8 @@ window.__ModuleLoader__.load({
       }
       const detail = current && (() => {
         const {bundle, entry, rows: components, target} = current;
+        const listed = entry?.versions?.find(version => version.version === bundle.version);
+        const readme = listed && gitReadmeUrl(entry, listed);
         const locked = busy || !safe || !!bundle.readOnlyReason || pendingNames.has(bundle.name);
         return h('div', {className: 'opm-manage-detail', id: detailId, role: 'region', 'aria-label': t('manageDetails')},
           h('div', {className: 'opm-manage-detail-head', style: {'--opm-hue': hueOf(bundle.name)}},
@@ -3307,7 +3347,8 @@ window.__ModuleLoader__.load({
               h('summary', null, t('manageDocument')),
               !documentState ? button(t('manageLoadDocument'), () => loadDocument(bundle.name))
                 : documentState.status === 'ready' ? h('pre', {className: 'opm-manage-document'}, documentState.markdown)
-                : h('p', {className: 'opm-muted', role: 'status'}, documentState.status === 'loading' ? t('detailLoading') : documentState.error || t('manageNoDocument')))));
+                : h('p', {className: 'opm-muted', role: 'status'}, documentState.status === 'loading' ? t('detailLoading') : documentState.error || t('manageNoDocument')),
+              readme && h('a', {href: readme, target: '_blank', rel: 'noopener noreferrer'}, t('readme')))));
       })();
       const renderRow = row => {
         const name = row.bundle.name;
@@ -3467,7 +3508,7 @@ window.__ModuleLoader__.load({
       const terms = searchText(query).trim().split(/\s+/).filter(Boolean);
       const groups = terms.map(term => SEARCH_ALIASES.find(group => group.includes(term)) ?? [term]);
       return entries.filter(entry => !category || entry.metadata?.category === category).map(entry => {
-        const text = searchText([entry.name, titleOf(entry, resolve), entry.author, resolve(entry.description ?? ''),
+        const text = searchText([entry.name, titleOf(entry, resolve), entry.author, accountOf(entry), resolve(entry.description ?? ''),
           ...(entry.description && typeof entry.description === 'object' ? Object.values(entry.description) : []), ...(entry.metadata?.keywords || [])].join(' '));
         return {entry, exact: terms.filter(term => text.includes(term)).length,
           matches: groups.every(group => group.some(term => text.includes(term)))};
@@ -3963,7 +4004,7 @@ window.__ModuleLoader__.load({
           boards: [
             ['popular', top(entries.filter(entry => likeCount(counts, entry.name) > 0)
               .sort((a, b) => counts[b.name] - counts[a.name] || recommendedOrder(a, b)))],
-            ['starred', top(sortCatalog(entries.filter(entry => sortValue(entry, 'github-stars') > 0), 'stars', counts))]
+            ['starred', starLeaders(entries)]
           ].filter(([, list]) => list.length),
           rails: [
             ['recommended', take(ranked)],
@@ -4204,7 +4245,7 @@ window.__ModuleLoader__.load({
       PluginDetails, OtherVersions, countSelfInstall, supportMarket, updateSettings, getLikes, FooterInvite,
       InstalledPanel, ManagementLauncher, Toolbar, managementRows, filterManaged, requestManagement, managementMessage, openNativePackage,
       attachMarketDrag, advanceRailScroll, RAIL_SPEED, PluginRail, RuntimeOverview, PluginDiagnostics, Tags, FeaturedCarousel, ICON_PATHS, featuredPool,
-      railOffset, dailyRandom, Leaderboards, LeaderboardBoard, AllPlugins, boardValue, boardWindow, BOARD_ROTATE_MS,
+      railOffset, dailyRandom, Leaderboards, LeaderboardBoard, AllPlugins, boardValue, boardWindow, BOARD_ROTATE_MS, starLeaders, byline, gitReadmeUrl,
       hydrateProfile, getProfileStatus, getSettings, getFavorites, writeFavorites, filterCatalog, requestBundleUpdate,
       extractScreenshots, extractVersionNotes, loadScreenshots, loadReleaseNotes, ReleaseNotes, Screenshots, zh, en, styles: STYLES,
       syncTheme, THEME_ATTRIBUTE, THEME_LINK_ID };

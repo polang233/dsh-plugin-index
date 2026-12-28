@@ -362,7 +362,9 @@ export const pluginPath = name => `plugins/${name}/`;
 // The Open Market tab samples each logo's colour on a canvas, which needs CORS on the icons. An icon opened on its own
 // is still a document on dshopen.org, so it may not sniff types or run anything.
 export const HEADERS = '/icons/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n'
-  + "  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:\n";
+  + "  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:\n"
+  // The market tab loads the public screenshot catalog from a local DSH origin.
+  + '/display.json\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n';
 const depth = path => path.split('/').filter(Boolean).length;
 // A relative link from `from` (language folder + path) to `path` in `language`, so the site works under any base path.
 const link = (from, language, path = '') => '../'.repeat(depth(from)) + LANGUAGES[language].dir + path || './';
@@ -453,7 +455,9 @@ function avatar(info, root, position = 0) {
 function pluginRow(plugin, language, context, position = 0, added = {}) {
   const { text, root, from } = context;
   const info = describe(plugin, language, context);
-  const search = [info.name, info.packageName, info.title, info.description, ...(plugin.metadata?.keywords ?? [])].join(' ');
+  const account = publisher(plugin)?.name;
+  const author = typeof plugin.author === 'string' ? plugin.author : plugin.author?.name;
+  const search = [info.name, info.packageName, info.title, info.description, author, account && '@' + account, ...(plugin.metadata?.keywords ?? [])].join(' ');
   const href = link(from, pluginLanguage(language), pluginPath(plugin.name));
   // Sort values mirror the index's sort keys so the website offers the same orders as DSH.
   // "Recently updated" also surfaces new listings: whichever is later, the release or the day it joined the catalog.

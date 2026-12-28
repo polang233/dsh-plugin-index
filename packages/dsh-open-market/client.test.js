@@ -70,6 +70,45 @@ test('client starts without the optional market service and registers its tab wh
 });
 
 const plain = value => JSON.parse(JSON.stringify(value));
+
+test('catalog search keeps bylines and matches GitHub accounts with or without @', async () => {
+  const {internals: {filterCatalog, byline}} = await client();
+  const entry = {name: 'dsh-free-search', author: '暮迟', repository: {url: 'git+https://github.com/DDDMUC/dsh-free-search.git'}};
+  const other = {name: 'other', repository: {url: 'https://github.com.invalid/DDDMUC/other'}};
+  for (const query of ['暮迟', 'DDDMUC', '@dddmuc', '暮迟 dddmuc']) {
+    assert.deepEqual(plain(filterCatalog([entry, other], query, '', x => x).map(x => x.name)), [entry.name]);
+  }
+  assert.equal(byline(entry), '暮迟');
+  assert.equal(byline({...entry, author: undefined}), '@DDDMUC');
+  assert.equal(byline(other), '');
+});
+
+test('star leaders use one seat per repository before taking twenty, without filtering the catalog', async () => {
+  const {internals: {starLeaders, sortCatalog}} = await client();
+  const make = (name, url, stars, recommended) => ({name, repository: {url}, metadata: {sortKeys: {'github-stars': stars, recommended}}});
+  const entries = Array.from({length: 21}, (_, i) => make('tool-' + i, 'https://github.com/Studio/tool-' + i, 50 - i, 0));
+  entries.push(make('child', 'https://github.com/Studio/Tools.git', 100, 1),
+    make('preferred', 'https://github.com/studio/tools/', 100, 2),
+    make('unknown', undefined, 99, 1), make('unknown-two', undefined, 98, 1));
+  const leaders = plain(starLeaders(entries).map(x => x.name));
+  assert.equal(leaders.length, 20);
+  assert.deepEqual(leaders.slice(0, 4), ['preferred', 'unknown', 'unknown-two', 'tool-0']);
+  assert.equal(leaders.at(-1), 'tool-16');
+  assert.equal(sortCatalog(entries, 'stars').length, entries.length);
+});
+
+test('Git documentation uses the selected commit and package directory, never the npm namesake', async () => {
+  const {internals: {gitReadmeUrl}} = await client();
+  const url = 'https://github.com/Owner/Repo';
+  const commit = 'a'.repeat(40);
+  const source = {type: 'git', url, commit};
+  const entry = {defaultVersion: '1', versions: [{version: '2', source: {type: 'npm'}}, {version: '1', source: {...source, path: 'modules/@name'}}]};
+  assert.equal(gitReadmeUrl(entry), url + '/tree/' + commit + '/modules/%40name#readme');
+  assert.equal(gitReadmeUrl({versions: [{source}]}), url + '/tree/' + commit + '#readme');
+  assert.equal(gitReadmeUrl({...entry, defaultVersion: '2'}), null);
+  assert.equal(gitReadmeUrl({versions: [{source: {...source, url: 'https://github.com.invalid/owner/repo'}}]}), null);
+  assert.equal(gitReadmeUrl({versions: [{source: {...source, commit: 'HEAD'}}]}), null);
+});
 const tick = (ms = 5) => new Promise(resolve => setTimeout(resolve, ms));
 
 test('first launch and footer support share a daily vote, with a persistent first-launch marker', async () => {

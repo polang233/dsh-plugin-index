@@ -30,7 +30,12 @@ test('non-GitHub repositories do not display a fabricated count', () => {
 });
 
 test('hashed plugin icons are served as immutable', () => {
-  assert.match(HEADERS, /^\/icons\/\*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: \*\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:\n$/);
+  assert.match(HEADERS, /^\/icons\/\*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: \*\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:\n/);
+});
+
+test('local DSH clients can read the public screenshot catalog without credentials', () => {
+  assert.match(HEADERS, /^\/display\.json\n  Access-Control-Allow-Origin: \*\n  X-Content-Type-Options: nosniff$/m);
+  assert.doesNotMatch(HEADERS, /Access-Control-Allow-Credentials/i);
 });
 
 test('every language carries every piece of interface copy', () => {
@@ -362,6 +367,9 @@ test('author portfolios group verified source accounts, preserve bylines and exp
   await writeSite({ format: 1, plugins }, {}, {}, downloads, {}, { output });
   const read = path => readFile(new URL(path, output), 'utf8');
   const owner = await read('zh/authors/github/studio/index.html');
+  const home = await read('zh/index.html');
+  assert.match(home, /data-search="[^"]*example-0[^"]*Jane @Studio/);
+  assert.doesNotMatch(home, /data-search="[^"]*example-3[^"]*@studio/i);
   assert.match(owner, /<strong>100<\/strong>/);
   assert.match(owner, /github.com\/Studio.png\?size=192/);
   assert.equal(owner.match(/data-work-badge/g).length, 2);
