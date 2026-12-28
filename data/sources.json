@@ -23290,13 +23290,13 @@
     },
     {
       "name": "@wuyuan/dsh-widget",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "source": {
         "type": "git",
         "url": "https://github.com/wuyuanjiang1/dsh-widget",
-        "commit": "182576d77bbb5b263fd9a8b384e79f751e86ef92",
-        "integrity": "sha512-2C1GHwXQ3rY7v7T67MHP+3be8NZRh6BlUyGzhHzjTh/wIxc50q2ng2Ra3eC+u7LfagRoQZGs0O+Lc2JAFP+EGg==",
-        "publishedAt": "2026-12-27T15:02:55.000Z"
+        "commit": "df59bad63e8fd319a699f681f7ee46d5b70f3045",
+        "integrity": "sha512-guwVzDzV+0+ZMyzeZbGhCmrACzE7dyKHudqToAQ05cdD5y+kuseuPPU/cmvcgPxG0vj3ap86A5SddiSWk2IQfA==",
+        "publishedAt": "2026-12-28T16:38:15.000Z"
       },
       "title": {
         "en": "DSH Widget",
