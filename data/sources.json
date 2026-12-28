@@ -24493,21 +24493,21 @@
     },
     {
       "name": "coderef-dsh",
-      "version": "6.6.9",
+      "version": "6.6.12",
       "source": {
         "type": "git",
         "url": "https://github.com/keaizuizui/Coderef-Dsh",
-        "commit": "90428e818d6df2c30128ff71ee47c61a0c5c98b1",
-        "integrity": "sha512-iFJzDSE+hgvelSexx8FQ0sMVcKeX7D1Oy1qycjV+0EYruHLY2FZ5Qt4jmIbK+S+LteZlSj38NaU77Ew6hX1oig==",
-        "publishedAt": "2026-12-26T12:42:29.000Z"
+        "commit": "b234dd96835893d4490e2bc24cf8bd651ec14ff5",
+        "integrity": "sha512-f1LjbkZnSOpOfrLusqI9r5pUdvtprfgBueLh6KzGnrh12TfLVkGlit/Jr8BCAEzxGnUuqVsQL2LENJ46lkXhVA==",
+        "publishedAt": "2026-12-28T02:42:08.000Z"
       },
       "title": {
         "en": "CodeRef",
         "zh": "CodeRef 代码治理"
       },
       "description": {
-        "en": "Always-on code governance: deterministic static audits, change guards and intent guardrails that run after each turn, with a sidebar health report. Uses the custom LicenseRef-CodeRef-DSH licence (free for internal use, no resale or embedding in competing products), not an OSI licence. Requires Node 24 and Python 3.10+. Supports DSH 0.2.3+, 0.3 prereleases onward within the 0.3 series, and 0.4.0-alpha.1.",
-        "zh": "常驻代码治理：回合结束自动跑纯静态确定性审计、变更守卫与意图护栏，并在侧栏给出工程体检报告。使用自定义 LicenseRef-CodeRef-DSH 许可（企业内部自用免费，禁止转卖或嵌入竞品），非 OSI 标准协议。需 Node 24 与 Python 3.10+。 支持 0.2.3 起的 DSH 0.2 系列、0.3 系列和 0.4.0-alpha.1。"
+        "en": "Always-on code governance: deterministic static audits, change guards and intent guardrails that run after each turn, with a sidebar health report. Uses the custom LicenseRef-CodeRef-DSH licence (free for internal use, no resale or embedding in competing products), not an OSI licence. Requires Node 24 and Python 3.10+. Supports DSH 0.2.3+, 0.3 prereleases onward within the 0.3 series, 0.4.0-alpha.1 and 0.4.0-rc.1.",
+        "zh": "常驻代码治理：回合结束自动跑纯静态确定性审计、变更守卫与意图护栏，并在侧栏给出工程体检报告。使用自定义 LicenseRef-CodeRef-DSH 许可（企业内部自用免费，禁止转卖或嵌入竞品），非 OSI 标准协议。需 Node 24 与 Python 3.10+。 支持 0.2.3 起的 DSH 0.2 系列、0.3 系列、0.4.0-alpha.1 与 0.4.0-rc.1。"
       },
       "category": "development"
     },
