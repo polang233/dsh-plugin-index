@@ -88,3 +88,9 @@ GitHub Release 的附件目前不能作为市场的安装来源。如果构建�
 作者可以提交[插件下架申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)，标题以 `[plugin-remove]` 开头。请用发布这个包或拥有源码仓库的 GitHub 账号提交，否则附一个能证明身份的链接。确认后条目会被移除并记入下架名单，候选扫描也会跳过它；以后作者本人申请时可以重新收录。
 
 > Authors can open a [removal request](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml) with a title starting `[plugin-remove]`. Use the GitHub account that published the package or owns the repository, or link something that proves who you are. Once confirmed, the entry is removed and added to the withdrawn list, and candidate scans skip it. It can be listed again if the author asks.
+
+## 品牌与素材 · Branding and assets
+
+项目名称、Logo 和其他品牌标识的相关权利由权利人保留，不在 MIT 许可范围内。第三方插件、截图和图标沿用各自的授权。
+
+> The MIT license excludes the project name, logos and other brand marks. Their owners retain all rights to them. Third-party plugins, screenshots and icons remain subject to their own terms.

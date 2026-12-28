@@ -80,5 +80,3 @@ To use a mirror, override the row in your profile's `cordis.patch.yml`:
 The whale-maid poses in `theme/` (`whale-maid-wave`, `whale-maid-tea`, `whale-maid-peek`) were generated with OpenAI's GPT image model through Codex, using the dshopen.org whale-maid logo as the character reference, then trimmed and converted to WebP. Full-size PNGs stay in `theme/originals/` and are not published to npm.
 
 `theme/` 中的鲸鱼女仆姿势（挥手、喝茶、探头）由 Codex 调用 OpenAI GPT 图像模型生成，以 dshopen.org 的鲸鱼女仆标志为角色参考，之后裁边并转为 WebP。原尺寸 PNG 保留在 `theme/originals/`，不随 npm 包发布。
-
-GPL-3.0

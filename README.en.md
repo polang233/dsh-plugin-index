@@ -112,6 +112,6 @@ A star is the simplest thank-you a developer gets, and it feeds the recommendati
   </picture>
 </a>
 
-[Maintenance](docs/maintenance.md) · [GPL-3.0 license](LICENSE) · Friends: [LINUX DO](https://linux.do/)
+[Maintenance](docs/maintenance.md) · Friends: [LINUX DO](https://linux.do/t/topic/3421814)
 
 Independent community project, not affiliated with DeepSeek. Plugins retain their authors' copyrights and licenses.

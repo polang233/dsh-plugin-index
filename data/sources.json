@@ -747,8 +747,8 @@
       "name": "@modusensus/dsh-mneme",
       "category": "memory",
       "description": {
-        "en": "Cross-session memory for AI agents: distilled into a local SQLite store with readable Markdown mirrors, recalled on demand, consolidated while idle. Trace any memory back to its source session; optional affective and image memory; extend via HTTP API or MCP.",
-        "zh": "跨会话记忆：提炼进本机 SQLite 正本 + 可读 Markdown 镜像，按需召回、空闲巩固。每条记忆可回溯到来源会话；可选情感记忆与图像记忆；可通过 HTTP API / MCP 让其他插件自行扩展。"
+        "en": "Find the conversation behind a saved memory. The plugin keeps a local SQLite database and Markdown copies, retrieves context across sessions and merges notes when idle. Optional features include image and emotion recall, HTTP and MCP access.",
+        "zh": "从记忆条目跳回来源会话。插件用本机 SQLite 保存提炼的内容，同步生成 Markdown 副本，跨会话按需检索，空闲时整理。可选图像和情感记忆，支持 HTTP 与 MCP 接入。"
       }
     },
     {
@@ -2721,8 +2721,8 @@
         "zh": "BulkPublish 社交发布"
       },
       "description": {
-        "en": "Connect BulkPublish over MCP to draft, schedule and publish social posts, upload media and read analytics across 15 social platforms. Requires a BulkPublish account and API key.",
-        "zh": "通过 MCP 连接 BulkPublish，在 15 个社交平台上起草、定时和发布帖子、上传媒体并查看数据分析。需要 BulkPublish 账号和 API 密钥。"
+        "en": "Use a BulkPublish account and API key to manage posts on 15 platforms via MCP. Attach media, publish drafts immediately or on a schedule, and check how posts perform.",
+        "zh": "需 BulkPublish 账号和 API 密钥。接入 MCP 后可为 15 个平台准备带媒体的帖子，立即发布或预约发送，并查看发布效果。"
       },
       "category": "integrations"
     },
@@ -9455,8 +9455,8 @@
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Edit multilingual writing with narrative-anchoring lint, chunked long-form boards, and an 8-language Frosted Glass Studio UI. Compatible with DSH 0.3/0.4; requires Python 3.10+.",
-        "zh": "多语言去 AI 润色、叙事衔接锚点诊断、长篇分块协作与 8 语透明毛玻璃 Studio 工作台，兼容 DSH 0.3/0.4。需要 Python 3.10+。"
+        "en": "Revise long drafts in sections and check whether the narrative stays consistent. The editor works across languages and offers eight interface languages. Requires Python 3.10+ and DSH 0.3 or 0.4.",
+        "zh": "将长稿分段放在工作台上润色，检查前后叙事是否连贯。支持多语种写作，界面可切换八种语言。需 Python 3.10 以上及 DSH 0.3 或 0.4。"
       },
       "category": "skills"
     },
@@ -12682,8 +12682,8 @@
         "zh": "MarkPilot · Markdown × AI 工作台"
       },
       "description": {
-        "en": "Edit Markdown beside chat with tabs, split views and draft recovery. Review changes by paragraph. Local files require Host Connection and SQLite. PDF export needs Chrome or Edge.",
-        "zh": "在对话旁分栏编辑 Markdown，支持多标签、草稿恢复和逐段审阅改写。本地文件编辑需宿主 Connection 和内置 SQLite，导出 PDF 需 Chrome 或 Edge。"
+        "en": "Compare paragraph edits without leaving the conversation. Open Markdown files in tabs or side by side and recover unfinished drafts. Editing local files needs Host Connection and built-in SQLite. Chrome or Edge handles PDF export.",
+        "zh": "边对话边对照段落改动，可分屏或用标签页切换 Markdown 文档，也能找回未完成的草稿。编辑本机文件依赖宿主 Connection 和内置 SQLite。生成 PDF 需安装 Chrome 或 Edge。"
       },
       "category": "interface"
     },
@@ -19369,8 +19369,8 @@
         "zh": "DSH 侧边栏更新器"
       },
       "description": {
-        "en": "Check plugin versions, dependencies, and extension health from the DSH sidebar. Update installed plugins or the updater itself, save checksummed local restore points before changes, recover automatically when an update fails, hold or roll back versions, repair extensions, and move settings with a sync code or snapshot. Management requires Host Connection admission.",
-        "zh": "在 DSH 侧栏检查插件版本、依赖完整性与扩展健康，更新已安装插件或更新器自身；变更前可保存带哈希校验的本地恢复点，更新失败先尝试自动还原，并支持版本暂缓、历史回滚、扩展修复、同步码与配置快照。管理操作需宿主 Connection 准入。"
+        "en": "Keep a local recovery copy of extensions and settings before upgrading. The sidebar checks versions and dependencies, supports self-updates, and tries to restore failed updates. You can also defer, roll back or repair an extension and transfer settings by snapshot or sync code. Management needs Host Connection access.",
+        "zh": "升级前可在本机创建带校验信息的恢复点，失败时自动尝试恢复。侧栏可检查版本与依赖、暂缓更新、回退或修复扩展，也能更新管理器本身。设置可用快照或同步码迁移。管理操作需宿主 Connection 授权。"
       },
       "category": "workflow"
     },
@@ -21371,8 +21371,8 @@
         "zh": "Beside 手机访问"
       },
       "description": {
-        "en": "Pair a phone via DSH’s QR code over LAN, .local or a custom remote URL. With approval, Beside updates trusted hosts in cordis.patch.yml.",
-        "zh": "通过局域网、.local 或自定义远程地址扫码配对手机，管理已配对设备。确认后可更新 cordis.patch.yml 的信任主机列表。"
+        "en": "Manage phones paired with DSH and scan a QR code to connect over a local network, a .local name or a remote address you provide. Changes to trusted hosts in cordis.patch.yml require confirmation.",
+        "zh": "用手机扫描 DSH 配对码，可选局域网地址、.local 域名或自行指定的远程地址。支持管理已连接的设备，修改 cordis.patch.yml 中的可信主机前会请求确认。"
       }
     },
     {
@@ -22852,8 +22852,8 @@
         "zh": "DSH股票行情助手"
       },
       "description": {
-        "en": "Track mainland Chinese and Hong Kong stocks and indices in the sidebar or composer. Group, sort, pin and import or export local watchlists. Quotes come directly from Sina and Tencent.",
-        "zh": "在右侧栏和输入框查看 A 股、港股和指数行情，支持自选分组、拖动排序、涨跌概览、置顶与导入导出。自选列表保存在本机，行情直连新浪和腾讯。"
+        "en": "Keep a local watchlist of A shares, Hong Kong stocks and indices. View price moves beside chat or in the input area with quotes from Sina and Tencent. Reorder, group, pin or transfer watchlists by file.",
+        "zh": "将 A 股、港股和指数加入本机自选，在输入区或侧栏查看涨跌。可拖动调整顺序、分组、置顶或导入导出列表。行情直接从新浪和腾讯获取。"
       },
       "category": "interface"
     },
@@ -23297,8 +23297,8 @@
         "zh": "DSH Widget 交互图表"
       },
       "description": {
-        "en": "Simulate production lines and queues, explore pinouts and 3D scenes, compare curves and export plots or mind maps. Add readings to a draft. Generated code runs in a client sandbox. Automatic fixes may use extra model calls. Requires Node 20+. The MITNC-1.1 license excludes parties based on conduct defined in Section 2.",
-        "zh": "在对话里模拟流水线和排队，查看引脚图和三维场景，对比曲线，导出图表或思维导图。可把读数加入追问草稿。生成的代码在客户端沙箱运行，自动纠错可能增加模型调用。需 Node 20 以上。采用 MITNC-1.1 许可，按第 2 条规定的行为排除部分使用方。"
+        "en": "Bring a chart reading into your next prompt or export a graph or mind map. Explore 3D models, pin diagrams, queues and production simulations. Generated code runs in a client sandbox. Repairs may call the model again. Requires Node 20+. Section 2 of MITNC-1.1 restricts eligibility based on conduct.",
+        "zh": "将图表读数带入下一条消息，或导出曲线图与思维导图。可查看三维模型和引脚图，模拟排队及生产流程。生成代码在客户端沙箱内运行，自动修复可能额外调用模型。需 Node 20 以上。MITNC-1.1 第 2 条对使用者行为设有限制。"
       },
       "category": "interface"
     },
@@ -24171,8 +24171,8 @@
       },
       "category": "tools",
       "description": {
-        "en": "Compare per-turn skill catalog and on-demand body sizes, diagnose overlap, truncation and name shadowing, inspect on-demand 30-day trigger metadata and AGENTS.md/CLAUDE.md rule references, lock protected skills, and put selected local skills to sleep without restarting DSH (with snapshot undo).",
-        "zh": "拆解技能每轮常驻目录与按需正文双体积，诊断描述重合、截断与同名遮蔽；支持按需查看近 30 天结构化触发记录（不检查、不回传聊天正文）与官方规则引用、本地保护锁，以及免重启常驻休眠与快照撤销。"
+        "en": "See how much context the skill list uses before a skill loads. Check for name clashes, overlapping descriptions and truncated entries. Inspect rule references and 30 days of trigger metadata without reading or sending chat text. Protect skills or disable them temporarily and undo changes from a snapshot without restarting.",
+        "zh": "查看会话中技能清单与按需加载正文各占多少上下文，找出重名、描述雷同或被截断的条目。可查规则文件引用和近 30 天的触发记录，不读取或上传聊天正文。支持锁定技能、临时停用和从快照恢复，无需重启。"
       }
     },
     {
@@ -24488,8 +24488,8 @@
         "zh": "CodeRef 代码治理"
       },
       "description": {
-        "en": "Always-on code governance: deterministic static audits, change guards and intent guardrails that run after each turn, with a sidebar health report. Uses the custom LicenseRef-CodeRef-DSH licence (free for internal use, no resale or embedding in competing products), not an OSI licence. Requires Node 24 and Python 3.10+. Supports DSH 0.2.3+, 0.3 prereleases onward within the 0.3 series, 0.4.0-alpha.1 and 0.4.0-rc.1.",
-        "zh": "常驻代码治理：回合结束自动跑纯静态确定性审计、变更守卫与意图护栏，并在侧栏给出工程体检报告。使用自定义 LicenseRef-CodeRef-DSH 许可（企业内部自用免费，禁止转卖或嵌入竞品），非 OSI 标准协议。需 Node 24 与 Python 3.10+。 支持 0.2.3 起的 DSH 0.2 系列、0.3 系列、0.4.0-alpha.1 与 0.4.0-rc.1。"
+        "en": "Review changes in the sidebar after each chat turn. Local static checks flag code issues and deviations from the requested changes. Requires Node 24 and Python 3.10+. Supports DSH 0.2 from 0.2.3, the 0.3 series including prereleases, and 0.4.0-alpha.1 and 0.4.0-rc.1. The non-OSI LicenseRef-CodeRef-DSH allows free internal business use but prohibits resale and integration into competing products.",
+        "zh": "每轮对话后在侧栏查看代码静态检查结果，核对改动是否偏离原意。需 Node 24 和 Python 3.10 以上。适用 DSH 0.2 系列自 0.2.3 起的版本、0.3 系列（含预发布）、0.4.0-alpha.1 和 0.4.0-rc.1。自定义许可 LicenseRef-CodeRef-DSH 允许企业内部免费使用，禁止转售及集成到竞品，未经 OSI 认可。"
       },
       "category": "development"
     },

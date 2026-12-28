@@ -4,7 +4,7 @@
   "description": "Explore DeepSeek Harness starter kits and search Open Plugin Market from Magpie.",
   "type": "module",
   "main": "./index.js",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "homepage": "https://dshopen.org/",
   "repository": {
     "type": "git",

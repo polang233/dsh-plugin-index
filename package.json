@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "type": "module",
   "description": "Open Plugin Market: a community plugin index for DeepSeek Harness.",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/polang233/dsh-plugin-index.git"

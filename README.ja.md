@@ -88,6 +88,6 @@ Open Market には、[dshopen.org](https://dshopen.org/ja/) のデザインに�
   </picture>
 </a>
 
-[メンテナンス](docs/maintenance.md)（英語） · [GPL-3.0 ライセンス](LICENSE) · フレンド：[LINUX DO](https://linux.do/)
+[メンテナンス](docs/maintenance.md)（英語） · フレンド：[LINUX DO](https://linux.do/t/topic/3421814)
 
 独立したコミュニティプロジェクトであり、DeepSeek とは関係ありません。各プラグインの著作権とライセンスはそれぞれの作者に帰属します。
