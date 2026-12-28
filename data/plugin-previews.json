@@ -1324,22 +1324,6 @@
         }
       ]
     },
-    "@kfz/dsh-forge-mode": {
-      "screenshots": [
-        {
-          "url": "https://github.com/user-attachments/assets/d9ed7ea8-11e1-4401-9ea0-62545347be15",
-          "alt": "DSH Forge"
-        },
-        {
-          "url": "https://github.com/user-attachments/assets/e4e86fdb-9ee4-4995-bf1b-5e14456bd9a3",
-          "alt": "DSH Forge"
-        },
-        {
-          "url": "https://github.com/user-attachments/assets/66e67f35-cdf6-412a-a28c-4178b44b8e4d",
-          "alt": "DSH Forge"
-        }
-      ]
-    },
     "dsh-invest-workbench": {
       "screenshots": [
         {
@@ -1995,20 +1979,28 @@
     "@wuyuan/dsh-widget": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/selection.png",
-          "alt": "选中读数并追问"
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/df59bad63e8fd319a699f681f7ee46d5b70f3045/docs/shots/flow.png",
+          "alt": "DSH Widget"
         },
         {
-          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/plot-compare.png",
-          "alt": "双曲线对比读数"
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/df59bad63e8fd319a699f681f7ee46d5b70f3045/docs/shots/pinout.png",
+          "alt": "DSH Widget"
         },
         {
-          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/binary-search.png",
-          "alt": "二分查找演示"
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/df59bad63e8fd319a699f681f7ee46d5b70f3045/docs/shots/selection.png",
+          "alt": "DSH Widget"
         },
         {
-          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/c03d50939267fb76247f2d65f3cb47ad18b85438/docs/shots/scene-section.png",
-          "alt": "三维截面演示"
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/df59bad63e8fd319a699f681f7ee46d5b70f3045/docs/shots/engine.png",
+          "alt": "DSH Widget"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/df59bad63e8fd319a699f681f7ee46d5b70f3045/docs/shots/mind-map.png",
+          "alt": "DSH Widget"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wuyuanjiang1/dsh-widget/df59bad63e8fd319a699f681f7ee46d5b70f3045/docs/shots/scene-knot.png",
+          "alt": "DSH Widget"
         }
       ]
     },
@@ -2033,6 +2025,210 @@
         {
           "url": "https://raw.githubusercontent.com/polang233/pixel-atlas/3069d65db4a007c3f709c407845a1f573729d58c/docs/screenshots/dsh-panel.png",
           "alt": "像素星图在 DSH 侧栏中的双语搜索和四组像素素材预览"
+        }
+      ]
+    },
+    "dsh-weread-gather": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/fountainhead-gq/dsh-weread-gather/HEAD/assets/screenshot-1-shelf.png",
+          "alt": "WeRead Gather"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fountainhead-gq/dsh-weread-gather/HEAD/assets/screenshot-2-overview.png",
+          "alt": "WeRead Gather"
+        }
+      ]
+    },
+    "dsh-qa-mode": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Congxiang1994/dsh-qa-mode/9ce7af778a8f33ca87d5942cde87017c96abf9b3/docs/images/mode-picker.png",
+          "alt": "Q&A Mode"
+        }
+      ]
+    },
+    "dsh-plugin-whale-pet": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/GorwayWong/dsh-plugin-whale-maid/04238563ffe9a53ddf368718b9421275b1e6970d/dsh-plugin-whale-pet/docs/gallery.png",
+          "alt": "Whale Desktop Pal"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/GorwayWong/dsh-plugin-whale-maid/04238563ffe9a53ddf368718b9421275b1e6970d/dsh-plugin-whale-pet/docs/skill-paint.gif",
+          "alt": "Whale Desktop Pal"
+        }
+      ]
+    },
+    "dsh-plugin-trace": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Darvinini-Xray/dsh-whale-trace/f1e743b6588ea5e0c42066c5cb19f8a5993fbeca/docs/timeline.png",
+          "alt": "WhaleTrace"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Darvinini-Xray/dsh-whale-trace/f1e743b6588ea5e0c42066c5cb19f8a5993fbeca/docs/compare.png",
+          "alt": "WhaleTrace"
+        }
+      ]
+    },
+    "dsh-mind-canvas": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/1fe6f4548519996735f1a05a440a4c96c7668946/plugins/mind-canvas/docs/overview.webp",
+          "alt": "Mind Canvas"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/1fe6f4548519996735f1a05a440a4c96c7668946/plugins/mind-canvas/docs/colors.webp",
+          "alt": "Mind Canvas"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/1fe6f4548519996735f1a05a440a4c96c7668946/plugins/mind-canvas/docs/export.webp",
+          "alt": "Mind Canvas"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/1fe6f4548519996735f1a05a440a4c96c7668946/plugins/mind-canvas/docs/midnight.webp",
+          "alt": "Mind Canvas"
+        }
+      ]
+    },
+    "dsh-novel-forge-feahter": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/57f0301cccfe184ee9aa9da7b0228d896eb5ae49/plugins/novel-forge/docs/screens/shelf.png",
+          "alt": "Novel Forge"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/57f0301cccfe184ee9aa9da7b0228d896eb5ae49/plugins/novel-forge/docs/screens/workbench.png",
+          "alt": "Novel Forge"
+        }
+      ]
+    },
+    "agent-skill-router": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Esa-M-JZ/agent-skill-router/main/docs/dsh-in-action.png",
+          "alt": "Agent Skill Router"
+        }
+      ]
+    },
+    "dsh-aura-translation": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/a48c1d20c7871cd4b6f1fb071b5cf35cc72abb0d/plugins/dsh-aura-translation/screenshots/triggers.jpg",
+          "alt": "Aura Translation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/a48c1d20c7871cd4b6f1fb071b5cf35cc72abb0d/plugins/dsh-aura-translation/screenshots/profiles.jpg",
+          "alt": "Aura Translation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/a48c1d20c7871cd4b6f1fb071b5cf35cc72abb0d/plugins/dsh-aura-translation/screenshots/harness.jpg",
+          "alt": "Aura Translation"
+        }
+      ]
+    },
+    "dsh-yache-pet": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-pet-appearance.png",
+          "alt": "Yache"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-desktop-appearance.png",
+          "alt": "Yache"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-stt.png",
+          "alt": "Yache"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-tts.png",
+          "alt": "Yache"
+        }
+      ]
+    },
+    "dsh-advanced-human-writing": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/3a869bda7fd7683aff7d407999d2c323786a442c/assets/screenshots/en/studio-board-dark.png",
+          "alt": "Advanced Human Writing"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/3a869bda7fd7683aff7d407999d2c323786a442c/assets/screenshots/en/studio-lint-anchors-light.png",
+          "alt": "Advanced Human Writing"
+        }
+      ]
+    },
+    "@buxiudn/dsh-forge": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/d9ed7ea8-11e1-4401-9ea0-62545347be15",
+          "alt": "DSH Forge"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/e4e86fdb-9ee4-4995-bf1b-5e14456bd9a3",
+          "alt": "DSH Forge"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/66e67f35-cdf6-412a-a28c-4178b44b8e4d",
+          "alt": "DSH Forge"
+        }
+      ]
+    },
+    "dsh-agent-runtime-dock": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/our16/dsh-agent-runtime-dock/main/docs/2.0.0/screenshots/dsh-0.4-driver-selector.png",
+          "alt": "Agent Runtime Dock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/our16/dsh-agent-runtime-dock/main/docs/2.0.0/screenshots/dsh-0.4-opencode-session.png",
+          "alt": "Agent Runtime Dock"
+        }
+      ]
+    },
+    "dsh-voice-input-provider-adapter": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zyd232/dsh-voice-input-provider-adapter/main/docs/screenshots/dsh-voice-input-provider-adapter.jpg",
+          "alt": "Voice Input Providers"
+        }
+      ]
+    },
+    "ds-bot-token-usage": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/cyhano/ds-bot-token-usage/main/docs/screenshot.png",
+          "alt": "DS-Bot Token Usage"
+        }
+      ]
+    },
+    "dsh-mind-mem-plugin": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zhiruiai/dsh-livo-mind-mem-plugin/84c52d3f7614a3bf0ee04ece3de89271c70447d3/docs/mindmem-dsh-demo.gif",
+          "alt": "MindMem"
+        }
+      ]
+    },
+    "dsh-sideink": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/aadimao1030/dsh-sideink/main/docs/usage.gif",
+          "alt": "SideInk"
+        }
+      ]
+    },
+    "dsh-desktop-mobile-remote": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/main/docs/assets/remote-connection-settings.zh-CN.png",
+          "alt": "Desktop Mobile Remote"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/main/docs/assets/remote-connection-parameters.zh-CN.png",
+          "alt": "Desktop Mobile Remote"
         }
       ]
     }

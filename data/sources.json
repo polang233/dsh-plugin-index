@@ -9448,7 +9448,7 @@
         "url": "https://github.com/whh110112/human-writing-skills",
         "commit": "3a869bda7fd7683aff7d407999d2c323786a442c",
         "integrity": "sha512-Nh/izEqvxlsPQ1bNvc1LSPX9RwxSh9W88fJpmwcX4SD4CisDVAiYylxKjhZTemYiF78oVMfw6ATc5ZjM2Cwr5w==",
-        "publishedAt": "2026-12-27T12:39:50Z"
+        "publishedAt": "2026-12-27T12:39:14Z"
       },
       "title": {
         "en": "Advanced Human Writing",
@@ -12682,8 +12682,8 @@
         "zh": "MarkPilot · Markdown × AI 工作台"
       },
       "description": {
-        "en": "Edit Markdown alongside files and DSH chat. Zoom and pan offline Mermaid flowcharts with ELK layout. Includes section edits, draft recovery and light or dark themes. Requires Host Connection and built-in SQLite. PDF export needs Edge or Chrome.",
-        "zh": "在文件树和 DSH 对话旁编辑 Markdown。离线 Mermaid 流程图支持 ELK 布局、放大和平移。支持章节编辑、草稿恢复和明暗主题。需宿主 Connection 和内置 SQLite，导出 PDF 需 Edge 或 Chrome。"
+        "en": "Edit Markdown beside chat with tabs, split views and draft recovery. Review changes by paragraph. Local files require Host Connection and SQLite. PDF export needs Chrome or Edge.",
+        "zh": "在对话旁分栏编辑 Markdown，支持多标签、草稿恢复和逐段审阅改写。本地文件编辑需宿主 Connection 和内置 SQLite，导出 PDF 需 Chrome 或 Edge。"
       },
       "category": "interface"
     },
@@ -13653,6 +13653,14 @@
     },
     {
       "name": "dsh-session-done-notifier",
+      "version": "0.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/little-bird-vodka/dsh-session-done-notifier",
+        "commit": "e7f9b8559d59f1c5cf789eb824665cebdac2c670",
+        "publishedAt": "2026-12-28T13:29:47Z",
+        "integrity": "sha512-HyS+XAhnrPhOwQ6Vu68ZBSlulRDWuDF0yTxeTr0TMg9e/bklZ9YWRiYIoxsUdHv8Q5NCzxWhxFDuhfuOsY5vXw=="
+      },
       "title": {
         "en": "Session Done Notifier",
         "zh": "会话完成提醒"
@@ -13661,14 +13669,6 @@
       "description": {
         "en": "Show Windows desktop popups when a session finishes or needs an answer or approval, with optional sound and click-to-return. Uses a bundled PowerShell/WPF helper and includes local conversation previews.",
         "zh": "会话完成或等待回答、审批时弹出 Windows 桌面提醒，可选声音并点击返回会话。通过随包 PowerShell/WPF 辅助程序显示，会包含本机会话摘要。"
-      },
-      "version": "0.2.3",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/little-bird-vodka/dsh-session-done-notifier",
-        "commit": "4bb44bb7fbbe6abf20265aa88989300aac70dcc8",
-        "integrity": "sha512-QJ3eADpmXR9m838eSwREafzOkcIj2bLej6mb3LLLffzFW33Mm2ce2Su0sPVWWOiVlJ7sCEQyCFxd4kec+1uUBw==",
-        "publishedAt": "2026-11-25T06:09:53Z"
       }
     },
     {
@@ -15763,8 +15763,8 @@
         "zh": "数字书房"
       },
       "description": {
-        "en": "Browse your WeRead library and notes, create quote cards and export Markdown. Requires a WeRead Agent gateway key. AI insights use your model and may cost extra. The legacy authentication API may block access on DSH 0.3.",
-        "zh": "浏览微信读书书架、划线和想法，生成书摘图并导出 Markdown。需自备微信读书 Agent 网关 Key。AI 洞察调用所选模型，可能收费。接口依赖旧版认证，在 DSH 0.3 上可能无法访问。"
+        "en": "Browse your WeRead library and notes, create quote cards and export Markdown. Requires a WeRead Agent gateway key. AI insights use your model and may cost extra.",
+        "zh": "浏览微信读书书架、划线和想法，生成书摘图并导出 Markdown。需自备微信读书 Agent 网关 Key。AI 洞察调用所选模型，可能收费。"
       },
       "category": "knowledge"
     },
@@ -22321,21 +22321,21 @@
     },
     {
       "name": "dsh-pi-ai-next",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": {
         "type": "git",
         "url": "https://github.com/lengyuqu/dsh-pi-ai-next",
-        "commit": "4aaa33dbd253c01543e26f7fe13bdab221c6b6f8",
-        "integrity": "sha512-SsVfdXiIjNN+/lJNVTX61TaEqwjLGCpvgO1d11OD5j8TcanGj9KVs4clIVL17UQuWdWKZw6eOZ83zDIkQyZ0KA==",
-        "publishedAt": "2026-12-17T18:37:07.000Z"
+        "commit": "6b72656964888781aaa5670b424bdccda808c04a",
+        "publishedAt": "2026-12-27T06:02:01Z",
+        "integrity": "sha512-2Yfwu3RP83SqIdTHxsbIXR9GAEm2bX2mJSUWkl7addXQewrOXOou9knbNfX5Ay+xu8XhswnxxmGysf/tAlaZAA=="
       },
       "title": {
         "en": "pi-ai SDK Overlay",
         "zh": "pi-ai SDK 独立升级"
       },
       "description": {
-        "en": "Use a separate pi-ai 1.10.0 SDK with existing provider credentials. Can change model routing in the current profile. Requires DSH >=0.3.0-rc.1 <0.4.0-0 and Node 24.22.3+.",
-        "zh": "独立加载 pi-ai 1.10.0，沿用供应商凭据，可改写当前配置档的模型路由。需 DSH >=0.3.0-rc.1 <0.4.0-0 和 Node 24.22.3 以上。"
+        "en": "Use a separate pi-ai 1.12.0 SDK with existing provider credentials. Can change model routing in the current profile. Requires DSH >=0.4.0-rc.1 <0.5.0-0 and Node 24.22.3+.",
+        "zh": "独立加载 pi-ai 1.12.0，沿用供应商凭据，可改写当前配置档的模型路由。需 DSH >=0.4.0-rc.1 <0.5.0-0 和 Node 24.22.3 以上。"
       },
       "category": "providers"
     },
@@ -22458,13 +22458,13 @@
     },
     {
       "name": "dsh-plugin-whale-pet",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "source": {
         "type": "git",
         "url": "https://github.com/GorwayWong/dsh-plugin-whale-maid",
-        "commit": "f08653e234a62033bdac6b3ce626b640b9b8539d",
-        "integrity": "sha512-sPrfaECmf/JtM4sa1qAsXc2Xq0hkVLZMPfTlZFS5KEkyFXyw84yWOC8IQoUIydq6WZGMI4l4vgdWK+FadUhrbg==",
-        "publishedAt": "2026-12-12T19:05:10.000Z",
+        "commit": "04238563ffe9a53ddf368718b9421275b1e6970d",
+        "publishedAt": "2026-12-27T13:36:26Z",
+        "integrity": "sha512-8UarmLw7HVn5whLR8mfZwNU8cPjPAWIu5M0JLA8TpAhjVkWkePXh1sI16PwBAiTBZFFsFDOw2ODJNslh55Q77g==",
         "path": "dsh-plugin-whale-pet"
       },
       "title": {
@@ -22516,8 +22516,8 @@
         "zh": "雅澈·本地语音桌宠"
       },
       "description": {
-        "en": "A Windows Desktop pet with voice wake-up, local transcription, voice cloning and glass effects. Voice features use the microphone and require Python 3.10+ and model downloads. CPU playback is supported.",
-        "zh": "Windows 桌面端桌宠，支持语音唤醒、本地转写、音色克隆与毛玻璃外观。语音功能会使用麦克风，需 Python 3.10+ 并下载模型，可用 CPU 合成语音。"
+        "en": "A Windows Desktop pet with voice wake-up, local transcription, voice cloning and glass effects. Voice features use the microphone and require Python 3.10+ and model downloads. CPU playback is supported. Optional setup downloads a Python runtime and voice dependencies.",
+        "zh": "Windows 桌面端桌宠，支持语音唤醒、本地转写、音色克隆与毛玻璃外观。语音功能会使用麦克风，需 Python 3.10+ 并下载模型，可用 CPU 合成语音。 可选安装流程会下载 Python 环境和语音依赖。"
       },
       "category": "appearance",
       "version": "0.2.4",
@@ -22712,13 +22712,13 @@
     },
     {
       "name": "@huanghanheng/dsh-ui-billing",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": {
         "type": "git",
         "url": "https://github.com/HenryHwong/dsh-ui-billing",
-        "commit": "3f5abd7c5ae9e1117bdf68bc371dd58924b8073d",
-        "integrity": "sha512-2/rcqGQ315C3VqDik4OLqIILkLQl6bp7L6q1xrArvvYNXb8bDMf2do0zKmd6mm0zTGlBTJkh26siXkFCVPLAIA==",
-        "publishedAt": "2026-12-14T08:15:55.000Z"
+        "commit": "ff2aa368289adf418e0270c0af79cf73befbc2b4",
+        "publishedAt": "2026-12-28T09:17:24Z",
+        "integrity": "sha512-A97q5nvMc6UjjIFrh8sASITcQyUXkiWBSvYDMevr5Kvm6/zT87KNU34MoZ/k7nqnLt2ayEJMtwudG5wRCe3hhg=="
       },
       "title": {
         "en": "DSH UI Billing",
@@ -22826,20 +22826,14 @@
       "category": "workflow"
     },
     {
-      "name": "@kfz/dsh-forge-mode",
-      "version": "0.2.2",
+      "name": "@buxiudn/dsh-forge",
+      "version": "0.2.4",
       "source": {
         "type": "git",
         "url": "https://github.com/BuXiuDN/dsh-forge",
-        "commit": "6a72729b0800180cdb794ea1329e200760b50cbc",
-        "integrity": "sha512-XwsuGyL1Z5m/euI7/FwZyfxU4RSE4Iv1IxjhtzQ8HYubbDdaZuImlQQeUFzmBXnQzS9hQZplSXVo5lKUnz1V1Q==",
-        "publishedAt": "2026-12-14T13:07:10.000Z"
-      },
-      "repositoryReview": {
-        "url": "https://github.com/BuXiuDN/dsh-forge",
-        "commit": "6a72729b0800180cdb794ea1329e200760b50cbc",
-        "integrity": "sha512-XwsuGyL1Z5m/euI7/FwZyfxU4RSE4Iv1IxjhtzQ8HYubbDdaZuImlQQeUFzmBXnQzS9hQZplSXVo5lKUnz1V1Q==",
-        "version": "0.2.2"
+        "commit": "c342eca74da077b30801d6f416c464b1f9210e45",
+        "publishedAt": "2026-12-27T12:45:10Z",
+        "integrity": "sha512-En1+nDY/dKWnjuG0FUtTGGuco3vfdmu/iRXZBb6pYpLg7Cs3oCR/V7obXuF29dyTcrSjuCuqzhXpmR+HFoRJsg=="
       },
       "title": {
         "en": "DSH Forge",
@@ -23366,13 +23360,13 @@
     },
     {
       "name": "dsh-myinfo",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "source": {
         "type": "git",
         "url": "https://github.com/simonxluo/dsh-myinfo",
-        "commit": "609dec679b71fe20649a45a43e45e7f34d71c822",
-        "integrity": "sha512-pPbB6xHs33Y7fbEQsovuFhK9kMA2gFtfn5od52O4fpvGo97GcRQ6EMNjS52F+qogk3v9vm/GQ2aBwkeRNJMjwQ==",
-        "publishedAt": "2026-12-17T16:27:00.000Z"
+        "commit": "572b57d46ff7cac13845c3abb1f394e9cfbc0c82",
+        "publishedAt": "2026-12-28T07:08:49Z",
+        "integrity": "sha512-Oyl5JxaOYt0TmwjzkU4pH6n/6P7uPxLHCuUYFw6XU718wNtV8T0l0q7vA/O+47AlbJ4wPDI3zlkIFiPV68xSxA=="
       },
       "title": {
         "en": "Personal Info",
@@ -23438,22 +23432,22 @@
     },
     {
       "name": "dsh-xiaoluo-room",
-      "version": "2.10.3",
+      "version": "2.17.1",
       "source": {
         "type": "git",
         "url": "https://github.com/simonxluo/xiaoluo-room",
-        "path": "plugin",
-        "commit": "2e0d3bc2bf193644f6a33fe7a268391420c52e39",
-        "integrity": "sha512-AKOWECK4ylgHlc7sRI1a7WYefKeGWYQ8bAINbWu8+3XbaDX7ioxLzkNjndTt9WGmxN5E8mo0bAjtBmCSmh/Cow==",
-        "publishedAt": "2026-12-22T13:43:36.000Z"
+        "commit": "60e474610d8e5c037beafacabbd182993fa76261",
+        "publishedAt": "2026-12-28T11:08:54Z",
+        "integrity": "sha512-mCAidsC9m+yZKk1IZoAZLtMRgaOgkBzeCvlSCj+YftzEwga4oS2ltPLHjezohhMv+dtm9qGl6tjeUORKqVZKqw==",
+        "path": "plugin"
       },
       "title": {
         "en": "Xiaoluo’s room",
         "zh": "小罗的房间"
       },
       "description": {
-        "en": "Run meetings in a self-hosted room. Only meetings are enabled by default. Optional SSH and Feishu integrations require separate setup.",
-        "zh": "在自托管房间组织会议，默认仅启用会议功能。SSH 和飞书接入需另行配置。"
+        "en": "Run meetings in a self-hosted room. Only meetings are enabled by default. Optional SSH and Feishu integrations require separate setup. Back up first and update receivers to 2.17.1 or later before upgrading the server.",
+        "zh": "在自托管房间组织会议，默认仅启用会议功能。SSH 和飞书接入需另行配置。 升级前请先备份，接收器需先更新至 2.17.1 或以上。"
       },
       "category": "integrations"
     },
@@ -24070,18 +24064,6 @@
       }
     },
     {
-      "name": "dsh-xiaoman-cover-qq",
-      "title": {
-        "en": "Xiaoman Cover for QQ",
-        "zh": "小满的歌 QQ 点歌"
-      },
-      "category": "integrations",
-      "description": {
-        "en": "Send group requests to Xiaoman Cover and return the audio via OneBot 11. Requires approved access. Group and requester identifiers accompany tasks.",
-        "zh": "通过 OneBot 11 接收群点歌并回传音频，需小满的歌批准接入。任务会携带群和点歌人信息。"
-      }
-    },
-    {
       "name": "dsh-prompt-vault-plugin",
       "title": {
         "en": "Prompt Vault",
@@ -24307,9 +24289,9 @@
       "source": {
         "type": "git",
         "url": "https://github.com/classroom-assistant-dsh/dsh-classroom-assistant",
-        "commit": "1c3734704b2ae8af3f05a6dc9b6211b3b7d2148a",
-        "integrity": "sha512-86bba0AZMpXkLeUj3IDNCsAdZbqDPEUvlSZug6mUOQ+WHkuyqAURvFnQv/QBcKyWBkWyh6HwiGZKMYyJ9Za/Kw==",
-        "publishedAt": "2026-12-23T03:25:10.000Z"
+        "commit": "35e59ae6854117250fd5812e570efd5ebaadbb01",
+        "publishedAt": "2026-12-26T17:25:57Z",
+        "integrity": "sha512-o18LEYXux9wnZBqyHMwpQinFM6NzKnpir3jMgfaNlgX5nUuHn97kryiIC4A9BdAB/We5vTU7Lggfcw/6TsHHhQ=="
       },
       "title": {
         "en": "Classroom Assistant",
@@ -24421,8 +24403,8 @@
       },
       "category": "interface",
       "description": {
-        "en": "Count referenced and edited files by conversation turn and jump to the matching chat step.",
-        "zh": "在右侧栏按对话轮次和思考步骤统计引用、编辑与命令涉及的文件，点击定位到原文。"
+        "en": "Track file references and edits by chat turn, jump to the corresponding message and preview local files. Requires DSH 0.4.",
+        "zh": "在侧栏按对话轮次查看引用和编辑的文件，跳转到对应消息或预览本地原文。需 DSH 0.4。"
       }
     },
     {
@@ -24697,13 +24679,13 @@
     },
     {
       "name": "dsh-kmt-connect",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "source": {
         "type": "git",
         "url": "https://github.com/tony92921/dsh-kmt-connect",
-        "commit": "c5abb60810858bceae408bced635c5bd8f21a50e",
-        "integrity": "sha512-nfvWb4Ivsi/n+U6Nxz8f/Ge7/nu0M2sqOOS1w0pRNMcuC3nZxKVCd5QOZ1tiSOEC29eVaK6ma5l5MZq05+1ODw==",
-        "publishedAt": "2026-12-25T06:49:24.000Z"
+        "commit": "5e0161bbc1b8947c3569b03d961921f1f1bb4c08",
+        "publishedAt": "2026-12-28T06:44:46Z",
+        "integrity": "sha512-OdhMf+pybYRLvZ31aWuh5sJPkeGHEaC64u3k1BOgpmje+ObAOBOs9PR7iAGViEAPBZAXyP4IC118tBp3B04tpQ=="
       },
       "title": {
         "en": "KMT Connect",
@@ -24965,13 +24947,13 @@
     },
     {
       "name": "dsh-ypm-reply",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": {
         "type": "git",
         "url": "https://github.com/JackAtlas00/dsh-ypm-reply",
-        "commit": "3dc1b69cdb0e380fa4bf1b81dbe98f92c3a1d2c7",
-        "integrity": "sha512-Rv/GYURv6w9zve40pXRoVa/9zUaW/9lwyTkJmMm2zWgo16dPc/ytOFnMQfJlS1j+DNKETTzmYlaChKT5ijsPRQ==",
-        "publishedAt": "2026-12-26T07:47:31.000Z"
+        "commit": "e8aedb75a2682f4c273f95f92b238b07fa0b4141",
+        "publishedAt": "2026-12-28T08:25:35Z",
+        "integrity": "sha512-WukHL6kw07wGssmnCQKGlcjBOxHc3wAKqHutGG9hwqqXzoST9tioxL+MxMGZrXLFQjYLH67ri2s+u8pbN5PUFw=="
       },
       "title": {
         "en": "YPM Reply",
@@ -25117,6 +25099,554 @@
         "zh": "为 DeepSeek Harness 显示可交互的 Windows 通知，可在原会话中回复、处理简短授权，或打开提问提醒。面向 Windows 10/11 x64，以及 DSH Desktop 0.3.0-rc.3 和 rc.4。首次启动会用本机 .NET Framework 编译辅助程序。通知预览可能出现在锁屏上。"
       },
       "category": "integrations"
+    },
+    {
+      "name": "dsh-plugin-trace",
+      "version": "0.3.0-beta.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Darvinini-Xray/dsh-whale-trace",
+        "commit": "f1e743b6588ea5e0c42066c5cb19f8a5993fbeca",
+        "publishedAt": "2026-12-28T15:11:42Z",
+        "integrity": "sha512-r0WYyIjJ+4lFr9+IAYpouylSt23taiKMyHPVdNlrnEatvnVW6wZXSaGvz6dryyPMDdYVsp8OroGZxZEPsVLIdg=="
+      },
+      "title": {
+        "en": "WhaleTrace",
+        "zh": "鲸探长 WhaleTrace"
+      },
+      "description": {
+        "en": "Compare plugin start-up logs, trace enable and disable events and export redacted reports. Select logs manually. Targets DSH 0.3.0-rc.4.",
+        "zh": "对比启动日志，查看插件启停时间线，导出脱敏报告。需手动选择日志，适用于 DSH 0.3.0-rc.4。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-plugin-bisect",
+      "version": "0.5.2-2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Fzh320/dsh-plugin-bisect",
+        "commit": "b2557a63d8fcaa2b44d6be4a4a2fe0f9e29a8ec8",
+        "publishedAt": "2026-12-27T04:54:47Z",
+        "integrity": "sha512-RWVQYn49rveBsNbWszXB+Q5jPr5SnHef1v4NLpMxhDNiV3zEVTR6vfjnCaoChpb+N1wM4tRjGLyeJousV6Fy8w=="
+      },
+      "title": {
+        "en": "Plugin Bisect",
+        "zh": "插件故障排查"
+      },
+      "description": {
+        "en": "Isolate faulty plugins by bisecting the active set. The optional crash guard can restart DSH and edit plugin settings after making a backup. Primarily for Windows Desktop.",
+        "zh": "分批停用插件排查启动故障。可选崩溃守护会重启 DSH，修改插件配置前先备份。 主要面向 Windows 桌面端。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@yezi794/dsh-qianfan-token-plan",
+      "title": {
+        "en": "Qianfan Token Plan",
+        "zh": "百度千帆 Token Plan"
+      },
+      "description": {
+        "en": "Connect a personal Baidu Qianfan Token Plan to DSH. Supply a plan API key or a console cookie to retrieve it. Uses the plan quota.",
+        "zh": "接入百度千帆个人版 Token Plan，消耗套餐额度。需提供专属 API Key，或使用控制台 Cookie 获取密钥。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-context-lib",
+      "title": {
+        "en": "Context Library",
+        "zh": "上下文资源库"
+      },
+      "description": {
+        "en": "Index local documents, scripts, images and sessions for retrieval by the agent. Matching content can enter model requests.",
+        "zh": "整理本机文档、脚本、图片和会话，供智能体检索。命中的内容可能随上下文发送给模型。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-qqmail-feahter",
+      "title": {
+        "en": "QQ Mail Assistant",
+        "zh": "QQ 邮箱管家"
+      },
+      "description": {
+        "en": "Sort unread QQ Mail into a daily Markdown digest and optionally archive or mark messages as read. Requires Python and an IMAP authorization code stored locally.",
+        "zh": "分类整理 QQ 邮箱未读邮件，生成每日 Markdown 摘要，可归档或标记已读。需 Python 和本机保存的 IMAP 授权码。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-mind-canvas",
+      "title": {
+        "en": "Mind Canvas",
+        "zh": "脑图创意画布"
+      },
+      "description": {
+        "en": "Build and arrange mind maps in the sidebar. Import local maps, export Markdown or images and optionally expand branches with a model.",
+        "zh": "在侧栏绘制和整理脑图，导入本机文件，导出 Markdown 或图片。可调用模型扩写分支。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-360",
+      "title": {
+        "en": "DSH 360",
+        "zh": "DSH 360 体检"
+      },
+      "description": {
+        "en": "Inspect skills, agent definitions and installed plugins in the active profile. Resource scores use static code checks, without live CPU or memory sampling. Some fixes write files after making backups.",
+        "zh": "检查技能、智能体配置和当前配置档中的插件。资源评分按代码特征估算，不采集实时 CPU 和内存用量。 部分修复会备份并修改文件。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-archive-rsi",
+      "title": {
+        "en": "Archive & Alchemy RSI",
+        "zh": "会话归档与复盘"
+      },
+      "description": {
+        "en": "Tag, search and restore archived sessions. Turn reviews into reversible changes to prompt rules or workspace instructions.",
+        "zh": "给历史会话加标签、搜索和恢复归档。复盘结果可写入提示规则或工作区指令，支持回滚。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-github-manager",
+      "title": {
+        "en": "GitHub Project Manager",
+        "zh": "GitHub 项目管理"
+      },
+      "description": {
+        "en": "Browse repositories, branches, issues and pull requests in the sidebar. Agent tools can change GitHub content with your token or gh login.",
+        "zh": "在侧栏查看仓库、分支、Issue 和 PR。智能体工具可用本机令牌或 gh 登录权限修改 GitHub 内容。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-search-center",
+      "title": {
+        "en": "Search Center",
+        "zh": "搜索中心"
+      },
+      "description": {
+        "en": "Route web and image searches through DeepSeek Search and fetch pages locally. Changes search defaults and may incur API charges.",
+        "zh": "接入网页与图片搜索，默认通过 DeepSeek Search 查询，在本机抓取网页。会调整搜索默认设置，查询可能计费。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-novel-forge-feahter",
+      "title": {
+        "en": "Novel Forge",
+        "zh": "墨炉"
+      },
+      "description": {
+        "en": "Plan a novel, draft chapters, check continuity and export Markdown or EPUB. Stores drafts locally and calls the configured model across stages.",
+        "zh": "从设定和大纲写到分章草稿，检查情节连续性，导出 Markdown 或 EPUB。稿件保存在本机，多阶段写作会调用模型。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-sidebar-entries-feahter",
+      "title": {
+        "en": "Sidebar Entries",
+        "zh": "侧边栏入口设置"
+      },
+      "description": {
+        "en": "Reorder or hide sidebar entries and find hidden pages under More. Preferences persist across restarts.",
+        "zh": "调整侧栏入口顺序，隐藏不常用的页面。重启后保留设置，仍可从「更多」打开隐藏项。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-task-ledger-feahter",
+      "title": {
+        "en": "Task Ledger",
+        "zh": "任务账本"
+      },
+      "description": {
+        "en": "Track tasks, claim resumable work and record evidence before closing a run. Includes agent tools and a management panel.",
+        "zh": "在面板或对话中登记任务、接手续跑，完成时保存验收证据。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-update-check-feahter",
+      "title": {
+        "en": "Version & Updates",
+        "zh": "DSH 版本更新"
+      },
+      "description": {
+        "en": "Check DSH Desktop updates. The optional macOS source build downloads dependencies and compiles an unsigned app. Confirm installation before quitting to replace the app.",
+        "zh": "检查 DSH 桌面版更新。可选的 macOS 源码构建会下载依赖并编译未签名应用，确认安装并退出后替换程序。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@local/dsh-opencode-cli",
+      "version": "1.1.0-beta.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/TKMYM/dsh-opencode-cli",
+        "commit": "dd8b3124263a5fbef30f2e5d6a3b751a248c45be",
+        "publishedAt": "2026-12-27T08:23:56Z",
+        "integrity": "sha512-y6RYzX+Qn69gco4IgcsH3m5+QgoPEbw1WWp8vbYH0GdAuV9qJVzN7Drx6qZRpebl3dPA4ZBBqYsK67Pe6O3YRQ=="
+      },
+      "title": {
+        "en": "OpenCode CLI Bridge",
+        "zh": "OpenCode CLI 桥接"
+      },
+      "description": {
+        "en": "Delegate work to persistent OpenCode processes when enabled for a session. Requires the opencode command and a configured account. Delegated calls consume its quota.",
+        "zh": "开启会话委派后，可将任务交给持续运行的 OpenCode 进程。需本机可用的 opencode 命令和账号，调用消耗相应额度。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "agent-skill-router",
+      "title": {
+        "en": "Agent Skill Router",
+        "zh": "技能路由器"
+      },
+      "description": {
+        "en": "Match messages against local rules and suggest installed skills before the model starts. Logs routing decisions locally.",
+        "zh": "按本地规则匹配消息，在模型开始工作前提示可用技能。路由决策会记录在本机。"
+      },
+      "category": "skills"
+    },
+    {
+      "name": "dsh-aura-translation",
+      "version": "0.1.0-preview.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/MapleAllen/Aura-Translation",
+        "commit": "f10c9ac7983effd5849d8bbffe1a00758d732d5c",
+        "publishedAt": "2026-12-27T10:30:49Z",
+        "integrity": "sha512-AsUUsco66Ih/4la5cFMAXhbVTEUr9QzH5/t6EOo9uX8blfNhSW9EfU4vWuBDaxnDXA3eXCRDjqlxfAfyel2qGA=="
+      },
+      "title": {
+        "en": "Aura Translation",
+        "zh": "Aura 桌面翻译"
+      },
+      "description": {
+        "en": "Translate selected text in a Windows pop-up with a personal glossary. Unsigned preview with a native helper. Account translation sends text and terms to DeepSeek and may incur charges. Requires x64 or ARM64 and WebView2.",
+        "zh": "在 Windows 浮窗翻译选中文字，支持个人术语库。预览版含未签名的本机程序，账号翻译会将原文和术语发送至 DeepSeek，可能计费。 需 x64 或 ARM64 及 WebView2。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-bamboo",
+      "version": "0.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Aiden-J112/DSH-Bamboo",
+        "commit": "21501dae6df618560f3fc4a9d2d829e56be96940",
+        "publishedAt": "2026-12-27T10:17:12Z",
+        "integrity": "sha512-U7USQnTp5Qkv/sS7+znqd5i2r0HJOWn5ImNKRPG8yyppWlH+xbWr5d6mXEznUDtH4B2cDpGrFO/P7m7s+7/5zw=="
+      },
+      "title": {
+        "en": "DSH-Bamboo",
+        "zh": "DSH-Bamboo 桌面机器人"
+      },
+      "description": {
+        "en": "Show DSH activity and waiting states on a paired robot over USB or local Wi-Fi. Requires Windows x64 and a device running StackChan firmware 0.5.2.",
+        "zh": "通过 USB 或局域网 Wi-Fi 将工作和等待状态同步到配对机器人。需 Windows x64 和使用 StackChan 0.5.2 固件的设备。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-sansheng-libu",
+      "title": {
+        "en": "Three Departments and Six Ministries",
+        "zh": "三省六部"
+      },
+      "description": {
+        "en": "Coordinate parallel agents, review Word annotations and compare document revisions before exporting a delivery package. Model calls can incur charges.",
+        "zh": "分派多智能体任务，核对 Word 批注、比较修订稿并打包交付。并行办理可能产生多次模型费用。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-agent-runtime-dock",
+      "title": {
+        "en": "Agent Runtime Dock",
+        "zh": "Agent Runtime Dock"
+      },
+      "description": {
+        "en": "Switch sessions between native DSH, OpenCode and Claude Code. Replaces the default agent loop on DSH 0.4. External backends need their own CLI and account.",
+        "zh": "在原生 DSH、OpenCode 和 Claude Code 之间切换会话运行方式。接管 DSH 0.4 默认智能体循环，外部后端需对应 CLI 和账号。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-opendive",
+      "version": "0.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/lufei456/opendive",
+        "commit": "a8a4ab618cdf64db617a13023f7cd32395836a13",
+        "publishedAt": "2026-12-27T14:50:53Z",
+        "integrity": "sha512-XLqxf2vC//TB3LElDdZbqfhgXdqd648fRCOq5+4C3GL1zoon0L57RMPr2QCHDQlFBQDLkuPnjA6OEACxb7uMJg=="
+      },
+      "title": {
+        "en": "OpenDive",
+        "zh": "OpenDive 桌面控制"
+      },
+      "description": {
+        "en": "Give agents access to Linux screenshots, clicks, typing and app launches through a local MCP server. Tested on Ubuntu X11 with DSH 0.2.1-rc.2.",
+        "zh": "通过本机 MCP 服务让智能体截图、点击、输入和启动 Linux 应用。作者在 Ubuntu X11 与 DSH 0.2.1-rc.2 上验证。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-composer-studio",
+      "version": "1.5.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/2024abc/dsh-composer-studio",
+        "commit": "de882e43ca96fdea47309b0546f4f983e306627d",
+        "publishedAt": "2026-12-27T15:20:09Z",
+        "integrity": "sha512-3YqKd5qUlCKE4NiN8t0hC0VVFt7CJKcx8Gme3gdLaApwJHLdm6J7bFGqX3Q9wMZ2AZ2YKSZ5HK5WOw09xwuMgg=="
+      },
+      "title": {
+        "en": "Composer Studio",
+        "zh": "输入框工坊"
+      },
+      "description": {
+        "en": "Format Markdown, edit selections, resize the composer and manage prompt templates without creating skill files.",
+        "zh": "在输入框调整 Markdown 格式、右键编辑选区、拖动高度和整理提示词模板，不会创建技能文件。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-bilibili-audio-mp3",
+      "title": {
+        "en": "Bilibili Audio Export",
+        "zh": "哔哩哔哩音频导出"
+      },
+      "description": {
+        "en": "Export audio from a public Bilibili video to MP3 or M4A with metadata. Requires local ffmpeg and ffprobe. Only use material you have permission to save.",
+        "zh": "将有权保存的哔哩哔哩公开视频音频导出为带标签的 MP3 或 M4A。需本机安装 ffmpeg 和 ffprobe。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-voice-input-provider-adapter",
+      "title": {
+        "en": "Voice Input Providers",
+        "zh": "语音输入供应商适配器"
+      },
+      "description": {
+        "en": "Add OpenAI-compatible, DeepSeek or custom transcription endpoints to DSH voice input. Audio goes to the selected service. Requires the official voice input plugin and DSH 0.4.",
+        "zh": "为官方语音输入添加 OpenAI 兼容、DeepSeek 或自定义转写接口。录音会发给所选服务，需 DSH 0.4 和官方语音输入插件。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-quote-shortcut",
+      "title": {
+        "en": "Quote Shortcut",
+        "zh": "快捷引用"
+      },
+      "description": {
+        "en": "Quote selected reply text as Markdown in the composer. Change the default Alt+R shortcut in settings.",
+        "zh": "将回复中的选中文字以 Markdown 引用插入输入框。默认按 Alt+R，可在快捷键设置中修改。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "quotemem",
+      "title": {
+        "en": "QuoteMem",
+        "zh": "QuoteMem"
+      },
+      "description": {
+        "en": "Keep local memories with original quotes, revision history and confirmation before forgetting. Set up the QuoteMem service and configure a model API key first.",
+        "zh": "保存带原文出处和历史版本的本地记忆，遗忘前需确认。先初始化 QuoteMem 服务并配置聊天模型 API 密钥。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "@acvvb/dsh-memory-tools",
+      "title": {
+        "en": "Memory Tools",
+        "zh": "本地记忆工具"
+      },
+      "description": {
+        "en": "Search and manage cross-session memories with local SQLite storage and vector matching. Optional retrieval adds relevant records to model context.",
+        "zh": "通过本地 SQLite 和向量匹配保存、检索跨会话记忆。可在每轮对话前将相关记录加入模型上下文。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-py-codeact",
+      "title": {
+        "en": "Python CodeAct",
+        "zh": "Python CodeAct"
+      },
+      "description": {
+        "en": "Run Python cells in a persistent IPython kernel and call DSH tools with await. Requires a Python environment and follows the host sandbox policy.",
+        "zh": "在持续运行的 IPython 内核中执行代码、复用变量，通过 await 调用 DSH 工具。需 Python 环境，执行受宿主沙箱策略约束。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "ds-bot-token-usage",
+      "title": {
+        "en": "DS-Bot Token Usage",
+        "zh": "DS-Bot 用量面板"
+      },
+      "description": {
+        "en": "Reconstruct hourly token use from session logs and live auxiliary calls. Stores usage data locally in SQLite.",
+        "zh": "根据会话日志和实时辅助模型调用统计每小时 Token 用量，账本保存在本机 SQLite 中。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-qwenwork-bridge-community",
+      "title": {
+        "en": "QwenWork Bridge Community",
+        "zh": "千问办公桥接社区版"
+      },
+      "description": {
+        "en": "Use QwenWork models with a signed-in desktop client. Shows credits and supports daily check-in. Calls use the linked account's quota.",
+        "zh": "复用本机千问办公桌面端登录状态调用模型，查看积分并签到。请求会消耗关联账号的额度。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-compaction-tuner",
+      "title": {
+        "en": "Compaction Tuner",
+        "zh": "上下文压缩设置"
+      },
+      "description": {
+        "en": "Set automatic context compression thresholds, retention targets and per-model overrides for selected presets.",
+        "zh": "为选定预设调整自动压缩的触发阈值和保留比例，也可单独设置模型阈值。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-rich-fence",
+      "title": {
+        "en": "Rich Fence",
+        "zh": "Rich Fence 富文本代码块"
+      },
+      "description": {
+        "en": "Render collapsible sections, callouts, indents and columns in Markdown fences in assistant replies.",
+        "zh": "将助手回复中的 Markdown 围栏渲染为折叠区、提示框、缩进块或分栏。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-mind-mem-plugin",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/zhiruiai/dsh-livo-mind-mem-plugin",
+        "commit": "49e1b83468552849ba92fa57a1e5977c586d9d74",
+        "publishedAt": "2026-12-21T07:34:13Z",
+        "integrity": "sha512-Pyz/92cFOQLJL5Isb5m2UMNNB4gF+IiI3j4but30HH13qojEBCugz8+DQs1j+1lylDHefXKplFJwLkutQy+iVg=="
+      },
+      "title": {
+        "en": "MindMem",
+        "zh": "MindMem 本地记忆"
+      },
+      "description": {
+        "en": "Recall project decisions and source quotes by workspace. Local SQLite data and backups are unencrypted. Retrieved text may be sent to configured services. MITNC-1.0 restrictions apply.",
+        "zh": "按工作区找回项目约定和原话。SQLite 与备份为明文，检索片段可能发送给配置的服务。采用有限制的 MITNC-1.0 许可。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-ssh-cli",
+      "version": "1.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/githuBlijingai/dsh-SSH-CLI",
+        "commit": "3b166681a1a5ca872926c7599c5eaeb7b6a1662d",
+        "publishedAt": "2026-12-28T09:21:30Z",
+        "integrity": "sha512-r3oFk/uKa3VcTI5LI2uT51nThHAVTRn1biBfwRqWnz4bv1mYksPBub6NTf7uMYjulIORgxEwSpyF8iUQDPH9Dw=="
+      },
+      "title": {
+        "en": "SSH CLI",
+        "zh": "SSH 远端 CLI"
+      },
+      "description": {
+        "en": "Run configured remote CLIs over SSH and reconnect to persistent tmux tasks. Agents can send input and stop tasks. Requires remote credentials and host key verification.",
+        "zh": "通过 SSH 操作已配置的远端 CLI，重连 tmux 任务。智能体可输入命令和终止任务，需远端凭据及主机密钥核验。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-sideink",
+      "title": {
+        "en": "SideInk",
+        "zh": "SideInk 实时编辑器"
+      },
+      "description": {
+        "en": "Annotate Markdown replies and send comments back together, or edit workspace files directly with automatic saving.",
+        "zh": "在 Markdown 回复中逐条批注并一次发回给模型，也可直接编辑工作区文件并自动保存。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-desktop-mobile-remote",
+      "title": {
+        "en": "Desktop Mobile Remote",
+        "zh": "桌面手机连接"
+      },
+      "description": {
+        "en": "Manage official DSH Desktop pairing and mobile login links. A local relay supports a fixed HTTPS address with your own reverse proxy and trusted host configuration.",
+        "zh": "管理 DSH 桌面端官方配对和手机登录链接。固定 HTTPS 入口需自行配置反向代理和可信主机，本地中继默认仅监听回环地址。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-art-resource-search",
+      "version": "0.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/wanzaixiaoxin/dsh-art-resource-search",
+        "commit": "0989f091f85104642b1ea7a253e793e368a5901e",
+        "publishedAt": "2026-12-28T09:50:02Z",
+        "integrity": "sha512-xtQVOoH3Shr5//HbPnVB/lOFaSP+qFaLdzEmsgM4NHqEAaRnOsdLiwwIN567vZf4uuvQ8L3xzExKlx+1W5QUYg=="
+      },
+      "title": {
+        "en": "Art Resource Search",
+        "zh": "美术资源搜索"
+      },
+      "description": {
+        "en": "Search multiple public sources for models, materials, fonts and references. The host proxies selected public searches. Check each asset's license before using it. The read-only proxy does not add its own authentication.",
+        "zh": "跨站查找模型、贴图、字体和参考图，部分公开查询经宿主转发。使用前请核对每份素材的许可。 只读代理未另设认证。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-next-predict",
+      "title": {
+        "en": "Next Predict",
+        "zh": "输入框预测"
+      },
+      "description": {
+        "en": "Suggest the next message after a reply. Press Tab to edit it before sending. Prediction uses recent conversation context and can incur extra model charges.",
+        "zh": "回复结束后在输入框预测下一句话，按 Tab 采纳后可继续编辑。预测会把近期对话发给配置的模型，可能额外计费。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dshbetterchat",
+      "title": {
+        "en": "ChatDSH",
+        "zh": "ChatDSH"
+      },
+      "description": {
+        "en": "Chat without agent tools or skills, with local history, optional web search and rich replies. Uses your model account and is subject to MITNC-1.0 restrictions.",
+        "zh": "在智能体旁使用不带工具和技能的聊天模式，支持本地历史、联网搜索和富回答。使用已配置的模型账号，采用有限制的 MITNC-1.0 许可。"
+      },
+      "category": "interface"
     }
   ]
 }
