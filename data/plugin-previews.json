@@ -112,16 +112,28 @@
     "@leonchan2840/dsh-quick-model-panel": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/83ea5090a3fd06a519d4786dc3fc0e19b3ce1f2e/docs/images/panel-overview-1.3.jpg",
-          "alt": "模型快捷面板"
+          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/v1.4.1/docs/images/all-models-1.3.jpg",
+          "alt": "DSH Quick Model Panel"
         },
         {
-          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/83ea5090a3fd06a519d4786dc3fc0e19b3ce1f2e/docs/images/all-models-1.3.jpg",
-          "alt": "查找和选择模型"
+          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/v1.4.1/docs/images/all-models-1.4.jpg",
+          "alt": "DSH Quick Model Panel"
         },
         {
-          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/83ea5090a3fd06a519d4786dc3fc0e19b3ce1f2e/docs/images/settings-1.3.jpg",
-          "alt": "设置新会话默认值"
+          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/v1.4.1/docs/images/model-panel-overview.png",
+          "alt": "DSH Quick Model Panel"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/v1.4.1/docs/images/panel-overview-1.3.jpg",
+          "alt": "DSH Quick Model Panel"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/v1.4.1/docs/images/panel-settings-1.4.jpg",
+          "alt": "DSH Quick Model Panel"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/leonchan2840/dsh-quick-model-panel/v1.4.1/docs/images/quick-panel.png",
+          "alt": "DSH Quick Model Panel"
         }
       ]
     },
@@ -1071,20 +1083,8 @@
     "dsh-framewake": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/settings-light.jpg",
-          "alt": "启动视频设置"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/settings-dark.jpg",
-          "alt": "深色模式下的启动设置"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/library-preview.jpg",
-          "alt": "启动视频素材预览"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/cba26078ec248a4b9163257e2915935b96504e83/docs/window-size.jpg",
-          "alt": "Windows 启动窗口尺寸"
+          "url": "https://raw.githubusercontent.com/qinvnb/dsh-framewake/44d1f0e5f0d9e56cb1b681641ec85d8289950b9e/docs/library-preview.jpg",
+          "alt": "FrameWake"
         }
       ]
     },
@@ -2043,7 +2043,11 @@
     "dsh-qa-mode": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/Congxiang1994/dsh-qa-mode/9ce7af778a8f33ca87d5942cde87017c96abf9b3/docs/images/mode-picker.png",
+          "url": "https://raw.githubusercontent.com/Congxiang1994/dsh-qa-mode/2e40a31751827e99665a3496dcebb00baada720b/docs/images/mode-picker.png",
+          "alt": "Q&A Mode"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Congxiang1994/dsh-qa-mode/2e40a31751827e99665a3496dcebb00baada720b/docs/images/request-anatomy.png",
           "alt": "Q&A Mode"
         }
       ]
@@ -2151,11 +2155,15 @@
     "dsh-advanced-human-writing": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/3a869bda7fd7683aff7d407999d2c323786a442c/assets/screenshots/en/studio-board-dark.png",
+          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/a8e5f7c7c0842e3597a02e85336a73ebc38f1550/assets/screenshots/en/studio-board-dark.png",
           "alt": "Advanced Human Writing"
         },
         {
-          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/3a869bda7fd7683aff7d407999d2c323786a442c/assets/screenshots/en/studio-lint-anchors-light.png",
+          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/a8e5f7c7c0842e3597a02e85336a73ebc38f1550/assets/screenshots/en/studio-lint-anchors-light.png",
+          "alt": "Advanced Human Writing"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/whh110112/human-writing-skills/a8e5f7c7c0842e3597a02e85336a73ebc38f1550/assets/screenshots/en/studio-ledger-ab.png",
           "alt": "Advanced Human Writing"
         }
       ]
@@ -2223,12 +2231,172 @@
     "dsh-desktop-mobile-remote": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/main/docs/assets/remote-connection-settings.zh-CN.png",
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/dc5f363f4c79f30858a9f055afb077bb99045d90/docs/assets/remote-connection-parameters.png",
           "alt": "Desktop Mobile Remote"
         },
         {
-          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/main/docs/assets/remote-connection-parameters.zh-CN.png",
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/dc5f363f4c79f30858a9f055afb077bb99045d90/docs/assets/remote-connection-parameters.zh-CN.png",
           "alt": "Desktop Mobile Remote"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-desktop-mobile-remote/dc5f363f4c79f30858a9f055afb077bb99045d90/docs/assets/remote-connection-settings.png",
+          "alt": "Desktop Mobile Remote"
+        }
+      ]
+    },
+    "dsh-deepseek-cat-ledger": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/xunyueing/deepseek-cat-ledger/main/docs/images/hero.png",
+          "alt": "Deepseek Cat Ledger"
+        }
+      ]
+    },
+    "coderef-dsh": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/keaizuizui/Coderef-Dsh/dccc10a010d6caae36e1aab2512b6deb7fe9645f/assets/screenshot-1.png",
+          "alt": "CodeRef"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/keaizuizui/Coderef-Dsh/dccc10a010d6caae36e1aab2512b6deb7fe9645f/assets/screenshot-2.png",
+          "alt": "CodeRef"
+        }
+      ]
+    },
+    "dsh-superagent-fleet": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/geyonder/dsh-superagent-fleet/main/docs/assets/smart-routing-demo.gif",
+          "alt": "Superagent Fleet"
+        }
+      ]
+    },
+    "dsh-honeygui-designer": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/01-design-mode.png",
+          "alt": "HoneyDesigner"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/02-standard-mode.png",
+          "alt": "HoneyDesigner"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/03-simulation.png",
+          "alt": "HoneyDesigner"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/04-variants.png",
+          "alt": "HoneyDesigner"
+        }
+      ]
+    },
+    "@dinwlooc/dsh-security-officer": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/9b9dc7e6-be52-4a48-aa94-5547e4ab0dfa",
+          "alt": "Security Officer"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/eb739871-1515-486a-b7d9-41126ed61e28",
+          "alt": "Security Officer"
+        }
+      ]
+    },
+    "dsh-keep-or-redo": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Darvinini-Xray/dsh-keep-or-redo/cb4ac1382b523fd8471d33b52abb059c552a89ca/docs/dsh-review.jpg",
+          "alt": "Keep or Redo"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Darvinini-Xray/dsh-keep-or-redo/cb4ac1382b523fd8471d33b52abb059c552a89ca/docs/dsh-draft.jpg",
+          "alt": "Keep or Redo"
+        }
+      ]
+    },
+    "dsh-chatsift": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/JevinNight/dsh-chatsift/main/assets/market/messages.png",
+          "alt": "ChatSift"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/JevinNight/dsh-chatsift/main/assets/market/topic.png",
+          "alt": "ChatSift"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/JevinNight/dsh-chatsift/main/assets/market/library.png",
+          "alt": "ChatSift"
+        }
+      ]
+    },
+    "dsh-safe-check": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-safe-check/d1e9817/assets/readme/01-overview-light.png",
+          "alt": "Safe Check"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-safe-check/d1e9817/assets/readme/02-overview-dark.png",
+          "alt": "Safe Check"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-safe-check/d1e9817/assets/readme/03-dev-selfcheck.png",
+          "alt": "Safe Check"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fanyingnie2163663/dsh-safe-check/d1e9817/assets/readme/04-drawer-detail-dark.png",
+          "alt": "Safe Check"
+        }
+      ]
+    },
+    "dsh-command-init": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/bedda764-cc03-473a-ad01-64b33451c56b",
+          "alt": "DSH /init"
+        }
+      ]
+    },
+    "dsh-quota-board": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lightrabbit/dsh-quota-board/master/docs/assets/panel-preview-light.png",
+          "alt": "Quota Board"
+        }
+      ]
+    },
+    "dsh-workflow-tracker": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/8cb04916-3d42-43cb-b7f8-7f1981a05593",
+          "alt": "Workflow Tracker"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/3d8ba573-10ca-4195-ab93-451946fd7a97",
+          "alt": "Workflow Tracker"
+        }
+      ]
+    },
+    "dsh-voice-companion-feahter": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Feahter/dsh-plugins/3dbdd38a6f9da8ff1482dbda4d631fe345dbe7e7/plugins/voice-companion/assets/screenshot-taskview.png",
+          "alt": "Voice Companion"
+        }
+      ]
+    },
+    "dsh-solidworks-bridge": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/739b82a57cd4ca00f897d3fe14e11735724c3c07/docs/images/soda-bottle-native.png",
+          "alt": "DSH SOLIDWORKS Bridge"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/739b82a57cd4ca00f897d3fe14e11735724c3c07/docs/images/solidworks-assembly.png",
+          "alt": "DSH SOLIDWORKS Bridge"
         }
       ]
     }

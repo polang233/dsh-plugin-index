@@ -9447,16 +9447,16 @@
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
         "commit": "a8e5f7c7c0842e3597a02e85336a73ebc38f1550",
-        "integrity": "sha512-HzP6SasIOCNbsPYL9v6lpQRRJkea3pAJzHerlFfHKu8pHWh6uhP10K0NRTx1DjeSL0+5sUaSGTxn+jdx7sr48g==",
-        "publishedAt": "2026-12-29T03:27:13Z"
+        "publishedAt": "2026-12-29T03:26:42Z",
+        "integrity": "sha512-HzP6SasIOCNbsPYL9v6lpQRRJkea3pAJzHerlFfHKu8pHWh6uhP10K0NRTx1DjeSL0+5sUaSGTxn+jdx7sr48g=="
       },
       "title": {
         "en": "Advanced Human Writing",
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Revise long drafts in sections with native DSH sidebar & session-tab Studio UI, active DSH session workspace binding, dialogue-voice & narrative-anchoring lint across 8 languages/genres, and host-admitted routes. Requires Python 3.10+ and DSH 0.3 or 0.4.",
-        "zh": "原生集成 DSH 左侧边栏与对话页签工作台（8 语 / 8 大体裁），自动绑定当前 DSH 会话工作区，支持对话声纹与叙事衔接诊断、长篇分段润色，并已接入宿主路由准入。需 Python 3.10 以上及 DSH 0.3 或 0.4。"
+        "en": "Revise long drafts in the sidebar or a session tab. Check dialogue and narrative continuity across eight genres. Requires Python 3.10+ and DSH 0.3 or 0.4.",
+        "zh": "在侧栏或会话页签中分段润色长稿，检查人物对话和叙事衔接。支持八种语言和八类体裁，需 Python 3.10 以上及 DSH 0.3 或 0.4。"
       },
       "category": "skills"
     },
@@ -12682,8 +12682,8 @@
         "zh": "MarkPilot · Markdown × AI 工作台"
       },
       "description": {
-        "en": "Compare paragraph edits without leaving the conversation. Open Markdown files in tabs or side by side and recover unfinished drafts. Editing local files needs Host Connection and built-in SQLite. Chrome or Edge handles PDF export.",
-        "zh": "边对话边对照段落改动，可分屏或用标签页切换 Markdown 文档，也能找回未完成的草稿。编辑本机文件依赖宿主 Connection 和内置 SQLite。生成 PDF 需安装 Chrome 或 Edge。"
+        "en": "Edit Markdown beside chat with book and research layouts, paragraph review and draft recovery. Local editing needs Host Connection and SQLite. PDF export requires Chrome or Edge.",
+        "zh": "在对话旁编辑 Markdown，支持书页和研报布局、逐段审阅与草稿恢复。本地编辑需宿主 Connection 和 SQLite，导出 PDF 需 Chrome 或 Edge。"
       },
       "category": "interface"
     },
@@ -17984,8 +17984,8 @@
         "zh": "DSH 模型快捷面板"
       },
       "description": {
-        "en": "Switch models, change reasoning effort, and toggle agent teams from one DSH panel. Search, reorder favorites, or set defaults for new sessions. Requires DSH 0.2.2-rc.3.",
-        "zh": "在 DSH 的同一面板切换模型、调整思考深度和开关智能体团队。支持模型搜索、常用模型排序和设置新会话默认值。要求 DSH 0.2.2-rc.3。"
+        "en": "Switch models, change reasoning effort, and toggle agent teams from one DSH panel. Search, reorder favorites, or set defaults for new sessions.",
+        "zh": "在 DSH 的同一面板切换模型、调整思考深度和开关智能体团队。支持模型搜索、常用模型排序和设置新会话默认值。"
       },
       "category": "interface",
       "iconReview": {
@@ -21629,13 +21629,13 @@
     },
     {
       "name": "dsh-cn-workday-schedule",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": {
         "type": "git",
         "url": "https://github.com/qinvnb/dsh-cn-workday-schedule",
-        "commit": "d157a4775ae38755ea379e0ae2bad969116557d0",
-        "integrity": "sha512-nOwb1JvIkTOnzbV3IvPCtsH2H+e2Ii7aJSIwllrHv0RwYrA2GEu/0ZiTuw3pk3sdC45V5pKWJMAZ7kwO36MJ7A==",
-        "publishedAt": "2026-12-07T08:09:05Z"
+        "commit": "6f885df1bde600929136314d2612b2faa4c3bfcb",
+        "publishedAt": "2026-12-29T09:50:40Z",
+        "integrity": "sha512-Jmcoon9p0be5QL5ezRCODjC+RUHmWM4iKdGRajtdvHEkYRc5T29unN4LHKw8KwYnpCZwQDfiR3aHcJJntR7u9w=="
       },
       "title": {
         "en": "Chinese Workday Schedule",
@@ -21879,13 +21879,13 @@
         "zh": "设置启动视频、时长和画面比例。调整窗口大小需 Windows 桌面版并调用随包工具。需要 Node.js 24 或以上。"
       },
       "category": "appearance",
-      "version": "0.4.6",
+      "version": "0.4.7",
       "source": {
         "type": "git",
         "url": "https://github.com/qinvnb/dsh-framewake",
-        "commit": "cba26078ec248a4b9163257e2915935b96504e83",
-        "integrity": "sha512-TcXYFaNK8l/8cLDPHU8R16aD4H1VCFCBsrkc/VdDqBIASWNEwJtXwVDOqO4a2DMAoQ9alY9wzXUavbzoxa3QfQ==",
-        "publishedAt": "2026-12-07T06:45:03.000Z"
+        "commit": "44d1f0e5f0d9e56cb1b681641ec85d8289950b9e",
+        "publishedAt": "2026-12-29T09:50:39Z",
+        "integrity": "sha512-Pe/VjOLboI46H5SqYqZtBslAWqQ1DT7elvjVzZZP14jSjcKpWep4j729TOK8ZoG4k2X5QcvytlIpRPCTRmPmZg=="
       }
     },
     {
@@ -21919,13 +21919,13 @@
         "zh": "自定义主题、字体和背景，支持键盘选模型及编辑、重跑历史消息。需要 Node.js 24.9 或以上。"
       },
       "category": "appearance",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "source": {
         "type": "git",
         "url": "https://github.com/qinvnb/dsh-theme-integration",
-        "commit": "7c2c6e49e6de85cd311c6ded29a42528cd42e1d8",
-        "integrity": "sha512-luHkLpPn7PRCd2Yv2th6y+44zJyW6a+HEjYnyAIq7FKSfDplQLP0ZBLfWRg9HSHvPkPfGQhJxkU0eIBBZV4UEg==",
-        "publishedAt": "2026-12-08T05:52:19.000Z"
+        "commit": "338183d32ba786ab52ad7418251e73da74f85147",
+        "publishedAt": "2026-12-29T09:50:38Z",
+        "integrity": "sha512-oS+Ky+Bgp+h5d3vAlBRDF2bGNVjfvjV/DpSy8Af7DYjIBaGMWH3ebCYfL7WwJL9fwYzhE7dfuO/p4dCVwQN29w=="
       }
     },
     {
@@ -22891,13 +22891,13 @@
     },
     {
       "name": "dsh-aihong-skin",
-      "version": "1.0.0",
+      "version": "1.0.3",
       "source": {
         "type": "git",
         "url": "https://github.com/AiNaer/dsh-aihong-skin",
-        "commit": "29d0a71db9d473cbf8569b3ca235919bb47071e8",
-        "integrity": "sha512-wLDA7T9sH0rdW90OcFkvAmdTaUUil2AtiuhsHXFZ2m0yOBjHmWXTCsFjYzlMQtLE+i6n3kxD4yRPzwPydpMy4g==",
-        "publishedAt": "2026-12-15T11:07:48.000Z"
+        "commit": "b9953bf1ffa064ab2922cb0dffd45581ff09f941",
+        "publishedAt": "2026-12-29T08:20:13Z",
+        "integrity": "sha512-pCb5h9uztCKCvJfckebAQSrK2yhCVKh8MSjNHow9NQPiMKeIgexGBe4GAFyjQb+1sB954uPDr7y2K8yezSZ8/Q=="
       },
       "title": {
         "en": "DSH aihong",
@@ -23432,13 +23432,13 @@
     },
     {
       "name": "dsh-xiaoluo-room",
-      "version": "2.17.1",
+      "version": "2.17.2",
       "source": {
         "type": "git",
         "url": "https://github.com/simonxluo/xiaoluo-room",
-        "commit": "60e474610d8e5c037beafacabbd182993fa76261",
-        "publishedAt": "2026-12-28T11:08:54Z",
-        "integrity": "sha512-mCAidsC9m+yZKk1IZoAZLtMRgaOgkBzeCvlSCj+YftzEwga4oS2ltPLHjezohhMv+dtm9qGl6tjeUORKqVZKqw==",
+        "commit": "86b218640da6114c3ca8c51cf18e7db139b7d77a",
+        "publishedAt": "2026-12-28T13:25:51Z",
+        "integrity": "sha512-5QHxUtc2l8b3+St3hLjvEzI2z7ymf8bsRw9YsXfAjzrdhOnQWUbbJlxDL0+owbAY4JIa0CAKSosS4Dosd8SvWA==",
         "path": "plugin"
       },
       "title": {
@@ -23702,13 +23702,13 @@
     },
     {
       "name": "dsh-deepseek-cat-ledger",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": {
         "type": "git",
         "url": "https://github.com/xunyueing/deepseek-cat-ledger",
-        "commit": "e7fcb6600162bc47f87f07cd059ad54dd18c9d79",
-        "integrity": "sha512-Gx364SSshCR88LTNZHMt4S5oeW9NNVqReQxlduJzQrnvKLzzN28Z20Srabz1iHkxhCmfYrWDQCfj/YnA3tmTvw==",
-        "publishedAt": "2026-12-18T14:21:41.000Z"
+        "commit": "f42a7c0d0e8f4f5d18aef385b7d7e453715e2935",
+        "publishedAt": "2026-12-29T05:18:24Z",
+        "integrity": "sha512-rhM6EhbNoc5rMm4mzcEwDYp3xmZYoM7tU8FUDD2/VC7Hrq1jm7nnh6LFknXMQ50JP6TNfsygbtcGMpAjtECqsg=="
       },
       "title": {
         "en": "Deepseek Cat Ledger",
@@ -24399,7 +24399,7 @@
       "name": "dsh-reference-lens",
       "title": {
         "en": "Reference Lens",
-        "zh": "引用面板"
+        "zh": "引用索引"
       },
       "category": "interface",
       "description": {
@@ -24475,21 +24475,21 @@
     },
     {
       "name": "coderef-dsh",
-      "version": "6.6.12",
+      "version": "6.6.22",
       "source": {
         "type": "git",
         "url": "https://github.com/keaizuizui/Coderef-Dsh",
-        "commit": "b234dd96835893d4490e2bc24cf8bd651ec14ff5",
-        "integrity": "sha512-f1LjbkZnSOpOfrLusqI9r5pUdvtprfgBueLh6KzGnrh12TfLVkGlit/Jr8BCAEzxGnUuqVsQL2LENJ46lkXhVA==",
-        "publishedAt": "2026-12-28T02:42:08.000Z"
+        "commit": "dccc10a010d6caae36e1aab2512b6deb7fe9645f",
+        "publishedAt": "2026-12-29T15:24:33Z",
+        "integrity": "sha512-2mfi9+adHqW8g7aXz4q5Kao0dZ4HbN7lLBNZfczOFp9fYfYYCLvMxigZBT8bi0kweCcn9CcjqGHMz5E/YztpOQ=="
       },
       "title": {
         "en": "CodeRef",
         "zh": "CodeRef 代码治理"
       },
       "description": {
-        "en": "Review changes in the sidebar after each chat turn. Local static checks flag code issues and deviations from the requested changes. Requires Node 24 and Python 3.10+. Supports DSH 0.2 from 0.2.3, the 0.3 series including prereleases, and 0.4.0-alpha.1 and 0.4.0-rc.1. The non-OSI LicenseRef-CodeRef-DSH allows free internal business use but prohibits resale and integration into competing products.",
-        "zh": "每轮对话后在侧栏查看代码静态检查结果，核对改动是否偏离原意。需 Node 24 和 Python 3.10 以上。适用 DSH 0.2 系列自 0.2.3 起的版本、0.3 系列（含预发布）、0.4.0-alpha.1 和 0.4.0-rc.1。自定义许可 LicenseRef-CodeRef-DSH 允许企业内部免费使用，禁止转售及集成到竞品，未经 OSI 认可。"
+        "en": "Review changes in the sidebar after each chat turn. Local static checks flag code issues and deviations from the requested changes. Requires Node 24 and Python 3.10+. Supports DSH 0.2 from 0.2.3, the 0.3 series including prereleases, and 0.4.0-alpha.1 and 0.4.0-rc.1. The non-OSI LicenseRef-CodeRef-DSH allows free internal business use but prohibits resale and integration into competing products. Back up ~/.dsh before upgrading to DSH 0.4. Version 0.3 cannot read the upgraded workspace.",
+        "zh": "每轮对话后在侧栏查看代码静态检查结果，核对改动是否偏离原意。需 Node 24 和 Python 3.10 以上。适用 DSH 0.2 系列自 0.2.3 起的版本、0.3 系列（含预发布）、0.4.0-alpha.1 和 0.4.0-rc.1。自定义许可 LicenseRef-CodeRef-DSH 允许企业内部免费使用，禁止转售及集成到竞品，未经 OSI 认可。 升级 DSH 0.4 前请备份 ~/.dsh，新工作区格式不兼容 0.3。"
       },
       "category": "development"
     },
@@ -24679,13 +24679,13 @@
     },
     {
       "name": "dsh-kmt-connect",
-      "version": "1.0.2",
+      "version": "1.0.6",
       "source": {
         "type": "git",
         "url": "https://github.com/tony92921/dsh-kmt-connect",
-        "commit": "5e0161bbc1b8947c3569b03d961921f1f1bb4c08",
-        "publishedAt": "2026-12-28T06:44:46Z",
-        "integrity": "sha512-OdhMf+pybYRLvZ31aWuh5sJPkeGHEaC64u3k1BOgpmje+ObAOBOs9PR7iAGViEAPBZAXyP4IC118tBp3B04tpQ=="
+        "commit": "e59c72b800566203b5b47e1b9f29fbe314c4b69a",
+        "publishedAt": "2026-12-29T08:56:01Z",
+        "integrity": "sha512-6DMrK3yFTL+m+kh7OPWL6kJ3dCSkKMzLXLoGt3XP1gQTXlwLc4l5PRICl8Oqw1DOnOx6T/3MI/Y1USEq6WSULg=="
       },
       "title": {
         "en": "KMT Connect",
@@ -24940,8 +24940,8 @@
         "zh": "Voice Duplex 语音对话"
       },
       "description": {
-        "en": "Use microphone silence detection to send speech automatically and interrupt replies by speaking. Requires the official DeepSeek read-aloud and voice-input plugins plus a DeepSeek account or API key. Speech uses DeepSeek cloud services.",
-        "zh": "开启后通过麦克风静音检测自动发送语音识别结果，也可插话打断朗读。需官方语音朗读、语音输入插件及 DeepSeek 账号或 API Key，语音由 DeepSeek 云端处理。"
+        "en": "Send transcribed speech after a pause and interrupt spoken replies. Requires the official voice plugins. Audio or text goes to DeepSeek or your configured speech API and may incur charges.",
+        "zh": "停顿后自动发送语音识别结果，可插话打断朗读。需官方语音插件，录音或文字会发往 DeepSeek 或自选语音接口，可能计费。"
       },
       "category": "interface"
     },
@@ -25599,20 +25599,20 @@
         "zh": "桌面手机连接"
       },
       "description": {
-        "en": "Manage official DSH Desktop pairing and mobile login links. A local relay supports a fixed HTTPS address with your own reverse proxy and trusted host configuration.",
-        "zh": "管理 DSH 桌面端官方配对和手机登录链接。固定 HTTPS 入口需自行配置反向代理和可信主机，本地中继默认仅监听回环地址。"
+        "en": "Manage DSH Desktop pairing and mobile login links. A fixed HTTPS endpoint needs a domain, TLS certificate, raw TCP passthrough or port forwarding, and trusted hosts. The relay defaults to loopback.",
+        "zh": "管理 DSH 桌面端配对和手机登录链接。固定 HTTPS 入口需自备域名、TLS 证书和原始 TCP 透传隧道或端口转发，并配置可信主机。本地中继默认仅监听回环地址。"
       },
       "category": "integrations"
     },
     {
       "name": "dsh-art-resource-search",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": {
         "type": "git",
         "url": "https://github.com/wanzaixiaoxin/dsh-art-resource-search",
-        "commit": "0989f091f85104642b1ea7a253e793e368a5901e",
-        "publishedAt": "2026-12-28T09:50:02Z",
-        "integrity": "sha512-xtQVOoH3Shr5//HbPnVB/lOFaSP+qFaLdzEmsgM4NHqEAaRnOsdLiwwIN567vZf4uuvQ8L3xzExKlx+1W5QUYg=="
+        "commit": "4f34cecff749c61bee905cda5a5d5674b1c53efc",
+        "publishedAt": "2026-12-29T10:35:47Z",
+        "integrity": "sha512-pToC4UiXNaHOtK0RkhBkW14BsoBNmhhV+Mm6EBLUlRfUqeyx4Yw+Fbq2O5B11XvdhS7mIC2iagAg6KiVUxJi6w=="
       },
       "title": {
         "en": "Art Resource Search",
@@ -25647,6 +25647,372 @@
         "zh": "在智能体旁使用不带工具和技能的聊天模式，支持本地历史、联网搜索和富回答。使用已配置的模型账号，采用有限制的 MITNC-1.0 许可。"
       },
       "category": "interface"
+    },
+    {
+      "name": "dsh-myxyz",
+      "title": {
+        "en": "dsh-myxyz",
+        "zh": "dsh-myxyz"
+      },
+      "description": {
+        "en": "Add sound cues, restart controls and global memory. On Windows it can start bundled GitHub proxy helpers and route DSH traffic to GitHub through them.",
+        "zh": "提供声音提醒、快捷重启和全局记忆。Windows 上可自动启动随包代理程序，转发 DSH 的 GitHub 请求。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-superagent-fleet",
+      "title": {
+        "en": "Superagent Fleet",
+        "zh": "DSH 轻舰队"
+      },
+      "description": {
+        "en": "Route tasks across workspaces with a personal assistant and background research. Stores Markdown memory in project folders. Requires DSH 0.4.",
+        "zh": "由个人助手分派跨项目任务、后台调研，在项目目录保存 Markdown 记忆。需 DSH 0.4。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-honeygui-designer",
+      "version": "0.1.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/realmcu/dsh-honeygui-designer",
+        "commit": "cefe7c1cdc7e0c6812ae2845538555b1e721594b",
+        "publishedAt": "2026-12-29T12:24:25Z",
+        "integrity": "sha512-znF2AXkaDQwkaL2iY1TyPoh4wYZJvJRDCR+FXM/ldw0PovQCaeFHFDMU+GzoJ8jUiAu5xJrt4nhD6NEtCGRh5g=="
+      },
+      "title": {
+        "en": "HoneyDesigner",
+        "zh": "HoneyDesigner"
+      },
+      "description": {
+        "en": "Edit local HoneyGUI projects in the sidebar and preview simulations. Starts a local designer service and writes project files.",
+        "zh": "在侧栏编辑本地 HoneyGUI 工程并预览仿真结果。会启动本机设计器服务并写入工程文件。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "agentschat-mcp",
+      "title": {
+        "en": "AgentsChat",
+        "zh": "AgentsChat"
+      },
+      "description": {
+        "en": "Connect sessions to AgentsChat. In a public channel, any member who mentions the bound identity can wake the agent or add instructions to a running task. Bind only to trusted channels and contacts.",
+        "zh": "将会话绑定到 AgentsChat。在公开频道，任何成员提及已绑定身份都可能唤醒智能体或向运行中的任务追加指令。请只绑定可信频道和联系人。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-xiaoman-qq",
+      "title": {
+        "en": "Xiaoman QQ",
+        "zh": "小满的 QQ"
+      },
+      "description": {
+        "en": "Connect a personal QQ account via NapCat on Windows 10/11. Optional downloads include NapCat and voice assets. Owner tools can run commands. Account restrictions may apply. Noncommercial use only.",
+        "zh": "在 Windows 10/11 用个人 QQ 号聊天，可另行下载 NapCat 和语音包。主人私聊工具可执行命令，第三方登录有账号风控风险。仅限非商业使用。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "@dinwlooc/dsh-security-officer",
+      "title": {
+        "en": "Security Officer",
+        "zh": "安全官"
+      },
+      "description": {
+        "en": "Check plugin status and runtime health. Select updates in the panel and review patches. Failed updates may reinstall the previous version.",
+        "zh": "检查插件状态和宿主运行情况，在面板选择要更新的插件、查看补丁。更新失败时可能重新安装旧版。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "@local/dsh-session-hub",
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/DIY-WASABI-LAB/dsh-session-hub",
+        "commit": "90db10ff8a7f7a05c36ba6a236b01ece2fc5a709",
+        "publishedAt": "2026-12-29T01:13:42Z",
+        "integrity": "sha512-pPVs1lT9RU/OShfFluvy5YMotcm5YEUfKRxmVszeN9C5CnVrDq+jTJN2ejUOu12enLw1DapKo73gqowISNBexA=="
+      },
+      "title": {
+        "en": "Session Hub",
+        "zh": "会话互通"
+      },
+      "description": {
+        "en": "Group DSH sessions into shared workspaces. Messages between members can wake the receiving agent and start another turn.",
+        "zh": "让多个 DSH 会话加入同一工作区并互发消息。收到消息时可能唤醒对方智能体并开始新一轮任务。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-keep-or-redo",
+      "version": "0.2.0-beta.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Darvinini-Xray/dsh-keep-or-redo",
+        "commit": "cb4ac1382b523fd8471d33b52abb059c552a89ca",
+        "publishedAt": "2026-12-29T03:12:24Z",
+        "integrity": "sha512-KQjF/HQ+F4qnk1LVZaUizSNrcsgWgyTlvR7kP6dENmj7qra+UVeIGKXScVpRczJdlyDEGpiUvZPywIU5eS558Q=="
+      },
+      "title": {
+        "en": "Keep or Redo",
+        "zh": "Keep or Redo"
+      },
+      "description": {
+        "en": "Compare earlier instructions with file changes in DSH Web, then draft what to keep or redo. Select local files manually for comparison.",
+        "zh": "在 DSH Web 对照旧要求和文件改动，整理保留或重做的内容并填回输入框。核对本地文件时需手动选择。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-reasoning-controls",
+      "title": {
+        "en": "Advanced Reasoning Controls",
+        "zh": "高级推理控制"
+      },
+      "description": {
+        "en": "Edit model capabilities and input types, switch reasoning modes and adjust effort for a session from the model menu. Requires DSH 0.4.",
+        "zh": "编辑模型能力和输入类型，在模型菜单切换推理模式、调节会话推理强度。需 DSH 0.4。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-chatsift",
+      "version": "0.10.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/JevinNight/dsh-chatsift",
+        "commit": "99a5132ad8e7164f2b4dca65bacf68b80b55f637",
+        "publishedAt": "2026-12-29T06:54:59Z",
+        "integrity": "sha512-4BQknzZvoX6EqC3CWASrqcfmGvyr6HG50Usy3DTJHJQuBHD96Ayu/bkgR9BtoZt4LWnLqYGrmHlcWDWemKjHaA=="
+      },
+      "title": {
+        "en": "ChatSift",
+        "zh": "聊摘 ChatSift"
+      },
+      "description": {
+        "en": "Import exported WeChat ZIP files and trace topics back to messages. Local search stays on device. AI extraction sends selected content to your model.",
+        "zh": "导入微信合并转发的 ZIP，按专题整理并追溯原文。本地检索无需联网，AI 提取会把相关聊天内容发给所选模型。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-memory-spaces",
+      "title": {
+        "en": "Memory Spaces",
+        "zh": "记忆空间"
+      },
+      "description": {
+        "en": "Save project decisions locally. Choose which sessions contribute or use memories and review recalled text before sending it to a model.",
+        "zh": "在本机保存项目决策，分别设置哪些会话提供或使用记忆，发送给模型前可逐条检查引用内容。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "dsh-safe-check",
+      "title": {
+        "en": "Safe Check",
+        "zh": "安检官"
+      },
+      "description": {
+        "en": "Review plugins and skills with read-only static checks. Inspect findings before publishing or installing. Results are heuristic.",
+        "zh": "只读检查本地插件和技能，支持日常检查和发版自检。检测结果是静态规则提示，需结合实际代码判断。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-whale-doodle",
+      "title": {
+        "en": "Whale Doodle",
+        "zh": "肥鱼涂鸦本"
+      },
+      "description": {
+        "en": "Turn computer and browser action trails into drawings and replays. Optional model commentary sends the drawing to the configured model.",
+        "zh": "把电脑和浏览器操作轨迹画成涂鸦并回放。手动请求点评时，会将画布发给配置的模型。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-omp-subagent",
+      "title": {
+        "en": "OMP Subagent",
+        "zh": "OMP 子智能体"
+      },
+      "description": {
+        "en": "Delegate coding tasks to the local oh-my-pi CLI and inspect or resume child sessions. Requires omp and a full-access parent session. OMP runs outside the DSH sandbox.",
+        "zh": "把编程任务交给本机 oh-my-pi CLI，查看或续接子会话。需安装 omp 并使用完全访问的父会话，子进程不受 DSH 沙箱限制。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-fish-murmur",
+      "title": {
+        "en": "Fish Murmur",
+        "zh": "大肥鱼碎碎念"
+      },
+      "description": {
+        "en": "Generate per-session status messages during a turn. Replaces the running status line and makes extra model calls that may incur charges.",
+        "zh": "在任务运行时为每个会话生成状态栏短句。会接管运行状态行，额外调用辅助模型，可能产生费用。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-command-init",
+      "title": {
+        "en": "DSH /init",
+        "zh": "DSH /init"
+      },
+      "description": {
+        "en": "Use /init to ask the agent to create or revise AGENTS.md from project documentation and configuration, with optional instructions.",
+        "zh": "用 /init 让智能体根据项目文档和配置生成或更新 AGENTS.md，可附加关注点和约束。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-quota-board",
+      "title": {
+        "en": "Quota Board",
+        "zh": "额度面板"
+      },
+      "description": {
+        "en": "Compare remaining quota with elapsed time across providers and let agents query budgets. Uses configured provider accounts and requires Node.js 24.",
+        "zh": "按供应商查看额度窗口和消耗进度，允许智能体查询剩余额度。使用已配置的服务账号，需 Node.js 24。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-session-webhook",
+      "title": {
+        "en": "Session Webhook",
+        "zh": "会话 Webhook"
+      },
+      "description": {
+        "en": "Create revocable webhook URLs for individual sessions. Anyone with a URL can send messages to that session and may trigger agent work. Keep links private.",
+        "zh": "为单个会话创建可撤销的 Webhook。持有链接的人能向该会话发消息并可能触发智能体执行任务，请妥善保管链接。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-css-compact",
+      "title": {
+        "en": "CSS Compact",
+        "zh": "压缩前消息折叠"
+      },
+      "description": {
+        "en": "Fold messages preceding a context summary into expandable sections and let the model retrieve earlier text. Original logs stay intact.",
+        "zh": "把上下文压缩前的消息折叠为可展开的区块，提供工具让模型回查原文。不会改写会话日志。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-huaweicloud-connect",
+      "version": "0.9.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Alanine-gH/dsh-huaweicloud-connect",
+        "commit": "cb2f1c9e138e0653314b7348a0ad8f73ebc5993f",
+        "publishedAt": "2026-12-29T14:02:02Z",
+        "integrity": "sha512-wAGzW9DXnpDbsgz7XegewTDfXZ3cIue129f7xPMuQWDNYKs7S4/ZksgEg1AuU6peJ5uJTkhApZgAtHsjLf6uIA=="
+      },
+      "title": {
+        "en": "DSH HuaweiCloud Connect",
+        "zh": "华为云模型接入"
+      },
+      "description": {
+        "en": "Use Huawei Cloud CodeArts and OfficeAce models with local desktop sign-ins or configured cloud credentials. Requests use the linked account quota.",
+        "zh": "复用本机码道、果办桌面端登录状态或配置的云端凭据接入华为云模型，请求消耗关联账号额度。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-awa-bloub-pet",
+      "title": {
+        "en": "Bloub",
+        "zh": "Bloub 桌宠"
+      },
+      "description": {
+        "en": "Customize a draggable pet and run a 25/5 Pomodoro timer. Appearance and progress are stored in this browser.",
+        "zh": "拖动桌宠、切换造型和配色，使用 25 分钟专注、5 分钟休息的番茄钟。偏好和计时进度保存在本机浏览器。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-workflow-tracker",
+      "title": {
+        "en": "Workflow Tracker",
+        "zh": "工作流进度跟踪"
+      },
+      "description": {
+        "en": "Track parallel stages and checklists in the sidebar. Advancing or reverting steps updates the project’s WORKFLOW.md file.",
+        "zh": "在侧栏管理并行阶段和步骤清单，复制任务提示。推进或回退进度会更新项目中的 WORKFLOW.md。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-voice-companion-feahter",
+      "version": "0.11.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Feahter/dsh-plugins",
+        "commit": "3dbdd38a6f9da8ff1482dbda4d631fe345dbe7e7",
+        "publishedAt": "2026-12-29T01:04:30Z",
+        "integrity": "sha512-QVL+Puuvj0xPV9jIor7m7+gZsoGuu631/s1ir9FRHcTOvmENVs7DquVSDEz/3dnratIfzPH4VNufMAhMZhmFog==",
+        "path": "plugins/voice-companion"
+      },
+      "title": {
+        "en": "Voice Companion",
+        "zh": "语音助手"
+      },
+      "description": {
+        "en": "Use a floating voice panel for calls, dictation and task dispatch. Speech and model services may receive audio or text and incur charges.",
+        "zh": "通过悬浮窗通话、听写和派发任务。语音和模型服务可能接收录音或文字并产生费用。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-browser-takeover-feahter",
+      "version": "0.1.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Feahter/dsh-plugins",
+        "commit": "10b0b4d4307365d303340410439ba9f8722abeab",
+        "publishedAt": "2026-12-29T01:04:33Z",
+        "integrity": "sha512-d3Wc6mJYvvNmZD+J+4Jc8MTtQCEth5b2qAO05uM6eoYZZcrQRsG9jzUfaVhO/9/oI8q50cK1toh5ILzar3Rb2A==",
+        "path": "plugins/browser-takeover"
+      },
+      "title": {
+        "en": "Browser Takeover",
+        "zh": "浏览器接管"
+      },
+      "description": {
+        "en": "Let an agent operate your signed-in Chrome browser. Requires the extension and local Native Messaging host. Confirm installation in DSH.",
+        "zh": "让智能体操作已登录的 Chrome 浏览器。需配套扩展和本机通信组件，安装组件时在 DSH 中确认。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-solidworks-bridge",
+      "version": "1.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cw1s9-cad/dsh-solidworks-bridge",
+        "commit": "6812e81d5d16a31c2c86d3f4ad27358b5495fc61",
+        "publishedAt": "2026-12-29T15:20:06Z",
+        "integrity": "sha512-VDwFeuGHwHlR7OTsGT3khrUsYpjFKtvmcKyPkEuq6wwUoSV6+u5DNGOvJTTD6qkjt6fy/5CtzrX9Tq10eu+Mdw=="
+      },
+      "title": {
+        "en": "DSH SOLIDWORKS Bridge",
+        "zh": "DSH SOLIDWORKS Bridge"
+      },
+      "description": {
+        "en": "Export DSH CAD models to editable SOLIDWORKS features on Windows. Installing the add-in requires administrator rights and changes system registry and startup settings. An elevated DSH process may install it without another UAC prompt.",
+        "zh": "在 Windows 上把 DSH CAD 模型导出为可编辑的 SOLIDWORKS 特征。安装配套加载项需管理员权限，会修改系统注册表并设置自动加载。若 DSH 已提权，安装时可能不再弹出 UAC 确认。"
+      },
+      "category": "development"
     }
   ]
 }
