@@ -9442,21 +9442,21 @@
     },
     {
       "name": "dsh-advanced-human-writing",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "source": {
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
-        "commit": "bdaa353888136a1d66e81c831c932d2ae560c0c1",
-        "integrity": "sha512-EOp8KqwEr5uqkAQ2AVz2fGtlgV6bWEhQTYG27UrvOCR1sUzkTsgEP6bpStCxmnc5RDZRg764NwMZiBbMRuc8sQ==",
-        "publishedAt": "2026-12-29T02:43:30Z"
+        "commit": "a8e5f7c7c0842e3597a02e85336a73ebc38f1550",
+        "integrity": "sha512-HzP6SasIOCNbsPYL9v6lpQRRJkea3pAJzHerlFfHKu8pHWh6uhP10K0NRTx1DjeSL0+5sUaSGTxn+jdx7sr48g==",
+        "publishedAt": "2026-12-29T03:27:13Z"
       },
       "title": {
         "en": "Advanced Human Writing",
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Revise long drafts in sections with native DSH sidebar & session-tab Studio UI, dialogue-voice & narrative-anchoring lint across 8 languages/genres, and host-admitted routes. Requires Python 3.10+ and DSH 0.3 or 0.4.",
-        "zh": "原生集成 DSH 左侧边栏与对话页签工作台（8 语 / 8 大体裁），支持对话声纹与叙事衔接诊断、长篇分段润色，并已接入宿主路由准入。需 Python 3.10 以上及 DSH 0.3 或 0.4。"
+        "en": "Revise long drafts in sections with native DSH sidebar & session-tab Studio UI, active DSH session workspace binding, dialogue-voice & narrative-anchoring lint across 8 languages/genres, and host-admitted routes. Requires Python 3.10+ and DSH 0.3 or 0.4.",
+        "zh": "原生集成 DSH 左侧边栏与对话页签工作台（8 语 / 8 大体裁），自动绑定当前 DSH 会话工作区，支持对话声纹与叙事衔接诊断、长篇分段润色，并已接入宿主路由准入。需 Python 3.10 以上及 DSH 0.3 或 0.4。"
       },
       "category": "skills"
     },
