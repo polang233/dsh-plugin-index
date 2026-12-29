@@ -9442,21 +9442,21 @@
     },
     {
       "name": "dsh-advanced-human-writing",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "source": {
         "type": "git",
         "url": "https://github.com/whh110112/human-writing-skills",
-        "commit": "3a869bda7fd7683aff7d407999d2c323786a442c",
-        "integrity": "sha512-Nh/izEqvxlsPQ1bNvc1LSPX9RwxSh9W88fJpmwcX4SD4CisDVAiYylxKjhZTemYiF78oVMfw6ATc5ZjM2Cwr5w==",
-        "publishedAt": "2026-12-27T12:39:14Z"
+        "commit": "bdaa353888136a1d66e81c831c932d2ae560c0c1",
+        "integrity": "sha512-EOp8KqwEr5uqkAQ2AVz2fGtlgV6bWEhQTYG27UrvOCR1sUzkTsgEP6bpStCxmnc5RDZRg764NwMZiBbMRuc8sQ==",
+        "publishedAt": "2026-12-29T02:43:30Z"
       },
       "title": {
         "en": "Advanced Human Writing",
         "zh": "Advanced Human Writing"
       },
       "description": {
-        "en": "Revise long drafts in sections and check whether the narrative stays consistent. The editor works across languages and offers eight interface languages. Requires Python 3.10+ and DSH 0.3 or 0.4.",
-        "zh": "将长稿分段放在工作台上润色，检查前后叙事是否连贯。支持多语种写作，界面可切换八种语言。需 Python 3.10 以上及 DSH 0.3 或 0.4。"
+        "en": "Revise long drafts in sections with native DSH sidebar & session-tab Studio UI, dialogue-voice & narrative-anchoring lint across 8 languages/genres, and host-admitted routes. Requires Python 3.10+ and DSH 0.3 or 0.4.",
+        "zh": "原生集成 DSH 左侧边栏与对话页签工作台（8 语 / 8 大体裁），支持对话声纹与叙事衔接诊断、长篇分段润色，并已接入宿主路由准入。需 Python 3.10 以上及 DSH 0.3 或 0.4。"
       },
       "category": "skills"
     },
