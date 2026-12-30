@@ -62,7 +62,7 @@ export const COPY = {
   en: {
     brand: 'Open Plugin Market', title: 'Open Plugin Market · DSH plugin market for DeepSeek Harness', metaKeywords: 'DSH plugin market, DSH plugins, DSH plugin index, DeepSeek Harness plugins, DeepSeek Harness plugin market, DSH extensions, dsh plugin, best DSH plugins, Open Plugin Market', socialImage: 'social.png', alternateNames: ['DSH Plugin Market', 'DeepSeek Harness plugin index'], reviewScopes: { security: 'Static security review', package: 'Package checks' },
     methodIndex: 'Add the index', methodPlugin: 'Install the plugin', methods: 'Ways to set it up',
-    pluginCommand: 'Run one line in a terminal:', pluginInApp: 'Or in DSH, open Plugins → Add plugin and enter the package name', pluginNote: 'Either way it switches on Custom plugin markets, adds this index and an Open Market tab to the Plugins page; restart DSH afterwards.',
+    pluginCommand: 'Use the CLI bundled with DSH Desktop:', pluginInApp: 'Or in DSH, open Plugins → Add plugin and enter the package name', pluginNote: 'Either way it switches on Custom plugin markets, adds this index and an Open Market tab to the Plugins page; restart DSH afterwards.',
     shotDiscover: 'Discover', shotMarket: 'Open Market tab', shotMarketAlt: 'The Open Market tab that dsh-open-market adds to the DSH Plugins page: today\'s picks and rows of recommended plugins', pageLink: 'Page',
     footerBrowse: 'Browse', allPlugins: 'All plugins by category', footerJoin: 'Take part', reportIssue: 'Report an issue', footerIndex: 'Index URL', likesLimit: 'Show top',
     likesTitle: 'Most liked plugins', likesNote: 'Likes from the website and the Open Market tab. Below 50, likes do not decay. At 50 or more, they decrease every three days by 1% of the current count, rounded down, with a minimum decrease of one like.', likesEmpty: 'No likes yet. Like a plugin in the directory and it shows up here.', liveNote: 'Updated periodically',
@@ -75,7 +75,7 @@ export const COPY = {
     faqTitle: 'Questions', faq: count => [
       ['What is the DSH plugin market?', `Open Plugin Market (dshopen.org) is an open, community-run DSH plugin market: a free plugin index for DeepSeek Harness that anyone can submit to. It lists ${count} plugins with descriptions, versions, download counts and maintainer reviews, rebuilds every six hours and works inside DSH's Discover tab. It is an independent project, not affiliated with DeepSeek.`],
       ['Where can I find DSH plugins?', `DeepSeek Harness (DSH) can browse any plugin index from its Discover tab. Open Plugin Market lists ${count} community plugins: add https://dshopen.org/index.json as an index source to browse, search and install them inside DSH, or browse them here by category, growth and release date.`],
-      ['How do I install a DSH plugin?', `Option 1: switch on Custom plugin markets under Plugins → Experimental plugins, go to Discover → Add index source, paste the index URL, then search for the plugin in Discover and install it. Option 2: run ${PLUGIN_COMMAND}, which does all of that for you and adds an Open Market tab to the Plugins page.`],
+      ['How do I install a DSH plugin?', `Option 1: switch on Custom plugin markets under Plugins → Experimental plugins, go to Discover → Add index source, paste the index URL, then search for the plugin in Discover and install it. Option 2: use the CLI bundled with DSH Desktop to run ${PLUGIN_COMMAND}, which does all of that for you and adds an Open Market tab to the Plugins page.`],
       ['How are the picks ranked?', 'The default order changes every six hours and leads with plugins that are growing fast and shipping often, with verification, downloads, stars and likes as supporting signals. No author can flood the list, so new projects get a turn on the first screen.'],
       ['Is this affiliated with DeepSeek?', 'No. Open Plugin Market is an independent community project. It uses the index format DSH\'s official plugin market reads, and DSH itself downloads and installs every plugin.'],
       ['How do I list my own plugin?', 'Open a request on GitHub with a public repository, an npm release and a license. Once listed, put the badge in your README: it shows your likes and links to your plugin\'s page here.']
@@ -126,7 +126,7 @@ export const COPY = {
   zh: {
     brand: '开放插件市场', title: '开放插件市场 · DSH 插件市场 | DeepSeek Harness 插件索引与每日插件推荐', metaKeywords: 'DSH 插件市场, DSH 插件, DSH 插件索引, DSH 插件推荐, DSH 插件下载, DSH 插件安装, DeepSeek Harness 插件, DeepSeek Harness 插件市场, DeepSeek 插件, dsh plugin, 开放插件市场', socialImage: 'social-zh.png', alternateNames: ['DSH 插件市场', 'DSH 插件索引', 'Open Plugin Market'], reviewScopes: { security: '静态安全审查', package: '包结构核查' },
     methodIndex: '添加索引源', methodPlugin: '安装插件', methods: '两种使用方式',
-    pluginCommand: '在终端输入一行命令：', pluginInApp: `或者在 DSH「${ui('插件 → 添加插件')}」里输入包名`, pluginNote: `两种方式都会自动打开「${ui('自定义插件市场')}」、加入本索引，并在「${ui('插件')}」页多出「开放市场」标签，重启 DSH 后生效。`,
+    pluginCommand: '使用 DSH 桌面版自带的 CLI：', pluginInApp: `或者在 DSH「${ui('插件 → 添加插件')}」里输入包名`, pluginNote: `两种方式都会自动打开「${ui('自定义插件市场')}」、加入本索引，并在「${ui('插件')}」页多出「开放市场」标签，重启 DSH 后生效。`,
     shotDiscover: `「${ui('发现')}」页`, shotMarket: '「开放市场」标签', shotMarketAlt: 'dsh-open-market 在 DSH「插件」页加入的「开放市场」标签：今日推荐和多行推荐列表', pageLink: '详情页',
     footerBrowse: '浏览', allPlugins: '按分类浏览全部插件', footerJoin: '参与', reportIssue: '提交问题', footerIndex: '索引地址', likesLimit: '显示前几名',
     likesTitle: '点赞最多的插件', likesNote: '来自网站和「开放市场」标签的点赞。低于 50 赞不衰减；达到 50 赞后，每 3 天减当前赞数的 1%，向下取整且至少减 1 赞。', likesEmpty: '还没有点赞。去插件目录给喜欢的插件点个赞，它就会出现在这里。', liveNote: '定期更新',
@@ -139,7 +139,7 @@ export const COPY = {
     faqTitle: '常见问题', faq: count => [
       ['什么是 DSH 开放插件市场？', `开放插件市场（dshopen.org）是社区维护的 DSH 插件市场，也就是 DeepSeek Harness 的开放插件索引：免费使用，任何人都可以提交插件。目前收录 ${count} 个插件，附中英文简介、版本、下载量和维护者审查记录，每 6 小时更新一次，可以直接在 DSH 的「${ui('发现')}」页里使用。本站是独立的社区项目，与 DeepSeek 官方无关。`],
       ['DSH 插件在哪里找？', `DeepSeek Harness（DSH）的「${ui('发现')}」页可以添加插件索引源。开放插件市场收录了 ${count} 个社区插件，把 https://dshopen.org/index.json 添加为索引源后，就能在 DSH 里直接浏览、搜索和安装；也可以在本站按分类、增长和更新时间浏览。`],
-      ['DSH 插件怎么安装？', `方法一：在「${ui('插件 → 实验性插件')}」中打开「${ui('自定义插件市场')}」，再到「${ui('发现 → 添加索引源')}」粘贴索引地址，然后在「${ui('发现')}」里搜索插件名并安装。方法二：运行 ${PLUGIN_COMMAND}，它会自动完成上面的设置，并在「${ui('插件')}」页加一个「开放市场」标签。`],
+      ['DSH 插件怎么安装？', `方法一：在「${ui('插件 → 实验性插件')}」中打开「${ui('自定义插件市场')}」，再到「${ui('发现 → 添加索引源')}」粘贴索引地址，然后在「${ui('发现')}」里搜索插件名并安装。方法二：用 DSH 桌面版自带的 CLI 运行 ${PLUGIN_COMMAND}，它会自动完成上面的设置，并在「${ui('插件')}」页加一个「开放市场」标签。`],
       ['插件推荐是怎么排的？', '默认推荐每 6 小时轮换，以最近增长快、更新勤的插件为主，同时参考验证、下载量、star 和点赞。同一作者不会霸榜，新项目和小开发者的作品也有机会上首屏。'],
       ['和 DeepSeek 官方是什么关系？', '开放插件市场是独立的社区项目，与 DeepSeek 官方无隶属关系。它使用 DSH 官方插件市场支持的索引格式，插件由 DSH 自己下载和安装。'],
       ['怎么把自己的插件提交到 DSH 插件市场？', '在 GitHub 上填写收录申请，提供公开源码、npm 包和许可证即可。收录后可以在 README 放上徽章，显示点赞数并链接到本站的插件页。']
@@ -191,7 +191,7 @@ export const COPY = {
     categories: { interface: 'インターフェース', tools: 'ツール', skills: 'スキル', memory: 'メモリ', providers: 'モデルプロバイダー', usage: '使用量とコスト', integrations: '連携', appearance: '外観', workflow: 'ワークフローとエージェント', development: '開発と運用', knowledge: 'ナレッジとリサーチ' },
     labels: { verified: '✅ 検証済み', trending: '🔥 急上昇', active: '⚡ 更新が活発' },
     methodIndex: 'インデックスを追加', methodPlugin: 'プラグインを入れる', methods: '設定方法',
-    pluginCommand: 'ターミナルで 1 行実行します：', pluginInApp: 'または DSH の「Plugins → Add plugin」でパッケージ名を入力', pluginNote: 'どちらの方法でも「Custom plugin markets」がオンになり、このインデックスが追加され、Plugins ページに「Open Market」タブが加わります。設定後に DSH を再起動してください。',
+    pluginCommand: 'DSH デスクトップ版に付属の CLI を使います：', pluginInApp: 'または DSH の「Plugins → Add plugin」でパッケージ名を入力', pluginNote: 'どちらの方法でも「Custom plugin markets」がオンになり、このインデックスが追加され、Plugins ページに「Open Market」タブが加わります。設定後に DSH を再起動してください。',
     shotDiscover: 'Discover', shotMarket: 'Open Market タブ', shotMarketAlt: 'dsh-open-market が DSH の Plugins ページに追加する Open Market タブ：今日のおすすめと、おすすめプラグインの一覧', pageLink: '詳細',
     footerBrowse: '見る', allPlugins: '全プラグイン一覧（英語）', footerJoin: '参加する', reportIssue: '問題を報告', footerIndex: 'インデックス URL', likesLimit: '表示件数',
     likesTitle: 'いいねの多いプラグイン', likesNote: 'サイトと Open Market タブからのいいね。50 未満では減少しません。50 以上の場合は 3 日ごとに現在のいいね数の 1% が減ります。小数点以下は切り捨て、減少数は最低 1 です。', likesEmpty: 'まだいいねはありません。プラグイン一覧で気に入ったものにいいねすると、ここに表示されます。', liveNote: '定期更新',
@@ -203,7 +203,7 @@ export const COPY = {
     altSetup: 'またはプラグインを入れて 1 ステップで：', altSetupNote: '「Custom plugin markets」をオンにしてこのインデックスを追加し、Plugins ページに Open Market タブも加えます。設定後に DSH を再起動してください。', copyCommand: 'コピー', copiedShort: 'コピー済み',
     faqTitle: 'よくある質問', faq: count => [
       ['DSH のプラグインはどこで探せますか？', `DeepSeek Harness（DSH）は Discover タブから任意のプラグインインデックスを閲覧できます。Open Plugin Market には ${count} 件のコミュニティプラグインが掲載されています。https://dshopen.org/index.json をインデックスソースとして追加すれば DSH 内で閲覧・検索・インストールでき、このサイトでもカテゴリ、伸び、公開日ごとに一覧できます。`],
-      ['DSH のプラグインはどうやってインストールしますか？', `方法 1：Plugins → Experimental plugins で「Custom plugin markets」をオンにし、Discover → Add index source でインデックス URL を貼り付けてから、Discover でプラグインを検索してインストールします。方法 2：${PLUGIN_COMMAND} を実行すると、上の設定がすべて自動で行われ、Plugins ページに Open Market タブが追加されます。`],
+      ['DSH のプラグインはどうやってインストールしますか？', `方法 1：Plugins → Experimental plugins で「Custom plugin markets」をオンにし、Discover → Add index source でインデックス URL を貼り付けてから、Discover でプラグインを検索してインストールします。方法 2：DSH デスクトップ版に付属の CLI で ${PLUGIN_COMMAND} を実行すると、上の設定がすべて自動で行われ、Plugins ページに Open Market タブが追加されます。`],
       ['おすすめはどう決まりますか？', '標準の並び順は 6 時間ごとに入れ替わり、伸びが速く更新が活発なプラグインを優先します。検証、ダウンロード数、スター、いいねも補助的に考慮します。同じ作者が一覧を独占することはないので、新しいプロジェクトにも最初の画面に載るチャンスがあります。'],
       ['DeepSeek の公式サービスですか？', 'いいえ。Open Plugin Market は独立したコミュニティプロジェクトです。DSH の公式プラグインマーケットが読み込むインデックス形式を使っており、プラグインのダウンロードとインストールは DSH 自身が行います。'],
       ['自分のプラグインを掲載するには？', '公開リポジトリ、npm で公開したパッケージ、ライセンスを用意して、GitHub で掲載リクエストを送ってください。掲載後は README にバッジを貼れます。いいね数が表示され、このサイトのプラグインページにリンクします。']
@@ -253,7 +253,7 @@ export const COPY = {
     categories: { interface: '인터페이스', tools: '도구', skills: '스킬', memory: '메모리', providers: '모델 제공자', usage: '사용량 및 비용', integrations: '통합', appearance: '외관', workflow: '워크플로 및 에이전트', development: '개발 및 운영', knowledge: '지식 및 리서치' },
     labels: { verified: '✅ 검증됨', trending: '🔥 급상승', active: '⚡ 활발한 업데이트' },
     methodIndex: '인덱스 추가', methodPlugin: '플러그인 설치', methods: '설정 방법',
-    pluginCommand: '터미널에서 한 줄을 실행하세요:', pluginInApp: '또는 DSH의 Plugins → Add plugin에서 패키지 이름을 입력하세요', pluginNote: '어느 방법이든 Custom plugin markets가 켜지고 이 인덱스가 추가되며, Plugins 페이지에 Open Market 탭이 생깁니다. 설정 후 DSH를 다시 시작하세요.',
+    pluginCommand: 'DSH 데스크톱에 포함된 CLI를 사용하세요:', pluginInApp: '또는 DSH의 Plugins → Add plugin에서 패키지 이름을 입력하세요', pluginNote: '어느 방법이든 Custom plugin markets가 켜지고 이 인덱스가 추가되며, Plugins 페이지에 Open Market 탭이 생깁니다. 설정 후 DSH를 다시 시작하세요.',
     shotDiscover: 'Discover', shotMarket: 'Open Market 탭', shotMarketAlt: 'dsh-open-market이 DSH Plugins 페이지에 추가하는 Open Market 탭: 오늘의 추천과 추천 플러그인 목록', pageLink: '자세히',
     footerBrowse: '둘러보기', allPlugins: '전체 플러그인 목록 (영어)', footerJoin: '참여하기', reportIssue: '문제 신고', footerIndex: '인덱스 URL', likesLimit: '표시 개수',
     likesTitle: '좋아요가 많은 플러그인', likesNote: '웹사이트와 Open Market 탭에서 받은 좋아요입니다. 50개 미만이면 줄어들지 않습니다. 50개 이상이면 3일마다 현재 좋아요 수의 1%씩 줄어듭니다. 소수점 이하는 버리며 최소 1개가 줄어듭니다.', likesEmpty: '아직 좋아요가 없습니다. 플러그인 목록에서 마음에 드는 플러그인에 좋아요를 누르면 여기에 표시됩니다.', liveNote: '주기적으로 업데이트',
@@ -265,7 +265,7 @@ export const COPY = {
     altSetup: '또는 플러그인을 설치해 한 번에:', altSetupNote: 'Custom plugin markets를 켜고 이 인덱스를 추가하며, Plugins 페이지에 Open Market 탭도 만들어 줍니다. 설정 후 DSH를 다시 시작하세요.', copyCommand: '복사', copiedShort: '복사됨',
     faqTitle: '자주 묻는 질문', faq: count => [
       ['DSH 플러그인은 어디서 찾나요?', `DeepSeek Harness(DSH)는 Discover 탭에서 어떤 플러그인 인덱스든 둘러볼 수 있습니다. Open Plugin Market에는 ${count}개의 커뮤니티 플러그인이 있습니다. https://dshopen.org/index.json을 인덱스 소스로 추가하면 DSH 안에서 둘러보고 검색하고 설치할 수 있으며, 이 사이트에서도 카테고리, 성장세, 출시일별로 볼 수 있습니다.`],
-      ['DSH 플러그인은 어떻게 설치하나요?', `방법 1: Plugins → Experimental plugins에서 Custom plugin markets를 켜고, Discover → Add index source에 인덱스 URL을 붙여 넣은 뒤 Discover에서 플러그인을 검색해 설치합니다. 방법 2: ${PLUGIN_COMMAND}를 실행하면 위 설정을 모두 자동으로 해 주고 Plugins 페이지에 Open Market 탭을 추가합니다.`],
+      ['DSH 플러그인은 어떻게 설치하나요?', `방법 1: Plugins → Experimental plugins에서 Custom plugin markets를 켜고, Discover → Add index source에 인덱스 URL을 붙여 넣은 뒤 Discover에서 플러그인을 검색해 설치합니다. 방법 2: DSH 데스크톱에 포함된 CLI에서 ${PLUGIN_COMMAND}를 실행하면 위 설정을 모두 자동으로 해 주고 Plugins 페이지에 Open Market 탭을 추가합니다.`],
       ['추천 순위는 어떻게 정해지나요?', '기본 순서는 6시간마다 바뀌며, 빠르게 성장하고 자주 업데이트되는 플러그인을 앞에 둡니다. 검증 여부, 다운로드 수, 스타, 좋아요는 보조 지표로 참고합니다. 한 작성자가 목록을 독차지할 수 없어 새 프로젝트도 첫 화면에 오를 기회가 있습니다.'],
       ['DeepSeek 공식 서비스인가요?', '아닙니다. Open Plugin Market은 독립적인 커뮤니티 프로젝트입니다. DSH 공식 플러그인 마켓이 읽는 인덱스 형식을 사용하며, 플러그인 다운로드와 설치는 DSH가 직접 합니다.'],
       ['내 플러그인을 등록하려면 어떻게 하나요?', '공개 저장소, npm에 배포한 패키지, 라이선스를 갖춰 GitHub에서 등록 요청을 열어 주세요. 등록되면 README에 배지를 달 수 있습니다. 배지는 좋아요 수를 보여 주고 이 사이트의 플러그인 페이지로 연결됩니다.']
@@ -723,7 +723,7 @@ function authorTools(info, plugin, rank, language, text, display) {
   const badges = earnedBadges(info, plugin, rank, language, text, display);
   const [badge] = badges;
   const install = info.npmUrl && info.version?.version
-    ? '`dsh plugin --profile desktop add ' + info.packageName + '@' + info.version.version + '`'
+    ? text.pluginCommand + ' `dsh plugin --profile desktop add ' + info.packageName + '@' + info.version.version + '`'
     : '[' + text.install + '](' + absolute(language, pluginPath(plugin.name)) + '#install-title)';
   const styles = authorCopy[wording(language)];
   const card = {
@@ -916,7 +916,7 @@ function pluginPage(plugin, rank, language, context, related) {
             <li><p>${esc(text.installSteps[0])}</p><div class="hero-copy">${addressBar(text)}</div></li>
             <li><p>${esc(text.installSteps[1])}</p><p class="install-name"><code class="get-name">${esc(info.packageName)}</code>${info.getButton}</p></li>
           </ol>
-          <div class="install-plugin"><p class="install-plugin-title">${esc(text.installPluginTitle)}</p><div class="snippet snippet-line"><code>${PLUGIN_COMMAND}</code><button type="button" class="copy-chip" data-copy-text="${PLUGIN_COMMAND}" hidden>${ICONS.copy}<span>${esc(text.copyCommand)}</span></button></div><p class="install-plugin-note">${esc(text.installPluginNote.replace('{name}', heading))}</p></div>
+          <div class="install-plugin"><p class="install-plugin-title">${esc(text.installPluginTitle)}</p><p class="install-plugin-note">${esc(text.pluginCommand)}</p><div class="snippet snippet-line"><code>${PLUGIN_COMMAND}</code><button type="button" class="copy-chip" data-copy-text="${PLUGIN_COMMAND}" hidden>${ICONS.copy}<span>${esc(text.copyCommand)}</span></button></div><p class="install-plugin-note">${esc(text.installPluginNote.replace('{name}', heading))}</p></div>
         </section>
       </div>
       ${relatedItems ? `<section class="related" aria-labelledby="related-title"><h2 class="section-title" id="related-title">${esc(text.related.replace('{category}', info.categoryTitle))}</h2><ul class="related-list">${relatedItems}</ul><p class="related-more"><a class="text-button" href="${esc(home)}#plugins">${esc(text.browseAll)}</a></p></section>` : ''}
