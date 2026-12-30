@@ -1153,10 +1153,11 @@ window.__ModuleLoader__.load({
       today: '今日推荐', recommended: '智能推荐', popular: '最受欢迎', trending: '增长最快',
       newest: '最新发布', health: '插件管理',
       todayHint: '每天更新，按点赞和推荐加权', recommendedHint: '近期活跃，也留位置给新收录的插件', popularHint: '按近期点赞',
-      rankings: '排行榜', rankingsHint: '点赞和星数，各看前几名', rankingsRange: '第 {start}–{end} 名', rankingsMore: '展开前 {count} 名', rankingsLess: '收起', starred: '星数最多', starredHint: '每个 GitHub 仓库只列一个插件',
-      trendingHint: '近 7 天下载增长', newestHint: '按发布时间', stars: 'GitHub star {count}',
+      rankings: '排行榜', rankingsHint: '点赞和星数，各看前几名', rankingsRange: '第 {start}–{end} 名', rankingsMore: '展开前 {count} 名', rankingsLess: '收起', starred: '星数最多', starredHint: '按 GitHub 仓库星数排名，每个仓库只列一个插件',
+      starScope: '星数榜范围', dshOnly: 'DSH 专用', multiPlatform: '多平台',
+      trendingHint: '近 7 天下载增长', newestHint: '按发布时间', stars: 'GitHub 仓库星数 {count}',
       close: '关闭', homepage: '主页', sourceCode: '源码', readme: '此版本说明', marketPage: '在开放插件市场网站查看',
-      copy: '复制', copied: '已复制', installCommand: '安装命令', likeCount: '点赞 {count}',
+      copy: '复制', copied: '已复制', installCommand: '安装命令', desktopCli: '完全退出 DSH 后，使用桌面版自带的 CLI 运行。npm 版 CLI 无法管理桌面版插件。', likeCount: '点赞 {count}',
       otherVersions: '其他版本', versionsLoading: '正在读取版本…', versionsFailed: '版本列表读取失败',
       versionsHelp: '其他 npm 版本未经过本站审查；兼容范围由作者声明，安装时由 DSH 检查。',
       gitVersionsHelp: 'Git 来源只列出索引已确认的固定提交，不自动读取标签。',
@@ -1229,10 +1230,11 @@ window.__ModuleLoader__.load({
       today: 'Today’s picks', recommended: 'Recommended', popular: 'Most popular', trending: 'Fastest growing',
       newest: 'Newly published', health: 'Manage plugins',
       todayHint: 'Daily, weighted by likes and recommendations', recommendedHint: 'Active plugins, with room for new listings', popularHint: 'By recent likes',
-      rankings: 'Leaderboards', rankingsHint: 'The leaders by likes and stars', rankingsRange: 'Ranks {start}–{end}', rankingsMore: 'Show top {count}', rankingsLess: 'Show fewer', starred: 'Most stars', starredHint: 'One plugin per GitHub repository',
-      trendingHint: '7-day download growth', newestHint: 'By publication date', stars: '{count} GitHub stars',
+      rankings: 'Leaderboards', rankingsHint: 'The leaders by likes and stars', rankingsRange: 'Ranks {start}–{end}', rankingsMore: 'Show top {count}', rankingsLess: 'Show fewer', starred: 'Most stars', starredHint: 'Ranked by GitHub repository stars, one plugin per repository',
+      starScope: 'Star leaderboard scope', dshOnly: 'DSH only', multiPlatform: 'Multi-platform',
+      trendingHint: '7-day download growth', newestHint: 'By publication date', stars: '{count} GitHub repository stars',
       close: 'Close', homepage: 'Homepage', sourceCode: 'Source code', readme: 'Version README', marketPage: 'View on Open Plugin Market',
-      copy: 'Copy', copied: 'Copied', installCommand: 'Install command', likeCount: '{count} likes',
+      copy: 'Copy', copied: 'Copied', installCommand: 'Install command', desktopCli: 'Quit DSH completely and run this with the CLI bundled with Desktop. The npm CLI cannot manage Desktop plugins.', likeCount: '{count} likes',
       otherVersions: 'Other versions', versionsLoading: 'Loading versions…', versionsFailed: 'Could not load versions',
       versionsHelp: 'Other npm versions have not been reviewed here. Compatibility ranges are publisher declarations; DSH checks the package when installing.',
       gitVersionsHelp: 'Git sources list only the fixed commits in this index. Tags are not loaded automatically.',
@@ -1454,6 +1456,8 @@ window.__ModuleLoader__.load({
       .opm-board { min-width: 0; padding: 12px 8px 8px; border: 1px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md);
         background: var(--dsw-alias-bg-module-platform); }
       .opm-board-title { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0 6px 6px !important; }
+      .opm-board-scope { margin-left: auto; max-width: 52%; min-width: 0; font: inherit; font-size: 12px; color: inherit;
+        background: var(--dsw-alias-bg-layer-1); border: 1px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); padding: 2px 4px; }
       .opm-board-title small { min-width: 0; margin-left: auto; color: var(--dsw-alias-label-tertiary); font-size: 11px; font-weight: 400;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .opm-board-list { list-style: none; margin: 0; padding: 0; }
@@ -2111,7 +2115,7 @@ window.__ModuleLoader__.load({
     }
 
     function Tags({ entry, metadata, resolve, t, limit }) {
-      const rank = id => id === 'verified' ? 0 : id === 'trending' ? 1 : id === 'active' ? 2
+      const rank = id => id === 'multi-platform' ? -1 : id === 'verified' ? 0 : id === 'trending' ? 1 : id === 'active' ? 2
         : id.startsWith('downloads-') ? 3 : id.startsWith('updated-') ? 4 : 5;
       const ids = [...new Set(entry.metadata?.labels || [])];
       const hasPriority = ids.some(id => rank(id) < 4);
@@ -2522,6 +2526,7 @@ window.__ModuleLoader__.load({
             h('span', null, installation)),
           h('div', { className: 'opm-panel-links' }, links.filter(([, href]) => href).map(([key, href]) =>
             h('a', { key, href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': t(key) + ' · ' + t('newWindow') }, t(key)))),
+          h('p', { className: 'opm-muted' }, t('desktopCli')),
           h('div', { className: 'opm-command', role: 'group', 'aria-label': t('installCommand') }, h('code', null, command),
             h('button', { type: 'button', className: 'opm-button opm-button-small', onClick: copy, 'aria-live': 'polite' }, t(copied ? 'copied' : 'copy'))),
           !entry.defaultVersion && h('p', { className: 'opm-error opm-compatibility' }, t('noCompatibleVersion')),
@@ -2901,11 +2906,13 @@ window.__ModuleLoader__.load({
     const BOARD_LIMIT = 20;
     const BOARD_ROTATE_MS = 10000;
     const BOARD_HINTS = { popular: 'popularHint', starred: 'starredHint' };
-    function starLeaders(entries) {
+    const isMultiPlatform = entry => entry.metadata?.labels?.includes('multi-platform');
+    function starLeaders(entries, includeAll = false) {
       const seen = new Set();
       const leaders = [];
       // For equal star counts sortCatalog uses the recommendation score, then package name.
       for (const entry of sortCatalog(entries.filter(item => sortValue(item, 'github-stars') > 0), 'stars')) {
+        if (!includeAll && isMultiPlatform(entry)) continue;
         const repo = githubRepository(entry)?.toLowerCase();
         if (repo && seen.has(repo)) continue;
         if (repo) seen.add(repo);
@@ -2929,7 +2936,7 @@ window.__ModuleLoader__.load({
       return {entries: limited.slice(start, start + BOARD_ROWS), start};
     }
 
-    function LeaderboardBoard({ id, entries, expanded, paused, t, resolve, metadata, counts, onOpen }) {
+    function LeaderboardBoard({ id, entries, expanded, paused, t, resolve, metadata, counts, onOpen, scope }) {
       const viewport = React.useRef(null);
       const [page, setPage] = React.useState(0);
       const [focused, setFocused] = React.useState(false);
@@ -2945,7 +2952,7 @@ window.__ModuleLoader__.load({
       React.useLayoutEffect(() => {
         const node = viewport.current;
         if (node) node.scrollTop = currentPage * node.clientHeight;
-      }, [paged, pages]);
+      }, [paged, pages, scope?.value]);
       React.useEffect(() => {
         const node = viewport.current;
         if (!node) return;
@@ -2979,14 +2986,17 @@ window.__ModuleLoader__.load({
             const author = byline(entry);
             const value = boardValue(id, entry, { counts, metadata, resolve, t });
             const rank = current.start + at + 1;
+            const platform = isMultiPlatform(entry) ? t('multiPlatform') : '';
+            const bylineText = [platform, author].filter(Boolean).join(' · ');
             return h('li', { key: entry.name },
               h('button', { type: 'button', className: 'opm-board-row', 'aria-haspopup': 'dialog', 'data-plugin-name': entry.name,
-                style: { '--opm-hue': hueOf(entry.name) }, 'aria-label': rank + ' · ' + title + (value ? ' · ' + value : ''),
+                style: { '--opm-hue': hueOf(entry.name) }, 'aria-label': [rank, title, platform, value].filter(Boolean).join(' · '),
                 onClick: event => onOpen(entry, event.currentTarget) },
                 h('span', { className: 'opm-rank', 'data-rank': rank, 'aria-hidden': true }, rank),
                 h(PluginIcon, { entry, title }),
-                h('span', { className: 'opm-board-copy' }, h('strong', { title }, title), author ? h('small', null, author) : null),
-                value ? h('span', { className: 'opm-board-value' }, value) : null));
+                h('span', { className: 'opm-board-copy' }, h('strong', { title }, title), bylineText ? h('small', null, bylineText) : null),
+                value ? h('span', { className: 'opm-board-value', title: id === 'starred'
+                  ? t('stars').replace('{count}', entry.metadata.sortKeys['github-stars'].toLocaleString(t('dateLocale'))) : undefined }, value) : null));
           }));
       }
       return h('div', { className: 'opm-board opm-board-' + id,
@@ -2994,7 +3004,10 @@ window.__ModuleLoader__.load({
         onFocusCapture: () => setFocused(true),
         onBlurCapture: event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); } },
         h('h3', { className: 'opm-board-title' }, h('span', { className: 'opm-glyph opm-glyph-' + id, 'aria-hidden': true }, h(Glyph, { name: id })),
-          t(id), h('small', { title: t(BOARD_HINTS[id]) }, t(BOARD_HINTS[id]))),
+          t(id), scope ? h('select', { className: 'opm-board-scope', 'aria-label': t('starScope'), title: t('starredHint'),
+            value: scope.value, onChange: event => { setPage(0); scope.change(event.target.value); } },
+            h('option', { value: 'dsh' }, t('dshOnly')), h('option', { value: 'all' }, t('allPlugins')))
+            : h('small', { title: t(BOARD_HINTS[id]) }, t(BOARD_HINTS[id]))),
         paged ? h('div', { className: 'opm-board-viewport', ref: viewport, tabIndex: 0, role: 'region', 'aria-label': t(id),
           onKeyDown: event => {
             if (event.target !== event.currentTarget || !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) return;
@@ -3003,19 +3016,23 @@ window.__ModuleLoader__.load({
             const next = pageAt(node) + (event.key.endsWith('Up') ? -1 : 1);
             scrollToPage(node, Math.min(pages - 1, Math.max(0, next)));
           } },
-          Array.from({length: pages}, (_, index) => renderPage(index))) : renderPage(0));
+          Array.from({length: pages}, (_, index) => renderPage(index))) : entries.length ? renderPage(0)
+          : h('p', { className: 'opm-muted' }, t('sectionEmpty')));
     }
 
     function Leaderboards({ boards, paused = false, t, resolve, metadata, counts, onOpen }) {
       const [expanded, setExpanded] = React.useState(false);
+      const [scope, setScope] = React.useState('dsh');
       if (!boards.length) return null;
-      const longest = Math.max(...boards.map(([, entries]) => entries.length));
+      const visible = boards.map(([id, entries, all]) => [id, all && scope === 'all' ? all : entries, all]);
+      const longest = Math.max(...visible.map(([, entries]) => entries.length));
       return h('section', { className: 'opm-section opm-boards-section', 'aria-label': t('rankings') },
         h(SectionHeading, { section: 'rankings', t },
           longest > BOARD_ROWS && h('button', { type: 'button', className: 'opm-button opm-button-small', 'aria-expanded': expanded,
             onClick: () => setExpanded(value => !value) }, expanded ? t('rankingsLess') : t('rankingsMore').replace('{count}', Math.min(longest, BOARD_LIMIT)))),
-        h('div', { className: 'opm-boards' }, boards.map(([id, entries]) =>
-          h(LeaderboardBoard, { key: id, id, entries, expanded, paused, t, resolve, metadata, counts, onOpen }))));
+        h('div', { className: 'opm-boards' }, visible.map(([id, entries, all]) =>
+          h(LeaderboardBoard, { key: id, id, entries, expanded, paused, t, resolve, metadata, counts, onOpen,
+            scope: all ? { value: scope, change: setScope } : undefined }))));
     }
 
     async function openNativePackage(name, {get, select, wait = () => new Promise(resolve => window.setTimeout(resolve, 50))}) {
@@ -4004,8 +4021,8 @@ window.__ModuleLoader__.load({
           boards: [
             ['popular', top(entries.filter(entry => likeCount(counts, entry.name) > 0)
               .sort((a, b) => counts[b.name] - counts[a.name] || recommendedOrder(a, b)))],
-            ['starred', starLeaders(entries)]
-          ].filter(([, list]) => list.length),
+            ['starred', starLeaders(entries), entries.some(isMultiPlatform) ? starLeaders(entries, true) : null]
+          ].filter(([, list, all]) => list.length || all?.length),
           rails: [
             ['recommended', take(ranked)],
             ['trending', take(ranked.filter(rising))],
@@ -4204,7 +4221,12 @@ window.__ModuleLoader__.load({
       // install counts as an install like; sendLike skips plugins liked today and the server ignores unlisted names.
       // The plugin manager is optional: without it the tab still browses and installs, only Update is unavailable.
       let pluginManager;
-      ctx.inject(['remote.pluginManager'], ctx => {
+      // The Remote namespace key changed in DSH 0.4. Only the host's own spelling is mounted.
+      function injectRemote(name, setup) {
+        ctx.inject(['remote:' + name], setup);
+        ctx.inject(['remote.' + name], setup);
+      }
+      injectRemote('pluginManager', ctx => {
         pluginManager = ctx.remote.pluginManager;
         ctx.effect(() => () => { pluginManager = undefined; }, 'open-market: plugin manager');
         let known;
@@ -4223,7 +4245,7 @@ window.__ModuleLoader__.load({
         }), 'open-market: count installs');
       });
       // Custom markets may be off, unavailable, or still starting. Only the browsing tab needs this service.
-      ctx.inject(['remote.pluginMarket'], ctx => {
+      injectRemote('pluginMarket', ctx => {
         marketRemote = ctx.remote;
         ctx.effect(() => () => { if (marketRemote === ctx.remote) marketRemote = undefined; }, 'open-market: market service');
         const face = { remote: ctx.remote, manager: () => pluginManager, resolve };

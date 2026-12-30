@@ -11,12 +11,12 @@ const words = {
     list: 'Setup list', kit: 'Add this kit', clear: 'Clear', ask: 'Ask an agent', commands: 'Review commands',
     check: 'Check each package with get_dsh_plugin. Compare current versions, DSH requirements and review scope. Flag conflicts. Do not install anything.',
     search: 'Use search_dsh_plugins to compare DSH plugins for', prompt: 'Copy this prompt into your agent.',
-    warning: 'Desktop only. Unpinned npm commands use the latest release. Review each line before running it. For Git sources, use Discover.',
+    warning: 'Open DSH Desktop once, quit it completely and use its bundled CLI. The npm CLI cannot manage Desktop plugins. Unpinned npm commands use the latest release. Review each line before running it. For Git sources, use Discover.',
     discover: 'Find in Discover', copyName: 'Copy name', cmd: 'Install command', security: 'Static review', checked: 'Package checked',
     unknown: 'DSH range unknown', featured: 'Featured', back: 'Back to starter kits', limit: 'Choose up to 20 plugins.'
   },
   zh: {
-    brand: '开放插件市场', title: '大肥鱼助手', intro: '从四套离线精选里挑插件，组合自己的 DSH 装机清单。',
+    brand: '开放插件市场', title: '大飞鱼助手', intro: '从四套离线精选里挑插件，组合自己的 DSH 装机清单。',
     market: '浏览完整市场 ↗', published: '按分类和版本挑选插件，组合自己的 DSH 装机清单。',
     preview: '本地预览取自收录配置，可用性与版本请以线上详情页为准。',
     today: '今日推荐', setup: '如何在 DSH 中安装插件', step: '在 DSH「插件 → 实验性插件」开启自定义插件市场，去「发现」添加下方索引源，按包名搜索安装。',
@@ -27,7 +27,7 @@ const words = {
     list: '装机清单', kit: '加入这套', clear: '清空', ask: '请 Agent 核对', commands: '查看安装命令',
     check: '请用 get_dsh_plugin 逐一核对以下插件的当前版本、DSH 兼容范围与审查范围，提醒可能的冲突。先不要安装。',
     search: '请用 search_dsh_plugins 查找并比较符合以下需求的 DSH 插件', prompt: '把下面的提问复制给你的 Agent。',
-    warning: '适用于桌面版。未指定版本的 npm 命令会安装最新版，执行前请逐条核对。Git 来源请从「发现」安装。',
+    warning: '先启动一次 DSH 桌面版并完全退出，再用桌面版自带的 CLI 运行。npm 版 CLI 无法管理桌面版插件。未指定版本的 npm 命令会安装最新版，执行前请逐条核对。Git 来源请从「发现」安装。',
     discover: '在「发现」中搜索', copyName: '复制包名', cmd: '安装命令', security: '静态审查', checked: '发布包检查',
     unknown: '未声明 DSH 范围', featured: '本期推荐', back: '返回装机精选', limit: '最多选择 20 个插件。'
   }
@@ -379,7 +379,7 @@ async function connect() {
 }
 
 function unavailable() {
-  byId('status').textContent = chinese() ? '本机服务不可用，请重新启用大肥鱼助手。' : 'Local service unavailable. Re-enable DSH Companion.';
+  byId('status').textContent = chinese() ? '本机服务不可用，请重新启用大飞鱼助手。' : 'Local service unavailable. Re-enable DSH Companion.';
 }
 
 async function call(action, fields = {}) {

@@ -13,6 +13,7 @@ test('star link preserves the exact count, source and fetch timestamp', () => {
   const html = renderStars(plugin, snapshot(1234), 'en');
   assert.match(html, /data-stars="1234"/);
   assert.match(html, /1,234/);
+  assert.match(renderStars(plugin, snapshot(1234), 'zh'), /GitHub 仓库星数/);
   assert.match(html, /https:\/\/github.com\/owner\/plugin\/stargazers/);
   assert.match(html, /2026-10-18 05:26:39 UTC/);
 });
@@ -333,13 +334,13 @@ test('author tools use scoped canonical links and expose earned badges only', as
   assert.match(english, /Featured #1/);
   assert.match(english, /class="share-card"/);
   assert.match(english, /data-copy-card/);
-  assert.match(english, /data-include-install="Use the CLI bundled with DSH Desktop: `dsh plugin --profile desktop add @scope\/p0@0.1.0`"/);
+  assert.match(english, /data-include-install="Open DSH Desktop once, then quit it completely\. The standalone npm CLI cannot manage Desktop plugins\. Use the CLI bundled with DSH Desktop: `dsh plugin --profile desktop add @scope\/p0@0.1.0`"/);
   assert.equal((english.match(/data-badge-code/g) ?? []).length, 1);
   const zh = await read('zh/plugins/@scope/p10/index.html');
   assert.match(zh, /生成宣传卡/);
-  assert.match(zh, /data-include-install="使用 DSH 桌面版自带的 CLI： `dsh plugin --profile desktop add @scope\/p10@0.1.0`"/);
-  assert.match(zh, /class="install-plugin-note">使用 DSH 桌面版自带的 CLI：<\/p>/);
-  assert.match(await read('index.html'), /Use the CLI bundled with DSH Desktop:/);
+  assert.match(zh, /data-include-install="请先启动一次 DSH 桌面版并完全退出。npm 单独安装的 CLI 无法管理桌面版插件，请使用桌面版自带的 CLI： `dsh plugin --profile desktop add @scope\/p10@0.1.0`"/);
+  assert.match(zh, /class="install-plugin-note">请先启动一次 DSH 桌面版并完全退出。npm 单独安装的 CLI 无法管理桌面版插件，请使用桌面版自带的 CLI：<\/p>/);
+  assert.match(await read('index.html'), /Open DSH Desktop once, then quit it completely\. The standalone npm CLI cannot manage Desktop plugins\. Use the CLI bundled with DSH Desktop:/);
   assert.match(zh, /option value="listed"/);
   assert.doesNotMatch(zh, /option value="(?:trending|review|pick)"/);
   const tw = await read('zh-tw/plugins/@scope/p0/index.html');

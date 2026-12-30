@@ -21,6 +21,10 @@ Protected operations wait for activity reported by the Host across all sessions.
 
 ## Install / 安装
 
+Open DSH Desktop once, quit it completely and run the following command with its bundled CLI. The npm CLI cannot manage Desktop plugins.
+
+请先启动一次 DSH 桌面版并完全退出，再用桌面版自带的 CLI 运行以下命令。npm 版 CLI 无法管理桌面版插件。
+
 ```bash
 dsh plugin --profile desktop add dsh-open-market
 ```

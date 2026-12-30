@@ -38,7 +38,7 @@ export function handler(manage, port, pages, secret, feed = dailyFeed(), routeId
     const route = /^\/session\/([a-f0-9]{64})\/(en|zh)\/(dark|light)\/(home|manage)$/.exec(url.pathname);
     const authorized = route && secret && route[1] === routeId;
     if (request.method === 'GET' && route && !authorized) {
-      return new Response(route[2] === 'zh' ? '连接已过期，请在 Magpie 中重新启用大肥鱼助手。'
+      return new Response(route[2] === 'zh' ? '连接已过期，请在 Magpie 中重新启用大飞鱼助手。'
         : 'Connection expired. Re-enable DSH Companion in Magpie.', {
         status: 403, headers: { ...headers, 'content-type': 'text/plain; charset=utf-8' }
       });

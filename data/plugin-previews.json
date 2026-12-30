@@ -2391,12 +2391,104 @@
     "dsh-solidworks-bridge": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/739b82a57cd4ca00f897d3fe14e11735724c3c07/docs/images/soda-bottle-native.png",
-          "alt": "DSH SOLIDWORKS Bridge"
+          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/e2dde6bf5f5da80cf960276e10a4bbdc666a185f/docs/images/install-confirm-dialog.png",
+          "alt": "加载项安装确认"
         },
         {
-          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/739b82a57cd4ca00f897d3fe14e11735724c3c07/docs/images/solidworks-assembly.png",
-          "alt": "DSH SOLIDWORKS Bridge"
+          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/e2dde6bf5f5da80cf960276e10a4bbdc666a185f/docs/images/soda-bottle-native.png",
+          "alt": "原生特征树"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cw1s9-cad/dsh-solidworks-bridge/e2dde6bf5f5da80cf960276e10a4bbdc666a185f/docs/images/solidworks-assembly.png",
+          "alt": "装配体预览"
+        }
+      ]
+    },
+    "dsh-mem": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/mulan2022/dsh-kimi-mem/v0.2.0/docs/images/memory-chat-040.png",
+          "alt": "记忆聊天入口"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mulan2022/dsh-kimi-mem/e7e0438a6859c11c05cf92b9025ae94eb9300676/docs/images/kimi-import.png",
+          "alt": "导入 Kimi 记忆"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mulan2022/dsh-kimi-mem/e7e0438a6859c11c05cf92b9025ae94eb9300676/docs/images/memory-space.png",
+          "alt": "记忆空间"
+        }
+      ]
+    },
+    "dsh-pets-multiworkers": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/ltmroberthk915/dsh-pet/ee0de4415fe899eff6587015b1a1472973c0c285/docs/screenshots/claude-fish.gif",
+          "alt": "克劳德鱼"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ltmroberthk915/dsh-pet/ee0de4415fe899eff6587015b1a1472973c0c285/docs/screenshots/sessions.gif",
+          "alt": "多会话桌宠"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ltmroberthk915/dsh-pet/ee0de4415fe899eff6587015b1a1472973c0c285/docs/screenshots/panel.gif",
+          "alt": "桌宠面板"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ltmroberthk915/dsh-pet/ee0de4415fe899eff6587015b1a1472973c0c285/docs/screenshots/drag.gif",
+          "alt": "拖动桌宠"
+        }
+      ]
+    },
+    "dsh-vscode-mode": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Lenonss/DSH_VsCodeMode/e569ad8225d615a6ea0899c3e6f3ec18471e5584/docs/screenshots/command-palette.png",
+          "alt": "命令面板"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Lenonss/DSH_VsCodeMode/e569ad8225d615a6ea0899c3e6f3ec18471e5584/docs/screenshots/diff-review.png",
+          "alt": "改动审查"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Lenonss/DSH_VsCodeMode/e569ad8225d615a6ea0899c3e6f3ec18471e5584/docs/screenshots/workbench.png",
+          "alt": "编辑工作台"
+        }
+      ]
+    },
+    "dsh-interaction-delights": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/SulerPociato/dsh-interaction-delights/1707b88551cdf4e03e19342b62b4d6c7fc1fa0d4/.github/assets/programmer-skits.gif",
+          "alt": "输入框彩蛋与小星鲸互动"
+        }
+      ]
+    },
+    "dsh-agent-usage-panel": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/25a436f5a8357d9eb5647a5995941f9f0f52c94f/assets/dashboard.png",
+          "alt": "用量概览与模型排行"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/25a436f5a8357d9eb5647a5995941f9f0f52c94f/assets/session.png",
+          "alt": "会话请求明细"
+        }
+      ]
+    },
+    "@gqy20/dsh-presentation-coach": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/gqy20/dsh-presentation-coach/main/docs/media/brief-chart.png",
+          "alt": "编辑器与图表设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gqy20/dsh-presentation-coach/main/docs/media/lesson7-dsh-rehearse.png",
+          "alt": "试讲界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gqy20/dsh-presentation-coach/main/docs/media/lesson7-dsh-chat-edit.png",
+          "alt": "从会话修改幻灯片"
         }
       ]
     }

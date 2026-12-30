@@ -285,6 +285,9 @@ test('reviewed repositories are tied to an exact release, integrity and source c
   assert.equal(result.provenance, 'review');
   assert.equal(result.repository.url, review.url);
   assert.equal(result.review.evidence, `${review.url}/blob/${review.commit}/package.json`);
+  const nested = { ...input, source: { type: 'git', path: 'packages/dsh' } };
+  assert.equal(resolveRepository({}, nested, '1.2.3', review.integrity).review.evidence, `${review.url}/blob/${review.commit}/packages/dsh/package.json`);
+  assert.throws(() => resolveRepository({}, { ...input, source: { type: 'git', path: '../dsh' } }, '1.2.3', review.integrity), /directory/);
   assert.throws(() => resolveRepository({}, { repositoryReview: review }, '1.2.3', 'sha512-fixture'), /pinned/);
   assert.throws(() => resolveRepository({}, input, '1.2.4', 'sha512-fixture'), /pinned/);
   assert.throws(() => resolveRepository({}, input, '1.2.3', 'sha512-changed'), /integrity/);

@@ -57,7 +57,10 @@ test('client starts without the optional market service and registers its tab wh
   plugin.apply(ctx);
   assert.ok(tabs.has('dsh-open-market'), 'Plugin settings remain available');
   assert.ok(!tabs.has('tab:open-market'), 'No browsing tab calls an absent service');
-  const activate = injections.get('remote.pluginMarket');
+  const activate = injections.get('remote:pluginMarket');
+  assert.equal(injections.get('remote.pluginMarket'), activate);
+  assert.equal(typeof injections.get('remote:pluginManager'), 'function');
+  assert.equal(injections.get('remote.pluginManager'), injections.get('remote:pluginManager'));
   assert.equal(typeof activate, 'function');
   const disposers = [];
   const scoped = context(disposers);
@@ -90,7 +93,12 @@ test('star leaders use one seat per repository before taking twenty, without fil
   entries.push(make('child', 'https://github.com/Studio/Tools.git', 100, 1),
     make('preferred', 'https://github.com/studio/tools/', 100, 2),
     make('unknown', undefined, 99, 1), make('unknown-two', undefined, 98, 1));
-  const leaders = plain(starLeaders(entries).map(x => x.name));
+  const shared = make('shared', 'https://github.com/Team/Shared', 50000, 1);
+  shared.metadata.labels = ['multi-platform'];
+  const mixed = [shared, ...entries];
+  const leaders = plain(starLeaders(mixed).map(x => x.name));
+  assert.equal(starLeaders(mixed, true)[0], shared);
+  assert.equal(sortCatalog(mixed, 'stars')[0], shared);
   assert.equal(leaders.length, 20);
   assert.deepEqual(leaders.slice(0, 4), ['preferred', 'unknown', 'unknown-two', 'tool-0']);
   assert.equal(leaders.at(-1), 'tool-16');
@@ -353,7 +361,7 @@ test('a manager that arrives after cached data updates installation without reop
   indexedDB.saved.set('market', snapshot(plugin.internals));
   await plugin.internals.enterMarket(noManager);
   assert.equal(plugin.internals.getMarket().entries[0].installation.status, 'not-installed');
-  plugin.activateService('remote.pluginManager', {pluginManager: {
+  plugin.activateService('remote:pluginManager', {pluginManager: {
     listBundles: async () => ({ok: true, value: [{name: 'a', installed: true, version: '1.1.0'}]})
   }});
   await tick();
@@ -1241,6 +1249,24 @@ test('leaderboards rank each board top to bottom, show five rows until expanded 
 
   cursor = 0;
   assert.equal(Leaderboards({...props, boards: []}), null);
+  const shared = entry('shared', {'github-stars': 91000}, ['multi-platform']);
+  const mixedBoards = [['popular', liked], ['starred', starred, [shared, ...starred]]];
+  const starBoard = () => {
+    cursor = 0;
+    boardCursor = 0;
+    const [likes, stars] = boards(Leaderboards({...props, boards: mixedBoards}));
+    assert.equal(likes.props.entries, liked);
+    return LeaderboardBoard(stars.props);
+  };
+  const scope = tree => nodes(tree).find(node => node.type === 'select');
+  let board = starBoard();
+  assert.equal(scope(board).props.value, 'dsh');
+  assert.equal(rows(board)[0].props['data-plugin-name'], 'starry');
+  scope(board).props.onChange({target: {value: 'all'}});
+  board = starBoard();
+  assert.equal(rows(board)[0].props['aria-label'], '1 · shared · multiPlatform · 91K');
+  scope(board).props.onChange({target: {value: 'dsh'}});
+  assert.equal(rows(starBoard()).length, 2);
   // Two short boards need no expander.
   cursor = 0;
   const short = Leaderboards({...props, boards: [['starred', starred]]});

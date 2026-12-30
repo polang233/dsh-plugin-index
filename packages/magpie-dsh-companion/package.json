@@ -19,17 +19,17 @@
     "dsh-plugin-index"
   ],
   "magpie": {
-    "name": "DSH Companion · 大肥鱼助手",
+    "name": "DSH · 大飞鱼助手",
     "icon": "https://dshopen.org/assets/mark-256.png",
     "summary": {
-      "en": "Discover and manage DSH plugins. Fetches fresh picks, stats and updates online. No usage tracking or profile uploads.",
-      "zh": "发现和管理 DSH 插件。联网获取最新推荐、统计和更新信息，不采集使用行为，不上传本机配置。"
+      "en": "Browse daily picks, search for DSH plugins, manage installed plugins and check for updates.",
+      "zh": "浏览每日推荐，搜索 DSH 插件，管理本机插件并检查更新。"
     },
     "page": {
       "title": "DSH Companion",
       "titles": {
-        "zh": "大肥鱼助手",
-        "zh-TW": "大肥魚助手"
+        "zh": "大飞鱼助手",
+        "zh-TW": "大飛魚助手"
       },
       "file": "page/index.html",
       "icon": "page/whale.png",

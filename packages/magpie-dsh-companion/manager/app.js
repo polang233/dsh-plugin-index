@@ -21,7 +21,7 @@ const errors = {
   busy: t('Profile is busy. Wait for DSH to finish.', '配置正在使用，请等待 DSH 操作结束。'),
   stale: t('The profile or update changed. Refresh and try again.', '配置或目标版本已变化，请刷新后重新检查。'),
   profile: t('Cannot read the desktop profile. Initialize DSH Desktop first.', '无法读取桌面配置，请先启动一次 DSH 桌面版完成初始化。'),
-  locked: t('Open DSH Companion in Magpie Desktop to connect.', '请从 Magpie 桌面版打开大肥鱼助手，自动连接本机 DSH。'),
+  locked: t('Open DSH Companion in Magpie Desktop to connect.', '请从 Magpie 桌面版打开大飞鱼助手，自动连接本机 DSH。'),
   network: t('Market unavailable. Offline recovery still works.', '无法获取市场版本，仍可离线停用插件。'),
   'unsafe-file': t('Unsafe file, size or permissions. No change made.', '文件类型、大小或权限异常，已阻止操作。'),
   'no-repair': t('Recovery needs the DSH CLI and a lockfile.', '恢复依赖需要 DSH CLI 和锁文件。'),

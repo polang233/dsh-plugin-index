@@ -6,8 +6,12 @@ import { LABELS, TIERS } from './labels.mjs';
 import { EMPTY_REVIEWS, REVIEW_SOURCE, maintainerReviewFor, validateMaintainerReviews } from './maintainer-reviews.mjs';
 import { cleanDescription } from './descriptions.mjs';
 
-export { LABELS };
 import { rotateRecommendations } from './recommendations.mjs';
+import multiPlatformRepositories from '../data/multi-platform.json' with { type: 'json' };
+
+export { LABELS };
+// A DSH-only monorepo can also use subdirectories. Classify the reviewed upstream project.
+const MULTI_PLATFORM = new Set(multiPlatformRepositories);
 
 const DAY = 86_400_000;
 const measured = value => value && ['ok', 'stale'].includes(value.status);
@@ -127,6 +131,7 @@ export function applyMarketDisplay(index, { github = {}, downloads = {}, release
     if (maintainerReview) verifiedBy.push(REVIEW_SOURCE);
     const signals = marketSignals(plugin, { npm, repo, releases: releases[plugin.name], endorsements: verifiedBy, maintainerReview, listings: endorsementsFor(plugin, endorsements, { strict: false }), now });
     const own = labelsFor(signals);
+    if (MULTI_PLATFORM.has(githubRepository(plugin.repository?.url)?.key)) own.unshift('multi-platform');
     for (const id of own) used.add(id);
     labels.push(...own);
     const original = cleanDescription(plugin.description);

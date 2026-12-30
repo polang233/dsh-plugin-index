@@ -9235,8 +9235,8 @@
         "zh": "VS Code 编码模式"
       },
       "description": {
-        "en": "Add a Monaco editor and review agent edits with per-change acceptance, rejection and rollback.",
-        "zh": "提供 Monaco 文件编辑器，逐处审查、采纳或拒绝 Agent 修改，并支持回滚。"
+        "en": "Edit files in Monaco and review or roll back individual changes. Requires DSH ^0.4.0-rc.1. Disable the separate dsh-claude-preset to avoid duplicate registration.",
+        "zh": "在 Monaco 编辑器中修改文件，逐处审查、采纳或回滚改动。需 DSH ^0.4.0-rc.1，已包含 Claude Code 预设，请停用独立的 dsh-claude-preset 以免冲突。"
       },
       "category": "development"
     },
@@ -14106,19 +14106,19 @@
     },
     {
       "name": "dsh-pets-multiworkers",
-      "version": "1.7.5",
+      "version": "1.8.3",
       "title": {
         "en": "DSH Pets Multiworkers",
         "zh": "DSH Pets Multiworkers（一池多宠）"
       },
       "description": {
-        "zh": "按会话模型切换桌宠形象，帧率可限制在 8–60 FPS。约 183 MiB，原生桌宠需 Windows DSH Desktop，与上游 dsh-pet 共用槽位。宿主接口适用于可信环境。",
-        "en": "Show a companion per session model with an optional 8–60 FPS limit. About 183 MiB. Native pets require Windows DSH Desktop. Shares a slot with upstream dsh-pet and expects a trusted host."
+        "en": "Match pets by model or pick from 19 characters, including Claude Fish. Choose from 12 outfits in multi-pet mode and click a bubble to return to its chat. About 150 MiB. Native pets need Windows DSH Desktop and share a slot with upstream dsh-pet. Use in trusted environments.",
+        "zh": "每条活跃对话一只桌宠，可按模型匹配或手选克劳德鱼等 19 个形象。点击气泡回到对话，多宠模式可选 12 套搭配。下载约 150 MiB，原生桌宠需 Windows DSH Desktop，与上游 dsh-pet 共用槽位。请在可信环境使用。"
       },
       "category": "appearance",
       "archiveReview": {
-        "version": "1.7.5",
-        "integrity": "sha512-GQJ6BnhHvxGYN2AX3Ji/tTlvziUydVnwPDP5zk/7RjhrvEaYAQA65UAFN61hHF9LswUVzNOUctkf7hQEBPE69Q==",
+        "version": "1.8.3",
+        "integrity": "sha512-uubcqO/oHShWDrjspcbSZ9LwwOmS8BzbsU1ShgfQOxEZsCPRsr7LMa8y+9/uIInzIISFuKTTSw3DNqUzfzv+Rg==",
         "maxDownloadBytes": 209715200,
         "maxUnpackedBytes": 234881024,
         "timeoutMs": 120000
@@ -24475,21 +24475,21 @@
     },
     {
       "name": "coderef-dsh",
-      "version": "6.6.22",
+      "version": "6.6.25",
       "source": {
         "type": "git",
         "url": "https://github.com/keaizuizui/Coderef-Dsh",
-        "commit": "dccc10a010d6caae36e1aab2512b6deb7fe9645f",
-        "publishedAt": "2026-12-29T15:24:33Z",
-        "integrity": "sha512-2mfi9+adHqW8g7aXz4q5Kao0dZ4HbN7lLBNZfczOFp9fYfYYCLvMxigZBT8bi0kweCcn9CcjqGHMz5E/YztpOQ=="
+        "commit": "e0563f67407296cf18409f956e0ca1d9e78802ae",
+        "publishedAt": "2026-12-30T01:22:49Z",
+        "integrity": "sha512-Lt6DXFYNBUUqRRWJFbnD3oaP68IXGd442P9H7fd3CG2ljOZrTotgGQUjkFyovLGdYgTBltKn/m5pp0DcI0gk/g=="
       },
       "title": {
         "en": "CodeRef",
         "zh": "CodeRef 代码治理"
       },
       "description": {
-        "en": "Review changes in the sidebar after each chat turn. Local static checks flag code issues and deviations from the requested changes. Requires Node 24 and Python 3.10+. Supports DSH 0.2 from 0.2.3, the 0.3 series including prereleases, and 0.4.0-alpha.1 and 0.4.0-rc.1. The non-OSI LicenseRef-CodeRef-DSH allows free internal business use but prohibits resale and integration into competing products. Back up ~/.dsh before upgrading to DSH 0.4. Version 0.3 cannot read the upgraded workspace.",
-        "zh": "每轮对话后在侧栏查看代码静态检查结果，核对改动是否偏离原意。需 Node 24 和 Python 3.10 以上。适用 DSH 0.2 系列自 0.2.3 起的版本、0.3 系列（含预发布）、0.4.0-alpha.1 和 0.4.0-rc.1。自定义许可 LicenseRef-CodeRef-DSH 允许企业内部免费使用，禁止转售及集成到竞品，未经 OSI 认可。 升级 DSH 0.4 前请备份 ~/.dsh，新工作区格式不兼容 0.3。"
+        "en": "Review changes in the sidebar after each chat turn. Local static checks flag code issues and deviations from the requested changes. Requires Node 24 and Python 3.10+. Supports DSH 0.2 from 0.2.3, the 0.3 series including prereleases, 0.4.0-alpha.1, 0.4.0-rc.1 and 0.4.0-rc.2. The non-OSI LicenseRef-CodeRef-DSH allows free internal business use but prohibits resale and integration into competing products. Back up ~/.dsh before upgrading to DSH 0.4. Version 0.3 cannot read the upgraded workspace.",
+        "zh": "每轮对话后在侧栏查看代码静态检查结果，核对改动是否偏离原意。需 Node 24 和 Python 3.10 以上。适用 DSH 0.2 系列自 0.2.3 起的版本、0.3 系列（含预发布）、0.4.0-alpha.1、0.4.0-rc.1 和 0.4.0-rc.2。自定义许可 LicenseRef-CodeRef-DSH 允许企业内部免费使用，禁止转售及集成到竞品，未经 OSI 认可。升级 DSH 0.4 前请备份 ~/.dsh，新工作区格式不兼容 0.3。"
       },
       "category": "development"
     },
@@ -24555,21 +24555,21 @@
     },
     {
       "name": "dsh-cup-relay-handoff",
-      "version": "0.10.0-beta.13",
+      "version": "0.10.0-beta.15",
       "source": {
         "type": "git",
         "url": "https://github.com/TheThirdCup/cup-relay",
-        "commit": "a98f1f4d3267484f22c09f5d552f7a1a1d989fad",
-        "integrity": "sha512-zrM0V2IpbpmzZS3C61l7ySTTTG2XHeWr5SNgpJX87iA/IfpjGL56cYt1HbkIn9FG0nCQqteJvZfM1wlKgCzCjg==",
-        "publishedAt": "2026-12-24T03:38:58.000Z"
+        "commit": "ed4d59c456b65210490c330451fadd85cfc1f0c0",
+        "publishedAt": "2026-12-28T02:01:57Z",
+        "integrity": "sha512-yzVJ+hHaYKAXmda1HogAaYpdiNzbcNAkS6P9L53lYyhuDG8Hm1DuFQwIgaiRemIxXB7KBZX12aBzK4FFELMaEg=="
       },
       "title": {
         "en": "Cup Relay",
         "zh": "续杯交接"
       },
       "description": {
-        "en": "On explicit request, encrypt a short handoff note locally and write it to a GitHub private repository you choose, so another device can continue. Requires your own GitHub credentials; it does not share whole sessions, workspaces or long-term memory.",
-        "zh": "用户明确要求时，把简短交接在本机加密后写入自选的 GitHub 私有仓库，供另一台设备继续。需自备 GitHub 凭据；不共享整个会话、工作区或长期记忆。"
+        "en": "Send an encrypted handoff note to your private GitHub repository on request. Requires DSH Desktop ^0.4.0-rc.1, GitHub CLI login and a handoff key.",
+        "zh": "按需把简短交接在本机加密后写入自己的 GitHub 私有仓库，供另一台设备继续。需 DSH Desktop ^0.4.0-rc.1、GitHub CLI 登录和交接密钥。"
       },
       "category": "workflow"
     },
@@ -25562,21 +25562,13 @@
     },
     {
       "name": "dsh-ssh-cli",
-      "version": "1.2.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/githuBlijingai/dsh-SSH-CLI",
-        "commit": "3b166681a1a5ca872926c7599c5eaeb7b6a1662d",
-        "publishedAt": "2026-12-28T09:21:30Z",
-        "integrity": "sha512-r3oFk/uKa3VcTI5LI2uT51nThHAVTRn1biBfwRqWnz4bv1mYksPBub6NTf7uMYjulIORgxEwSpyF8iUQDPH9Dw=="
-      },
       "title": {
         "en": "SSH CLI",
         "zh": "SSH 远端 CLI"
       },
       "description": {
-        "en": "Run configured remote CLIs over SSH and reconnect to persistent tmux tasks. Agents can send input and stop tasks. Requires remote credentials and host key verification.",
-        "zh": "通过 SSH 操作已配置的远端 CLI，重连 tmux 任务。智能体可输入命令和终止任务，需远端凭据及主机密钥核验。"
+        "en": "Schedule CLI jobs across SSH hosts, limit concurrency and reconnect to tmux sessions. Agents can send input and stop jobs. Requires credentials and records the host key on first connection.",
+        "zh": "通过 SSH 跨主机调度 CLI 作业，限制并发并重连 tmux 会话。智能体可输入命令和终止任务，需远端凭据，首次连接会记录主机指纹。"
       },
       "category": "integrations"
     },
@@ -25996,23 +25988,346 @@
     },
     {
       "name": "dsh-solidworks-bridge",
-      "version": "1.3.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/cw1s9-cad/dsh-solidworks-bridge",
-        "commit": "6812e81d5d16a31c2c86d3f4ad27358b5495fc61",
-        "publishedAt": "2026-12-29T15:20:06Z",
-        "integrity": "sha512-VDwFeuGHwHlR7OTsGT3khrUsYpjFKtvmcKyPkEuq6wwUoSV6+u5DNGOvJTTD6qkjt6fy/5CtzrX9Tq10eu+Mdw=="
-      },
       "title": {
         "en": "DSH SOLIDWORKS Bridge",
         "zh": "DSH SOLIDWORKS Bridge"
       },
       "description": {
-        "en": "Export DSH CAD models to editable SOLIDWORKS features on Windows. Installing the add-in requires administrator rights and changes system registry and startup settings. An elevated DSH process may install it without another UAC prompt.",
-        "zh": "在 Windows 上把 DSH CAD 模型导出为可编辑的 SOLIDWORKS 特征。安装配套加载项需管理员权限，会修改系统注册表并设置自动加载。若 DSH 已提权，安装时可能不再弹出 UAC 确认。"
+        "en": "Export DSH CAD models as editable SOLIDWORKS features on Windows. Installing the add-in asks for confirmation and administrator rights to change the registry and enable automatic loading.",
+        "zh": "在 Windows 上把 DSH CAD 模型导出为可编辑的 SOLIDWORKS 特征。安装加载项会先弹窗确认，需管理员权限修改注册表并设置自动加载。"
       },
       "category": "development"
+    },
+    {
+      "name": "dsh-cat-runner",
+      "title": {
+        "en": "Composer Cat",
+        "zh": "框边喵"
+      },
+      "description": {
+        "en": "Watch a cat walk along the message box and react as you type. Choose its coat and personality.",
+        "zh": "小猫沿输入框边缘散步，打字时会趴下休息。可选 12 款皮肤和 8 种性格。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "dsh-reply-notification",
+      "title": {
+        "en": "DSH Reply Notification",
+        "zh": "DSH 回复通知"
+      },
+      "description": {
+        "en": "Get macOS notifications for replies and approvals. Click to return to the conversation. Requires DSH in Applications and registers a bundled notification helper locally.",
+        "zh": "在 macOS 通知中预览回复、问题和审批提醒，点击可回到对应会话。DSH 需装在应用程序目录，首次使用会在本机签名并注册通知助手。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-plugin-changelog",
+      "title": {
+        "en": "Plugin Changelog",
+        "zh": "插件更新日志"
+      },
+      "description": {
+        "en": "See changes between installed and available versions on the plugin page. Looks up local files, npm, GitHub and public mirrors.",
+        "zh": "在插件详情页查看从已装版本到最新版的改动。可从本地文件、npm、GitHub 和公共镜像获取日志。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-mem",
+      "version": "0.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mulan2022/dsh-kimi-mem",
+        "commit": "e7e0438a6859c11c05cf92b9025ae94eb9300676",
+        "publishedAt": "2026-12-30T04:21:47Z",
+        "integrity": "sha512-+kpOvyjI4T7AQPjiwMpGqO/+mYl1Co9G1EQE/MFByUMHiVFxkWVeu8orZD/P62Bs9SsZ0SLZMZv5F5uUsKQkhw=="
+      },
+      "title": {
+        "en": "DSH Kimi Mem",
+        "zh": "DSH Kimi Mem 记忆库"
+      },
+      "description": {
+        "en": "Carry context across chats, search original messages and import Kimi memories. Stores chats locally and sends relevant excerpts to your configured model. Use the pinned Git source.",
+        "zh": "跨会话接续对话、查找原话，也可导入 Kimi 记忆。默认在本机记录对话，召回和整理时会把相关内容发给所选模型。请用固定 Git 来源安装。"
+      },
+      "category": "memory"
+    },
+    {
+      "name": "@agentops-dsh/dsh-bundle",
+      "version": "0.4.0",
+      "archiveReview": {
+        "version": "0.4.0",
+        "integrity": "sha512-Nvovqb5sGv761qHd0CY685uwcVmPZGBVFVBK5DsvZKpFbu3ZPKL4e2SFxvax3xpzZoMZqu9xEESa+r4E68wiiw==",
+        "maxUnpackedBytes": 167772160,
+        "timeoutMs": 60000
+      },
+      "title": {
+        "en": "AgentOps-DSH / Personal SupAgent",
+        "zh": "AgentOps-DSH / Personal SupAgent"
+      },
+      "description": {
+        "en": "Coordinate agents, knowledge bases, workflows and deployments. Supports Feishu and WeCom. Requires DSH 0.4.0-rc.2 to below 0.5 and Node ^24.22.3 or >=26.13.1.",
+        "zh": "在工作台调度多个智能体、管理知识库、编排任务和部署，可接入飞书和企业微信。需 DSH 0.4.0-rc.2 至 0.5 之前版本，Node ^24.22.3 或 >=26.13.1。"
+      },
+      "category": "workflow",
+      "iconReview": {
+        "version": "0.4.0",
+        "integrity": "sha512-Nvovqb5sGv761qHd0CY685uwcVmPZGBVFVBK5DsvZKpFbu3ZPKL4e2SFxvax3xpzZoMZqu9xEESa+r4E68wiiw==",
+        "commit": "c94a22dd538a4ef096e998783a7eab794fd79490",
+        "path": "brand/logo-256.png",
+        "sha256": "13f2443b69b29f1d4bb892b3e8cb9c4edfcdfca4c4d1db8f399e1e545989a4ff"
+      }
+    },
+    {
+      "name": "@local/dsh-phone-cast",
+      "version": "0.6.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/DIY-WASABI-LAB/dsh-phone-cast",
+        "commit": "1f018c95c26eb6991842804cbd725fff7d22e6eb",
+        "publishedAt": "2026-12-29T16:41:30Z",
+        "integrity": "sha512-2Y09mrqQnjGLXo7W7uJFUkazdvOjdYhRBGtaXyCGMgbyZ4LS+fNlq60tB8g5/wfkL2ESrfp5c1T+ZOCi2M3ugw=="
+      },
+      "title": {
+        "en": "DSH Phone Cast",
+        "zh": "DSH 手机投屏"
+      },
+      "description": {
+        "en": "Sync and control DSH sessions from DIY-GO on Android or Windows. Requires the matching client and a local access token.",
+        "zh": "用 DIY-GO 安卓或 Windows 同步端查看和操作 DSH 会话，支持 P2P 连接。需配套客户端和本机访问令牌。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "dsh-workbench-alflow",
+      "version": "1.36.63",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/alflow-team/dsh-workbench-alflow",
+        "commit": "44501e50ed3d9ddc6dad72929eac8ed0aaa377c0",
+        "publishedAt": "2026-12-30T07:42:47Z",
+        "integrity": "sha512-XGTBG0WIp7v3MC/rds0QF8ABbCKCopImQ5B3OvFpW+N2WI3QJpdL7zQ3dbysKKnn2SmYhQRTT7Szlp5P+85kDA=="
+      },
+      "repositoryReview": {
+        "version": "1.36.63",
+        "integrity": "sha512-XGTBG0WIp7v3MC/rds0QF8ABbCKCopImQ5B3OvFpW+N2WI3QJpdL7zQ3dbysKKnn2SmYhQRTT7Szlp5P+85kDA==",
+        "commit": "44501e50ed3d9ddc6dad72929eac8ed0aaa377c0",
+        "url": "https://github.com/alflow-team/dsh-workbench-alflow"
+      },
+      "title": {
+        "en": "AlFlow Workbench",
+        "zh": "AlFlow 工作台"
+      },
+      "description": {
+        "en": "Organize tickets, Git worktrees, agent roles and merges in a local board. The open edition has no account or cross-device sync.",
+        "zh": "在本地看板流转工单，为每张工单管理 Git 工作树、子智能体和合并操作。开源版不含账号和跨设备同步。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "@agent-atexit/dsh",
+      "title": {
+        "en": "Agent Atexit",
+        "zh": "Agent Atexit 会话清理"
+      },
+      "description": {
+        "en": "Schedule cleanup commands to run as your OS user when a session ends. Full-access sessions skip confirmation unless ask is enabled.",
+        "zh": "会话归档或释放时，以当前系统用户身份执行登记的清理命令。完全访问会话默认免确认，开启 ask 可逐次审批。"
+      },
+      "category": "tools"
+    },
+    {
+      "name": "dsh-plugin-gih-side-effect-guard",
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/julianbarthel6246-ux/dsh-gih-plugins",
+        "commit": "0975f0b6fb9754437a8ca2e5727ccb348273ae87",
+        "publishedAt": "2026-12-29T15:38:41Z",
+        "integrity": "sha512-5BMVsVTwFlsRbZeQHdwfmejtM7NjjF4AfAulOLtOPzg3tK3WLUR7FK0j/Vv0aBkCsRrWqvLeasTaicg5LzJi2A==",
+        "path": "packages/dsh-plugin-gih-side-effect-guard"
+      },
+      "title": {
+        "en": "GIH Side Effect Guard",
+        "zh": "GIH 副作用护栏"
+      },
+      "description": {
+        "en": "Block repeated tool calls after an uncertain outcome until the previous change is checked.",
+        "zh": "工具调用超时或中断后，先提示核对上次操作的结果，避免重复执行。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-plugin-gih-compute-brake",
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/julianbarthel6246-ux/dsh-gih-plugins",
+        "commit": "0975f0b6fb9754437a8ca2e5727ccb348273ae87",
+        "publishedAt": "2026-12-29T15:38:41Z",
+        "integrity": "sha512-5BMVsVTwFlsRbZeQHdwfmejtM7NjjF4AfAulOLtOPzg3tK3WLUR7FK0j/Vv0aBkCsRrWqvLeasTaicg5LzJi2A==",
+        "path": "packages/dsh-plugin-gih-compute-brake"
+      },
+      "title": {
+        "en": "GIH Compute Brake",
+        "zh": "GIH 停滞检测"
+      },
+      "description": {
+        "en": "Stop repeated failures and edit loops using configurable step, tool and token limits.",
+        "zh": "识别连续失败和反复改写，可按步数、工具调用次数和 Token 用量中止回合。"
+      },
+      "category": "workflow"
+    },
+    {
+      "name": "dsh-plugin-gih-perception",
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/julianbarthel6246-ux/dsh-gih-plugins",
+        "commit": "0975f0b6fb9754437a8ca2e5727ccb348273ae87",
+        "publishedAt": "2026-12-29T15:38:41Z",
+        "integrity": "sha512-5BMVsVTwFlsRbZeQHdwfmejtM7NjjF4AfAulOLtOPzg3tK3WLUR7FK0j/Vv0aBkCsRrWqvLeasTaicg5LzJi2A==",
+        "path": "packages/dsh-plugin-gih-perception"
+      },
+      "title": {
+        "en": "GIH Perception",
+        "zh": "GIH 文件监测"
+      },
+      "description": {
+        "en": "Let agents watch workspace files and receive change summaries without inserting file contents.",
+        "zh": "让智能体监测工作区文件，收到变更摘要，无需把文件内容放入对话。"
+      },
+      "category": "development"
+    },
+    {
+      "name": "dsh-plugin-gih-telemetry",
+      "version": "0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/julianbarthel6246-ux/dsh-gih-plugins",
+        "commit": "0975f0b6fb9754437a8ca2e5727ccb348273ae87",
+        "publishedAt": "2026-12-29T15:38:41Z",
+        "integrity": "sha512-5BMVsVTwFlsRbZeQHdwfmejtM7NjjF4AfAulOLtOPzg3tK3WLUR7FK0j/Vv0aBkCsRrWqvLeasTaicg5LzJi2A==",
+        "path": "packages/dsh-plugin-gih-telemetry"
+      },
+      "title": {
+        "en": "GIH Telemetry",
+        "zh": "GIH 运行统计"
+      },
+      "description": {
+        "en": "Record intervention and usage metrics in session history to compare agent runs.",
+        "zh": "在会话中记录用量和干预次数，方便对比不同设置下的运行效果。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "dsh-alog",
+      "version": "1.1.35",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/OUMPi/Alog",
+        "commit": "2678ed53d4465f796127e89c6e778939c5aa08ab",
+        "publishedAt": "2026-12-30T09:08:27Z",
+        "integrity": "sha512-iYgteoXA0xJVUGDRd0gfTPW1xbAYs8/RGb5lnId7XZ7w+tcKQDz2OvuOa5+N6RCeWDsnR04QAWilLW/3mRVgjg==",
+        "path": "dsh"
+      },
+      "repositoryReview": {
+        "version": "1.1.35",
+        "integrity": "sha512-iYgteoXA0xJVUGDRd0gfTPW1xbAYs8/RGb5lnId7XZ7w+tcKQDz2OvuOa5+N6RCeWDsnR04QAWilLW/3mRVgjg==",
+        "commit": "2678ed53d4465f796127e89c6e778939c5aa08ab",
+        "url": "https://github.com/OUMPi/Alog"
+      },
+      "title": {
+        "en": "Alog",
+        "zh": "Alog 议题回顾"
+      },
+      "description": {
+        "en": "Trace decisions back to plain-text turns in local v4 chats. macOS preview for DSH 0.4.0-rc.2. Needs Python 3.12 and Node with Zstandard. Confirmed tracking sends excerpts to a potentially paid model. Commercial use requires written permission. No Anthropic or Claude use.",
+        "zh": "按议题回看决定和原话，仅支持本地 v4 主会话的纯文本轮次。macOS 预览版，需 DSH 0.4.0-rc.2、Python 3.12 和支持 Zstandard 的 Node。确认后会把片段发给所选模型，可能计费。商用需书面许可，禁止与 Anthropic 或 Claude 配合使用。"
+      },
+      "category": "knowledge"
+    },
+    {
+      "name": "dsh-interaction-delights",
+      "version": "2.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/SulerPociato/dsh-interaction-delights",
+        "commit": "8c4fc98c5e8c9d3df874bcdbb2bf6adcda1d7c35",
+        "publishedAt": "2026-12-30T12:28:45Z",
+        "integrity": "sha512-2M7L8WgmI+OwIwYeex8KDxwqjZfGyjFdcQI+qSPubTCFN4ok66D7L81Wm14zB4eLfvq7OBL065Kbk+x4nJgPwQ=="
+      },
+      "title": {
+        "en": "Interaction Delights",
+        "zh": "小星鲸"
+      },
+      "description": {
+        "en": "See which chats need approval or an answer, jump to the right session and review changes with a whale companion. File summaries require the workspace changes service.",
+        "zh": "小星鲸会提醒你哪些会话正等着审批或回答，点击即可跳转。还可查看任务进度、触发输入框彩蛋，文件摘要需宿主提供工作区变更服务。"
+      },
+      "category": "appearance"
+    },
+    {
+      "name": "@ltw2522/dsh-antigravity",
+      "title": {
+        "en": "Antigravity Bridge",
+        "zh": "反重力桥接"
+      },
+      "description": {
+        "en": "Send tasks to a running, signed-in Antigravity desktop agent and retrieve replies. Uses its own tool permissions and model quota. Defaults to Windows paths.",
+        "zh": "向已登录并运行的 Antigravity 桌面代理发送任务，支持续聊和等待回复。使用对方的工具权限和模型额度，默认按 Windows 路径查找程序。"
+      },
+      "category": "integrations"
+    },
+    {
+      "name": "@ltw2522/dsh-default-model-lock",
+      "title": {
+        "en": "Default Model Lock",
+        "zh": "默认模型锁定"
+      },
+      "description": {
+        "en": "Keep a fixed default model for new sessions while switching models in individual chats. Change the default on the plugin settings card.",
+        "zh": "锁定新会话的默认模型，临时切换只影响当前对话。可在插件设置卡片中更换默认模型。"
+      },
+      "category": "providers"
+    },
+    {
+      "name": "dsh-work-done-bell",
+      "title": {
+        "en": "Work Done Bell",
+        "zh": "工作完成提示音"
+      },
+      "description": {
+        "en": "Get a notification when tasks and subagents finish. Click to return to the chat. Windows also supports native notifications and custom MP3 or WAV sounds.",
+        "zh": "等待后台任务和子智能体完成后弹出提醒，点击可回到对应会话。Windows 还支持系统通知和自定义 MP3、WAV 提示音。"
+      },
+      "category": "interface"
+    },
+    {
+      "name": "dsh-agent-usage-panel",
+      "title": {
+        "en": "Agent Usage Panel",
+        "zh": "Agent Usage Panel 用量面板"
+      },
+      "description": {
+        "en": "Explore local session logs by model, chat and request to see token usage, caching and estimated costs. No API key needed. Requires DSH >=0.2.1 <0.3.0. Free to use under a custom license.",
+        "zh": "从本机会话日志查看用量、缓存和估算费用，可按模型、会话和单次请求查看明细。无需 API Key，仅支持 DSH >=0.2.1 <0.3.0，采用自定义免费使用许可。"
+      },
+      "category": "usage"
+    },
+    {
+      "name": "@gqy20/dsh-presentation-coach",
+      "title": {
+        "en": "Presentation Coach",
+        "zh": "PPT 演讲搭子"
+      },
+      "description": {
+        "en": "Create editable PPTX slides with speaker notes and rehearse with AI follow-up questions. Live transcription needs Qianwen or Bailian. Q&A uses your DSH model and may incur charges. Jianguoyun sync is optional.",
+        "zh": "生成可编辑的 PPTX 和逐页讲稿，试讲时让 AI 根据内容追问。实时转写需千问或百炼，问答使用 DSH 配置的模型，可能计费。可选坚果云同步。"
+      },
+      "category": "tools"
     }
   ]
 }

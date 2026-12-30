@@ -33,7 +33,9 @@ https://dshopen.org/index.json
 
 <p><img src="docs/images/add-index.webp" alt="在「发现 → 索引源」中添加 dshopen.org 的索引地址" width="49%"> <img src="docs/images/discover-list-zh.webp" alt="添加后在「发现」里浏览开放插件市场" width="49%"></p>
 
-**方法 2：安装插件**。运行下面的命令，[`dsh-open-market`](https://www.npmjs.com/package/dsh-open-market) 会自动打开自定义插件市场并加入索引，重启 DSH 后生效。
+**方法 2：安装插件**。[`dsh-open-market`](https://www.npmjs.com/package/dsh-open-market) 会自动打开自定义插件市场并加入索引，重启 DSH 后生效。
+
+请先启动一次 DSH 桌面版并完全退出，再用桌面版自带的 CLI 运行以下命令。npm 版 CLI 无法管理桌面版插件。
 
 ```bash
 dsh plugin --profile desktop add dsh-open-market
@@ -55,7 +57,7 @@ dsh plugin --profile desktop add dsh-open-market
 
 ## 在其他助手里找 DSH 插件
 
-用 [大肥鱼助手](packages/magpie-dsh-companion/) 在 Magpie 里查看今日推荐和本机插件，或用 [DSH Plugin Finder](skills/dsh-plugin-finder/) 和 [MCP 服务](docs/companion.md) 在其他 Agent 里查完整目录。试试「帮我找能导出 Zotero 笔记的 DSH 插件」。关键词在本机匹配，查询不会安装插件。
+用 [大飞鱼助手](packages/magpie-dsh-companion/) 在 Magpie 里查看今日推荐和本机插件，或用 [DSH Plugin Finder](skills/dsh-plugin-finder/) 和 [MCP 服务](docs/companion.md) 在其他 Agent 里查完整目录。试试「帮我找能导出 Zotero 笔记的 DSH 插件」。关键词在本机匹配，查询不会安装插件。
 
 Magpie 可直接从本仓库安装，按场景勾选插件、整理桌面版安装命令，或把清单交给 Agent 核对。助手自动读取桌面配置，从 dshopen.org 获取市场索引、点赞数和插件图标，在本机排除已安装的插件。网络不可用时可浏览离线精选。
 

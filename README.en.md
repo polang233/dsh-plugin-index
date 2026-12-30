@@ -33,7 +33,9 @@ https://dshopen.org/index.json
 
 <p><img src="docs/images/add-index.webp" alt="Adding the dshopen.org index URL under Discover → Index sources" width="49%"> <img src="docs/images/discover-list-en.webp" alt="Browsing Open Plugin Market in Discover after adding it" width="49%"></p>
 
-**Option 2: Install the plugin.** Run the command below; [`dsh-open-market`](https://www.npmjs.com/package/dsh-open-market) switches on Custom plugin markets and adds the index for you, from the next start of DSH.
+**Option 2: Install the plugin.** [`dsh-open-market`](https://www.npmjs.com/package/dsh-open-market) switches on Custom plugin markets and adds the index for you, from the next start of DSH.
+
+Open DSH Desktop once, quit it completely and run the following command with its bundled CLI. The npm CLI cannot manage Desktop plugins.
 
 ```bash
 dsh plugin --profile desktop add dsh-open-market

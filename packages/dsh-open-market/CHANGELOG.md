@@ -1,5 +1,19 @@
 # dsh-open-market 更新记录
 
+## 0.5.4
+
+### English
+
+- Support the DSH 0.4 service names for the market tab and plugin manager while keeping earlier hosts supported.
+- The star leaderboard defaults to DSH-specific plugins. Choose All plugins to include multi-platform projects. Stars belong to the GitHub repository.
+- Install commands explain which Desktop CLI to use.
+
+### 中文
+
+- 适配 DSH 0.4 的市场和插件管理服务名，保留旧版支持。
+- 星数榜默认展示 DSH 专用插件，切换到「全部插件」可查看带「多平台」标签的项目。星数取自整个 GitHub 仓库。
+- 安装命令旁补充了桌面版 CLI 的使用说明。
+
 ## 0.5.3
 
 ### English

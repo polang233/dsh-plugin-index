@@ -1,5 +1,6 @@
 /** A small fixed label set keeps the DSH filter menu short; ids stay stable across builds. */
 export const LABELS = {
+  'multi-platform': { en: 'Multi-platform', zh: '多平台' },
   verified: { en: '✅ Reviewed', zh: '✅ 已审查' },
   trending: { en: '🔥 Rising', zh: '🔥 增长快' },
   active: { en: '⚡ Frequent updates', zh: '⚡ 更新勤' },

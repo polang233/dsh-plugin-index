@@ -45,6 +45,19 @@ test('DSH rows show stars before descriptions and a few fixed native labels', as
   assert.throws(() => checkMarketDisplay(wrongStar, github, downloads, result.display), /visible DSH metrics/);
 });
 
+test('multi-platform labels follow reviewed repositories, not subdirectories, without altering stars', () => {
+  const shared = { ...plugin, repository: { url: 'https://github.com/Tw93/Mole', directory: 'plugins/mole' } };
+  const dedicated = { ...plugin, name: 'dsh-only', repository: { ...plugin.repository, directory: 'plugins/dsh' } };
+  const snapshot = { repositories: { 'tw93/mole': github.repositories['owner/plugin'] } };
+  const result = applyMarketDisplay({ ...index, plugins: [shared, dedicated] }, { github: snapshot, now: NOW });
+  const parsed = parseMarketIndex(result.index, 'https://example.org/index.json');
+  assert.equal(parsed.metadata.labels['multi-platform'].title.zh, '多平台');
+  assert.ok(result.display.plugins[shared.name].labels.includes('multi-platform'));
+  assert.equal(parsed.plugins.find(p => p.name === shared.name).metadata.sortKeys['github-stars'], 2345);
+  assert.ok(!result.display.plugins[dedicated.name].labels.includes('multi-platform'));
+  checkMarketDisplay(result.index, snapshot, { schema: 1, packages: {} }, result.display);
+});
+
 test('label ids never multiply with readings', () => {
   const many = Array.from({ length: 50 }, (_, i) => ({ ...plugin, name: 'p' + i, versions: [{ ...plugin.versions[0], publishTimestamp: (NOW - i * 3 * 86_400_000) / 1000 }] }));
   const downloads = { schema: 1, packages: Object.fromEntries(many.map((item, i) => [item.name, { ...record(item.name, i * 997, i * 50), status: 'ok' }])) };

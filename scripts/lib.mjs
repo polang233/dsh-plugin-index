@@ -248,10 +248,13 @@ export function resolveRepository(manifest, input, version, integrity) {
     throw new Error('Repository review requires a canonical GitHub repository URL');
   }
   if (declared && declared.url.toLowerCase() !== review.url.toLowerCase()) throw new Error('Repository review conflicts with the published manifest');
+  const directory = input.source?.type === 'git' ? input.source.path : undefined;
+  if (directory !== undefined && !validPackageDirectory(directory)) throw new Error('Invalid Git package directory');
+  const manifestPath = directory ? `${directory}/package.json` : 'package.json';
   return {
     repository: declared ?? { url: review.url },
     provenance: declared ? 'package' : 'review',
-    review: { version, integrity, commit: review.commit, url: review.url, evidence: `${review.url}/blob/${review.commit}/package.json` }
+    review: { version, integrity, commit: review.commit, url: review.url, evidence: `${review.url}/blob/${review.commit}/${manifestPath}` }
   };
 }
 
