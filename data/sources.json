@@ -22516,8 +22516,8 @@
         "zh": "雅澈·本地语音桌宠"
       },
       "description": {
-        "en": "A Windows Desktop pet with voice wake-up, local transcription, voice cloning and glass effects. Voice features use the microphone and require Python 3.10+ and model downloads. CPU playback is supported. Optional setup downloads a Python runtime and voice dependencies.",
-        "zh": "Windows 桌面端桌宠，支持语音唤醒、本地转写、音色克隆与毛玻璃外观。语音功能会使用麦克风，需 Python 3.10+ 并下载模型，可用 CPU 合成语音。 可选安装流程会下载 Python 环境和语音依赖。"
+        "en": "A Windows Desktop pet with voice wake-up, local transcription, cloned-voice read-aloud (multilingual, adapted to DSH) and glass effects. Voice features use the microphone and require Python 3.10+ and model downloads. CPU playback is supported. Optional setup downloads a Python runtime and voice dependencies.",
+        "zh": "Windows 桌面端桌宠，支持语音唤醒、本地转写、克隆音色念读（适配 DSH 多语言念读）与毛玻璃外观。语音功能会使用麦克风，需 Python 3.10+ 并下载模型，可用 CPU 合成语音。 可选安装流程会下载 Python 环境和语音依赖。"
       },
       "category": "appearance",
       "version": "0.2.4",
