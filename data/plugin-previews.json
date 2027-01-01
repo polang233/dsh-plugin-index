@@ -2135,20 +2135,28 @@
     "dsh-yache-pet": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-pet-appearance.png",
-          "alt": "Yache"
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/2b0de057a7e93a0a7e5f6ef8db9d3fa38b72b40a/docs/screenshots/cover.png",
+          "alt": "封面：大肥鱼介绍雅澈语音桌宠"
         },
         {
-          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-desktop-appearance.png",
-          "alt": "Yache"
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/2b0de057a7e93a0a7e5f6ef8db9d3fa38b72b40a/docs/screenshots/settings-pet-appearance.png",
+          "alt": "桌宠外观设置"
         },
         {
-          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-stt.png",
-          "alt": "Yache"
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/2b0de057a7e93a0a7e5f6ef8db9d3fa38b72b40a/docs/screenshots/settings-desktop-appearance.png",
+          "alt": "桌面外观设置"
         },
         {
-          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/9d40eaa5e3a5dae825729fab919114c9e71a1053/docs/screenshots/settings-tts.png",
-          "alt": "Yache"
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/2b0de057a7e93a0a7e5f6ef8db9d3fa38b72b40a/docs/screenshots/settings-wake-word.png",
+          "alt": "唤醒词设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/2b0de057a7e93a0a7e5f6ef8db9d3fa38b72b40a/docs/screenshots/settings-voice-clone.png",
+          "alt": "音色克隆设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LuuMoss/dsh-yache-pet/2b0de057a7e93a0a7e5f6ef8db9d3fa38b72b40a/docs/screenshots/settings-behavior.png",
+          "alt": "行为引擎设置"
         }
       ]
     },
