@@ -101,7 +101,9 @@ npx skills add polang233/dsh-plugin-index --skill dsh-plugin-finder
 
 ## 提交插件
 
-[填写收录申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)：需要公开源码、可安装的 npm 版本和明确的许可证（经确认也可用固定 Git 提交，见[贡献指南](.github/CONTRIBUTING.md)），有自己的 Logo 和完善描述的优先审核。要下架请[填写下架申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)。
+[填写收录申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)：需要公开源码、可安装的 npm 版本和明确的许可证（经确认也可用固定 Git 提交，见[贡献指南](.github/CONTRIBUTING.md)），有自己的 Logo 和完善描述的优先审核。
+
+更新插件请回复原 Issue（已关闭也可以），无法回复时用[更新与复核](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml)，无需提 PR。要下架请[填写下架申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)。
 
 手动添加点赞徽章时，把 `dsh-pet` 换成你的包名。对于 `@scope/name` 这样的包，建议从插件详情页直接复制 Markdown，避免手动编码链接。
 

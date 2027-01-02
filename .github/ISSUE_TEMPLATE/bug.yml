@@ -1,24 +1,40 @@
-name: Bug report / 问题反馈
-description: Report an index or website problem / 反馈索引或网站问题
+name: Bug report / 市场问题反馈
+description: 网站、索引、安装、DSH 市场或 Magpie 助手异常 / Website, index, install or client issues
 title: "[Bug] "
 body:
-  - type: textarea
-    id: problem
+  - type: markdown
     attributes:
-      label: What happened? / 发生了什么？
-      description: Include the URL or package name and steps to reproduce. / 请附地址或包名，以及复现步骤。
+      value: |
+        有新想法请用[功能建议](https://github.com/polang233/dsh-plugin-index/issues/new?template=suggestion.yml)。修改插件资料请用[插件更新](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml)，第三方插件自身的故障请联系插件作者。安全问题请按[安全说明](https://github.com/polang233/dsh-plugin-index/security/policy)私下反馈。
+        [Suggest a feature](https://github.com/polang233/dsh-plugin-index/issues/new?template=suggestion.yml) for ideas. Use [Update a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml) for listing changes. Report third-party plugin bugs to their authors and follow the [security policy](https://github.com/polang233/dsh-plugin-index/security/policy) for private reports.
+  - type: dropdown
+    id: area
+    attributes:
+      label: 哪里出了问题？ / Where did it happen?
+      options:
+        - 官网、搜索或排行 / Website, search or rankings
+        - 索引、版本同步或下载 / Index, version sync or downloads
+        - 安装命令或安装失败 / Install command or failure
+        - DSH 开放插件市场 / dsh-open-market
+        - DSH · 大飞鱼助手 / Magpie companion
+        - 其他或不确定 / Other or unsure
     validations:
       required: true
   - type: textarea
-    id: expected
+    id: problem
     attributes:
-      label: Expected result / 预期结果
+      label: 发生了什么？ / What happened?
+      description: 写明页面链接或包名、操作步骤、实际和预期结果。安装问题请贴原命令。 / Include the URL or package, steps, actual and expected results. For install failures, include the command.
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
-      label: DSH version or browser / DSH 版本或浏览器
+      label: 系统与版本 / System and versions
+      description: 按需填写系统、浏览器、DSH 桌面版或 CLI、市场插件或 Magpie 版本。 / Include the OS, browser, DSH Desktop or CLI, market plugin or Magpie version as applicable.
+      placeholder: "Windows 11 · DSH Desktop 0.4.1-alpha.1 · dsh-open-market 0.5.4"
   - type: textarea
     id: logs
     attributes:
-      label: Error message / 错误信息
-      description: Remove credentials and personal information. / 请移除密钥和个人信息。
+      label: 错误信息或截图 / Errors or screenshots
+      description: 只贴相关片段，先遮住密钥、个人路径和会话内容。 / Share only relevant excerpts. Redact credentials, personal paths and chat content.

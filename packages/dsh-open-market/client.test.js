@@ -32,7 +32,7 @@ async function client({indexedDB, stored = new Map(), fetchImpl = async (url, op
   return plugin;
 }
 
-test('client starts without the optional market service and registers its tab when it arrives', async () => {
+for (const separator of ['.', ':']) test(`market tab and manager mount once per service lifetime with remote${separator} keys`, async () => {
   const plugin = await client();
   const tabs = new Set();
   const injections = new Map();
@@ -41,7 +41,11 @@ test('client starts without the optional market service and registers its tab wh
       remote: {},
       locale: {register: () => () => {}, bind: () => key => key, resolveText: text => text},
       effect: setup => { const dispose = setup(); if (typeof dispose === 'function') disposers.push(dispose); },
-      inject: (names, callback) => injections.set(names.join(','), callback),
+      inject(names, callback) {
+        const key = names.join(',').replaceAll('.', separator);
+        assert.ok(!injections.has(key), 'Duplicate registration for ' + key);
+        injections.set(key, callback);
+      },
       slots: {
         inject: (name, setup) => { const dispose = setup(); if (typeof dispose === 'function') disposers.push(dispose); },
         register: registration => {
@@ -57,18 +61,25 @@ test('client starts without the optional market service and registers its tab wh
   plugin.apply(ctx);
   assert.ok(tabs.has('dsh-open-market'), 'Plugin settings remain available');
   assert.ok(!tabs.has('tab:open-market'), 'No browsing tab calls an absent service');
-  const activate = injections.get('remote:pluginMarket');
-  assert.equal(injections.get('remote.pluginMarket'), activate);
-  assert.equal(typeof injections.get('remote:pluginManager'), 'function');
-  assert.equal(injections.get('remote.pluginManager'), injections.get('remote:pluginManager'));
-  assert.equal(typeof activate, 'function');
-  const disposers = [];
-  const scoped = context(disposers);
-  scoped.remote.pluginMarket = {};
-  activate(scoped);
-  assert.ok(tabs.has('tab:open-market'));
-  disposers.reverse().forEach(dispose => dispose());
-  assert.ok(!tabs.has('tab:open-market'), 'The browsing tab follows the service lifecycle');
+  let subscriptions = 0;
+  for (let cycle = 0; cycle < 2; cycle++) {
+    const disposers = [];
+    const scoped = context(disposers);
+    scoped.remote.pluginMarket = {};
+    scoped.remote.pluginManager = {listBundles: async () => ({ok: true, value: []})};
+    scoped.remote.$on = event => {
+      assert.equal(event, 'plugin-manager/changed');
+      subscriptions++;
+      return () => { subscriptions--; };
+    };
+    injections.get('remote' + separator + 'pluginManager')(scoped);
+    injections.get('remote' + separator + 'pluginMarket')(scoped);
+    assert.equal(subscriptions, 1);
+    assert.ok(tabs.has('tab:open-market'));
+    disposers.reverse().forEach(dispose => dispose());
+    assert.equal(subscriptions, 0);
+    assert.ok(!tabs.has('tab:open-market'));
+  }
   assert.ok(tabs.has('dsh-open-market'), 'Settings survive market service removal');
 });
 
@@ -361,7 +372,7 @@ test('a manager that arrives after cached data updates installation without reop
   indexedDB.saved.set('market', snapshot(plugin.internals));
   await plugin.internals.enterMarket(noManager);
   assert.equal(plugin.internals.getMarket().entries[0].installation.status, 'not-installed');
-  plugin.activateService('remote:pluginManager', {pluginManager: {
+  plugin.activateService('remote.pluginManager', {pluginManager: {
     listBundles: async () => ({ok: true, value: [{name: 'a', installed: true, version: '1.1.0'}]})
   }});
   await tick();

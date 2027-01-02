@@ -1551,12 +1551,12 @@
     "dsh-pet-fish": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/China-sanxiu/dsh-pet-fish/main/docs/screenshots/01-valuedesk.png",
-          "alt": "大肥鱼值守台：12 个组件实时监控（脱敏模式）"
+          "url": "https://raw.githubusercontent.com/China-sanxiu/dsh-pet-fish/c626fc84710ab219811d4485e8012543d60f67df/docs/screenshots/01-valuedesk.png",
+          "alt": "桌宠管理面板"
         },
         {
-          "url": "https://raw.githubusercontent.com/China-sanxiu/dsh-pet-fish/main/docs/screenshots/02-pet.png",
-          "alt": "大肥鱼桌宠（桌面模式）"
+          "url": "https://raw.githubusercontent.com/China-sanxiu/dsh-pet-fish/c626fc84710ab219811d4485e8012543d60f67df/docs/screenshots/02-pet.png",
+          "alt": "语音互动"
         }
       ]
     },
@@ -1964,15 +1964,15 @@
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/xxyloker/DSH-music-plus/main/docs/screenshots/player-full.png",
-          "alt": "均衡器和播放列表"
+          "alt": "完整播放器"
         },
         {
           "url": "https://raw.githubusercontent.com/xxyloker/DSH-music-plus/main/docs/screenshots/player-main.png",
-          "alt": "音乐播放器主窗口"
+          "alt": "播放主界面"
         },
         {
           "url": "https://raw.githubusercontent.com/xxyloker/DSH-music-plus/main/docs/screenshots/player-minimized.png",
-          "alt": "最小化播放器"
+          "alt": "迷你播放器"
         }
       ]
     },
@@ -2119,16 +2119,28 @@
     "dsh-aura-translation": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/a48c1d20c7871cd4b6f1fb071b5cf35cc72abb0d/plugins/dsh-aura-translation/screenshots/triggers.jpg",
-          "alt": "Aura Translation"
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/cec0d36ed2c82454bff4838a28e498082a5ac744/plugins/dsh-aura-translation/screenshots/rune-result.png",
+          "alt": "划词翻译"
         },
         {
-          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/a48c1d20c7871cd4b6f1fb071b5cf35cc72abb0d/plugins/dsh-aura-translation/screenshots/profiles.jpg",
-          "alt": "Aura Translation"
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/c8b150ba9d457d5ad29e5a667b874c00909fb25c/plugins/dsh-aura-translation/screenshots/rune-overview.png",
+          "alt": "翻译概览"
         },
         {
-          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/a48c1d20c7871cd4b6f1fb071b5cf35cc72abb0d/plugins/dsh-aura-translation/screenshots/harness.jpg",
-          "alt": "Aura Translation"
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/cec0d36ed2c82454bff4838a28e498082a5ac744/plugins/dsh-aura-translation/screenshots/rune-input.png",
+          "alt": "输入翻译"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/c8b150ba9d457d5ad29e5a667b874c00909fb25c/plugins/dsh-aura-translation/screenshots/rune-apps.png",
+          "alt": "应用规则"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/c8b150ba9d457d5ad29e5a667b874c00909fb25c/plugins/dsh-aura-translation/screenshots/rune-glossary.png",
+          "alt": "个人术语库"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MapleAllen/Aura-Translation/cec0d36ed2c82454bff4838a28e498082a5ac744/plugins/dsh-aura-translation/screenshots/rune-consent.png",
+          "alt": "授权确认"
         }
       ]
     },
@@ -2247,20 +2259,20 @@
     "dsh-deepseek-cat-ledger": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/xunyueing/deepseek-cat-ledger/main/docs/images/hero.png",
-          "alt": "Deepseek Cat Ledger"
+          "url": "https://raw.githubusercontent.com/xunyueing/deepseek-cat-ledger/main/docs/images/demo.gif",
+          "alt": "桌面记账小猫"
         }
       ]
     },
     "coderef-dsh": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/keaizuizui/Coderef-Dsh/dccc10a010d6caae36e1aab2512b6deb7fe9645f/assets/screenshot-1.png",
-          "alt": "CodeRef"
+          "url": "https://raw.githubusercontent.com/keaizuizui/Coderef-Dsh/746428aaf312eb71e9607de194fac5d9ba6fb448/assets/screenshot-1.png",
+          "alt": "代码治理侧栏"
         },
         {
-          "url": "https://raw.githubusercontent.com/keaizuizui/Coderef-Dsh/dccc10a010d6caae36e1aab2512b6deb7fe9645f/assets/screenshot-2.png",
-          "alt": "CodeRef"
+          "url": "https://raw.githubusercontent.com/keaizuizui/Coderef-Dsh/746428aaf312eb71e9607de194fac5d9ba6fb448/assets/screenshot-2.png",
+          "alt": "静态检查结果"
         }
       ]
     },
@@ -2275,20 +2287,20 @@
     "dsh-honeygui-designer": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/01-design-mode.png",
-          "alt": "HoneyDesigner"
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/6885a0bcd35887fe6003a3c71f9364823ef80bf7/docs/screenshots/01-design-mode.png",
+          "alt": "设计模式"
         },
         {
-          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/02-standard-mode.png",
-          "alt": "HoneyDesigner"
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/6885a0bcd35887fe6003a3c71f9364823ef80bf7/docs/screenshots/02-standard-mode.png",
+          "alt": "标准模式"
         },
         {
-          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/03-simulation.png",
-          "alt": "HoneyDesigner"
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/6885a0bcd35887fe6003a3c71f9364823ef80bf7/docs/screenshots/03-simulation.png",
+          "alt": "仿真预览"
         },
         {
-          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/cefe7c1cdc7e0c6812ae2845538555b1e721594b/docs/screenshots/04-variants.png",
-          "alt": "HoneyDesigner"
+          "url": "https://raw.githubusercontent.com/realmcu/dsh-honeygui-designer/6885a0bcd35887fe6003a3c71f9364823ef80bf7/docs/screenshots/04-variants.png",
+          "alt": "变体管理"
         }
       ]
     },
@@ -2467,12 +2479,28 @@
     "dsh-agent-usage-panel": {
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/25a436f5a8357d9eb5647a5995941f9f0f52c94f/assets/dashboard.png",
-          "alt": "用量概览与模型排行"
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/cffdfe42eb6242da9a2428c0b8f3b97b05272a0c/assets/dashboard.png",
+          "alt": "用量概览"
         },
         {
-          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/25a436f5a8357d9eb5647a5995941f9f0f52c94f/assets/session.png",
-          "alt": "会话请求明细"
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/cffdfe42eb6242da9a2428c0b8f3b97b05272a0c/assets/session.png",
+          "alt": "会话明细"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/cffdfe42eb6242da9a2428c0b8f3b97b05272a0c/assets/request.png",
+          "alt": "单次请求"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/cffdfe42eb6242da9a2428c0b8f3b97b05272a0c/assets/quota.png",
+          "alt": "平台额度"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/cffdfe42eb6242da9a2428c0b8f3b97b05272a0c/assets/connections.png",
+          "alt": "账号连接"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nihaomengi/dsh-agent-usage-panel/cffdfe42eb6242da9a2428c0b8f3b97b05272a0c/assets/currency.png",
+          "alt": "币种换算"
         }
       ]
     },
@@ -2489,6 +2517,334 @@
         {
           "url": "https://raw.githubusercontent.com/gqy20/dsh-presentation-coach/main/docs/media/lesson7-dsh-chat-edit.png",
           "alt": "从会话修改幻灯片"
+        }
+      ]
+    },
+    "dsh-bundle-xj-engine": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/xu-jin-cs/dsh-skills/main/Xj-engine-cordis/images/01-plugins-installed.png",
+          "alt": "已安装插件列表"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/xu-jin-cs/dsh-skills/main/Xj-engine-cordis/images/02-plugin-detail.png",
+          "alt": "插件详情"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/xu-jin-cs/dsh-skills/main/Xj-engine-cordis/images/03-switch-off.png",
+          "alt": "关闭签发开关"
+        }
+      ]
+    },
+    "@local/dsh-opencode-cli": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/TKMYM/dsh-opencode-cli/1a04ca0ca7c73a5af59ece55c2e47e7ee6b71a97/docs/assets/token-ring-settled.png",
+          "alt": "后台任务的 Token 用量环形图"
+        }
+      ]
+    },
+    "dsh-sansheng-libu": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/jasonbenw/dsh-sansheng-libu/v3.0.1/screenshots/v3-court.jpg",
+          "alt": "朝堂任务输入"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jasonbenw/dsh-sansheng-libu/v3.0.1/screenshots/v3-desk.jpg",
+          "alt": "工作台"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jasonbenw/dsh-sansheng-libu/v3.0.1/screenshots/v3-diff.jpg",
+          "alt": "修订稿对照"
+        }
+      ]
+    },
+    "@local/dsh-guardian": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/wyy542719087-web/dsh-fatfish-guard/62c25516c6574190129522d31bcadeec77b8c983/docs/images/rescue-zh.png",
+          "alt": "离线撤销插件操作"
+        }
+      ]
+    },
+    "dsh-job-insight": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/trun2DustSankInCity/dsh-job-insight/main/docs/screenshots/01-data-overview.png",
+          "alt": "数据总览"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/trun2DustSankInCity/dsh-job-insight/main/docs/screenshots/05-practice-skills.png",
+          "alt": "技能练习"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/trun2DustSankInCity/dsh-job-insight/main/docs/screenshots/06-ability-radar.png",
+          "alt": "能力雷达图"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/trun2DustSankInCity/dsh-job-insight/main/docs/screenshots/08-ai-analysis.png",
+          "alt": "智能分析"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/trun2DustSankInCity/dsh-job-insight/main/docs/screenshots/04-resume-desensitized.png",
+          "alt": "脱敏简历"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/trun2DustSankInCity/dsh-job-insight/main/docs/screenshots/09-weekly-report.png",
+          "alt": "求职周报"
+        }
+      ]
+    },
+    "@frogmoo/dsh-supermemory": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/5d1f753f-7dbc-4e2b-ae22-c5489910ac77",
+          "alt": "自动记忆"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/7b44a709-ea48-411c-829a-beadbf2b8584",
+          "alt": "记忆合集"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/9ddd89a2-041d-460c-9e11-69942d5c4042",
+          "alt": "合集详情"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/8783e021-edeb-4aab-b1e8-115bbc1491dc",
+          "alt": "对话中回忆相关内容"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/6c2baa28-4303-4504-b040-dded3033a21f",
+          "alt": "中枢与分支"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/ce5d2bfc-13b0-47c1-bb82-a0579a3aa775",
+          "alt": "重复任务生成技能"
+        }
+      ]
+    },
+    "@sidleo3/dsh-rule-switcher": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-rule-switcher/main/assets/switcher.png",
+          "alt": "切换工作规则"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sidleo/dsh-rule-switcher/main/assets/settings.png",
+          "alt": "规则设置"
+        }
+      ]
+    },
+    "dsh-input-weather": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/liaolupup/dsh-input-weather/main/docs/media/real-0.4.0-rc.2-blank-home-fine-snow.png",
+          "alt": "输入框细雪"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/liaolupup/dsh-input-weather/main/docs/media/real-0.4.0-rc.2-config-card-manual.png",
+          "alt": "手动设置天气"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/liaolupup/dsh-input-weather/main/docs/media/real-0.4.0-rc.2-blank-home-fine-rain-breeze.png",
+          "alt": "输入框细雨"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/liaolupup/dsh-input-weather/main/docs/media/real-0.4.0-rc.2-plugin-detail.png",
+          "alt": "插件详情"
+        }
+      ]
+    },
+    "@suvetan/dsh-chat-canvas": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/suvetan/dsh-chat-canvas/main/docs/screenshots/wallpaper-settings.jpg",
+          "alt": "壁纸设置"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/suvetan/dsh-chat-canvas/main/docs/screenshots/text-background.jpg",
+          "alt": "文字底板"
+        }
+      ]
+    },
+    "agentops-dsh": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/LetheChen/AgentOps-DSH-plugins/main/docs/screenshots/01-agent-collaboration.png",
+          "alt": "智能体协作"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LetheChen/AgentOps-DSH-plugins/main/docs/screenshots/02-workflow-management.png",
+          "alt": "工作流管理"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LetheChen/AgentOps-DSH-plugins/main/docs/screenshots/03-workflow-editor.png",
+          "alt": "工作流编辑"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LetheChen/AgentOps-DSH-plugins/main/docs/screenshots/04-knowledge-memory.png",
+          "alt": "知识与记忆"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LetheChen/AgentOps-DSH-plugins/main/docs/screenshots/05-capability-center.png",
+          "alt": "能力中心"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LetheChen/AgentOps-DSH-plugins/main/docs/screenshots/07-monitor-center.png",
+          "alt": "监控中心"
+        }
+      ]
+    },
+    "dsh-pet-so1-interactions": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/so1lab/dsh-pet-so1-interactions/v2.2.0-beta.1/docs/game-mode/peek-right.png",
+          "alt": "桌宠探头"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/so1lab/dsh-pet-so1-interactions/v2.2.0-beta.1/docs/game-mode/game.png",
+          "alt": "游戏模式"
+        }
+      ]
+    },
+    "@kirkchinese/dsh-self-curation": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/kirkchinese/dsh-self-curation/v1.0.0/docs/panel-zh.png",
+          "alt": "上下文整理与对照"
+        }
+      ]
+    },
+    "@shuangjin/dsh-weixin": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/lxwxy62-design/dsh-line-bot/main/assets/screenshots/01-accounts-light.png",
+          "alt": "浅色账号页"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lxwxy62-design/dsh-line-bot/main/assets/screenshots/02-accounts-dark.png",
+          "alt": "深色账号页"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lxwxy62-design/dsh-line-bot/main/assets/screenshots/03-reminders.png",
+          "alt": "定时提醒"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lxwxy62-design/dsh-line-bot/main/assets/screenshots/04-notifications.png",
+          "alt": "消息通知"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lxwxy62-design/dsh-line-bot/main/assets/screenshots/05-diagnostics-backups.png",
+          "alt": "诊断与备份"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lxwxy62-design/dsh-line-bot/main/assets/screenshots/06-sidebar-marks.png",
+          "alt": "侧栏标记"
+        }
+      ]
+    },
+    "dsh-dialogue-cleanup": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Winnie-0721/dsh-dialogue-cleanup/main/docs/assets/panel.png",
+          "alt": "会话清理列表"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Winnie-0721/dsh-dialogue-cleanup/main/docs/assets/selected.png",
+          "alt": "选中会话"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Winnie-0721/dsh-dialogue-cleanup/main/docs/assets/confirm.png",
+          "alt": "删除确认"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Winnie-0721/dsh-dialogue-cleanup/main/docs/assets/bulk-confirm.png",
+          "alt": "批量确认"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Winnie-0721/dsh-dialogue-cleanup/main/docs/assets/result.png",
+          "alt": "清理结果"
+        }
+      ]
+    },
+    "dsh-plugin-session-island": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/WayneZhon/session-island/941f86a55bb4935d221e00ec4604512179526a89/docs/media/harness-sessions.png",
+          "alt": "同名会话"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/WayneZhon/session-island/941f86a55bb4935d221e00ec4604512179526a89/docs/media/harness-zh.png",
+          "alt": "待处理会话"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/WayneZhon/session-island/941f86a55bb4935d221e00ec4604512179526a89/docs/media/harness-settings-zh.png",
+          "alt": "会话岛设置"
+        }
+      ]
+    },
+    "@local/dsh-prompt-enhance": {
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/d8dab9d5-5c2c-4093-a844-be7b10104ba4",
+          "alt": "增强提示词按钮"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/7cd22a74-364e-41f3-a368-17f22a4ed840",
+          "alt": "提示词优化"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/2e0cc220-e24a-4acb-9d23-f08f5e9abb18",
+          "alt": "改写结果"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/0e2b771d-0601-4f1f-96ac-956c3c2e4d78",
+          "alt": "草稿回填"
+        }
+      ]
+    },
+    "dsh-sjtu": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PommesPeter/dsh-sjtu/v1.9.0/docs/images/zh-brief.png",
+          "alt": "校园简报"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/PommesPeter/dsh-sjtu/v1.9.0/docs/images/zh-accounts.png",
+          "alt": "账号管理"
+        }
+      ]
+    },
+    "dsh-wiz-bridge": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/LukeWang1981/dsh-wiz-bridge/main/assets/screenshots/01-main.png",
+          "alt": "为知笔记主界面"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LukeWang1981/dsh-wiz-bridge/main/assets/screenshots/02-markdown-split.png",
+          "alt": "Markdown 分栏"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LukeWang1981/dsh-wiz-bridge/main/assets/screenshots/03-stage-inbox.png",
+          "alt": "待入库草稿"
+        }
+      ]
+    },
+    "@wbohui123/blueprint": {
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/wbohui123-sys/blueprint/b010201c46a17a0d7b5ff4913d11178298f5de9a/blueprint/screenshots/blueprint-node-conversation.png",
+          "alt": "节点对话与产出"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wbohui123-sys/blueprint/b010201c46a17a0d7b5ff4913d11178298f5de9a/blueprint/screenshots/blueprint-projects.png",
+          "alt": "最近项目与收藏"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wbohui123-sys/blueprint/b010201c46a17a0d7b5ff4913d11178298f5de9a/blueprint/screenshots/blueprint-website-workflow.png",
+          "alt": "网站工作流画布"
         }
       ]
     }

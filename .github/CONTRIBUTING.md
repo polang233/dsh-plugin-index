@@ -1,7 +1,8 @@
 # 贡献指南 · Contributing
 
-每一节先写中文，引用块里是英文。
-Each section is in Chinese first, with the English in the quote block below it.
+**插件条目走 Issue，项目代码和文档走 PR。** [选择反馈类型](https://github.com/polang233/dsh-plugin-index/issues/new/choose) · [搜索原帖](https://github.com/polang233/dsh-plugin-index/issues?q=is%3Aissue)（含已关闭的帖子）
+
+> **Use Issues for plugin listings and PRs for project code and documentation.** [Choose a form](https://github.com/polang233/dsh-plugin-index/issues/new/choose) · [Find the original thread](https://github.com/polang233/dsh-plugin-index/issues?q=is%3Aissue) (including closed issues)
 
 **目录 · Contents：** [提交插件](#提交插件--submit-a-plugin) · [常见退回原因](#常见退回原因--common-reasons-for-changes) · [Git 来源](#git-来源--git-sources) · [提交后](#提交后--after-you-submit) · [更新与更正](#更新与更正--updates-and-corrections) · [申请下架](#申请下架--removal-requests)
 
@@ -71,17 +72,25 @@ GitHub Release 的附件目前不能作为市场的安装来源。如果构建�
 
 维护者会核对包的归属、用途、许可证、补丁和入口文件，做一次安全审查，有问题会在 Issue 里告诉你。通过的版本会加上「已审查」标签（范围见[审查说明](../docs/reviews/review-policy.md)），新版本需要重新审查。风险不高的问题，有时会先收录，并在简介里写明需要注意的地方。
 
-修好之后请在原 Issue 回复一句，附上新版本或新的提交 SHA，我们看到就会复核。**超过 7 天没有回复的 Issue 会先关闭**，之后随时回复或重新提交都可以。
+如果维护者请你补充材料，最后一次询问后满 14 天仍无回应，申请可能会暂时关闭。准备好后直接回复原帖即可继续复核。
 
 > Maintainers check ownership, purpose, license, patch and entry files, run a security review and tell you in the Issue if something needs changing. A version that passes gets the Reviewed label (scope in the [review policy](../docs/reviews/review-policy.md)); new releases need a new review. A low-risk issue may be listed anyway, with a note in the description.
 >
-> Once you have fixed something, reply in the same Issue with the new version or commit SHA and we will review it again. **Issues with no reply for 7 days are closed for now**; you can reply or submit again at any time.
+> If a maintainer asks for more information and gets no response for 14 days after the last request, we may close the submission for now. Reply there whenever you are ready to resume review.
 
 ## 更新与更正 · Updates and corrections
 
-收录后默认跟踪 npm 的 `latest`。固定了版本或 Git 提交的插件，要等维护者重新核查后才会升级；想升级的话，在原 Issue 里回复新版本或提交即可，关闭了的 Issue 也可以。要改名称、简介或仓库地址，用[插件收录申请](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)写明包名和要改的内容。
+**同一插件的改动合在一条评论里，直接回复原 Issue，已关闭也可以。** 请发新评论，避免只改旧正文。找不到原帖或无法回复时，再填[插件更新与复核](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml)。不需要修改索引文件、计算哈希或提交 PR。
 
-> Listed plugins follow the npm `latest` tag. Plugins pinned to a version or commit are upgraded after a maintainer checks the new one; reply in your original Issue with the new version or commit, even if it is closed. To change the name, description or repository, use the [plugin request](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml) form with the package name and what to change.
+- 普通 npm 发版自动跟随 `latest`，不用逐版通知。希望新版重新获得「已审查」标记时，附版本号和主要改动申请复核。
+- 固定版本升级或修复后复核，请附 npm 版本号或完整 Git 提交 SHA。等候期间又发了新版，在原帖追加一句「请改为复核 1.2.1，替代 1.2.0」即可。改名、迁仓或转 npm 时，同时写明旧条目、新包名和仓库。
+- 改资料只需写要改的部分。换图请说明追加还是替换，附上已遮盖隐私的截图。
+
+> **Group changes for one plugin in a new comment on its original Issue, even if closed.** A comment is easier to spot than a silent edit. If you cannot find or reply to the thread, use [Update a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml). No index edits, hashes or PRs needed.
+>
+> - Unpinned npm listings follow `latest` automatically. To request a new Reviewed badge, give the version and a brief summary of changes.
+> - For a pinned upgrade or a fix, include the npm version or full Git commit SHA. If you release another version while waiting, comment “Please review 1.2.1 instead of 1.2.0” in the same thread. For a rename, move or switch to npm, identify the old listing, new package and repository.
+> - For listing corrections, include only what should change. For screenshots, redact private data and say whether to add or replace them.
 
 ## 申请下架 · Removal requests
 

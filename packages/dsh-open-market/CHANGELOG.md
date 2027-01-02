@@ -1,5 +1,15 @@
 # dsh-open-market 更新记录
 
+## 0.5.5
+
+### English
+
+- Fix a startup error on DSH 0.4 that registered the Open Market tab and plugin manager listener twice. Both now register once and reconnect when the service restarts.
+
+### 中文
+
+- 修复 DSH 0.4 启动时因重复注册市场标签页和插件管理监听器而报错的问题。服务重启后，两者都能重新挂载。
+
 ## 0.5.4
 
 ### English

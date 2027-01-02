@@ -1,0 +1,11 @@
+name: 功能建议 / Suggest a feature
+description: 改进市场、网站、助手或收录流程 / Improve the market, site, companion or submission process
+title: "[Suggestion] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 什么场景下，希望怎样改进？ / What would you like to do and why?
+      description: 写一个实际例子即可。涉及具体页面时可附链接或脱敏截图。 / One example is enough. Add a link or redacted screenshot if useful.
+    validations:
+      required: true

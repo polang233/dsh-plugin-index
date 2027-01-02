@@ -4221,12 +4221,8 @@ window.__ModuleLoader__.load({
       // install counts as an install like; sendLike skips plugins liked today and the server ignores unlisted names.
       // The plugin manager is optional: without it the tab still browses and installs, only Update is unavailable.
       let pluginManager;
-      // The Remote namespace key changed in DSH 0.4. Only the host's own spelling is mounted.
-      function injectRemote(name, setup) {
-        ctx.inject(['remote:' + name], setup);
-        ctx.inject(['remote.' + name], setup);
-      }
-      injectRemote('pluginManager', ctx => {
+      // DSH 0.3 uses dotted keys. Cordis in 0.4 normalizes them to colons, so inject each service once.
+      ctx.inject(['remote.pluginManager'], ctx => {
         pluginManager = ctx.remote.pluginManager;
         ctx.effect(() => () => { pluginManager = undefined; }, 'open-market: plugin manager');
         let known;
@@ -4245,7 +4241,7 @@ window.__ModuleLoader__.load({
         }), 'open-market: count installs');
       });
       // Custom markets may be off, unavailable, or still starting. Only the browsing tab needs this service.
-      injectRemote('pluginMarket', ctx => {
+      ctx.inject(['remote.pluginMarket'], ctx => {
         marketRemote = ctx.remote;
         ctx.effect(() => () => { if (marketRemote === ctx.remote) marketRemote = undefined; }, 'open-market: market service');
         const face = { remote: ctx.remote, manager: () => pluginManager, resolve };

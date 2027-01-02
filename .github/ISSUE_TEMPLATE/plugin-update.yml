@@ -1,0 +1,47 @@
+name: 插件更新与复核 / Update a plugin
+description: 找不到原帖时，更新版本、来源、资料或申请复核 / Changes or re-review without a usable thread
+title: "[plugin-update] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **优先[搜索包名](https://github.com/polang233/dsh-plugin-index/issues?q=is%3Aissue)并回复原帖，已关闭也可以。** 没有原帖或无法回复时再填此表。同一插件的改动一次写完，无需提 PR。
+        等待期间又发新版，在同一帖留言说明要替换的版本即可。普通 npm 升级会自动跟随 `latest`，无需报每个版本。新版要重新获得「已审查」标记，可申请复核。
+        **[Search by package name](https://github.com/polang233/dsh-plugin-index/issues?q=is%3Aissue) and reply there first, even if closed.** Use this form only if you cannot find or reply to the original. Group changes in one request. No PR needed.
+        If a new release supersedes a pending request, say so in the same thread. Unpinned npm listings follow `latest` automatically. Request a new review if you want the Reviewed badge on a new release.
+  - type: input
+    id: plugin
+    attributes:
+      label: 现有包名或市场链接 / Current package or listing URL
+      description: 标题请带包名，改名时写旧包名。 / Include the current package name in the title, even for a rename.
+      placeholder: "@owner/dsh-plugin"
+    validations:
+      required: true
+  - type: dropdown
+    id: changes
+    attributes:
+      label: 更新内容（可多选） / Changes (select all that apply)
+      multiple: true
+      options:
+        - 固定版本或 Git 提交 / Pinned version or Git commit
+        - 改名、迁仓或切换来源 / Rename, move or switch source
+        - 简介、官网、分类或兼容信息 / Description, website, category or compatibility
+        - 截图或图标 / Screenshots or icon
+        - 修复后复核或新版审查 / Re-review or review a new release
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 要改成什么？ / What should change?
+      description: 只填相关内容。版本请附 npm 版本号或完整提交 SHA，迁移请附新包名和仓库，复核请简述改动。 / Give the relevant version or full commit SHA, new package and repository for moves, or a brief change summary for review.
+      placeholder: |
+        升级到 1.2.0，已修复登录问题。请把官网换成下方地址，并用附件替换旧截图。
+        Update to 1.2.0 with the sign-in fix. Please use the new website below and replace the old screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 新素材 / New images
+      description: 可附 1–6 张已遮盖隐私的使用截图，注明追加或替换。图标请单独标明。 / Attach 1–6 redacted screenshots and say whether to add or replace. Identify icons separately.

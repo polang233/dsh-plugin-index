@@ -91,7 +91,9 @@ Choose **Create badges or a share card** on a portfolio. Include the installatio
 
 ## Submit a plugin
 
-[Open a request](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml): plugins need public source code, an installable npm release and a declared license (a pinned Git commit works with maintainer approval; see the [contributing guide](.github/CONTRIBUTING.md)). Plugins with their own logo and a complete description are reviewed first. To take one down, [request removal](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml).
+[Open a request](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml): plugins need public source code, an installable npm release and a declared license (a pinned Git commit works with maintainer approval; see the [contributing guide](.github/CONTRIBUTING.md)). Plugins with their own logo and a complete description are reviewed first.
+
+For listing changes, reply to the original Issue even if closed, or [request an update](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml) if the thread is unavailable. No PR needed. To take one down, [request removal](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml).
 
 Your plugin page has a **README badges & sharing** section. Copy a live badge for likes or listing status. Version review, featured rank and trending badges appear when applicable. **Make a share card** saves a PNG with a QR code linking to your plugin page.
 

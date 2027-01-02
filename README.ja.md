@@ -67,7 +67,9 @@ Open Market には、[dshopen.org](https://dshopen.org/ja/) のデザインに�
 
 ## プラグインを掲載する
 
-[掲載リクエストを送ってください](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)。公開されたソースコード、インストールできる npm リリース、明記されたライセンスが必要です（メンテナーの承認があれば固定した Git コミットも使えます。[コントリビューションガイド](.github/CONTRIBUTING.md)を参照）。独自のロゴと十分な説明があるプラグインから優先して確認します。掲載を取り下げるには[削除をリクエスト](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)してください。
+[掲載リクエストを送ってください](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-add.yml)。公開されたソースコード、インストールできる npm リリース、明記されたライセンスが必要です（メンテナーの承認があれば固定した Git コミットも使えます。[コントリビューションガイド](.github/CONTRIBUTING.md)を参照）。独自のロゴと十分な説明があるプラグインから優先して確認します。
+
+更新はクローズ済みでも元の Issue に返信してください。返信できない場合は[更新フォーム](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml)を利用してください。PR は不要です。掲載を取り下げるには[削除をリクエスト](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-remove.yml)してください。
 
 掲載後は README にバッジを貼れます。いいね数が表示され、このサイトのプラグインページにリンクします。`dsh-pet` を自分のパッケージ名に置き換えてください。`@scope/name` のようなスコープ付きパッケージは、プラグインの詳細ページから URL エンコード済みの Markdown をコピーしてください。
 

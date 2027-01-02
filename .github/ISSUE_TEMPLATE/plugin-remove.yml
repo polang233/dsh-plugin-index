@@ -5,6 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        只是改名、换仓库或转 npm？请回复原帖或用[插件更新](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml)，不用先下架。
+        For a rename, move or switch to npm, reply to the original Issue or use [Update a plugin](https://github.com/polang233/dsh-plugin-index/issues/new?template=plugin-update.yml).
         下架后插件会记入下架名单，后续扫描和收录申请都不会再把它加回来，除非作者本人再次申请收录。
         Removed plugins go on the withdrawn list, so later scans and submissions will not add them back unless the author asks to relist.
   - type: input
@@ -28,7 +30,7 @@ body:
     id: reason
     attributes:
       label: 下架原因 / Reason
-      description: 简单说明即可，例如停止维护、已改名或不希望公开推荐。 / A short reason, such as no longer maintained, renamed, or not wanted in public listings.
+      description: 简单说明即可，例如停止维护或不希望公开推荐。 / A short reason, such as no longer maintained or not wanted in public listings.
     validations:
       required: true
   - type: textarea
